@@ -20,6 +20,7 @@ Use this reference to decide what belongs in a GitHub review and how reviewer-su
 - [Zero-finding gate](#zero-finding-gate)
 - [Existing discussions and duplicates](#existing-discussions-and-duplicates)
 - [Review continuity and convergence](#review-continuity-and-convergence)
+  - [Reassess a submitted review](#reassess-a-submitted-review)
 - [Human feedback audits](#human-feedback-audits)
 - [Artifact writing](#artifact-writing)
   - [Summary content](#summary-content)
@@ -134,7 +135,7 @@ Before assigning severity or disposition, compare the same concrete trigger in b
 trigger | base path and impact | head path and impact | changed enabling or worsening edge | net capability | external evidence or gap
 ```
 
-Name what the PR adds: a new trigger, greater frequency or duration, wider blast radius, weaker recovery, or a newly reachable product flow. “The requirement is not fully solved” is not enough. A remediation PR may leave an old risk in place without causing it; publish only when executable or operational changes introduce or materially worsen a `medium+` impact.
+Identify the new trigger, greater frequency or duration, wider blast radius, weaker recovery, or newly reachable product flow. A remediation PR can leave an old risk unresolved without causing it. Publish an **issue thread** only when executable or operational changes introduce or materially worsen a `medium+` impact. Assess a low-severity suggestion under the [publication gates](#publication-gates) for an explicitly selected `assertive` profile.
 
 An unchanged missing guard, probe, rollback, or recovery path can still be relevant when the diff adds a new material failure trigger that the safeguard needed to contain. Anchor the new trigger, prove how it increases failure likelihood or persistence, and avoid claiming that the missing safeguard itself was introduced by the PR.
 
@@ -234,7 +235,7 @@ When an opening and closing delimiter jointly define the faulty scope, prefer th
 
 ## Zero-finding gate
 
-Zero material issue findings can be the correct result. Do not invent a nit, praise comment, or speculative question to avoid it. Review notes and `assertive` low suggestions do not change the material-finding count. Before returning or publishing zero material findings, verify all of the following:
+Zero material issue findings can be the correct result. Do not invent a nit, praise comment, or speculative question to avoid it. Review notes and `assertive` low suggestions do not change the material-finding count. Before concluding that zero material issues met the threshold or publishing such a review, verify all of the following:
 
 - the change map covers every reviewed human-authored file
 - every applicable review pass has concrete negative evidence, not merely “looked fine”
@@ -244,10 +245,10 @@ Zero material issue findings can be the correct result. Do not invent a nit, pra
 - the strongest plausible unchanged caller, consumer, or sink was counterfactually tested and its inclusion or exclusion was recorded
 - passing checks were treated as counterevidence for only the behavior they actually exercise
 - material coverage, independence, and review-depth gaps are stated in the structured receipt
-- high-risk coverage received an independent omission challenge, or the result remains a draft with that explicit gap
+- high-risk coverage received an independent omission challenge
 - the GitHub-visible review evidence contains at least three concrete, sanitized entries spanning the applicable passes rather than a generic claim that the review was thorough
 
-A zero-finding result that depends only on passing tests, agreement with the PR description, or absence of an obvious local bug does not pass this gate. For a high-risk change without an adequate quality-first semantic pass, stop in `draft` instead of publishing a conclusive-looking empty review.
+If a required check cannot be completed, return an **incomplete draft** in the session with the frozen pair, inspected scope, supported observations, open candidates, the missing evidence and the next bounded check. Report the number of new threads separately if useful. Withhold the zero-finding conclusion and publication. The [session receipt](#zero-material-finding-session-receipt) records where each blocked pass stopped. Passing tests or agreement with the PR description alone cannot establish a negative result.
 
 ## Existing discussions and duplicates
 
@@ -263,7 +264,7 @@ Use these rules to bound snapshot attempts within a review task and to carry evi
 
 ### Episode and allowance
 
-An episode is the same PR and approved review scope across its related snapshots. Keep a compact session record of the target and scope, frozen code/guidance revisions, prior reviewed head, rounds and their outcomes, allowance, carried evidence, unresolved finding IDs and remaining gaps. Reuse an existing authorized private owner when continuity is needed; do not create a permanent ledger by default or add these fields to the publishing plan. Without prior history, report the count as unknown and limit claims to the observed episode; a fresh session does not prove that earlier rounds never happened.
+An episode is the same PR and approved review scope across its related snapshots. Keep a compact **review continuity record** in the session with the target and scope, frozen code/guidance revisions, prior reviewed head, rounds and their outcomes, allowance, carried evidence, unresolved finding IDs and remaining gaps. Reuse an existing authorized private owner when continuity is needed; do not create a permanent ledger by default or add these fields to the publishing plan. Without prior history, report the count as unknown and limit claims to the observed episode; a fresh session does not prove that earlier rounds never happened.
 
 One round is one attempted snapshot review through adjudication or an explicit stop, including at most one separate omission challenge when required or justified. Count an attempt abandoned after a head change or missing evidence too, so snapshot churn cannot evade the bound. Tool-level verification and reconciliation within that attempt are not extra rounds. Establish a finite allowance before starting a review task or an authorized ongoing series; absent another explicit bound, use an initial allowance of three rounds, including the first. A one-shot request still seeks only one completed review, not three repeated passes. This is an operational starting limit, not a claim that three reviews establish quality. A changed head, finding wording, or identifier does not reset the allowance or justify reviewing an unchanged snapshot again.
 
@@ -285,6 +286,17 @@ Track whether a concern is still supported, contradicted or unverified, separate
 
 Keep candidate-level outcomes and reasons in the session record, including rejected claims and any remaining gaps. A repeated concern must not become a new thread, a review note, or a failed-anchor fallback. Useful progress is changed observable behavior, improved relevant validation, or a reproducibly narrowed cause, not comment volume. Repeated or cycling concerns justify returning the unresolved evidence and reconsidering the review approach within the agreed allowance; they do not authorize automatic fixes or new product scope.
 
+### Reassess a submitted review
+
+A read-only [audit of ownership, an anchor or pending state](../SKILL.md#complete-a-read-only-audit) ends when its question is answered. For a semantic reassessment, compare the adjudicated result with the single submitted skill-owned review on the open PR's unchanged pair, even when counts match. Apply this decision also when a review-building transaction [finds an existing submission](github-publishing.md#refresh-and-duplicate-handling) after a race. Stop on ambiguous ownership or multiple matching submissions.
+
+For an unchanged semantic result, report the existing review. If any finding or part of the summary materially changes, identify the submission and return an **unpublished corrected draft**. A correction to an existing thread's evidence or recommended fix qualifies even if its identity, classification and summary stay the same. Preserve the normal draft's snapshot, profile, guidance, corrected summary and coverage gaps. No publication plan is needed for a known submitted pair.
+
+- **Supported findings** — Count each retained or new material finding once at its current disposition. Report low suggestions separately. Link each retained or reclassified finding to its existing thread by URL or ID. For each materially changed thread, give its corrected evidence, impact, classification or recommended fix and the reason. Explain withdrawals from the evidence and record unverified concerns as gaps.
+- **New threads proposed** — Count only genuinely new proposals and provide their usual inline metadata. Check each against the frozen diff. For example, correcting validation evidence while retaining the original blocking finding gives **1 blocking finding** and **0 new threads proposed**.
+
+Apply the [zero-finding gate](#zero-finding-gate) before concluding there are zero supported material findings. Missing required evidence yields an incomplete corrected draft. Use the [session receipt](#zero-material-finding-session-receipt) for completed and blocked passes. Return the result in the session without a GitHub write.
+
 ## Human feedback audits
 
 In a read-only audit of human-authored feedback, classify each concern as one of:
@@ -303,7 +315,7 @@ The [review plan schema](github-publishing.md#review-plan-schema) owns exact JSO
 
 ### Summary content
 
-Write one overview paragraph that names the changed behavior and principal risk surfaces. The reviewer owns the overview, scope, focus, evidence, coverage gaps, and optional notes; the transaction owns snapshot and finding-count rendering. Do not enumerate finding titles or fixes in the summary. When there are no material issue findings, keep the conclusion scoped to the evidence: say that no high-confidence `medium+` issue met the issue-thread threshold within reviewed coverage, not that the PR is safe. A suggestion-only review must not say that no finding or feedback met the selected profile threshold because its suggestion did.
+Write one overview paragraph that names the changed behavior and principal risk surfaces. The reviewer owns the overview, scope, focus, evidence, coverage gaps, and optional notes; the transaction owns snapshot and finding-count rendering. Do not enumerate finding titles or fixes in the summary. For a completed result that passes the [zero-finding gate](#zero-finding-gate), say that no high-confidence `medium+` issue met the issue-thread threshold within reviewed coverage. A suggestion-only review must still acknowledge the suggestion that met its profile threshold.
 
 Provide compact, sanitized evidence from distinct completed pass areas. Summarize only work actually completed. Do not expose the internal ledger, rejected-candidate speculation, secret material, or private runtime data. The schema owns the allowed evidence labels and cardinality; the [zero-finding gate](#zero-finding-gate) owns the stronger semantic evidence requirement for reviews without material issue findings, including suggestion-only reviews.
 
@@ -313,10 +325,10 @@ Use presentation as information hierarchy, not decoration. Do not use task-list 
 
 ### Zero-material-finding session receipt
 
-When there are zero material issue findings, including a suggestion-only result, return a detailed session-only evidence receipt with one terse entry for each applicable review pass: the inspected base/head behavior or artifact, the strongest candidate considered, the counterevidence that rejected it, and any remaining gap. Only the compact sanitized evidence belongs in the JSON plan and GitHub review.
+When there are zero material issue threads, including a suggestion-only result, return a session-only evidence receipt with one terse entry for each applicable review pass. Record the inspected base/head behavior or artifact, the strongest candidate considered, the counterevidence that ruled it out, and any remaining gap. For a blocked pass in an incomplete draft, record the last inspected point, the unresolved question and the evidence needed to decide it. Only compact sanitized evidence belongs in a publishable plan or GitHub review.
 
 ```text
-review pass | inspected base/head path or artifact | rejected candidate and counterevidence | remaining gap
+review pass | inspected base/head path or artifact | candidate outcome and evidence | remaining gap or next check
 ```
 
 ### Inline thread content

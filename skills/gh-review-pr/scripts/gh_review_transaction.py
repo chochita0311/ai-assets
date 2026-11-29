@@ -41,9 +41,9 @@ NAME_RE = re.compile(r"^[A-Za-z0-9_.-]+$")
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{2,79}$")
 THREAD_HEADER_RE = re.compile(
     r"^(issue|suggestion) \((blocking|non-blocking|question), "
-    r"(critical|high|medium|low), ([a-z0-9][a-z0-9-]{2,79})\): \S.+$"
+    r"(critical|high|medium|low), ([a-z0-9][a-z0-9-]{2,79})\): [ \t]*\S.*$"
 )
-HUNK_RE = re.compile(r"^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@")
+HUNK_RE = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@(?:[ \t].*)?$")
 REVIEW_MARKER_RE = re.compile(
     r"<!--\s*gh-review-pr:review\s+v=(?P<version>\d+)\s+"
     r"base=(?P<base>[0-9a-f]+)\s+head=(?P<head>[0-9a-f]+)\s+"
@@ -97,11 +97,21 @@ class VerificationError(TransactionError):
     exit_code = 5
 
 
+def error_with_context(error: TransactionError, context: str) -> TransactionError:
+    message = f"{context}: {error}"
+    if isinstance(error, GitHubError):
+        return GitHubError(message, ambiguous_write=error.ambiguous_write)
+    return type(error)(message)
+
+
 class JsonArgumentParser(argparse.ArgumentParser):
     """Convert command-line usage errors into the sanitized JSON error contract."""
 
     def error(self, message: str) -> None:
-        raise PlanError(f"CLI argument error: {message}")
+        if message.startswith("the following arguments are required:"):
+            raise PlanError(f"CLI argument error: {message}")
+        # argparse may echo user-supplied values in choice, type and option errors.
+        raise PlanError(f"Invalid CLI arguments. {self.format_usage().strip()}")
 
 
 @dataclass(frozen=True)
@@ -122,13 +132,17 @@ class PullRequestRef:
 
     @classmethod
     def parse(cls, value: str) -> PullRequestRef:
-        parsed = urlparse(value)
+        try:
+            parsed = urlparse(value)
+            port = parsed.port
+        except ValueError:
+            raise PlanError("PR target must be a valid HTTPS URL") from None
         if parsed.scheme != "https" or not parsed.hostname:
             raise PlanError("PR target must be a full HTTPS URL")
         if (
-            parsed.username
-            or parsed.password
-            or parsed.port
+            parsed.username is not None
+            or port is not None
+            or parsed.netloc.endswith(":")
             or parsed.query
             or parsed.fragment
         ):
@@ -136,18 +150,22 @@ class PullRequestRef:
                 "PR URL must not contain credentials, a port, query, or fragment"
             )
         parts = [part for part in parsed.path.split("/") if part]
-        if len(parts) != 4 or parts[2] != "pull" or not parts[3].isdigit():
+        if len(parts) != 4 or parts[2] != "pull" or not re.fullmatch(r"[0-9]+", parts[3]):
             raise PlanError(
                 "PR URL must match https://<host>/<owner>/<repo>/pull/<number>"
             )
         owner, repo = parts[0], parts[1]
         if not NAME_RE.fullmatch(owner) or not NAME_RE.fullmatch(repo):
             raise PlanError("PR owner and repository contain unsupported characters")
-        number = int(parts[3])
+        try:
+            number = int(parts[3])
+        except ValueError:
+            raise PlanError("PR number is invalid") from None
         if number < 1:
             raise PlanError("PR number must be positive")
-        canonical = f"https://{parsed.hostname}/{owner}/{repo}/pull/{number}"
-        return cls(canonical, parsed.hostname.lower(), owner, repo, number)
+        host = parsed.netloc.lower()
+        canonical = f"https://{host}/{owner}/{repo}/pull/{number}"
+        return cls(canonical, host, owner, repo, number)
 
 
 @dataclass(frozen=True)
@@ -212,6 +230,7 @@ class ReviewPlan:
     profile: str
     summary: ReviewSummary
     comments: tuple[CommentPlan, ...]
+    reviewed_patch_sha256: Mapping[str, str] | None = None
 
     @property
     def run_id(self) -> str:
@@ -336,8 +355,19 @@ class RemoteState:
 class Preflight:
     status: str
     state: RemoteState
+    anchor_positions: Mapping[str, int]
     review_id: int | None = None
     review_url: str | None = None
+
+    @property
+    def existing_inline_count(self) -> int | None:
+        if self.status != "noop-existing-snapshot":
+            return None
+        return sum(
+            comment.get("pull_request_review_id") == self.review_id
+            and comment.get("in_reply_to_id") is None
+            for comment in self.state.comments
+        )
 
 
 def ensure_exact_keys(value: Mapping[str, Any], expected: set[str], label: str) -> None:
@@ -353,10 +383,14 @@ def ensure_exact_keys(value: Mapping[str, Any], expected: set[str], label: str) 
         raise PlanError(f"{label} has {'; '.join(details)}")
 
 
+def normalized_line_endings(text: str) -> str:
+    return text.replace("\r\n", "\n").replace("\r", "\n")
+
+
 def require_string(value: Any, label: str) -> str:
     if not isinstance(value, str) or not value.strip():
         raise PlanError(f"{label} must be a non-empty string")
-    return value.replace("\r\n", "\n").replace("\r", "\n").strip()
+    return normalized_line_endings(value).strip()
 
 
 def reject_secret_literals(text: str, label: str) -> None:
@@ -591,11 +625,8 @@ def parse_comment(value: Any, index: int, profile: str = "balanced") -> CommentP
         )
     thread_kind = "suggestion" if severity == "low" else "issue"
     expected_prefix = f"{thread_kind} ({disposition}, {severity}, {category}): "
-    first_line = body.splitlines()[0]
-    if not first_line.startswith(expected_prefix) or len(first_line) == len(
-        expected_prefix
-    ):
-        raise PlanError(f"{label}.body first line must start with {expected_prefix!r}")
+    if issue_classification(body) != (thread_kind, disposition, severity, category):
+        raise PlanError(f"{label}.body first line must start with {expected_prefix!r} and include a title")
     nonempty_lines = [
         line_value for line_value in body.splitlines() if line_value.strip()
     ]
@@ -615,29 +646,34 @@ def parse_comment(value: Any, index: int, profile: str = "balanced") -> CommentP
     )
 
 
-def load_plan(path: Path) -> ReviewPlan:
+def read_json_object(path: Path, label: str) -> Mapping[str, Any]:
     try:
-        raw = json.loads(path.read_text(encoding="utf-8"))
+        source = path.read_text(encoding="utf-8")
+        raw = json.loads(source)
+        if "\\u" in source:
+            # JSON escapes can decode to unpaired surrogates even in a UTF-8 file.
+            json.dumps(raw, ensure_ascii=False).encode("utf-8")
+    except (UnicodeDecodeError, UnicodeEncodeError) as error:
+        raise PlanError(f"{label} must contain text representable in UTF-8") from error
     except OSError as error:
-        raise PlanError(f"cannot read plan file: {error}") from error
+        raise PlanError(f"cannot read {label} file: {error.strerror or 'read failed'}") from error
     except json.JSONDecodeError as error:
         raise PlanError(
-            f"plan is not valid JSON: line {error.lineno}, column {error.colno}"
+            f"{label} is not valid JSON: line {error.lineno}, column {error.colno}"
         ) from error
+    except (ValueError, RecursionError) as error:
+        raise PlanError(f"{label} exceeds JSON parser limits") from error
     if not isinstance(raw, Mapping):
-        raise PlanError("plan root must be an object")
-    ensure_exact_keys(
-        raw,
-        {
-            "schema_version",
-            "base_sha",
-            "head_sha",
-            "profile",
-            "summary",
-            "comments",
-        },
-        "plan",
-    )
+        raise PlanError(f"{label} root must be an object")
+    return raw
+
+
+def load_plan(path: Path) -> ReviewPlan:
+    raw = read_json_object(path, "plan")
+    allowed_keys = {"schema_version", "base_sha", "head_sha", "profile", "summary", "comments"}
+    if "reviewed_patch_sha256" in raw:
+        allowed_keys.add("reviewed_patch_sha256")
+    ensure_exact_keys(raw, allowed_keys, "plan")
     if raw["schema_version"] != SCHEMA_VERSION:
         raise PlanError(f"schema_version must be {SCHEMA_VERSION}")
     base_sha = validate_sha(raw["base_sha"], "base_sha")
@@ -661,7 +697,18 @@ def load_plan(path: Path) -> ReviewPlan:
     anchors = [(comment.path, comment.line, comment.side) for comment in comments]
     if len(anchors) != len(set(anchors)):
         raise PlanError("each inline anchor may be used only once")
-    plan = ReviewPlan(base_sha, head_sha, profile, summary, comments)
+    reviewed_patches = raw.get("reviewed_patch_sha256")
+    if "reviewed_patch_sha256" in raw:
+        if (
+            not isinstance(reviewed_patches, dict)
+            or reviewed_patches.keys() != {comment.path for comment in comments}
+            or not all(
+                isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest)
+                for digest in reviewed_patches.values()
+            )
+        ):
+            raise PlanError("reviewed_patch_sha256 must provide one SHA-256 per inline target path")
+    plan = ReviewPlan(base_sha, head_sha, profile, summary, comments, reviewed_patches)
     validate_summary_facts(plan)
     return plan
 
@@ -699,16 +746,7 @@ def issue_classification(value: Any) -> tuple[str, str, str, str] | None:
 
 
 def load_amendment(path: Path) -> AmendmentPlan:
-    try:
-        raw = json.loads(path.read_text(encoding="utf-8"))
-    except OSError as error:
-        raise PlanError(f"cannot read amendment file: {error}") from error
-    except json.JSONDecodeError as error:
-        raise PlanError(
-            f"amendment is not valid JSON: line {error.lineno}, column {error.colno}"
-        ) from error
-    if not isinstance(raw, Mapping):
-        raise PlanError("amendment root must be an object")
+    raw = read_json_object(path, "amendment")
     ensure_exact_keys(
         raw,
         {
@@ -749,16 +787,7 @@ def validate_reply_body(value: Any) -> str:
 
 
 def load_reply(path: Path) -> ReplyPlan:
-    try:
-        raw = json.loads(path.read_text(encoding="utf-8"))
-    except OSError as error:
-        raise PlanError(f"cannot read reply file: {error}") from error
-    except json.JSONDecodeError as error:
-        raise PlanError(
-            f"reply is not valid JSON: line {error.lineno}, column {error.colno}"
-        ) from error
-    if not isinstance(raw, Mapping):
-        raise PlanError("reply root must be an object")
+    raw = read_json_object(path, "reply")
     ensure_exact_keys(
         raw,
         {
@@ -819,9 +848,14 @@ def validate_summary_facts(plan: ReviewPlan) -> None:
     if len(rendered) > 5000:
         raise PlanError("rendered summary must be at most 5000 characters")
     reject_secret_literals(rendered, "rendered summary")
+    summary = plan.summary
+    authored_text = (
+        summary.overview, summary.scope, "; ".join(summary.focus), *summary.coverage_gaps,
+        *(item.detail for item in summary.evidence), *(note.text for note in summary.review_notes),
+    )
     for comment in plan.comments:
-        title = comment.body.splitlines()[0].split(": ", 1)[1]
-        if title in rendered:
+        title = comment.body.splitlines()[0].split(": ", 1)[1].strip()
+        if any(title in text for text in authored_text):
             raise PlanError(
                 f"summary must not repeat the inline title for {comment.finding_id}"
             )
@@ -854,6 +888,28 @@ def review_marker_data(body: Any) -> Mapping[str, str] | None:
     return marker_match(REVIEW_MARKER_RE, body)
 
 
+def has_marker_footer(body: str, pattern: re.Pattern[str]) -> bool:
+    content, _, footer = normalized_line_endings(body).rstrip().rpartition("\n\n")
+    return bool(content.strip() and pattern.fullmatch(footer))
+
+
+def review_record_marker(review: Mapping[str, Any]) -> Mapping[str, str] | None:
+    """Both supported renderers append one marker as a separate final paragraph."""
+    body = review.get("body")
+    marker = review_marker_data(body)
+    if not is_supported_marker(marker):
+        return None
+    if (
+        not has_marker_footer(body, REVIEW_MARKER_RE)
+        or not SHA_RE.fullmatch(marker["base"]) or not SHA_RE.fullmatch(marker["head"])
+        or not re.fullmatch(r"[0-9a-f]{24}", marker["run"])
+        or review.get("commit_id") != marker["head"]
+        or not nested_string(review, "user", "login")
+    ):
+        return None
+    return marker
+
+
 def finding_marker_data(body: Any) -> Mapping[str, str] | None:
     return marker_match(FINDING_MARKER_RE, body)
 
@@ -865,67 +921,62 @@ def is_supported_marker(marker: Mapping[str, str] | None) -> bool:
 def without_marker(body: Any, pattern: re.Pattern[str]) -> str:
     if not isinstance(body, str):
         return ""
-    return pattern.sub("", body).strip().replace("\r\n", "\n").replace("\r", "\n")
+    return normalized_line_endings(pattern.sub("", body)).strip()
 
 
-def changed_anchors(patch: str) -> set[tuple[int, str]]:
-    anchors: set[tuple[int, str]] = set()
-    old_line = 0
-    new_line = 0
-    in_hunk = False
-    for patch_line in patch.splitlines():
-        hunk = HUNK_RE.match(patch_line)
+def matches_rendered_body(body: Any, expected: str) -> bool:
+    """Allow transport line endings after the footer and preserve Markdown whitespace."""
+    return isinstance(body, str) and normalized_line_endings(body).rstrip("\n") == normalized_line_endings(expected)
+
+
+def changed_line_positions(file: Mapping[str, Any]) -> dict[tuple[int, str], int] | None:
+    """Map blob lines to diff positions only after checking the entire file patch."""
+    patch = file.get("patch")
+    additions, deletions = file.get("additions"), file.get("deletions")
+    if not isinstance(patch, str) or type(additions) is not int or type(deletions) is not int:
+        return None
+
+    positions: dict[tuple[int, str], int] = {}
+    old_line = new_line = old_end = new_end = 0
+    added = deleted = 0
+    # The first header is position zero. Later headers and EOF markers count.
+    for position, line in enumerate(patch.removesuffix("\n").split("\n")):
+        hunk = HUNK_RE.fullmatch(line.removesuffix("\r"))
         if hunk:
-            old_line = int(hunk.group(1))
-            new_line = int(hunk.group(2))
-            in_hunk = True
+            if old_line != old_end or new_line != new_end:
+                return None
+            old_start, old_count, new_start, new_count = map(int, hunk.groups("1"))
+            # A zero-length range starts just after the numbered line.
+            old_line = old_start if old_count else old_start + 1
+            new_line = new_start if new_count else new_start + 1
+            if min(old_line, new_line) < 1 or old_line < old_end or new_line < new_end:
+                return None
+            old_end = old_line + old_count
+            new_end = new_line + new_count
             continue
-        if not in_hunk or patch_line.startswith("\\"):
+        if position == 0:
+            return None
+        if line.removesuffix("\r") == r"\ No newline at end of file":
             continue
-        if patch_line.startswith("+"):
-            anchors.add((new_line, "RIGHT"))
+        if line.startswith("+"):
+            positions[new_line, "RIGHT"] = position
+            added += 1
             new_line += 1
-        elif patch_line.startswith("-"):
-            anchors.add((old_line, "LEFT"))
+        elif line.startswith("-"):
+            positions[old_line, "LEFT"] = position
+            deleted += 1
             old_line += 1
-        elif patch_line.startswith(" "):
+        elif line.startswith(" "):
             old_line += 1
             new_line += 1
         else:
-            in_hunk = False
-    return anchors
+            return None
+        if old_line > old_end or new_line > new_end:
+            return None
 
-
-def legacy_position_for_anchor(patch: str, line: int, side: str) -> int | None:
-    """Map an exact blob-line anchor to GitHub's legacy diff position."""
-    old_line = 0
-    new_line = 0
-    position = 0
-    in_hunk = False
-    for patch_line in patch.splitlines():
-        hunk = HUNK_RE.match(patch_line)
-        if hunk:
-            if in_hunk:
-                position += 1
-            old_line = int(hunk.group(1))
-            new_line = int(hunk.group(2))
-            in_hunk = True
-            continue
-        if not in_hunk:
-            continue
-        position += 1
-        if patch_line.startswith("+"):
-            if side == "RIGHT" and new_line == line:
-                return position
-            new_line += 1
-        elif patch_line.startswith("-"):
-            if side == "LEFT" and old_line == line:
-                return position
-            old_line += 1
-        elif patch_line.startswith(" "):
-            old_line += 1
-            new_line += 1
-    return None
+    if (old_line, new_line) != (old_end, new_end) or (added, deleted) != (additions, deletions):
+        return None
+    return positions
 
 
 def nested_string(value: Mapping[str, Any], *keys: str) -> str:
@@ -1046,7 +1097,12 @@ def fetch_state(
     login = user.get("login")
     if not isinstance(login, str) or not login:
         raise GitHubError("GitHub did not return the authenticated user login")
-    files = client.paginate(f"{ref.endpoint}/files") if include_files else []
+    files: list[Mapping[str, Any]] = []
+    if include_files:
+        files = client.paginate(f"{ref.endpoint}/files")
+        pair = (nested_string(pull, "base", "sha"), nested_string(pull, "head", "sha"))
+        if current_pr_pair(client, ref) != pair:
+            raise SafetyError("the PR base or head changed while capturing its file patches")
     reviews = client.paginate(f"{ref.endpoint}/reviews")
     comments = client.paginate(f"{ref.endpoint}/comments")
     state = RemoteState(pull, files, reviews, comments, login)
@@ -1124,33 +1180,32 @@ def audit_result(ref: PullRequestRef, state: RemoteState) -> Mapping[str, Any]:
     }
 
 
-def validate_anchors(plan: ReviewPlan, files: Iterable[Mapping[str, Any]]) -> None:
-    anchors_by_path: dict[str, set[tuple[int, str]]] = {}
-    missing_patch_paths: set[str] = set()
+def validate_anchors(plan: ReviewPlan, files: Iterable[Mapping[str, Any]]) -> dict[str, int]:
+    """Keep the original PR diff position for each finding through final read-back."""
+    targets = {comment.path for comment in plan.comments}
+    anchors_by_path: dict[str, dict[tuple[int, str], int]] = {}
     for file_value in files:
         filename = file_value.get("filename")
-        if not isinstance(filename, str):
+        if not isinstance(filename, str) or filename not in targets:
             continue
-        patch = file_value.get("patch")
-        if not isinstance(patch, str):
-            missing_patch_paths.add(filename)
-            anchors_by_path[filename] = set()
-        else:
-            anchors_by_path[filename] = changed_anchors(patch)
+        positions = changed_line_positions(file_value)
+        if positions is None or filename in anchors_by_path:
+            raise SafetyError(f"expected one complete changed-file patch for {filename}")
+        anchors_by_path[filename] = positions
+    frozen_positions = {}
     for comment in plan.comments:
         if comment.path not in anchors_by_path:
             raise SafetyError(
                 f"inline path is not in the current PR diff: {comment.path}"
             )
-        if comment.path in missing_patch_paths:
-            raise SafetyError(
-                f"GitHub omitted the patch needed to validate anchor {comment.path}:{comment.line}"
-            )
-        if (comment.line, comment.side) not in anchors_by_path[comment.path]:
+        position = anchors_by_path[comment.path].get((comment.line, comment.side))
+        if position is None:
             raise SafetyError(
                 f"anchor is not an exact changed line in the current diff: "
                 f"{comment.path}:{comment.line}:{comment.side}"
             )
+        frozen_positions[comment.finding_id] = position
+    return frozen_positions
 
 
 def same_run(marker: Mapping[str, str], plan: ReviewPlan) -> bool:
@@ -1162,27 +1217,68 @@ def same_run(marker: Mapping[str, str], plan: ReviewPlan) -> bool:
     )
 
 
-def preflight(client: GitHubClient, ref: PullRequestRef, plan: ReviewPlan) -> Preflight:
+def verify_reviewed_patches(
+    client: GitHubClient, ref: PullRequestRef, plan: ReviewPlan, files: Sequence[Mapping[str, Any]]
+) -> None:
+    targets = {comment.path for comment in plan.comments}
+    if not targets:
+        return
+
+    # The PR list has no immutable base/head selector. Match its target patches
+    # to independent review evidence even when the refs moved away and back.
+    def target_patches(rows: Sequence[Mapping[str, Any]]) -> dict[str, str]:
+        return {
+            row["filename"]: row["patch"]
+            for row in rows
+            if isinstance(row.get("filename"), str) and row["filename"] in targets
+        }
+
+    current = target_patches(files)
+    if plan.reviewed_patch_sha256 is not None:
+        digests = {
+            path: hashlib.sha256(patch.encode("utf-8")).hexdigest()
+            for path, patch in current.items()
+        }
+        if digests != plan.reviewed_patch_sha256:
+            raise SafetyError("a PR target patch differs from the reviewed patch fingerprint")
+        return
+
+    comparison = client.get(
+        f"repos/{ref.repository}/compare/{plan.base_sha}...{plan.head_sha}?per_page=1"
+    )
+    rows = comparison.get("files") if isinstance(comparison, Mapping) else None
+    if not isinstance(rows, list) or not all(isinstance(row, Mapping) for row in rows):
+        raise SafetyError("the immutable comparison did not return target patches")
+    validate_anchors(plan, rows)
+    if current != target_patches(rows):
+        raise SafetyError("a PR target patch differs from the immutable base/head comparison")
+
+
+def _inspect_plan(client: GitHubClient, ref: PullRequestRef, plan: ReviewPlan) -> Preflight:
     state = fetch_state(client, ref, include_files=True)
     if str(state.pull.get("state", "")).lower() != "open":
         raise SafetyError("the PR is not open")
     if state.base_sha != plan.base_sha or state.head_sha != plan.head_sha:
         raise SafetyError(
-            "the frozen base/head no longer matches the PR; discard the plan and review again"
+            "the frozen base/head no longer matches the PR; audit existing pending reviews before rebuilding the plan"
         )
-    validate_anchors(plan, state.files)
+    anchor_positions = validate_anchors(plan, state.files)
 
     same_snapshot_submitted = []
     pending_candidates = []
     for review in state.reviews:
-        marker = review_marker_data(review.get("body"))
-        if (
-            not is_supported_marker(marker)
-            or marker.get("base") != plan.base_sha
-            or marker.get("head") != plan.head_sha
+        body = review.get("body")
+        if not isinstance(body, str) or not any(
+            match["version"] in SUPPORTED_MARKER_VERSIONS
+            and match["base"] == plan.base_sha and match["head"] == plan.head_sha
+            for match in REVIEW_MARKER_RE.finditer(body)
         ):
             continue
+        marker = review_record_marker(review)
         review_state = str(review.get("state", "")).upper()
+        if marker is None or review_state not in FINAL_STATES | {"DISMISSED", "PENDING"}:
+            review_id = integer_id(review, "snapshot review")
+            raise SafetyError(f"cannot establish ownership or state for snapshot review {review_id}")
         if review_state == "PENDING":
             pending_candidates.append((review, marker))
         else:
@@ -1200,6 +1296,7 @@ def preflight(client: GitHubClient, ref: PullRequestRef, plan: ReviewPlan) -> Pr
         return Preflight(
             "noop-existing-snapshot",
             state,
+            anchor_positions,
             integer_id(review, "existing review"),
             review.get("html_url") if isinstance(review.get("html_url"), str) else None,
         )
@@ -1229,11 +1326,9 @@ def preflight(client: GitHubClient, ref: PullRequestRef, plan: ReviewPlan) -> Pr
             continue
         if is_supported_marker(marker):
             raise SafetyError(
-                f"another skill-owned pending review exists for the authenticated user: {review_id}"
+                f"another marked pending review exists for the authenticated user: {review_id}"
             )
-        raise SafetyError(
-            f"a human pending review exists for the authenticated user: {review_id}"
-        )
+        raise SafetyError(f"an unverified pending review exists for the authenticated user: {review_id}")
 
     planned_ids = {comment.finding_id for comment in plan.comments}
     planned_bodies = {comment.body for comment in plan.comments}
@@ -1241,27 +1336,36 @@ def preflight(client: GitHubClient, ref: PullRequestRef, plan: ReviewPlan) -> Pr
         remote_review_id = remote_comment.get("pull_request_review_id")
         marker = finding_marker_data(remote_comment.get("body"))
         plain_body = without_marker(remote_comment.get("body"), FINDING_MARKER_RE)
+        if (
+            resume_id is not None and resume_id == remote_review_id
+            and is_supported_marker(marker) and same_run(marker, plan)
+        ):
+            continue
         if is_supported_marker(marker) and marker.get("finding") in planned_ids:
-            if resume_id == remote_review_id and same_run(marker, plan):
-                continue
             raise SafetyError(
                 f"finding_id already exists in review history: {marker.get('finding')}"
             )
         if plain_body in planned_bodies:
-            if (
-                resume_id == remote_review_id
-                and is_supported_marker(marker)
-                and same_run(marker, plan)
-            ):
-                continue
             raise SafetyError("an existing inline comment has the same normalized body")
 
-    if resume_id is not None:
-        verify_review(
-            client, ref, plan, resume_id, expected_state="PENDING", check_head=True
-        )
-        return Preflight("resume-ready", state, resume_id)
-    return Preflight("valid", state)
+    verify_reviewed_patches(client, ref, plan, state.files)
+    status = "resume-ready" if resume_id is not None else "valid"
+    return Preflight(status, state, anchor_positions, resume_id)
+
+
+def preflight(client: GitHubClient, ref: PullRequestRef, plan: ReviewPlan) -> Preflight:
+    checked = _inspect_plan(client, ref, plan)
+    if checked.status == "resume-ready":
+        try:
+            verify_review(
+                client, ref, plan, checked.review_id, checked.anchor_positions,
+                expected_state="PENDING", check_head=True,
+            )
+        except TransactionError as error:
+            raise error_with_context(
+                error, f"read-only validation did not modify review {checked.review_id}. Audit its pending state"
+            ) from error
+    return checked
 
 
 def expected_comment_payload(
@@ -1307,15 +1411,37 @@ def verify_comment_anchor(
     plan: ReviewPlan,
     expected: CommentPlan,
     remote_comment: Mapping[str, Any],
-    legacy_files: Sequence[Mapping[str, Any]] | None,
+    anchor_positions: Mapping[str, int],
+    *,
+    submitted: bool,
 ) -> None:
     finding_id = expected.finding_id
     observed_line = remote_comment.get("line")
     observed_side = remote_comment.get("side")
+    original_commit_id = remote_comment.get("original_commit_id")
+    original_line = remote_comment.get("original_line")
+    if original_line is not None and (type(original_line) is not int or original_line != expected.line):
+        raise VerificationError(
+            f"finding {finding_id} original line differs from the frozen anchor: "
+            f"observed {rendered_comment_location(remote_comment)}"
+        )
+    for start, end in (("start_line", observed_line), ("original_start_line", original_line)):
+        first = remote_comment.get(start)
+        if first is not None and (type(first) is not int or first != end):
+            raise VerificationError(f"finding {finding_id} does not have the planned single-line anchor")
+    if remote_comment.get("start_side") not in (None, expected.side):
+        raise VerificationError(f"finding {finding_id} starts on the wrong side of the diff")
     if observed_line is not None or observed_side is not None:
+        line = observed_line
+        commit_id = remote_comment.get("commit_id")
+        if submitted and original_commit_id is not None and original_line is not None:
+            line = original_line
+            commit_id = original_commit_id
         if (
-            observed_line == expected.line
+            type(line) is int and line == expected.line
             and str(observed_side or "").upper() == expected.side
+            and commit_id in (None, plan.head_sha)
+            and original_commit_id in (None, plan.head_sha)
         ):
             return
         raise VerificationError(
@@ -1324,38 +1450,18 @@ def verify_comment_anchor(
             f"observed {rendered_comment_location(remote_comment)}"
         )
 
-    original_commit_id = remote_comment.get("original_commit_id")
     original_position = remote_comment.get("original_position")
     if original_commit_id is None and original_position is None:
         original_commit_id = remote_comment.get("commit_id")
         original_position = remote_comment.get("position")
-    if original_commit_id != plan.head_sha or not isinstance(
-        original_position, int
-    ):
+    if original_commit_id != plan.head_sha or type(original_position) is not int:
         raise VerificationError(
             f"finding {finding_id} has no verifiable line or legacy position: "
             f"expected line={expected.line}, side={expected.side}; "
             f"observed {rendered_comment_location(remote_comment)}"
         )
 
-    if legacy_files is None:
-        raise VerificationError(
-            f"finding {finding_id} requires legacy position verification but no patches were loaded"
-        )
-    matching_files = [
-        file_value
-        for file_value in legacy_files
-        if file_value.get("filename") == expected.path
-    ]
-    if len(matching_files) != 1 or not isinstance(
-        matching_files[0].get("patch"), str
-    ):
-        raise VerificationError(
-            f"finding {finding_id} legacy position cannot be checked against one complete patch"
-        )
-    expected_position = legacy_position_for_anchor(
-        matching_files[0]["patch"], expected.line, expected.side
-    )
+    expected_position = anchor_positions.get(finding_id)
     if expected_position is None or original_position != expected_position:
         raise VerificationError(
             f"finding {finding_id} legacy position differs from the frozen anchor: "
@@ -1365,11 +1471,31 @@ def verify_comment_anchor(
         )
 
 
+def submitted_root_comments(
+    comments: Sequence[Mapping[str, Any]], review_id: int
+) -> list[Mapping[str, Any]]:
+    roots = [comment for comment in comments if comment.get("in_reply_to_id") is None]
+    comment_ids = {integer_id(comment, "submitted review comment") for comment in comments}
+    if len(comment_ids) != len(comments) or any(value < 1 for value in comment_ids):
+        raise VerificationError(f"review {review_id} returned invalid or duplicate comment IDs")
+    root_ids = {root["id"] for root in roots}
+    for comment in comments:
+        if comment.get("pull_request_review_id") != review_id:
+            raise VerificationError(f"review {review_id} returned a comment from another review")
+        parent = comment.get("in_reply_to_id")
+        if parent is not None and (
+            isinstance(parent, bool) or not isinstance(parent, int) or parent not in root_ids
+        ):
+            raise VerificationError(f"review {review_id} contains a reply to an unknown thread")
+    return roots
+
+
 def verify_review(
     client: GitHubClient,
     ref: PullRequestRef,
     plan: ReviewPlan,
     review_id: int,
+    anchor_positions: Mapping[str, int],
     *,
     expected_state: str,
     check_head: bool,
@@ -1385,29 +1511,29 @@ def verify_review(
         )
     if review.get("commit_id") != plan.head_sha:
         raise VerificationError(f"review {review_id} is not bound to the planned head")
-    marker = review_marker_data(review.get("body"))
+    marker = review_record_marker(review)
     if not marker or not same_run(marker, plan):
         raise VerificationError(
             f"review {review_id} does not have the expected ownership marker"
         )
-    if without_marker(review.get("body"), REVIEW_MARKER_RE) != plan.summary_body():
+    if not matches_rendered_body(review.get("body"), plan.rendered_summary()):
         raise VerificationError(f"review {review_id} summary differs from the plan")
+    if observed_state in FINAL_STATES:
+        comments = submitted_root_comments(comments, review_id)
     if len(comments) != len(plan.comments):
         raise VerificationError(
             f"review {review_id} has {len(comments)} comments, expected {len(plan.comments)}"
         )
     expected_by_id = {comment.finding_id: comment for comment in plan.comments}
     observed_ids: set[str] = set()
-    legacy_files: list[Mapping[str, Any]] | None = None
-    if any(
-        remote_comment.get("line") is None
-        and remote_comment.get("side") is None
-        for remote_comment in comments
-    ):
-        legacy_files = client.paginate(f"{ref.endpoint}/files")
     for remote_comment in comments:
         marker = finding_marker_data(remote_comment.get("body"))
-        if not marker or not same_run(marker, plan):
+        if (
+            not marker or not same_run(marker, plan)
+            or remote_comment.get("pull_request_review_id") != review_id
+            or remote_comment.get("in_reply_to_id") is not None
+            or nested_string(remote_comment, "user", "login") != nested_string(review, "user", "login")
+        ):
             raise VerificationError(
                 f"review {review_id} contains a non-owned inline comment"
             )
@@ -1420,11 +1546,10 @@ def verify_review(
         observed_ids.add(finding_id)
         if remote_comment.get("path") != expected.path:
             raise VerificationError(f"finding {finding_id} path differs from the plan")
-        verify_comment_anchor(plan, expected, remote_comment, legacy_files)
-        if (
-            without_marker(remote_comment.get("body"), FINDING_MARKER_RE)
-            != expected.body
-        ):
+        verify_comment_anchor(
+            plan, expected, remote_comment, anchor_positions, submitted=observed_state in FINAL_STATES
+        )
+        if not matches_rendered_body(remote_comment.get("body"), expected.rendered_body(plan)):
             raise VerificationError(f"finding {finding_id} body differs from the plan")
     if observed_ids != set(expected_by_id):
         raise VerificationError(f"review {review_id} is missing planned findings")
@@ -1448,25 +1573,34 @@ def pending_is_exclusively_owned(
     plan: ReviewPlan,
     review_id: int,
 ) -> bool:
-    try:
-        review = client.get(f"{ref.endpoint}/reviews/{review_id}")
-        comments = client.paginate(f"{ref.endpoint}/reviews/{review_id}/comments")
-        login = authenticated_login(client)
-    except TransactionError:
-        return False
+    review = client.get(f"{ref.endpoint}/reviews/{review_id}")
+    comments = client.paginate(f"{ref.endpoint}/reviews/{review_id}/comments")
+    login = authenticated_login(client)
     if (
         not isinstance(review, Mapping)
         or str(review.get("state", "")).upper() != "PENDING"
     ):
         return False
-    if nested_string(review, "user", "login") != login:
+    if review.get("id") != review_id or nested_string(review, "user", "login") != login:
         return False
-    marker = review_marker_data(review.get("body"))
-    if not marker or not same_run(marker, plan):
+    marker = review_record_marker(review)
+    if (
+        not marker or not same_run(marker, plan)
+        or not matches_rendered_body(review.get("body"), plan.rendered_summary())
+    ):
         return False
+    planned_bodies = {comment.finding_id: comment.rendered_body(plan) for comment in plan.comments}
     for comment in comments:
         finding = finding_marker_data(comment.get("body"))
-        if not finding or not same_run(finding, plan):
+        if (
+            not finding or not same_run(finding, plan)
+            or nested_string(comment, "user", "login") != login
+            or comment.get("pull_request_review_id") != review_id
+            or comment.get("in_reply_to_id") is not None
+        ):
+            return False
+        expected_body = planned_bodies.pop(finding["finding"], None)
+        if expected_body is None or not matches_rendered_body(comment.get("body"), expected_body):
             return False
     return True
 
@@ -1500,7 +1634,7 @@ def reconcile_created_review(
     reviews = client.paginate(f"{ref.endpoint}/reviews")
     matches = []
     for review in reviews:
-        marker = review_marker_data(review.get("body"))
+        marker = review_record_marker(review)
         if (
             marker
             and same_run(marker, plan)
@@ -1519,14 +1653,19 @@ def publication_lock_root() -> Path:
 
 
 @contextmanager
-def publication_lock(ref: PullRequestRef) -> Iterator[None]:
-    """Exclude publishers for one PR sharing this user's local lock directory."""
+def publication_lock(ref: PullRequestRef, *, reply: ReplyPlan | None = None) -> Iterator[None]:
+    """Exclude concurrent local publishers of one review or replies to one finding."""
+    identity = ref.url.lower()
+    operation = "publication"
+    if reply is not None:
+        identity += f"\nreply\n{reply.review_id}\n{reply.finding_id}"
+        operation = "reply"
     descriptor = None
     try:
         try:
             root = publication_lock_root()
             root.mkdir(mode=0o700, parents=True, exist_ok=True)
-            key = hashlib.sha256(ref.url.lower().encode("utf-8")).hexdigest()
+            key = hashlib.sha256(identity.encode("utf-8")).hexdigest()
             descriptor = os.open(root / f"{key}.lock", os.O_CREAT | os.O_RDWR, 0o600)
             if os.name == "posix":
                 import fcntl
@@ -1540,7 +1679,7 @@ def publication_lock(ref: PullRequestRef) -> Iterator[None]:
                 raise SafetyError("publication locking is unavailable on this platform")
         except (ImportError, OSError, RuntimeError) as error:
             raise SafetyError(
-                "the publication lock is busy or unavailable; this call made no review "
+                f"the {operation} lock is busy or unavailable; this call made no review "
                 "API request. After any active publisher finishes, run audit before "
                 "retrying; do not bypass or delete the lock file"
             ) from error
@@ -1577,12 +1716,8 @@ def _publish_locked(
     plan: ReviewPlan,
     event: str,
 ) -> Mapping[str, Any]:
-    checked = preflight(client, ref, plan)
+    checked = _inspect_plan(client, ref, plan)
     if checked.status == "noop-existing-snapshot":
-        existing_comments = sum(
-            comment.get("pull_request_review_id") == checked.review_id
-            for comment in checked.state.comments
-        )
         existing_review = next(
             review
             for review in checked.state.reviews
@@ -1596,7 +1731,7 @@ def _publish_locked(
             "review_id": checked.review_id,
             "review_url": checked.review_url,
             "observed_state": str(existing_review.get("state", "")).upper(),
-            "inline_count": existing_comments,
+            "inline_count": checked.existing_inline_count,
         }
 
     review_id = checked.review_id
@@ -1622,6 +1757,7 @@ def _publish_locked(
                     ref,
                     plan,
                     review_id,
+                    checked.anchor_positions,
                     expected_state=expected_state,
                     check_head=False,
                 )
@@ -1639,11 +1775,23 @@ def _publish_locked(
             ref,
             plan,
             review_id,
+            checked.anchor_positions,
             expected_state="PENDING",
             check_head=True,
         )
-    except TransactionError:
-        delete_owned_pending(client, ref, plan, review_id)
+    except TransactionError as verification_error:
+        try:
+            delete_owned_pending(client, ref, plan, review_id)
+        except TransactionError as cleanup_error:
+            message = (
+                f"pending review {review_id} failed verification: {verification_error}. "
+                f"Cleanup could not be confirmed: {cleanup_error}. Audit before retrying."
+            )
+            if isinstance(verification_error, GitHubError) or isinstance(cleanup_error, GitHubError):
+                raise GitHubError(
+                    message, ambiguous_write=isinstance(cleanup_error, GitHubError) and cleanup_error.ambiguous_write
+                ) from cleanup_error
+            raise VerificationError(message) from cleanup_error
         raise
 
     submit_payload = {"body": plan.rendered_summary(), "event": event}
@@ -1657,29 +1805,29 @@ def _publish_locked(
                 ref,
                 plan,
                 review_id,
+                checked.anchor_positions,
                 expected_state=EVENT_STATES[event],
                 check_head=False,
             )
         except TransactionError as reconciliation_error:
-            if pending_is_exclusively_owned(client, ref, plan, review_id):
-                delete_owned_pending(client, ref, plan, review_id)
-            raise GitHubError(
-                f"review submission failed and final state was not proven; no retry was attempted. "
-                f"{error}; reconciliation: {reconciliation_error}",
-                ambiguous_write=True,
-            ) from error
+            message = f"submission of review {review_id} was not proven: {error}. Reconciliation: {reconciliation_error}."
+            try:
+                if pending_is_exclusively_owned(client, ref, plan, review_id):
+                    delete_owned_pending(client, ref, plan, review_id)
+            except TransactionError as cleanup_error:
+                message += f" Pending cleanup could not be confirmed: {cleanup_error}."
+            raise GitHubError(f"{message} No retry was attempted. Audit before retrying.", ambiguous_write=True) from error
         return publication_result(
             "published-reconciled", ref, plan, event, review_id, review
         )
 
-    review = verify_review(
-        client,
-        ref,
-        plan,
-        review_id,
-        expected_state=EVENT_STATES[event],
-        check_head=False,
-    )
+    try:
+        review = verify_review(
+            client, ref, plan, review_id, checked.anchor_positions,
+            expected_state=EVENT_STATES[event], check_head=False,
+        )
+    except TransactionError as error:
+        raise error_with_context(error, f"review {review_id} was submitted but read-back failed") from error
     return publication_result("published", ref, plan, event, review_id, review)
 
 
@@ -1731,7 +1879,7 @@ def locate_owned_finding(
             f"the {operation} review_id does not identify one current review"
         )
     review = matching_reviews[0]
-    owned_review_marker = review_marker_data(review.get("body"))
+    owned_review_marker = review_record_marker(review)
     if (
         not is_supported_marker(owned_review_marker)
         or owned_review_marker.get("base") != base_sha
@@ -1753,7 +1901,9 @@ def locate_owned_finding(
         raise SafetyError("the finding_id does not identify one comment in the review")
     comment, marker = matching_comments[0]
     if (
-        not is_supported_marker(marker)
+        comment.get("in_reply_to_id") is not None
+        or not is_supported_marker(marker)
+        or not has_marker_footer(comment["body"], FINDING_MARKER_RE)
         or marker.get("version") != owned_review_marker.get("version")
         or marker.get("base") != base_sha
         or marker.get("head") != head_sha
@@ -1978,6 +2128,15 @@ def reply_to_owned_finding(
     ref: PullRequestRef,
     reply: ReplyPlan,
 ) -> Mapping[str, Any]:
+    with publication_lock(ref, reply=reply):
+        return _reply_to_owned_finding_locked(client, ref, reply)
+
+
+def _reply_to_owned_finding_locked(
+    client: GitHubClient,
+    ref: PullRequestRef,
+    reply: ReplyPlan,
+) -> Mapping[str, Any]:
     (
         target_comment_id,
         login,
@@ -2056,12 +2215,6 @@ def reply_to_owned_finding(
 def validation_result(
     ref: PullRequestRef, plan: ReviewPlan, result: Preflight
 ) -> Mapping[str, Any]:
-    existing_inline_count = None
-    if result.status == "noop-existing-snapshot":
-        existing_inline_count = sum(
-            comment.get("pull_request_review_id") == result.review_id
-            for comment in result.state.comments
-        )
     return {
         "status": result.status,
         "pr": ref.url,
@@ -2069,7 +2222,7 @@ def validation_result(
         "head_sha": plan.head_sha,
         "run_id": plan.run_id,
         "planned_inline_count": len(plan.comments),
-        "existing_inline_count": existing_inline_count,
+        "existing_inline_count": result.existing_inline_count,
         "review_id": result.review_id,
         "review_url": result.review_url,
     }

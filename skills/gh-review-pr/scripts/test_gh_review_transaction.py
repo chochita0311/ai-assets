@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import subprocess
@@ -11,6 +12,7 @@ import tempfile
 import unittest
 from collections.abc import Mapping
 from contextlib import redirect_stderr
+from dataclasses import replace
 from io import StringIO
 from pathlib import Path
 from typing import Any
@@ -175,8 +177,12 @@ class FakeGitHubClient:
         self.head_sha = HEAD_SHA
         self.login = "review-bot"
         self.files: list[Mapping[str, Any]] = [
-            {"filename": "src/state.py", "patch": PATCH, "status": "modified"}
+            {
+                "filename": "src/state.py", "patch": PATCH, "status": "modified",
+                "additions": 1, "deletions": 0,
+            }
         ]
+        self.comparison_files = [dict(row) for row in self.files]
         self.reviews: list[dict[str, Any]] = []
         self.comments: list[dict[str, Any]] = []
         self.next_review_id = 101
@@ -210,6 +216,8 @@ class FakeGitHubClient:
             return {"login": self.login}
         if endpoint == self.pull_endpoint():
             return self.pull()
+        if endpoint == f"repos/octo/widgets/compare/{BASE_SHA}...{HEAD_SHA}?per_page=1":
+            return {"files": self.comparison_files}
         comment_prefix = "repos/octo/widgets/pulls/comments/"
         if endpoint.startswith(comment_prefix) and endpoint[len(comment_prefix) :].isdigit():
             comment_id = int(endpoint[len(comment_prefix) :])
@@ -391,17 +399,91 @@ class TransactionTests(unittest.TestCase):
         self.assertEqual(payload["status"], "error")
         self.assertEqual(payload["error"], "invalid-plan")
 
+        value = "private-fixture-input"
+        failures = ([value], ["audit", "--pr", PR_URL, value],
+                    ["audit", "--pr", PR_URL, "--timeout", value])
+        for args in failures:
+            with self.subTest(args=args):
+                stderr = StringIO()
+                with redirect_stderr(stderr):
+                    self.assertEqual(transaction.main(args), transaction.PlanError.exit_code)
+                self.assertEqual(json.loads(stderr.getvalue())["error"], "invalid-plan")
+                self.assertNotIn(value, stderr.getvalue())
+
+    def test_malformed_pr_targets_return_sanitized_json_before_github(self) -> None:
+        for url in (
+            "https://example.invalid:text/org/repo/pull/1",
+            "https://example.invalid:0/org/repo/pull/1",
+            "https://[invalid/org/repo/pull/1",
+            "https://example.invalid/org/repo/pull/²",
+        ):
+            with self.subTest(url=url):
+                stderr = StringIO()
+                with mock.patch.object(transaction, "GitHubClient") as client, redirect_stderr(stderr):
+                    code = transaction.main(["audit", "--pr", url])
+                self.assertEqual(code, transaction.PlanError.exit_code)
+                self.assertEqual(json.loads(stderr.getvalue())["error"], "invalid-plan")
+                self.assertNotIn(url, stderr.getvalue())
+                client.assert_not_called()
+
+    def test_cli_rejects_unreadable_json_content_before_provider_access(self) -> None:
+        commands = (("validate", "--plan"), ("publish", "--plan"),
+                    ("amend", "--amendment"), ("reply", "--reply"))
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "request.json"
+            for encoded in ("{}".encode("utf-16"), b"[" * 2000 + b"]" * 2000):
+                path.write_bytes(encoded)
+                for command, option in commands:
+                    with self.subTest(command=command, bytes=len(encoded)):
+                        output = StringIO()
+                        with mock.patch.object(transaction, "GitHubClient") as client, redirect_stderr(output):
+                            code = transaction.main([command, "--pr", PR_URL, option, str(path)])
+                        self.assertEqual(code, transaction.PlanError.exit_code)
+                        self.assertEqual(json.loads(output.getvalue())["error"], "invalid-plan")
+                        self.assertEqual(client.return_value.mock_calls, [])
+
+    def test_json_errors_preserve_private_paths_and_reject_unpaired_unicode(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "private-fixture-name.json"
+            with self.assertRaises(transaction.PlanError) as missing:
+                transaction.load_plan(path)
+            self.assertNotIn(str(path), str(missing.exception))
+
+            payload = plan_payload(make_plan())
+            payload["summary"]["overview"] = "input " + chr(0xD800)
+            path.write_text(json.dumps(payload), encoding="utf-8")
+            with self.assertRaisesRegex(transaction.PlanError, "UTF-8"):
+                transaction.load_plan(path)
+
+            payload["summary"]["overview"] = "Valid Korean text and a supplementary character: 검증 🛰"
+            path.write_text(json.dumps(payload), encoding="utf-8")
+            self.assertEqual(transaction.load_plan(path).summary.overview, payload["summary"]["overview"])
+
     def test_patch_parser_only_exposes_changed_side(self) -> None:
-        anchors = transaction.changed_anchors(PATCH)
+        anchors = transaction.changed_line_positions({"patch": PATCH, "additions": 1, "deletions": 0})
+        self.assertIsNotNone(anchors)
         self.assertIn((2, "RIGHT"), anchors)
         self.assertNotIn((2, "LEFT"), anchors)
         self.assertNotIn((1, "RIGHT"), anchors)
 
     def test_legacy_position_counts_later_hunk_headers(self) -> None:
-        self.assertEqual(
-            transaction.legacy_position_for_anchor(MULTI_HUNK_PATCH, 59, "RIGHT"),
-            25,
-        )
+        positions = transaction.changed_line_positions({
+            "patch": MULTI_HUNK_PATCH, "additions": 5, "deletions": 2
+        })
+        self.assertIsNotNone(positions)
+        self.assertEqual(positions[(59, "RIGHT")], 25)
+
+    def test_positions_for_file_boundaries_and_literal_line_content(self) -> None:
+        for patch, additions, deletions, expected in (
+            ("@@ -0,0 +1 @@\n+one\u2028line\n", 1, 0, {(1, "RIGHT"): 1}),
+            ("@@ -1 +0,0 @@\n-last\n\\ No newline at end of file", 0, 1, {(1, "LEFT"): 1}),
+            ("@@ -2 +2 @@\n-old\n\\ No newline at end of file\n+new\n",
+             1, 1, {(2, "LEFT"): 1, (2, "RIGHT"): 3}),
+        ):
+            with self.subTest(patch=patch):
+                self.assertEqual(transaction.changed_line_positions({
+                    "patch": patch, "additions": additions, "deletions": deletions,
+                }), expected)
 
     def test_plan_loader_accepts_the_documented_schema(self) -> None:
         plan = make_plan()
@@ -619,6 +701,26 @@ This PR replaces stored state and the review focused on failure atomicity and re
             with self.assertRaises(transaction.PlanError):
                 transaction.load_plan(path)
 
+    def test_renderer_labels_are_not_reviewer_repetitions(self) -> None:
+        plan = make_plan()
+        raw = plan_payload(plan)
+        raw["comments"][0]["body"] = raw["comments"][0]["body"].replace(
+            "Preserve existing state on failure", "Scope"
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "plan.json"
+            path.write_text(json.dumps(raw), encoding="utf-8")
+            self.assertEqual(transaction.load_plan(path).comments[0].body, raw["comments"][0]["body"])
+            raw["summary"]["scope"] = "Scope of recovery is documented."
+            path.write_text(json.dumps(raw), encoding="utf-8")
+            with self.assertRaisesRegex(transaction.PlanError, "repeat the inline title"):
+                transaction.load_plan(path)
+            raw["summary"]["scope"] = plan.summary.scope
+            raw["comments"][0]["body"] = raw["comments"][0]["body"].replace("Scope", "; ".join(plan.summary.focus))
+            path.write_text(json.dumps(raw), encoding="utf-8")
+            with self.assertRaisesRegex(transaction.PlanError, "repeat the inline title"):
+                transaction.load_plan(path)
+
     def test_focused_profile_rejects_review_notes(self) -> None:
         plan = make_plan(
             profile="focused",
@@ -781,6 +883,111 @@ This PR replaces stored state and the review focused on failure atomicity and re
         self.assertEqual(result["review_id"], review_id)
         self.assertEqual(client.post_calls, [])
 
+    def test_changed_findings_on_submitted_snapshot_keep_the_existing_receipt(self) -> None:
+        for had_finding in (False, True):
+            with self.subTest(had_finding=had_finding):
+                client = FakeGitHubClient()
+                submitted = make_plan(comments=had_finding)
+                proposed = make_plan(comments=not had_finding)
+                review_id = client.add_review(submitted)
+
+                checked = transaction.preflight(client, self.ref, proposed)
+                validation = transaction.validation_result(self.ref, proposed, checked)
+                self.assertEqual(validation["status"], "noop-existing-snapshot")
+                self.assertEqual(validation["planned_inline_count"], len(proposed.comments))
+                self.assertEqual(validation["existing_inline_count"], len(submitted.comments))
+
+                result = transaction.publish(client, self.ref, proposed, "COMMENT")
+
+                self.assertEqual(result["status"], "noop-existing-snapshot")
+                self.assertEqual(result["review_id"], review_id)
+                self.assertEqual(result["inline_count"], len(submitted.comments))
+                self.assertEqual(client.reviews[0]["body"], submitted.rendered_summary())
+                self.assertEqual(client.post_calls, [])
+                self.assertEqual(client.patch_calls, [])
+                self.assertEqual(client.delete_calls, [])
+
+    def test_same_snapshot_receipt_counts_threads_after_a_reply(self) -> None:
+        client = FakeGitHubClient()
+        plan = make_plan()
+        review_id = client.add_review(plan)
+        reply = transaction.reply_to_owned_finding(client, self.ref, make_reply(review_id))
+        self.assertEqual(reply["status"], "replied")
+        prior_posts = list(client.post_calls)
+
+        checked = transaction.preflight(client, self.ref, plan)
+        validation = transaction.validation_result(self.ref, plan, checked)
+        publication = transaction.publish(client, self.ref, plan, "COMMENT")
+
+        self.assertEqual(publication["status"], "noop-existing-snapshot")
+        self.assertEqual(validation["existing_inline_count"], 1)
+        self.assertEqual(publication["inline_count"], 1)
+        self.assertEqual(client.post_calls, prior_posts)
+        self.assertEqual(client.patch_calls, [])
+        self.assertEqual(client.delete_calls, [])
+
+    def test_final_readback_accepts_a_reply_to_a_planned_thread(self) -> None:
+        for ambiguous, status in ((False, "published"), (True, "published-reconciled")):
+            with self.subTest(ambiguous=ambiguous):
+                client = FakeGitHubClient()
+                client.submit_failure_after_apply = ambiguous
+                paginate = client.paginate
+                comments_endpoint = f"{self.ref.endpoint}/reviews/{client.next_review_id}/comments"
+
+                def read_with_reply(endpoint: str) -> list[Mapping[str, Any]]:
+                    rows = paginate(endpoint)
+                    if endpoint == comments_endpoint and client.reviews[0]["state"] == "COMMENTED":
+                        root = rows[0]
+                        rows.append({
+                            "id": 701,
+                            "pull_request_review_id": root["pull_request_review_id"],
+                            "in_reply_to_id": root["id"],
+                            "body": "Confirmed by the reader.",
+                        })
+                    return rows
+
+                with mock.patch.object(client, "paginate", side_effect=read_with_reply):
+                    result = transaction.publish(client, self.ref, make_plan(), "COMMENT")
+                self.assertEqual(result["status"], status)
+                self.assertEqual(result["inline_count"], 1)
+                self.assertEqual(len(client.reviews), 1)
+                self.assertEqual(len(client.post_calls), 2)
+                self.assertEqual(client.patch_calls, [])
+                self.assertEqual(client.delete_calls, [])
+
+    def test_unexpected_comments_still_fail_review_verification(self) -> None:
+        cases = (
+            ("unexpected root", "COMMENTED", 701, None, 101),
+            ("unknown parent", "COMMENTED", 701, 888, 101),
+            ("wrong review", "COMMENTED", 701, 501, 999),
+            ("malformed parent", "COMMENTED", 701, "501", 101),
+            ("reused root ID", "COMMENTED", 501, 501, 101),
+            ("pending reply", "PENDING", 701, 501, 101),
+        )
+        for label, state, comment_id, parent, claimed_review in cases:
+            with self.subTest(case=label):
+                client = FakeGitHubClient()
+                plan = make_plan()
+                review_id = client.add_review(plan, state=state)
+                endpoint = f"{self.ref.endpoint}/reviews/{review_id}/comments"
+                extra = {
+                    "id": comment_id, "in_reply_to_id": parent,
+                    "pull_request_review_id": claimed_review, "body": "Reader comment",
+                }
+                rows = [*client.paginate(endpoint), extra]
+                with mock.patch.object(client, "paginate", return_value=rows):
+                    with self.assertRaises(transaction.VerificationError):
+                        transaction.verify_review(
+                            client, self.ref, plan, review_id,
+                            transaction.validate_anchors(plan, client.files), expected_state=state,
+                            check_head=state == "PENDING",
+                        )
+                    if state == "PENDING":
+                        self.assertFalse(transaction.pending_is_exclusively_owned(
+                            client, self.ref, plan, review_id
+                        ))
+                self.assertEqual(client.delete_calls, [])
+
     def test_competing_publisher_stops_before_stale_preflight_can_submit_twice(self) -> None:
         client = FakeGitHubClient()
         plan = make_plan()
@@ -806,15 +1013,17 @@ This PR replaces stored state and the review focused on failure atomicity and re
         self.assertEqual(rerun["status"], "noop-existing-snapshot")
         self.assertEqual(len(client.post_calls), 2)
 
-    def test_publication_lock_excludes_another_process_then_releases(self) -> None:
+    def test_publication_and_reply_locks_exclude_another_process_then_release(self) -> None:
         code = """
 import sys
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
 import gh_review_transaction as transaction
+from test_gh_review_transaction import make_reply
 transaction.publication_lock_root = lambda: Path(sys.argv[2])
+reply = make_reply(101) if sys.argv[4] == "reply" else None
 try:
-    with transaction.publication_lock(transaction.PullRequestRef.parse(sys.argv[3])):
+    with transaction.publication_lock(transaction.PullRequestRef.parse(sys.argv[3]), reply=reply):
         print('acquired')
 except transaction.SafetyError:
     print('busy')
@@ -824,14 +1033,16 @@ except transaction.SafetyError:
             sys.executable, "-B", "-c", code, str(Path(__file__).resolve().parent),
             self.lock_directory.name, PR_URL,
         ]
-        with transaction.publication_lock(self.ref):
-            blocked = subprocess.run(command, capture_output=True, text=True, timeout=10)
-        acquired = subprocess.run(command, capture_output=True, text=True, timeout=10)
-
-        self.assertEqual(blocked.returncode, 3, blocked.stderr)
-        self.assertEqual(blocked.stdout.strip(), "busy")
-        self.assertEqual(acquired.returncode, 0, acquired.stderr)
-        self.assertEqual(acquired.stdout.strip(), "acquired")
+        for operation, reply in (("publish", None), ("reply", make_reply(101))):
+            with self.subTest(operation=operation):
+                child = [*command, operation]
+                with transaction.publication_lock(self.ref, reply=reply):
+                    blocked = subprocess.run(child, capture_output=True, text=True, timeout=10)
+                acquired = subprocess.run(child, capture_output=True, text=True, timeout=10)
+                self.assertEqual(blocked.returncode, 3, blocked.stderr)
+                self.assertEqual(blocked.stdout.strip(), "busy")
+                self.assertEqual(acquired.returncode, 0, acquired.stderr)
+                self.assertEqual(acquired.stdout.strip(), "acquired")
 
     def test_publication_lock_matches_repository_case_aliases(self) -> None:
         alias = transaction.PullRequestRef.parse(
@@ -921,6 +1132,23 @@ except transaction.SafetyError:
             ),
             make_amendment(review_id).body,
         )
+
+    def test_one_character_title_is_publishable_and_amendable(self) -> None:
+        client = FakeGitHubClient()
+        plan = make_plan()
+        raw = plan_payload(plan)
+        body = raw["comments"][0]["body"].replace("Preserve existing state on failure", "값")
+        raw["comments"][0]["body"] = body
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "plan.json"
+            path.write_text(json.dumps(raw), encoding="utf-8")
+            published = transaction.publish(client, self.ref, transaction.load_plan(path), "COMMENT")
+        replacement = transaction.validate_amendment_body(body.replace("값", "끝"))
+        result = transaction.amend_comment(
+            client, self.ref, make_amendment(published["review_id"], body=replacement)
+        )
+        self.assertEqual(result["status"], "amended")
+        self.assertEqual(len(client.patch_calls), 1)
 
     def test_version_one_markers_remain_maintainable(self) -> None:
         client = FakeGitHubClient()
@@ -1024,6 +1252,40 @@ except transaction.SafetyError:
         ]
         self.assertEqual(len(reply_calls), 1)
 
+    def test_overlapping_identical_replies_create_one_reply(self) -> None:
+        client = FakeGitHubClient()
+        reply = make_reply(client.add_review(make_plan()))
+        post = client.post
+        attempted = []
+
+        def overlapping_post(endpoint: str, payload: Mapping[str, Any]) -> Any:
+            if not attempted:
+                attempted.append(endpoint)
+                with mock.patch.object(client, "get", side_effect=AssertionError("unexpected read")):
+                    with self.assertRaisesRegex(transaction.SafetyError, "lock"):
+                        transaction.reply_to_owned_finding(client, self.ref, reply)
+            return post(endpoint, payload)
+
+        with mock.patch.object(client, "post", side_effect=overlapping_post):
+            result = transaction.reply_to_owned_finding(client, self.ref, reply)
+        rerun = transaction.reply_to_owned_finding(client, self.ref, reply)
+        self.assertEqual(result["status"], "replied")
+        self.assertEqual(rerun["status"], "noop-existing-reply")
+        self.assertEqual(result["reply_comment_id"], rerun["reply_comment_id"])
+        self.assertEqual(len(attempted), 1)
+        self.assertEqual(client.post_calls, attempted)
+
+    def test_reply_locks_distinguish_findings_and_review_publication(self) -> None:
+        reply = make_reply(101)
+        alias = transaction.PullRequestRef.parse(PR_URL.replace("octo/widgets", "Octo/Widgets"))
+        with transaction.publication_lock(self.ref, reply=reply):
+            with self.assertRaisesRegex(transaction.SafetyError, "reply lock"):
+                with transaction.publication_lock(alias, reply=replace(reply, body="A different reply.")):
+                    self.fail("replies to the same finding must share a lock")
+            for independent in (None, replace(reply, finding_id="other-finding"), make_reply(102)):
+                with transaction.publication_lock(self.ref, reply=independent):
+                    pass
+
     def test_ambiguous_owned_reply_reconciles_without_retry(self) -> None:
         client = FakeGitHubClient()
         review_id = client.add_review(make_plan())
@@ -1099,6 +1361,29 @@ except transaction.SafetyError:
         self.assertEqual(result["review_id"], review_id)
         self.assertEqual(client.post_calls, [])
 
+    def test_same_snapshot_noop_requires_consistent_submitted_review_metadata(self) -> None:
+        plan = make_plan(comments=False)
+        for overrides in (
+            {"commit_id": NEW_HEAD_SHA}, {"state": "UNKNOWN"}, {"user": {}},
+            {"body": "Historical excerpt\n\n```text\n" + transaction.review_marker(plan) + "\n```"},
+            {"body": plan.rendered_summary() + "\n\n" + transaction.review_marker(plan)},
+        ):
+            with self.subTest(fields=tuple(overrides)):
+                client = FakeGitHubClient()
+                client.add_review(plan)
+                client.reviews[0].update(overrides)
+                with self.assertRaisesRegex(transaction.SafetyError, "101"):
+                    transaction.publish(client, self.ref, plan, "COMMENT")
+                self.assertEqual(client.post_calls, [])
+                self.assertEqual(client.delete_calls, [])
+
+        client = FakeGitHubClient()
+        client.add_review(plan)
+        client.reviews[0]["user"] = {"login": "another-reviewer"}
+        result = transaction.publish(client, self.ref, plan, "COMMENT")
+        self.assertEqual(result["status"], "noop-existing-snapshot")
+        self.assertEqual(client.post_calls, [])
+
     def test_same_head_with_a_different_base_is_a_new_snapshot(self) -> None:
         client = FakeGitHubClient()
         plan = make_plan(comments=False)
@@ -1134,6 +1419,207 @@ except transaction.SafetyError:
         self.assertEqual(client.reviews, [])
         self.assertEqual(client.comments, [])
 
+    def test_head_change_while_resuming_cleans_up_only_during_publish(self) -> None:
+        plan = make_plan()
+        for publish in (False, True):
+            with self.subTest(publish=publish):
+                client = FakeGitHubClient()
+                review_id = client.add_review(plan, state="PENDING")
+                client.head_after_comment_list = NEW_HEAD_SHA
+                with self.assertRaises(transaction.VerificationError) as raised:
+                    if publish:
+                        transaction.publish(client, self.ref, plan, "COMMENT")
+                    else:
+                        transaction.preflight(client, self.ref, plan)
+                self.assertEqual(client.post_calls, [])
+                if publish:
+                    self.assertEqual(client.reviews, [])
+                    self.assertEqual(client.delete_calls, [f"{self.ref.endpoint}/reviews/{review_id}"])
+                    fresh = replace(plan, head_sha=NEW_HEAD_SHA, comments=())
+                    self.assertEqual(transaction.publish(client, self.ref, fresh, "COMMENT")["status"], "published")
+                else:
+                    self.assertIn(f"review {review_id}", str(raised.exception))
+                    self.assertIn("Audit", str(raised.exception))
+                    self.assertEqual([r["state"] for r in client.reviews], ["PENDING"])
+                    self.assertEqual(client.delete_calls, [])
+
+    def test_pending_conflicts_depend_on_marked_pair_run_and_author(self) -> None:
+        plan = make_plan(comments=False)
+        different_run = replace(plan, summary=make_summary(scope="Reviewed a different scope."))
+        older = replace(plan, base_sha="d" * 40)
+        cases = (
+            (plan, True, True, "resume-ready"), (plan, False, True, "safety-stop"),
+            (different_run, True, True, "safety-stop"), (different_run, False, True, "safety-stop"),
+            (older, True, True, "safety-stop"), (older, False, True, "valid"),
+            (plan, True, False, "safety-stop"), (plan, False, False, "valid"),
+            (older, True, False, "safety-stop"), (older, False, False, "valid"),
+        )
+        for existing, current_author, marked, expected in cases:
+            with self.subTest(pair=existing.base_sha, current_author=current_author, marked=marked, expected=expected):
+                client = FakeGitHubClient()
+                client.add_review(existing, "PENDING")
+                if not current_author:
+                    client.reviews[0]["user"] = {"login": "other-reviewer"}
+                if not marked:
+                    client.reviews[0]["body"] = "Work in progress."
+                if expected == "safety-stop":
+                    with self.assertRaises(transaction.SafetyError):
+                        transaction.preflight(client, self.ref, plan)
+                else:
+                    self.assertEqual(transaction.preflight(client, self.ref, plan).status, expected)
+                self.assertEqual(client.post_calls, [])
+                self.assertEqual(client.delete_calls, [])
+        client = FakeGitHubClient()
+        client.add_review(plan, "PENDING")
+        client.add_review(plan, "PENDING")
+        with self.assertRaisesRegex(transaction.SafetyError, "multiple"):
+            transaction.preflight(client, self.ref, plan)
+
+    def test_unavailable_resumed_review_preserves_github_error_and_pending_id(self) -> None:
+        for command in ("validate", "publish"):
+            with self.subTest(command=command), tempfile.TemporaryDirectory() as directory:
+                plan = make_plan()
+                path = Path(directory) / "plan.json"
+                path.write_text(json.dumps(plan_payload(plan)), encoding="utf-8")
+                client = FakeGitHubClient()
+                review_id = client.add_review(plan, state="PENDING")
+                get = client.get
+
+                def deny_review_read(endpoint: str) -> Any:
+                    if endpoint == f"{self.ref.endpoint}/reviews/{review_id}":
+                        raise transaction.GitHubError("review read unavailable")
+                    return get(endpoint)
+
+                output = StringIO()
+                with mock.patch.object(transaction, "GitHubClient", return_value=client), \
+                        mock.patch.object(client, "get", side_effect=deny_review_read), redirect_stderr(output):
+                    code = transaction.main([command, "--pr", PR_URL, "--plan", str(path)])
+                error = json.loads(output.getvalue())
+                self.assertEqual(code, transaction.GitHubError.exit_code)
+                self.assertEqual(error["error"], "github-error")
+                self.assertIn("review read unavailable", error["message"])
+                self.assertIn(str(review_id), error["message"])
+                self.assertIn("audit", error["message"].lower())
+                self.assertEqual(client.post_calls, [])
+                self.assertEqual(client.delete_calls, [])
+                self.assertEqual([r["state"] for r in client.reviews], ["PENDING"])
+
+    def test_final_modern_anchor_uses_proven_original_location(self) -> None:
+        for lost_response, status in ((False, "published"), (True, "published-reconciled")):
+            for current_line in (3, None):
+                with self.subTest(lost_response=lost_response, current_line=current_line):
+                    client = FakeGitHubClient()
+                    client.submit_failure_after_apply = lost_response
+                    post = client.post
+
+                    def advance_head(endpoint: str, payload: Mapping[str, Any]) -> Any:
+                        try:
+                            return post(endpoint, payload)
+                        finally:
+                            if endpoint.endswith("/events"):
+                                client.head_sha = NEW_HEAD_SHA
+                                client.comments[0].update(
+                                    line=current_line, commit_id=NEW_HEAD_SHA,
+                                    original_commit_id=HEAD_SHA, original_line=2,
+                                )
+
+                    with mock.patch.object(client, "post", side_effect=advance_head):
+                        result = transaction.publish(client, self.ref, make_plan(), "COMMENT")
+                    self.assertEqual(result["status"], status)
+                    self.assertEqual([r["state"] for r in client.reviews], ["COMMENTED"])
+                    self.assertEqual(len(client.post_calls), 2)
+                    self.assertEqual(client.delete_calls, [])
+
+    def test_receipt_keeps_reviewed_pair_if_base_moves_at_submission(self) -> None:
+        client = FakeGitHubClient()
+        post = client.post
+
+        def move_base(endpoint: str, payload: Mapping[str, Any]) -> Any:
+            if endpoint.endswith("/events"):
+                client.base_sha = "d" * 40
+                self.assertEqual(set(payload), {"event", "body"})
+            return post(endpoint, payload)
+
+        with mock.patch.object(client, "post", side_effect=move_base):
+            result = transaction.publish(client, self.ref, make_plan(), "COMMENT")
+        self.assertEqual((result["base_sha"], result["head_sha"]), (BASE_SHA, HEAD_SHA))
+        self.assertEqual(result["status"], "published")
+        self.assertEqual(len(client.post_calls), 2)
+
+    def test_unverifiable_submitted_anchor_reports_review_without_resubmission(self) -> None:
+        client = FakeGitHubClient()
+        post = client.post
+
+        def lose_original_location(endpoint: str, payload: Mapping[str, Any]) -> Any:
+            response = post(endpoint, payload)
+            if endpoint.endswith("/events"):
+                client.comments[0].update(line=3, commit_id=NEW_HEAD_SHA)
+            return response
+
+        with mock.patch.object(client, "post", side_effect=lose_original_location):
+            with self.assertRaisesRegex(transaction.VerificationError, "review 101 was submitted"):
+                transaction.publish(client, self.ref, make_plan(), "COMMENT")
+        self.assertEqual([r["state"] for r in client.reviews], ["COMMENTED"])
+        self.assertEqual(len(client.post_calls), 2)
+        self.assertEqual(client.delete_calls, [])
+
+    def test_modern_anchor_rejects_unproven_or_contradictory_frozen_locations(self) -> None:
+        plan = make_plan()
+        for state, fields in (
+            ("PENDING", dict(line=3, original_commit_id=HEAD_SHA, original_line=2)),
+            ("COMMENTED", dict(line=3, original_line=2)),
+            ("COMMENTED", dict(line=3, original_commit_id=NEW_HEAD_SHA, original_line=2)),
+            ("COMMENTED", dict(line=3, original_commit_id=HEAD_SHA, original_line=2, side="LEFT")),
+            ("COMMENTED", dict(line=2, original_commit_id=HEAD_SHA, original_line=7)),
+            ("COMMENTED", dict(line=3, original_commit_id=HEAD_SHA, original_line=2, original_start_line=1)),
+        ):
+            with self.subTest(state=state, fields=fields):
+                client = FakeGitHubClient()
+                review_id = client.add_review(plan, state=state)
+                client.comments[0].update(fields)
+                with self.assertRaises(transaction.VerificationError):
+                    transaction.verify_review(
+                        client, self.ref, plan, review_id, transaction.validate_anchors(plan, client.files),
+                        expected_state=state, check_head=state == "PENDING",
+                    )
+
+    def test_pending_cleanup_preserves_comments_of_uncertain_ownership(self) -> None:
+        plan = make_plan()
+        for fields in (
+            {"user": {"login": "human-reviewer"}}, {"in_reply_to_id": 501},
+            {"body": "A separate draft note\n\n" + plan.comments[0].rendered_body(plan)},
+            {"body": "    " + plan.comments[0].rendered_body(plan)},
+            {"body": transaction.finding_marker(plan, plan.comments[0].finding_id) + "\n\n" + plan.comments[0].body},
+        ):
+            with self.subTest(fields=fields):
+                client = FakeGitHubClient()
+                review_id = client.add_review(plan, state="PENDING")
+                client.comments[0].update(fields)
+                client.head_after_comment_list = NEW_HEAD_SHA
+                with self.assertRaisesRegex(transaction.VerificationError, str(review_id)):
+                    transaction.publish(client, self.ref, plan, "COMMENT")
+                self.assertEqual(client.delete_calls, [])
+                self.assertEqual([r["state"] for r in client.reviews], ["PENDING"])
+
+    def test_pending_body_verification_preserves_markdown_and_accepts_provider_newlines(self) -> None:
+        for target in ("summary", "comment"):
+            for edit in ("indent", "line endings"):
+                with self.subTest(target=target, edit=edit):
+                    client = FakeGitHubClient()
+                    plan = make_plan()
+                    client.add_review(plan, state="PENDING")
+                    row = client.reviews[0] if target == "summary" else client.comments[0]
+                    if edit == "indent":
+                        row["body"] = "    " + row["body"]
+                        with self.assertRaises(transaction.VerificationError):
+                            transaction.publish(client, self.ref, plan, "COMMENT")
+                        self.assertEqual([r["state"] for r in client.reviews], ["PENDING"])
+                        self.assertEqual(client.post_calls, [])
+                    else:
+                        row["body"] = row["body"].replace("\n", "\r\n") + "\r\n"
+                        self.assertEqual(transaction.publish(client, self.ref, plan, "COMMENT")["status"], "published")
+                    self.assertEqual(client.delete_calls, [])
+
     def test_legacy_position_is_verified_when_line_and_side_are_null(self) -> None:
         client = FakeGitHubClient()
         client.created_comment_overrides = {
@@ -1151,6 +1637,137 @@ except transaction.SafetyError:
         self.assertEqual(result["status"], "published")
         self.assertEqual(result["inline_count"], 1)
         self.assertEqual(client.delete_calls, [])
+
+    def test_legacy_final_verification_uses_original_pair_after_base_advance(self) -> None:
+        for lost_response, expected in ((False, "published"), (True, "published-reconciled")):
+            with self.subTest(lost_response=lost_response):
+                client = FakeGitHubClient()
+                client.created_comment_overrides = {
+                    "line": None, "side": None,
+                    "original_commit_id": HEAD_SHA, "original_position": 2,
+                }
+                client.submit_failure_after_apply = lost_response
+                post = client.post
+
+                def advance_base(endpoint: str, payload: Mapping[str, Any]) -> Any:
+                    try:
+                        return post(endpoint, payload)
+                    finally:
+                        if endpoint.endswith("/events"):
+                            client.base_sha = "d" * 40
+                            client.files = [{
+                                **client.files[0], "deletions": 1,
+                                "patch": "@@ -1,3 +1,3 @@\n-extra\n existing\n+replacement\n retained\n",
+                            }]
+
+                with mock.patch.object(client, "paginate", wraps=client.paginate) as reads:
+                    with mock.patch.object(client, "post", side_effect=advance_base):
+                        result = transaction.publish(client, self.ref, make_plan(), "COMMENT")
+                self.assertEqual(result["status"], expected)
+                self.assertEqual(result["base_sha"], BASE_SHA)
+                self.assertEqual(client.reviews[0]["state"], "COMMENTED")
+                self.assertEqual(len(client.post_calls), 2)
+                self.assertEqual(client.delete_calls, [])
+                self.assertEqual(reads.call_args_list.count(mock.call(f"{self.ref.endpoint}/files")), 1)
+
+    def test_legacy_pending_resume_reuses_the_preflight_positions(self) -> None:
+        client = FakeGitHubClient()
+        plan = make_plan()
+        review_id = client.add_review(plan, state="PENDING")
+        client.comments[0].update(line=None, side=None, original_commit_id=HEAD_SHA, original_position=2)
+        self.assertEqual(transaction.preflight(client, self.ref, plan).status, "resume-ready")
+        with mock.patch.object(client, "paginate", wraps=client.paginate) as reads:
+            result = transaction.publish(client, self.ref, plan, "COMMENT")
+        self.assertEqual(result["status"], "published")
+        self.assertEqual(client.post_calls, [f"{self.ref.endpoint}/reviews/{review_id}/events"])
+        self.assertEqual(reads.call_args_list.count(mock.call(f"{self.ref.endpoint}/files")), 1)
+
+    def test_target_patch_must_cover_hunk_ranges_and_all_file_changes(self) -> None:
+        for delta in (
+            {"patch": PATCH.removesuffix(" retained\n")},
+            {"additions": 2},
+            {"deletions": None},
+            {"patch": PATCH + PATCH, "additions": 2},
+        ):
+            with self.subTest(delta=delta):
+                client = FakeGitHubClient()
+                client.files = [{**client.files[0], **delta}]
+                with self.assertRaises(transaction.SafetyError):
+                    transaction.publish(client, self.ref, make_plan(), "COMMENT")
+                self.assertEqual(client.post_calls, [])
+
+    def test_pair_change_during_patch_capture_stops_before_a_write(self) -> None:
+        for field in ("base_sha", "head_sha"):
+            with self.subTest(field=field):
+                client = FakeGitHubClient()
+                paginate = client.paginate
+
+                def mutate_during_capture(endpoint: str) -> list[Mapping[str, Any]]:
+                    rows = paginate(endpoint)
+                    if endpoint.endswith("/files"):
+                        setattr(client, field, "d" * 40)
+                    return rows
+
+                with mock.patch.object(client, "paginate", side_effect=mutate_during_capture):
+                    with self.assertRaisesRegex(transaction.SafetyError, "capturing"):
+                        transaction.publish(client, self.ref, make_plan(), "COMMENT")
+                self.assertEqual(client.post_calls, [])
+                self.assertEqual(client.reviews, [])
+
+    def test_intervening_patch_cannot_be_bound_to_a_restored_pair(self) -> None:
+        original = hashlib.sha256(PATCH.encode()).hexdigest()
+        for proof in (None, {"src/state.py": original}):
+            with self.subTest(proof=proof):
+                client = FakeGitHubClient()
+                plan = replace(make_plan(), reviewed_patch_sha256=proof)
+                paginate = client.paginate
+
+                def read_transient_files(endpoint: str) -> list[Mapping[str, Any]]:
+                    if endpoint.endswith("/files"):
+                        client.base_sha = "d" * 40
+                        rows = [{
+                            **client.files[0], "deletions": 1,
+                            "patch": "@@ -1,3 +1,3 @@\n-other\n existing\n+replacement\n retained\n",
+                        }]
+                        client.base_sha = BASE_SHA
+                        return rows
+                    return paginate(endpoint)
+
+                with mock.patch.object(client, "paginate", side_effect=read_transient_files):
+                    with self.assertRaisesRegex(transaction.SafetyError, "differs"):
+                        transaction.publish(client, self.ref, plan, "COMMENT")
+                self.assertEqual(client.post_calls, [])
+                self.assertEqual(client.delete_calls, [])
+
+    def test_retained_pr_patch_proof_supports_targets_missing_from_comparison(self) -> None:
+        client = FakeGitHubClient()
+        client.comparison_files = []
+        plan = make_plan()
+        with self.assertRaises(transaction.SafetyError):
+            transaction.publish(client, self.ref, plan, "COMMENT")
+        self.assertEqual(client.post_calls, [])
+        raw = plan_payload(plan)
+        raw["reviewed_patch_sha256"] = {"src/state.py": hashlib.sha256(PATCH.encode()).hexdigest()}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "plan.json"
+            path.write_text(json.dumps(raw), encoding="utf-8")
+            retained = transaction.load_plan(path)
+        self.assertEqual(retained.run_id, plan.run_id)
+        with mock.patch.object(client, "get", wraps=client.get) as reads:
+            result = transaction.publish(client, self.ref, retained, "COMMENT")
+        self.assertEqual(result["status"], "published")
+        self.assertFalse(any("/compare/" in call.args[0] for call in reads.call_args_list))
+
+    def test_reviewed_patch_proof_must_cover_exact_target_paths(self) -> None:
+        raw = plan_payload(make_plan())
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "plan.json"
+            for invalid in (None, {}, {"other.py": "a" * 64}, {"src/state.py": "invalid"}):
+                with self.subTest(invalid=invalid):
+                    raw["reviewed_patch_sha256"] = invalid
+                    path.write_text(json.dumps(raw), encoding="utf-8")
+                    with self.assertRaisesRegex(transaction.PlanError, "reviewed_patch_sha256"):
+                        transaction.load_plan(path)
 
     def test_wrong_legacy_position_reports_locators_and_deletes_pending(self) -> None:
         client = FakeGitHubClient()
@@ -1235,6 +1852,47 @@ except transaction.SafetyError:
         self.assertEqual(client.post_calls, [])
         self.assertEqual(client.delete_calls, [])
         self.assertEqual(client.reviews[0]["body"], "My draft notes")
+
+    def test_missing_parent_review_is_never_a_pending_resume_exemption(self) -> None:
+        plan = make_plan()
+        client = FakeGitHubClient()
+        client.comments.append({"body": plan.comments[0].rendered_body(plan), "pull_request_review_id": None})
+        with self.assertRaisesRegex(transaction.SafetyError, "finding_id already exists"):
+            transaction.publish(client, self.ref, plan, "COMMENT")
+        self.assertEqual(client.post_calls, [])
+
+    def test_audit_preserves_unattributed_pending_candidates(self) -> None:
+        client = FakeGitHubClient()
+        plan = make_plan(comments=False)
+        ids = [client.add_review(plan, "PENDING") for _ in range(3)]
+        client.reviews[0]["body"] = "Work in progress"
+        client.reviews[1]["body"] += "\n\n" + transaction.review_marker(plan)
+        state = transaction.fetch_state(client, self.ref, include_files=False)
+        result = transaction.audit_result(self.ref, state)
+        self.assertEqual(result["human_pending_review_ids"], ids[:2])
+        self.assertEqual([row["id"] for row in result["owned_reviews"]], ids[2:])
+        self.assertEqual(client.post_calls, [])
+        self.assertEqual(client.delete_calls, [])
+
+    def test_maintenance_requires_original_root_with_its_own_marker_footer(self) -> None:
+        for operation in ("amend", "reply"):
+            for target in ("reply", "quoted-marker"):
+                with self.subTest(operation=operation, target=target):
+                    client = FakeGitHubClient()
+                    plan = make_plan()
+                    review_id = client.add_review(plan)
+                    comment = client.comments[0]
+                    if target == "reply":
+                        comment["in_reply_to_id"] = 42
+                    else:
+                        comment["body"] += "\n\nDiscussion continues after the quoted finding."
+                    with self.assertRaises(transaction.SafetyError):
+                        if operation == "amend":
+                            transaction.amend_comment(client, self.ref, make_amendment(review_id))
+                        else:
+                            transaction.reply_to_owned_finding(client, self.ref, make_reply(review_id))
+                    self.assertEqual(client.post_calls, [])
+                    self.assertEqual(client.patch_calls, [])
 
     def test_prior_finding_id_blocks_repost_on_new_head(self) -> None:
         client = FakeGitHubClient()

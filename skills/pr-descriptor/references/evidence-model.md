@@ -4,14 +4,14 @@ Use this reference to decide what can be stated as fact, how validation should b
 
 ## Contents
 
-- Artifact snapshot and source priority
-- Evidence states
-- Concern ledger
-- Validation acquisition
-- Validation alignment
-- Manual validation
-- Operational provenance
-- Sensitive information
+- [Artifact snapshot and source priority](#artifact-snapshot-and-source-priority)
+- [Evidence states](#evidence-states)
+- [Concern ledger](#concern-ledger)
+- [Validation acquisition](#validation-acquisition)
+- [Validation alignment](#validation-alignment)
+- [Manual validation](#manual-validation)
+- [Operational provenance](#operational-provenance)
+- [Sensitive information](#sensitive-information)
 
 ## Artifact snapshot and source priority
 
@@ -19,18 +19,18 @@ Freeze the PR subject before classifying claims:
 
 - For an existing PR, use its committed base and head plus the resulting base-to-head diff
 - For a local branch draft, use the committed merge base and `HEAD`
-- Include working-tree or untracked changes only when the user explicitly asks for an artifact describing the intended future head
+- For an explicitly requested future-head draft, start with the committed snapshot and include only the working-tree or untracked changes within the requested scope. Identify those additions as proposed
 
 Apply source priority in this order:
 
-1. The frozen current-head snapshot for claims about what the PR changes
+1. The selected snapshot for claims about its changes
 2. Notes explicitly supplied for the current artifact, including scoped manual validation and motivation
 3. Committed repository documentation, CI records, logs, and issue context that can be tied to the snapshot
 4. Clearly labeled inference or an explicit unknown state
 
-Earlier session details, local scratch files, discarded approaches, dirty working-tree changes, and untracked helpers are background rather than PR evidence. Do not name them in the artifact or use checks that depend on them as validation. Repository files outside the diff may explain a current-head change, but do not list them as changes.
+Exclude scratch files, working-tree changes and untracked helpers that fall outside the selected snapshot. Treat earlier session details and discarded approaches as background unless the user supplies them as context for this artifact. Repository files outside the diff may explain a change without being listed as changed.
 
-If ambient context conflicts with the frozen snapshot, the snapshot wins for `Changes`. If a user-provided result applies to a materially different temporary setup, omit it unless the user explicitly asks to preserve that difference.
+If ambient context conflicts with the selected snapshot, use the snapshot for `Changes`. Apply the [validation acquisition rules](#validation-acquisition) to results from a different setup.
 
 ## Evidence states
 
@@ -44,7 +44,7 @@ Assign each material claim one internal state before drafting:
 
 Use the state to control wording:
 
-- State `Observed` current-head changes as facts
+- State `Observed` changes as facts about the selected snapshot. Distinguish proposed work from changes already committed to the PR
 - Attribute or faithfully preserve `Provided` evidence without pretending it was independently rerun
 - State `Verified` evidence with its scope and observed result
 - Mark `Inferred` content with language such as `possible`, `recommended`, `proposed`, `expected`, or `requires confirmation`
@@ -63,6 +63,7 @@ Concern | Current-head change | Why | Validation | Impact | Transition | Rollout
 ```
 
 - Merge closely related files into one concern such as `Authentication`, `Browser Security`, `Logging and Platform`, or `Database Migration`
+- In a future-head draft, identify any proposed change in the `Current-head change` field
 - Keep materially different failure modes in separate concerns
 - Use the same concise concern label and order in `Changes`, `Validation`, and `Review Guide` when present
 - Map validation at concern level, not once per file or atomic bullet
@@ -79,14 +80,15 @@ Use evidence in this order:
 
 When local repository inspection is authorized:
 
-- Run `git diff --check <base>...<head>` unless the repository context makes it inapplicable
+- Check the net diff for the [selected snapshot](#artifact-snapshot-and-source-priority). For a committed range, use `git diff --check <base>...<head>` when applicable. For a future-head draft, also cover the selected staged, unstaged, and untracked content. For example, build the intended tree in a temporary index starting at the frozen head, include only the selected changes, then use `git diff --cached --check <merge-base>` against that index. Keep the user's index and working tree intact. If only the committed range or a subset was checked, name that subset and identify the unchecked additions
+- Run file and behavior checks against the inputs they will actually read, including source, tests, fixtures and configuration. Use a checkout or temporary tree matching the frozen head or selected future tree. Reuse snapshot-bound CI results when available. A different working tree can supply context but its passing result cannot establish a pass for the selected snapshot
 - Run syntax or parse checks for changed shell, JSON, YAML, XML, or similar configuration when the required tool is already installed
 - Run focused repository-documented tests only when they are bounded, do not require dependency installation or network access, and are proportionate to the request
 - Do not install dependencies, trigger external CI, deploy, mutate environments, or access production merely to improve a PR description unless the user explicitly requests it
 - Record the exact command and observed outcome when reproducibility is useful
 - If a command is unavailable, incomplete, or fails, report that state without converting it into a pass
 
-Do not discard valid manual evidence explicitly provided for the current artifact merely because it is absent from Git history. Preserve its scope and avoid extending it to unexercised paths. A check that requires uncommitted helper code, temporary local configuration, or another artifact absent from the frozen head is not reproducible PR validation and should be omitted unless the user explicitly asks to preserve that setup difference.
+Preserve valid manual evidence explicitly supplied for this artifact within its exercised scope, even when it is absent from Git history. Omit a check that depends on a helper, temporary configuration, or other material outside the selected snapshot unless the user explicitly asks to retain that setup difference. In that case, describe the tested setup and its observed result, and identify what remains unverified for the selected snapshot.
 
 ## Validation alignment
 
@@ -115,7 +117,7 @@ A manual validation statement must contain:
 - the observable outcome
 - any material difference between the tested setup and final head
 
-Treat setup instructions, hosts mappings, routing diagrams, and intended flows as context unless an observed outcome is also supplied. If temporary configuration was reverted, credit only behavior explicitly supplied for the current artifact and disclose the final-head difference.
+Treat setup instructions, hosts mappings, routing diagrams, and intended flows as context unless an observed outcome is also supplied. If the tested configuration was reverted, use the [validation acquisition rule](#validation-acquisition) to decide whether to include the supplied observation. If retained, describe only the behavior observed in that configuration.
 
 ## Operational provenance
 

@@ -5,11 +5,12 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import subprocess
 import tempfile
 import unittest
 from collections.abc import Callable
-from contextlib import redirect_stderr
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
@@ -91,16 +92,16 @@ class PublicationTransactionTests(unittest.TestCase):
         self, directory: str, body: str, backup_body: str = ORIGINAL_BODY
     ) -> tuple[Path, Path]:
         backup = Path(directory, "backup.md")
-        backup.write_text(backup_body, encoding="utf-8", newline="")
+        backup.write_bytes(backup_body.encode("utf-8"))
         candidate = Path(directory, "candidate.md")
-        candidate.write_text(body, encoding="utf-8", newline="")
+        candidate.write_bytes(body.encode("utf-8"))
         return candidate, backup
 
     def test_matching_capture_publishes_and_preserves_exact_backup(self) -> None:
         for original_body in ("original\r\nbody\r\n", ""):
             with self.subTest(original_body=original_body):
                 with tempfile.TemporaryDirectory() as directory:
-                    candidate_body = "candidate\r\nbody\r\n"
+                    candidate_body = " \t\r\n  candidate body  \r\n\t"
                     candidate, backup = self._paths(
                         directory, candidate_body, original_body
                     )
@@ -119,26 +120,29 @@ class PublicationTransactionTests(unittest.TestCase):
                     self.assertEqual(observed.body, candidate_body)
                     self.assertEqual(backup.read_bytes(), backup_bytes)
 
-    def test_empty_candidate_is_rejected_before_writes_unless_clear_is_allowed(
-        self,
-    ) -> None:
+    def test_blank_candidate_is_rejected_before_remote_access(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            for body in ("", " \t\r\n", "\u3000"):
+                with self.subTest(body=body):
+                    candidate, backup = self._paths(directory, body)
+                    remote = FakeRemote()
+                    with self.assertRaises(transaction.CandidateError):
+                        transaction.publish_pr_description_transaction(
+                            pr_url=PR_URL,
+                            candidate_file=candidate,
+                            backup_file=backup,
+                            expected_updated_at=CAPTURED_UPDATED_AT,
+                            publish_current_turn=True,
+                            remote=remote,
+                        )
+                    self.assertEqual(remote.fetch_count, 0)
+                    self.assertEqual(remote.writes, [])
+                    self.assertEqual(backup.read_bytes(), ORIGINAL_BODY.encode())
+
+    def test_explicit_clear_publishes_empty_body_and_keeps_backup(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             candidate, backup = self._paths(directory, "")
-            rejected_remote = FakeRemote()
-            with self.assertRaises(transaction.CandidateError):
-                transaction.publish_pr_description_transaction(
-                    pr_url=PR_URL,
-                    candidate_file=candidate,
-                    backup_file=backup,
-                    expected_updated_at=CAPTURED_UPDATED_AT,
-                    publish_current_turn=True,
-                    remote=rejected_remote,
-                )
-            self.assertEqual(rejected_remote.fetch_count, 0)
-            self.assertEqual(rejected_remote.writes, [])
-            self.assertEqual(backup.read_text(encoding="utf-8"), ORIGINAL_BODY)
-
-            allowed_remote = FakeRemote()
+            remote = FakeRemote()
             observed = transaction.publish_pr_description_transaction(
                 pr_url=PR_URL,
                 candidate_file=candidate,
@@ -146,11 +150,45 @@ class PublicationTransactionTests(unittest.TestCase):
                 expected_updated_at=CAPTURED_UPDATED_AT,
                 publish_current_turn=True,
                 allow_clear_current_turn=True,
-                remote=allowed_remote,
+                remote=remote,
             )
-            self.assertEqual(allowed_remote.writes, [""])
+            self.assertEqual(remote.fetch_count, 3)
+            self.assertEqual(remote.writes, [""])
             self.assertEqual(observed.body, "")
             self.assertEqual(backup.read_text(encoding="utf-8"), ORIGINAL_BODY)
+
+    def test_cli_checks_bom_for_blank_content_and_preserves_exact_bytes(self) -> None:
+        publish = "--publish-current-turn"
+        clear = "--allow-clear-current-turn"
+        original = "\ufefforiginal\r\n"
+        cases = (
+            ("\ufeff", (publish,), False),
+            ("\ufeff \t\r\n\u3000", (publish,), False),
+            ("\ufeff \t한국\ufeff어\r\n", (publish,), True),
+            ("\ufeff \t\r\n", (publish, clear), True),
+            ("\ufeff", (clear,), False),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            for body, flags, allowed in cases:
+                with self.subTest(body=body, flags=flags):
+                    candidate, backup = self._paths(directory, body, original)
+                    remote = FakeRemote(body=original)
+                    args = [
+                        PR_URL,
+                        "--candidate-file", str(candidate),
+                        "--backup-file", str(backup),
+                        "--expected-updated-at", CAPTURED_UPDATED_AT,
+                        *flags,
+                    ]
+                    with patch.object(transaction, "GhRemote", return_value=remote):
+                        with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                            result = transaction.main(args)
+                    self.assertEqual(result, 0 if allowed else 2)
+                    self.assertEqual(remote.fetch_count, 3 if allowed else 0)
+                    self.assertEqual(remote.writes, [body] if allowed else [])
+                    self.assertEqual(remote.body, body if allowed else original)
+                    self.assertEqual(candidate.read_bytes(), body.encode("utf-8"))
+                    self.assertEqual(backup.read_bytes(), original.encode("utf-8"))
 
     def test_update_during_drafting_stops_on_first_fetch(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -315,6 +353,25 @@ class PublicationTransactionTests(unittest.TestCase):
             self.assertEqual(remote.fetch_count, 0)
             self.assertEqual(remote.writes, [])
             self.assertEqual(backup.read_text(encoding="utf-8"), ORIGINAL_BODY)
+
+    def test_backup_and_candidate_must_be_distinct_files_even_with_equal_content(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            candidate, backup = self._paths(directory, ORIGINAL_BODY)
+            alias = Path(directory) / "alias.md"
+            os.link(backup, alias)
+            remote = FakeRemote()
+            args = dict(
+                pr_url=PR_URL, backup_file=backup, expected_updated_at=CAPTURED_UPDATED_AT,
+                publish_current_turn=True, remote=remote,
+            )
+            with self.assertRaisesRegex(transaction.CandidateError, "separate"):
+                transaction.publish_pr_description_transaction(candidate_file=alias, **args)
+            self.assertEqual(remote.fetch_count, 0)
+            self.assertEqual(remote.writes, [])
+
+            transaction.publish_pr_description_transaction(candidate_file=candidate, **args)
+            self.assertEqual(remote.writes, [ORIGINAL_BODY])
+            self.assertEqual(backup.read_bytes(), ORIGINAL_BODY.encode("utf-8"))
 
     def test_candidate_changed_after_validation_stops_without_writing(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

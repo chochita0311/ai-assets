@@ -4,35 +4,35 @@
 
 ## 목차
 
-- Backend/API
-- Frontend/Web
-- CI/CD/Jenkins
-- Infrastructure/IaC
-- Database/Migration
-- Library/Dependency
-- Mixed/Security and Operations
+- [Backend/API](#backendapi)
+- [Frontend/Web](#frontendweb)
+- [CI/CD/Jenkins](#cicdjenkins)
+- [Infrastructure/IaC](#infrastructureiac)
+- [Database/Migration](#databasemigration)
+  - [기존 프로시저 원문과 부하 근거](#같은-변경을-원문-또는-부하-근거로-설명하는-경우)
+- [Library/Dependency](#librarydependency)
+- [Mixed/Security and Operations](#mixedsecurity-and-operations)
 
 ## Backend/API
 
-근거: 선택 배송지가 없는 주문을 조회하면 `500`이 발생하며, 수정 후 단위 테스트와 API 통합 테스트가 통과했다.
+선택 배송지가 없는 주문은 조회 시 `500`을 반환했다. 변경된 응답 매퍼는 배송지가 비어 있는 경우를 처리하고, PR에는 해당 주문의 회귀 테스트가 추가됐다. 단위 테스트와 API 통합 테스트가 통과했으며 통합 테스트에서 주문 상세 반환을 확인했다.
 
 ```markdown
 Title: 선택 배송지가 없는 주문의 조회 오류 수정
 
 ## Summary
 
-선택 배송지가 없는 주문 조회 시 발생하던 `500` 응답 수정 및 배송지 유무와 관계없이 주문 상세를 반환하도록 응답 변환 로직 보완
+선택 배송지가 없는 주문을 조회해도 주문 상세를 반환하도록 응답 매퍼를 보완해 해당 주문의 `500` 오류 수정
 
 ## Changes
 
 - 선택 배송지에 대한 null-safe 매핑 추가
 - 배송지 없는 주문 응답 테스트 추가
-- 잘못된 주문 ID의 기존 오류 응답 유지
 
 ## Validation
 
-- `./gradlew test` 통과
-- API 통합 테스트에서 배송지 없는 주문의 `200` 응답 확인
+- 단위 테스트 통과
+- API 통합 테스트에서 배송지 없는 주문의 상세 정보 반환 확인
 
 ## Impact
 
@@ -41,7 +41,7 @@ Title: 선택 배송지가 없는 주문의 조회 오류 수정
 
 ## Frontend/Web
 
-근거: 검색 결과 화면에 빈 상태와 키보드 포커스 스타일을 추가했으며, 컴포넌트 테스트는 수행했지만 결과가 제공되지 않았다. Chrome 수동 검증에서는 키보드 탐색과 필터 초기화 동작을 확인했다.
+검색 결과가 없을 때 필터를 초기화하는 동작, 결과 카드의 `:focus-visible` 스타일, 두 동작의 컴포넌트 테스트가 diff에 추가됐다. 컴포넌트 테스트는 실행했지만 명령과 결과는 기록되지 않았다. Chrome 수동 검증에서는 키보드 탐색과 필터 초기화를 확인했다. PR에는 빈 상태와 결과 카드의 키보드 포커스를 보여주는 이미지가 각각 첨부됐다.
 
 ```markdown
 Title: 검색 결과의 빈 상태와 키보드 탐색 개선
@@ -52,13 +52,13 @@ Title: 검색 결과의 빈 상태와 키보드 탐색 개선
 
 ## Changes
 
-- 결과가 없을 때 안내 메시지와 필터 초기화 동작 표시
+- 검색 결과가 없을 때 필터 초기화 동작 표시
 - 결과 카드에 `:focus-visible` 스타일 적용
 - 빈 상태와 키보드 탐색 컴포넌트 테스트 추가
 
 ## Validation
 
-- `npm test -- SearchResults` 수행 완료, 결과 미제공
+- 검색 결과 컴포넌트 테스트 실행, 결과 미제공
 - Chrome에서 키보드 탐색과 필터 초기화 동작 확인
 
 ## Impact
@@ -74,7 +74,7 @@ Title: 검색 결과의 빈 상태와 키보드 탐색 개선
 
 ## CI/CD/Jenkins
 
-근거: `Jenkinsfile`과 배포 shell script가 변경되었으며, pull request 빌드에서는 배포 단계를 건너뛰고 release branch에서만 실행되도록 했다. `shellcheck`와 Jenkins Replay 검증이 통과했지만 공식 배포 및 롤백 절차는 제공되지 않았다.
+`Jenkinsfile`은 운영 배포를 릴리스 브랜치로 제한하고 배포를 건너뛸 때 로그를 남긴다. 배포 스크립트에는 필수 인자 검증이 추가됐다. 기록된 `shellcheck scripts/deploy.sh` 검사는 통과했다. Jenkins Replay에서 PR 빌드는 배포를 건너뛰었고 릴리스 빌드는 배포 단계에 진입했다. 공식 배포·롤백 절차는 제공되지 않았다.
 
 ```markdown
 Title: 릴리스 브랜치로 운영 배포 단계 제한
@@ -92,8 +92,7 @@ Title: 릴리스 브랜치로 운영 배포 단계 제한
 ## Validation
 
 - `shellcheck scripts/deploy.sh` 통과
-- Jenkins Replay에서 pull request 빌드의 배포 stage 생략 확인
-- Jenkins Replay에서 릴리스 브랜치의 배포 stage 진입 확인
+- Jenkins Replay에서 PR 빌드의 배포 생략 및 릴리스 빌드의 배포 단계 진입 확인
 
 ## Impact
 
@@ -103,18 +102,19 @@ Title: 릴리스 브랜치로 운영 배포 단계 제한
 
 - 권장 배포: shared pipeline 반영 후 다음 릴리스 빌드에서 조건 동작 확인
 - 권장 롤백: 문제가 발생하면 이전 pipeline revision 복원
+- 제공된 근거에서 공식 배포·롤백 절차 미확인
 ```
 
 ## Infrastructure/IaC
 
-근거: Terraform으로 애플리케이션 서브넷의 NAT gateway를 변경하며, formatting, validation, staging plan이 통과했다. 운영 apply와 공식 롤백 절차 확인은 수행하지 않았다.
+Terraform diff는 애플리케이션 서브넷의 라우트 대상을 기존 공유 NAT gateway에서 새 전용 gateway로 바꾸고 gateway 상태와 오류율 모니터링을 추가한다. 기록된 `terraform fmt -check`와 `terraform validate`가 통과했고 staging 계획에서 gateway 생성과 라우트 교체를 확인했다. 운영에는 아직 적용하지 않았으며 공식 롤백 절차는 제공되지 않았다.
 
 ```markdown
 Title: 애플리케이션 서브넷의 NAT gateway 구성 분리
 
 ## Summary
 
-애플리케이션 서브넷의 외부 통신을 전용 NAT gateway로 분리해 공유 gateway 장애의 영향 범위 축소 및 환경별 네트워크 구성의 독립 관리
+애플리케이션 서브넷의 외부 통신 경로를 전용 NAT gateway로 변경하고, 운영 적용 시 공유 gateway 장애의 영향 감소 예상
 
 ## Changes
 
@@ -124,32 +124,32 @@ Title: 애플리케이션 서브넷의 NAT gateway 구성 분리
 
 ## Validation
 
-- `terraform fmt -check` 통과
-- `terraform validate` 통과
+- `terraform fmt -check` 및 `terraform validate` 통과
 - staging `terraform plan`에서 리소스 추가와 route 교체 확인
 - 운영 apply 미실행
 
 ## Impact
 
 - 애플리케이션 서브넷의 outbound route 변경
-- NAT gateway 리소스 추가에 따른 비용 증가
+- NAT gateway 리소스 추가에 따른 비용 증가 가능성
 
 ## Deployment and Rollback
 
 - 권장 배포: gateway 생성 후 route를 전환하고 outbound 연결 확인
 - 권장 롤백: 기존 공유 gateway route 복원 후 신규 gateway 제거
+- 공식 롤백 절차 미확인
 ```
 
 ## Database/Migration
 
-근거: 주문 테이블에 nullable 컬럼을 먼저 추가하고 애플리케이션 배포 후 backfill하도록 설계했다. migration test가 통과했으며 staging에서 100,000건 backfill 후 건수 일치를 확인했다.
+diff에는 nullable 컬럼 `orders.order_channel`, 신규 주문의 생성 경로 저장, 기존 주문의 배치 backfill이 포함됐다. 전환 설계는 컬럼 추가, 애플리케이션 배포, backfill에 이어 누락 값을 확인한 후 제약 조건을 검토하도록 정했다. migration test가 통과했고 staging에서 100,000건을 backfill한 뒤 건수 일치를 확인했다.
 
 ```markdown
 Title: 주문 처리 채널 컬럼과 단계적 backfill 추가
 
 ## Summary
 
-주문 생성 경로 식별을 위한 `order_channel` 컬럼 추가 및 기존 데이터와 배포 중인 애플리케이션의 호환성을 유지하도록 nullable 컬럼, 애플리케이션, backfill 순서로 단계적 적용
+주문 생성 경로를 기록하고 기존 행은 backfill 전까지 채널 값을 비워 둘 수 있도록 nullable `order_channel` 컬럼 추가
 
 ## Changes
 
@@ -164,7 +164,8 @@ Title: 주문 처리 채널 컬럼과 단계적 backfill 추가
 
 ## Impact
 
-- 주문 저장량과 batch 처리 시간의 소폭 증가
+- `order_channel` 값 기록에 필요한 추가 저장 공간
+- backfill 실행 중 DB 부하 증가 가능성
 
 ## Migration
 
@@ -175,13 +176,42 @@ Title: 주문 처리 채널 컬럼과 단계적 backfill 추가
 
 ## Deployment and Rollback
 
-- 확인된 배포 절차: schema, application, backfill 순서로 적용
+- 권장 확인: 배치 처리 건수와 backfill 대상으로 선정한 주문 건수 대조
 - 권장 롤백: 애플리케이션의 신규 컬럼 사용 중단 후 backfill 작업 중지
+```
+
+### 같은 변경을 원문 또는 부하 근거로 설명하는 경우
+
+가상 PR에서 예약 만료 잡이 `library.expire_holds`를 호출하기 시작한다. 기존 프로시저의 본문은 아래 두 문장이 전부다. 스테이징 실행 계획은 `ix_holds_state_expiry` 선택을 보여주며 운영 부하 측정값은 없다.
+
+기존 본문과 각 동작을 요청받았을 때의 `Changes` 발췌
+
+````markdown
+- 예약 만료 잡에서 `library.expire_holds` 호출 시작
+- 기존 프로시저 본문
+
+  ```sql
+  BEGIN
+    UPDATE library.holds SET state = 'expired'
+      WHERE state = 'waiting' AND expires_at < CURRENT_DATE;
+    INSERT INTO library.expiry_runs (affected_rows) VALUES (ROW_COUNT());
+  END
+  ```
+
+- `UPDATE`는 `expires_at`이 DB 세션의 오늘 0시보다 이른 대기 예약만 만료로 변경
+- `INSERT`는 직전 상태 변경 건수를 실행 이력에 기록
+````
+
+부하 근거만 간략히 요청받았을 때의 `Validation` 발췌
+
+```markdown
+- 스테이징 실행 계획에서 `library.expire_holds`의 만료 대상 탐색에 `ix_holds_state_expiry` 사용 확인
+- 운영 데이터에서 실행 시간과 잠금 대기 미측정
 ```
 
 ## Library/Dependency
 
-근거: HTTP client의 retry API를 새 설정 객체로 이동하고 기존 overload는 deprecated 처리했다. 지원 런타임 compatibility matrix는 통과했지만 `./gradlew test`의 개별 결과는 제공되지 않았다.
+`RetryPolicy` 설정 객체를 추가하고 기존 overload를 deprecated 처리했다. 호환 계층을 통해 기존 호출을 계속 지원한다. 소비자 예제와 API 문서는 새 호출 방식을 권장하며, API 문서에는 기존 overload의 제거 시점이 명시되지 않았다. 지원 JDK 버전의 호환성 검증은 통과했고 `./gradlew test`의 개별 결과는 제공되지 않았다.
 
 ```markdown
 Title: HTTP client retry 설정 API 통합
@@ -196,7 +226,6 @@ Title: HTTP client retry 설정 API 통합
 - 기존 retry overload를 deprecated 처리
 - 기존 인자를 `RetryPolicy`로 변환하는 호환 계층 추가
 - 소비자 예제와 API 문서 갱신
-- 기존 overload는 다음 major release까지 유지
 - 신규 코드는 `RetryPolicy` 사용 권장
 
 ## Validation
@@ -206,21 +235,23 @@ Title: HTTP client retry 설정 API 통합
 
 ## Impact
 
-- 기존 소비자 코드의 동작 유지
+- 호환 계층을 통한 기존 호출 지원
+- API 문서에 deprecated overload 제거 시점 미기재
 - 신규 API 사용 시 retry 설정 방식 변경
-
 ```
 
 ## Mixed/Security and Operations
 
-근거: 대규모 web application PR이 LDAP 인증을 SSO로 전환하고, 구조화된 파일 logging과 Kubernetes mount를 추가하며, 취약한 browser dependency를 교체한다. SSO 수동 검증은 최종 landing까지 확인했지만 logging runtime과 UI regression 검증 근거는 없다. 이전 application artifact와 manifest로 rollback할 수 있으며 관련 보안 이슈와 paired PR이 제공되었다.
+보안 이슈 `SAFE-0000`과 연계 PR `example/service#100`에 연결된 웹 애플리케이션 변경이다. diff에서 LDAP를 SSO interceptor로 교체하고 callback에서 세션을 생성하며 logout 후 SSO로 다시 진입한다. 구조화된 파일 로그에 MDC 요청 정보를 추가하고 Kubernetes 볼륨 마운트와 pod별 로그 경로를 위한 런타임 옵션을 설정한다. 변경된 JSP 템플릿은 저장소에 포함된 jQuery와 jQuery UI를 불러온다. diff에는 두 라이브러리의 취약 버전 교체와 해당 JSP 템플릿의 출력 처리 수정이 포함됐다.
+
+SSO 수동 검증에서는 최종 화면 도달을 기록했다. callback 처리, 새 세션 생성, 런타임 로그, UI 회귀, DAST 재검사의 개별 결과는 제공되지 않았다. 배포 절차서에는 이전 application artifact와 manifest를 복원하는 롤백 절차가 명시돼 있다.
 
 ```markdown
 Title: SSO 전환과 운영 logging 및 browser dependency 보안 개선
 
 ## Summary
 
-SAFE 요구사항 대응을 위한 LDAP 인증의 SSO 전환, 운영 logging 경로 구조화, 취약한 browser dependency 교체 및 관련 출력 처리 보완
+LDAP 인증을 SSO로 전환하고 pod별 구조화 로그에 요청 정보 추가, 취약한 브라우저 의존성 교체 및 이를 불러오는 JSP 템플릿의 출력 처리 수정
 
 ## Changes
 
@@ -234,16 +265,16 @@ SAFE 요구사항 대응을 위한 LDAP 인증의 SSO 전환, 운영 logging 경
 
 - application logging을 구조화된 file output으로 전환
 - request context를 MDC에 주입
-- pod별 log 경로를 위한 manifest와 runtime option 추가
+- manifest에 볼륨 마운트 추가 및 런타임 옵션에 pod별 로그 경로 설정
 
 ### Dependency Security
 
 - 취약한 jQuery 및 jQuery UI 버전 교체
-- 변경된 browser dependency에 맞춰 JSP 출력 처리 보완
+- 두 라이브러리를 불러오는 JSP 템플릿의 출력 처리 수정
 
 ## Validation
 
-- Authentication — 수동: callback 처리, session 생성, 최종 application landing 확인
+- Authentication — 수동: SSO 후 최종 화면 도달 확인(callback 처리와 새 세션 생성은 미검증)
 - Logging and Platform — 미확인: pod file 생성과 rotation 결과
 - Dependency Security — 미확인: UI regression과 DAST 재검사 결과
 
@@ -260,10 +291,9 @@ SAFE 요구사항 대응을 위한 LDAP 인증의 SSO 전환, 운영 logging 경
 
 ## Review Guide
 
-1. 인증 interceptor와 callback session 처리 검토
-2. logging configuration과 request context 주입 검토
-3. manifest의 volume 및 runtime option 검토
-4. hand-written JSP 변경 검토 후 vendored/minified dependency 확인
+1. Authentication — 인증 interceptor와 callback session 처리 검토
+2. Logging and Platform — logging configuration과 request context 주입을 검토한 뒤 manifest의 volume과 runtime option 변경 확인
+3. Dependency Security — hand-written JSP 변경 검토 후 vendored/minified dependency 확인
 
 ## Related Issues
 

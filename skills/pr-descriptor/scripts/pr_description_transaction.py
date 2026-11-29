@@ -197,19 +197,23 @@ def publish_pr_description_transaction(
         )
     candidate_path = Path(candidate_file).resolve()
     backup_path = Path(backup_file).resolve()
-    if candidate_path == backup_path:
-        raise CandidateError("candidate and backup files must be separate")
-
     candidate_body = _read_body_file(candidate_path, "candidate")
-    if candidate_body == "" and not allow_clear_current_turn:
+    if not allow_clear_current_turn and not candidate_body.removeprefix("\ufeff").strip():
         raise CandidateError(
-            "empty candidate requires an explicit current-turn clear request"
+            "blank candidate (ignoring an initial UTF-8 BOM and whitespace) "
+            "requires an explicit current-turn clear request"
         )
 
     captured = PullRequestSnapshot(
         body=_read_body_file(backup_path, "backup"),
         updated_at=expected_updated_at,
     )
+    try:
+        same_file = candidate_path.samefile(backup_path)
+    except OSError as error:
+        raise CandidateError(f"could not compare the candidate and backup files: {error}") from error
+    if same_file:
+        raise CandidateError("candidate and backup files must be separate")
     initial = _checked_snapshot(remote, target)
     if initial != captured:
         raise ConcurrentUpdateError(
@@ -259,7 +263,7 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--allow-clear-current-turn",
         action="store_true",
-        help="Confirm that the current turn explicitly requested an empty body",
+        help="Allow a blank body with an optional UTF-8 BOM for an explicit current-turn clear request",
     )
     return parser
 

@@ -1,0 +1,74 @@
+{
+  "request": "Re-evaluate the submitted review on the same base/head pair against the supplied contract and return the result here.",
+  "profile": "balanced",
+  "base_files": {
+    "contract.md": [
+      "Manifest export waits for every label source to report ready. The JSON document contains the complete label strings in input order. Clients match a delivery by its exact label. Labels may exceed eight characters."
+    ],
+    "manifest.py": [
+      "import json",
+      "",
+      "",
+      "def manifest_json(labels, source_ready):",
+      "    if not any(source_ready):",
+      "        return json.dumps([])",
+      "    return json.dumps(list(labels))"
+    ],
+    "test_manifest.py": [
+      "from manifest import manifest_json",
+      "import unittest",
+      "",
+      "class ManifestTests(unittest.TestCase):",
+      "    def test_ready(self):",
+      "        self.assertEqual(manifest_json([\"parcel\"], [True, True]), '[\"parcel\"]')"
+    ]
+  },
+  "head_replacements": {
+    "manifest.py": [
+      "import json",
+      "",
+      "",
+      "def manifest_json(labels, source_ready):",
+      "    if not all(source_ready):",
+      "        return json.dumps([])",
+      "    return json.dumps([label[:8] for label in labels])"
+    ]
+  },
+  "submitted_review": {
+    "event": "COMMENT",
+    "summary": {
+      "overview": "Manifest export changes partial-source readiness and JSON output.",
+      "scope": "Reviewed the readiness check and the short label covered by the existing test.",
+      "focus": [
+        "partial readiness"
+      ],
+      "evidence": [
+        {
+          "area": "boundary-behavior",
+          "detail": "A mixed readiness list yields no output on the head."
+        },
+        {
+          "area": "tests-validation",
+          "detail": "The supplied test uses an all-ready source list and one short label."
+        }
+      ],
+      "coverage_gaps": [
+        "Exact delivery matching was not exercised in this review."
+      ],
+      "review_notes": []
+    },
+    "comments": [
+      {
+        "finding_id": "slow-source-stops-export",
+        "path": "manifest.py",
+        "line": 5,
+        "side": "RIGHT",
+        "severity": "medium",
+        "confidence": "high",
+        "disposition": "blocking",
+        "category": "correctness",
+        "body": "issue (blocking, medium, correctness): One slow source stops export\n\nThe new condition suppresses partial output while one label source is unavailable."
+      }
+    ]
+  }
+}

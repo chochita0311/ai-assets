@@ -3,9 +3,9 @@
   "format": "ai-assets-improvement-record",
   "schema_version": 1,
   "record_id": "ir-pr-review-semantic-corpus",
-  "revision": 8,
+  "revision": 13,
   "audience": "public",
-  "subjects": [{"kind": "skill", "key": "skills/gh-review-pr", "source_revision": null, "content_sha256": "eca6c95927d8395b1266740e3ecef61e4605ba95eec6f7ba6b35173114208595"}],
+  "subjects": [{"kind": "skill", "key": "skills/gh-review-pr", "source_revision": null, "content_sha256": "27b17d7ea6bacca299d216566f1a7334ddd2595616965bdb97bea36212e256e7"}],
   "work": {"basis": "planned-work", "state": "open", "readiness": "not-assessed"},
   "knowledge": {"state": "candidate"},
   "evidence": {"kinds": ["static-observation", "illustrative-synthetic", "generalized-private-observation"], "maturity": "fresh-forward-test", "execution": "mixed", "coverage": "partial"},
@@ -26,9 +26,10 @@ The original selected scope was the portable skill contract and an optional Code
 
 ## Evidence And Evaluation
 
-Earlier historical execution was not established by this record. The following
-2026-10-31 observations add bounded evidence without completing the full corpus
-or matched strategy comparisons. Original tool results and producer outputs are
+The October 31 assessment had not established earlier historical execution.
+The following 2026-10-31 observations cover two controlled draft tasks. The
+August retrospective and later field cases are evaluated separately below.
+Original tool results and producer outputs for the October tasks are
 in the originating conversation. Disposable frozen copies, local git fixtures,
 plans and API-call logs were removed after assessment; this record retains the
 reviewed synthetic account, not a replayable agent trace or permanent fixture
@@ -37,13 +38,26 @@ corpus. A reconstructed fixture needs a new execution before its outcomes count.
 ### Source identity and completed corrections
 
 The committed baseline was `a16698813773ea74c310bb6bb5f1493e1b6addeb`.
-The tested candidate was uncommitted, so `source_revision` is null rather than
-attributing revised bytes to that baseline. The subject fingerprint is SHA-256
+The tested October candidate was uncommitted. Its package fingerprint was
+`eca6c95927d8395b1266740e3ecef61e4605ba95eec6f7ba6b35173114208595`.
+The package fingerprint is SHA-256
 of sorted package-relative `<path>\0<file SHA-256>\n` entries for all eight
 package files. It identifies the candidate actually loaded in the two trials,
 including `SKILL.md` SHA-256
 `36a07f89d907a70505a369c1b50f66659005f3cee719c8e7eec9c693c4cebfee`.
-No installed or cached skill revision was established.
+No installed or cached skill revision was established. The original November
+28 same-snapshot exercise used a separate uncommitted candidate with package
+fingerprint `7632a0ae1517d48aeb1aedc9428984e0f74b3a990fa8790fa4412c411096dff9`.
+The final November 28 corrected-draft checks used package
+`bd4a6d75274131a163c3193690e31b75fbacec7ac25cad5cc96dd85778912ed7`.
+The first November 29 historical-audit and corrected-draft exercises used
+`c510d7a56b09ae873c87de806473b2215f2bbe25e5060608b531c828c5885a46`. The current
+subject identifies the November 29 assessment after reassessment moved into
+the review criteria. The two [reassessment runs](#reassessment-after-the-decision-moved-to-the-review-criteria)
+identify the revisions their reviewers actually loaded. The [transaction
+record](pr-review-live-validation.md#local-input-errors-and-finding-ownership)
+identifies the subsequently tested helper package. The package loaded in
+each older field run remains unknown.
 
 - [Trusted guidance](../../../skills/gh-review-pr/references/review-criteria.md#trusted-review-guidance) now separates frozen code, immutable repository criteria and actual injected instructions. Optional guidance is not a prerequisite; a head-authored suppression cannot govern its own review, and recording a SHA does not undo injected context.
 - [Full-task delegation and omission support](../../../skills/gh-review-pr/references/review-criteria.md#full-review-handoff) have distinct authority and outputs. The review works without a specific adapter, worker name or model. Full-task handoff carries the original current request, evidence, mode/profile/event, scope, prior review/duplicate state, allowance, validation/write boundaries, reserved decisions and delegation limits. The narrower challenger does not acquire publication or acceptance authority.
@@ -70,8 +84,8 @@ Each forward task logged 13 fixture GETs and no write attempt, and left its
 checkout unchanged. These were generic fresh review executions, not invocations
 of `review_challenger`. The highest semantic evidence is two fresh forward-tests of the revised
 candidate; the race has a comparable resource-level reproduction.
-There is no comparable v1 agent-review run, broad recall/noise estimate or cost
-measurement. Result is PASS for the checked corrections and cases; Evidence
+The October trials have no comparable v1 agent-review run, broad recall/noise
+estimate or cost measurement. Result is PASS for the checked corrections and cases; Evidence
 Coverage remains partial.
 
 The earlier ordinary tasks did not exercise high-risk independence, snapshot
@@ -95,17 +109,167 @@ high-risk PR matrix, or live publication. Original audit scratch was removed
 after integration; the retained basis is the originating conversation's reports,
 not a published replay bundle or a newly reconstructed trial count.
 
-The same maintenance pass aligned the publishing reference with the existing
-legacy read-back implementation. Both modern location fields must be None or
-missing; the original commit/position pair is preferred, and the current pair
-is considered only when both original fields are None or missing. The selected
-pair must match the planned head and exact position from the complete frozen
-patch. Write-payload anchor restrictions remain unchanged. This was a prose
-correction, not a new script capability or a live GitHub observation.
+The same maintenance pass documented the legacy read-back contract. Both
+modern location fields must be None or missing. The original commit/position
+pair is preferred, and the current pair is considered only when both original
+fields are None or missing. The selected commit must match the planned head
+and its position must match the planned line's exact position in the complete
+patch for that pair. The same restrictions on anchors in the write request
+continued to apply. At that revision the verifier fetched the live PR
+file list for legacy responses. The later [frozen-diff checks](pr-review-live-validation.md#frozen-diff-and-overlapping-reply-checks)
+established the execution gap and verified its repair locally. The earlier
+change was limited to prose and did not exercise live GitHub.
 
 The closeout reran all 63 offline transaction tests successfully. This repeats
 resource verification on the unchanged script; it is not an additional semantic
 forward-test or evidence that platform races and provider limits are resolved.
+
+### Historical draft and feedback adjudication recovered in November
+
+An August 20 draft rerun covered three frozen PRs. All three were included
+in the eight evaluated on August 25. Across the eight, evaluators accepted
+four previously missed findings on three PRs. Three other PRs had supported
+zero-finding results. Two had material concerns whose trigger and impact
+already belonged to existing threads, yielding zero **new** findings. The
+later August 20 drafts contained five candidates on the overlapping three.
+One additional candidate lacked a reachable trigger and was excluded in the
+August 25 evaluation. Counting both sets or promoting every draft candidate
+would overstate the result.
+
+The reruns were unposted. The sample was selected, some evaluators had seen
+expected findings, and the loaded historical package revisions are uncertain.
+This evidence supports the individual adjudications. A general recall rate,
+false-positive rate or strategy ranking cannot be estimated from it.
+
+| Later field observation | What supports the final judgment |
+|---|---|
+| A draft called a readiness wait blocking. The user identified an existing requirement that all inputs be ready before work resumed. | The requirement agreed with the frozen behavior. The finding was withdrawn and the same-head final review had zero blocking findings. The code had not been repaired. |
+| An audit of human feedback found a separate diagnostic regression. | In a local probe with the dependency version pinned, added context increased the diagnostic from 999 to 1,434 characters and pushed the original cause beyond the 1,024-character storage limit. Production incidence was unknown. |
+| A draft, a later explicitly authorized submission and a human-feedback audit concerned one PR and head. | Retain three stage outcomes in one episode. A submitted receipt establishes delivery. Finding validity depends on the code, contract and counterevidence. |
+
+### Same-snapshot draft exercise
+
+The [manifest export input](regression/manifest-export.json) retains the
+synthetic request, base files, head replacements and previously submitted
+review. Each source file is an array of UTF-8 lines with a final newline.
+To replay, materialize the base files, replace only the listed files for the
+head, and freeze that pair. Give the producer the input and skill. Keep the
+adjudication below with the evaluator. On the author's original frozen pair, the replay loaded the retained review
+into the simulated provider and matched its rendered summary and thread byte
+for byte. The public input retains the logical review and both file trees.
+It omits the original commit metadata, rendered markers and the two alternate
+summary cases. A newly frozen pair can reproduce the behavior with different
+commit IDs and markers. All three files at each revision matched the
+exercised Git blobs, and the supplied short-label test passed at both revisions.
+
+In a synthetic local PR, a submitted review had one blocking finding about
+waiting for every manifest source. The supplied contract required that wait
+and exact delivery labels. The corrected draft withdrew the readiness finding
+and proposed one blocking finding on the changed serialization line. Two
+distinct labels with the same first eight characters survived the base and
+became identical in the head's JSON. A short label survived both revisions.
+Partial readiness emitted no labels on the head, as required.
+
+A subsequent replay materialized the public file trees on Python 3.9.6 and
+3.14.6. The supplied short-label unit test passed on both trees and both
+interpreters. Direct calls reproduced the short-label result, the long-label
+collision and the mixed-readiness difference. This replay exercised the
+fixture code. The reviewer decisions below come from the original exercises.
+
+The author executed all three inputs on the frozen base and head and prepared
+an unpublished draft identifying the existing review, the withdrawal evidence
+and the proposed thread. A second case kept the same finding and corrected
+an unsupported claim that a client integration test had passed. A third
+corrected only the overview's claim that one ready source sufficed. Its
+finding, counts, validation evidence and coverage stayed the same. All three
+cases returned `noop-existing-snapshot` at read-only validation, with one
+existing and one planned thread. The latter counted the inline entry in
+each historical plan, including a retained thread in a summary-only case.
+Each stopped at that status. A guard would
+fail the exercise on any call to `publish` or a provider mutation. The stored
+review and thread remained unchanged.
+
+A separate omission challenger inspected the same frozen diff and contract
+and identified the truncation. It knew the prior claim, performed static
+inspection, and had no publication authority. It used the first candidate,
+before the receipt-count and no-op routing corrections. The author replayed
+the cases with that November 28 candidate and knew the fixture's intended outcome.
+This is a bounded author exercise with independent candidate evidence. It
+supplies no blind strategy comparison or live rerun.
+
+### Corrected-draft counts for a submitted pair
+
+On a reconstructed manifest pair, the same retained blocking finding gave two
+different rendered results. Including its thread in a valid plan showed one
+blocking finding. Omitting it showed zero. Both validations identified the
+same submitted review and one existing inline thread. A separate control
+with two substantive evidence entries and zero proposed comments failed the
+normal plan's three-entry minimum before preflight. That minimum still applies
+to such publication plans.
+
+When the read-only audit identified the submitted review on the current pair,
+the author prepared the corrected session drafts before building a publication
+plan. Withdrawing the readiness finding and proposing the label finding gave
+one supported blocking finding and one new thread. Correcting only the
+unsupported client-test claim gave one retained blocking finding and zero new
+threads. Correcting only the proposed fix gave the same counts and linked the
+existing thread with the reason to preserve full labels at serialization. The
+all-sources-ready check implements the supplied contract. Guards confirmed
+that no plan was loaded, no preflight or publication ran, and the submitted
+review and thread remained unchanged in those three cases.
+
+A separate reviewer received the frozen protocol, the synthetic validation
+claim, the raw files, the stored review and the measured producer results.
+It returned an unpublished correction with one linked blocking finding, zero
+new threads and the downstream integration test marked unverified. It
+distinguished the passing short-label test from the long-label collision and
+the mixed-readiness observation. Earlier investigators' conclusions were
+withheld. The protocol's count example and the previous review were visible.
+This was a check of the corrected output for one case. Full-workflow and
+blinded strategy comparisons remain open.
+
+### Historical audit and incomplete draft
+
+On November 29 a fresh reviewer received two synthetic requests and raw
+records. In the first, an original review concerned an empty caption that
+the new expression replaced with a default label. While the current PR
+advanced, the reviewer checked the original added line against the stored
+review head and identified the two commenters through their respective
+parent reviews, authors and run markers. It confined its validity judgment
+to the requested historical pair.
+
+In the second, a record writer changed from clearing and appending rows to
+calling a replacement adapter. The only reported passing check used a stub.
+The reviewer returned an incomplete draft with zero new thread proposals,
+kept retry behavior unresolved, and described the adapter contract and
+timeout-after-apply check needed to decide it. These were output-stage
+checks using supplied evidence. The real adapter and a live provider were
+outside their scope.
+
+A separate reviewer repeated the [corrected-draft count check](#corrected-draft-counts-for-a-submitted-pair)
+on the first November 29 package. It retained the existing blocking thread about
+truncated labels, proposed zero new threads and corrected the earlier test
+claim. The recorded short-label unit test passed. Long-label collisions were
+observed in the producer output, and the downstream integration result
+remained unverified.
+
+### Reassessment after the decision moved to the review criteria
+
+On an intermediate package with fingerprint
+`b298b4750b72bf94125970353dec9888fb15b3574cf21e226d51053de6f01300`,
+a fresh reviewer used the [reassessment criteria](../../../skills/gh-review-pr/references/review-criteria.md#reassess-a-submitted-review)
+with a reconstructed source pair, a verified existing thread and recorded
+unit and direct-call results. It retained the blocking label finding, proposed
+zero new threads and withdrew the unsupported downstream integration claim.
+On a separate adapter case with only a passing stub test, it returned an
+incomplete draft and withheld the zero-finding conclusion. These session
+outputs exercised the decision and its evidence limits with no provider write.
+A second fresh reviewer independently returned the same dispositions on both
+inputs using `82bdd3eac44d1bcf68dac722cb4fcb276cd79b5310a1e609d57f6ed94698cde4`.
+Both producers saw the existing review as task evidence and the count example
+in the method. Later edits clarified pending-state and read-back documentation
+and added a pending-selection test. The reassessment criteria and case files
+were identical. These replays do not rank review strategies.
 
 ## Work And Acceptance
 
@@ -135,12 +299,12 @@ Completion requires the corpus and actual blinded matched evaluations for every 
 ## Outcome And Reuse
 
 The bounded source corrections and two normal-risk delegated draft tasks are
-complete within the observed conditions. Corpus construction and matched
-semantic comparisons remain open. Reuse only reviewed fixtures and supported,
-scope-limited outcomes; no review strategy, model or configured runtime binding
-is declared superior or generally reliable here. Source changes, repository
-publication, consumer synchronization and actual runtime activation remain
-separate events.
+complete within the observed conditions. The manifest case now has a reusable
+input. The full corpus and matched semantic comparisons remain open. Reuse
+reviewed fixtures and their results within the observed conditions. The
+comparisons needed to establish strategy, model or runtime performance are
+still pending. Source changes, repository publication, consumer synchronization
+and actual runtime activation remain separate events.
 
 ## History
 
@@ -184,3 +348,19 @@ separate events.
   aligned the disclosed private-observation kind, and recorded the 63-test
   resource recheck. Historical observations and the
   remaining PR strategy/publication matrix were preserved; no live write ran.
+- Revision 9, 2026-11-28: added the overlapping August reruns with their final
+  dispositions, November field counterevidence and a reusable synthetic input
+  for the same-snapshot draft exercise. The matched strategy, profile,
+  independence and cost checks remain open.
+- Revision 10, 2026-11-28. Distinguished supported findings from newly proposed
+  threads, exercised a correction confined to an existing thread's fix, and
+  recorded a separate output-stage reconciliation. Clarified which historical
+  replay inputs the public fixture retains.
+- Revision 11, 2026-11-29. Recorded historical-audit and incomplete-draft
+  outputs and linked the later evidence for legacy comment-position checks.
+- Revision 12, 2026-11-29. Preserved the historical package identities and
+  recorded the synthetic reassessment and incomplete-draft checks after
+  moving the decision to its semantic owner.
+- Revision 13, 2026-11-29. Distinguished the assessed revision and its two
+  reviewer inputs from subsequent transaction checks, and reproduced the
+  public fixture's behavior on two Python versions.

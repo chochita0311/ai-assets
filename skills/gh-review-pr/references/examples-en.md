@@ -55,6 +55,8 @@ The summary does not repeat finding titles or fixes. Each thread contains the ob
 
 ## Zero findings
 
+The block below shows the GitHub summary. When there are zero material issue findings, including a suggestion-only review, also return the [zero-material-finding session receipt](review-criteria.md#zero-material-finding-session-receipt) separately in the session.
+
 ```markdown
 ## Review summary
 
@@ -83,6 +85,8 @@ Do not expand this into “safe,” “defect-free,” or “ready to merge.”
 
 ## Coverage gap
 
+In this example the unreadable files are documentation assets. The package manifest excludes both, and an independent reviewer traced the callback and rollout paths through their consumers. All required passes could be completed. If either file leaves a required pass open, return an [incomplete session draft](review-criteria.md#zero-finding-gate) and withhold the zero-finding conclusion and publication.
+
 ```markdown
 ## Review summary
 
@@ -102,8 +106,8 @@ This PR changes authentication callback validation and its deployment configurat
 > [!WARNING]
 > **Coverage gaps:**
 >
-> - One binary file was not reviewable.
-> - One provider-truncated diff was not reviewable.
+> - The binary documentation image was not reviewable.
+> - The provider truncated the generated documentation index diff.
 
 ### Review evidence
 

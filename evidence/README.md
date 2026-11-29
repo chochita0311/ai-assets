@@ -74,6 +74,7 @@ Current records have responsible owners in harness, agents, policies and skills.
 | [ir-research-sadr-validation](skills/research-sadr/research-validation.md) | `skills/research-sadr`, research flow and governance, optional `research_worker` | Standalone/harness research, frozen inquiries and discriminating validation |
 | [ir-harness-mapping-v10-validation](harness/adoption/harness-mapping-v10-validation.md) | Harness adoption and record contracts, workflow governance | Mapping v10 preservation and consumer-validation limits |
 | [ir-pr-description-concurrency-validation](skills/pr-descriptor/publication-concurrency-validation.md) | `skills/pr-descriptor` and its publication helper/tests | Pre-draft capture and publication concurrency validation |
+| [ir-pr-description-draft-snapshot](skills/pr-descriptor/draft-snapshot-validation.md) | `skills/pr-descriptor` | PR draft validation on committed and proposed changes, including staged backfills |
 | [hc-skill-trigger-example](skills/skill-discovery/skill-trigger-example.md) | fictional skill | Synthetic skill discovery reference |
 
 ## Maintain And Exchange

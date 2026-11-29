@@ -4,35 +4,34 @@ Use these fictional examples to calibrate structure and tone. Do not copy their 
 
 ## Contents
 
-- Backend/API
-- Frontend/Web
-- CI/CD/Jenkins
-- Infrastructure/IaC
-- Database/Migration
-- Library/Dependency
-- Mixed/Security and Operations
+- [Backend/API](#backendapi)
+- [Frontend/Web](#frontendweb)
+- [CI/CD/Jenkins](#cicdjenkins)
+- [Infrastructure/IaC](#infrastructureiac)
+- [Database/Migration](#databasemigration)
+- [Library/Dependency](#librarydependency)
+- [Mixed/Security and Operations](#mixedsecurity-and-operations)
 
 ## Backend/API
 
-Evidence: Fetching an order without a selected shipping address returns `500`; unit and API integration tests pass after the fix.
+The mapper change handles a missing shipping address and adds a regression test for an order without one. This lookup previously returned `500`. The reported unit and API integration tests passed, and the integration case returned the order details.
 
 ```markdown
 Title: Fix order lookup when no shipping address is selected
 
 ## Summary
 
-Fixed the `500` response returned when an order has no selected shipping address. The response mapper now returns order details regardless of whether optional shipping data is present.
+The response mapper now returns order details when the selected shipping address is missing. This fixes the `500` response for those orders.
 
 ## Changes
 
 - Add null-safe mapping for the selected shipping address
 - Add response coverage for orders without shipping data
-- Preserve the existing error response for invalid order IDs
 
 ## Validation
 
-- `./gradlew test` passed
-- API integration test confirming a `200` response without shipping data
+- Unit tests passed
+- API integration test returned order details without shipping data
 
 ## Impact
 
@@ -41,7 +40,7 @@ Fixed the `500` response returned when an order has no selected shipping address
 
 ## Frontend/Web
 
-Evidence: The search results page adds an empty state and keyboard focus styling; component tests completed without a reported result, and a manual Chrome check verified keyboard navigation and filter reset.
+The search results diff adds an empty state with a filter reset action, `:focus-visible` on result cards, and component tests for both behaviors. The tests ran, but their result and invocation were not recorded. A manual Chrome check verified keyboard navigation and filter reset. The PR includes screenshots of the empty state and the focused result card.
 
 ```markdown
 Title: Improve search empty states and keyboard navigation
@@ -52,13 +51,13 @@ Added an actionable empty state when a search returns no results. Improved focus
 
 ## Changes
 
-- Show guidance and a filter reset action when no results are available
+- Show a filter reset action when no results are available
 - Apply `:focus-visible` styling to result cards
 - Add component coverage for empty states and keyboard navigation
 
 ## Validation
 
-- `npm test -- SearchResults` completed; result not provided
+- Search results component tests ran with no reported result
 - Manual: verified keyboard navigation and filter reset in Chrome
 
 ## Impact
@@ -74,7 +73,7 @@ Added an actionable empty state when a search returns no results. Improved focus
 
 ## CI/CD/Jenkins
 
-Evidence: The `Jenkinsfile` and deployment shell script changed so production deployment runs only on release branches. `shellcheck` and Jenkins Replay passed, but no official deployment or rollback procedure was supplied.
+The `Jenkinsfile` limits production deployment to release branches and logs skipped deployments. The deployment script now validates its required arguments. The recorded checks were `shellcheck scripts/deploy.sh` and two Jenkins Replay builds. ShellCheck passed, the PR build skipped deployment and the release build entered the deployment stage. No official deployment or rollback procedure was supplied.
 
 ```markdown
 Title: Restrict production deployment to release branches
@@ -92,8 +91,7 @@ Restricted the production deployment stage to release branches. Pull request and
 ## Validation
 
 - `shellcheck scripts/deploy.sh` passed
-- Jenkins Replay confirming deployment is skipped for pull request builds
-- Jenkins Replay confirming deployment is entered for a release branch
+- Jenkins Replay confirmed the PR build skipped deployment and the release build entered the stage
 
 ## Impact
 
@@ -103,18 +101,19 @@ Restricted the production deployment stage to release branches. Pull request and
 
 - Recommended deployment: apply through the shared pipeline revision and verify the condition in the next release build
 - Recommended rollback: restore the previous pipeline revision if the condition misbehaves
+- The supplied evidence contains no official deployment or rollback procedure
 ```
 
 ## Infrastructure/IaC
 
-Evidence: Terraform changes move application subnets to a dedicated NAT gateway; formatting, validation, and the staging plan pass. Production has not been applied, and no official rollback procedure was confirmed.
+The Terraform diff redirects the application subnets from a shared NAT gateway to a new dedicated gateway and adds health and error-rate monitoring. The recorded `terraform fmt -check` and `terraform validate` commands passed. The staging plan showed gateway creation and route replacement. Production has not been applied, and no official rollback procedure was supplied.
 
 ```markdown
 Title: Isolate application subnet traffic through a dedicated NAT gateway
 
 ## Summary
 
-Moved application subnet egress to a dedicated NAT gateway. This reduces the blast radius of failures in the shared gateway and allows the application network path to be managed independently.
+The Terraform configuration routes application subnet egress through a dedicated NAT gateway. The new route is expected to reduce the effect of a shared-gateway failure on those subnets.
 
 ## Changes
 
@@ -124,32 +123,32 @@ Moved application subnet egress to a dedicated NAT gateway. This reduces the bla
 
 ## Validation
 
-- `terraform fmt -check` passed
-- `terraform validate` passed
+- `terraform fmt -check` and `terraform validate` passed
 - Staging `terraform plan` confirming gateway creation and route replacement
 - Production apply not run
 
 ## Impact
 
 - Change outbound routing for application subnets
-- Increase infrastructure cost through an additional NAT gateway
+- Possible increase in infrastructure cost from the additional NAT gateway
 
 ## Deployment and Rollback
 
 - Recommended deployment: create the gateway, switch routes, and verify outbound connectivity
 - Recommended rollback: restore the shared gateway route before removing the new gateway
+- Official rollback procedure unverified
 ```
 
 ## Database/Migration
 
-Evidence: A nullable column is added first, followed by the application deployment and a backfill; migration tests and a staging backfill completed successfully.
+The diff adds nullable `orders.order_channel`, records the creation channel on new orders, and adds a batch backfill for existing orders. The rollout design calls for adding the column, deploying writers, running the backfill, then checking for missing values before considering a constraint. Migration tests passed and the staging backfill reconciled 100,000 rows.
 
 ```markdown
 Title: Add order channel tracking with a staged backfill
 
 ## Summary
 
-Added `order_channel` to identify the path used to create each order. The rollout preserves compatibility by adding a nullable column before deploying writers and backfilling existing rows.
+Added `order_channel` to record how each order was created. Existing rows can have a null channel until the backfill populates it.
 
 ## Changes
 
@@ -164,7 +163,8 @@ Added `order_channel` to identify the path used to create each order. The rollou
 
 ## Impact
 
-- Slightly increase order storage and batch processing time
+- Additional storage for populated `order_channel` values
+- Possible increase in database load during the backfill
 
 ## Migration
 
@@ -175,20 +175,20 @@ Added `order_channel` to identify the path used to create each order. The rollou
 
 ## Deployment and Rollback
 
-- Confirmed deployment: apply schema, application, and backfill changes in order
+- Recommended check: reconcile the processed-row count with the orders selected for backfill
 - Recommended rollback: stop new column usage before stopping the backfill
 ```
 
 ## Library/Dependency
 
-Evidence: HTTP retry parameters move into a configuration object while the old overload remains deprecated; the supported runtime matrix passes, but no separate result for `./gradlew test` was supplied.
+The PR introduces the `RetryPolicy` configuration object and deprecates the existing overload. A compatibility adapter keeps existing calls available. Consumer examples and API documentation now recommend the new form. The API documentation gives no removal date. The supported JDK matrix passed. No separate result for `./gradlew test` was supplied.
 
 ```markdown
 Title: Consolidate HTTP client retry configuration
 
 ## Summary
 
-Consolidated retry parameters into a `RetryPolicy` configuration object. Existing overloads remain available for compatibility while new consumers gain a single retry configuration path.
+Consolidated retry parameters into a `RetryPolicy` configuration object. A compatibility adapter keeps the deprecated overload available to existing callers.
 
 ## Changes
 
@@ -196,7 +196,6 @@ Consolidated retry parameters into a `RetryPolicy` configuration object. Existin
 - Deprecate the existing retry overload
 - Add a compatibility adapter from legacy parameters
 - Update consumer examples and API documentation
-- Keep the existing overload until the next major release
 - Recommend `RetryPolicy` for new integrations
 
 ## Validation
@@ -206,21 +205,23 @@ Consolidated retry parameters into a `RetryPolicy` configuration object. Existin
 
 ## Impact
 
-- Preserve behavior for existing consumers
+- Continued support for existing calls through the compatibility adapter
+- No removal date for the deprecated overload in the API documentation
 - Change the preferred retry configuration for new consumers
-
 ```
 
 ## Mixed/Security and Operations
 
-Evidence: A large web application PR replaces LDAP with SSO, adds structured file logging and a Kubernetes mount, and upgrades vulnerable browser dependencies. Manual SSO validation reached the final application landing, but no runtime logging or UI regression evidence is available. Rollback can restore the previous application artifact and manifest, and a security issue and paired PR were supplied.
+The linked security issue `SAFE-0000` and paired PR `example/service#100` cover a large web application change. The diff replaces LDAP with an SSO interceptor, creates sessions in the callback and routes logout back through SSO. It adds structured file logging with request context in MDC, a Kubernetes volume mount and per-pod paths in the runtime options. The changed JSP templates load the vendored jQuery and jQuery UI files. The diff updates both vulnerable libraries and changes how those templates render output.
+
+The manual SSO check recorded the final application page. No separate callback, fresh-session, runtime logging, UI regression or DAST results were supplied. The release runbook specifies restoring the previous application artifact and manifest.
 
 ```markdown
 Title: Adopt SSO and strengthen operational logging and browser dependency security
 
 ## Summary
 
-Replaced LDAP authentication with SSO to meet the current security requirements and structured the operational logging path. Upgraded vulnerable browser dependencies and adjusted related output handling so the authentication and web security changes can ship together.
+Replaced LDAP with SSO and added request context to structured per-pod logs. Upgraded vulnerable browser dependencies and revised output in the JSP templates that load them.
 
 ## Changes
 
@@ -234,16 +235,16 @@ Replaced LDAP authentication with SSO to meet the current security requirements 
 
 - Move application logging to structured file output
 - Add request context to MDC
-- Add the manifest and runtime option for pod-specific log paths
+- Add a volume mount to the manifest and configure per-pod log paths in the runtime options
 
 ### Dependency Security
 
 - Upgrade vulnerable jQuery and jQuery UI versions
-- Adjust JSP output handling for the updated browser dependencies
+- Revise output handling in the JSP templates that load those libraries
 
 ## Validation
 
-- Authentication — Manual: verified callback handling, session creation, and final application landing
+- Authentication — Manual: reached the final application page after SSO (callback handling and fresh session creation unverified)
 - Logging and Platform — Not verified from the available evidence: pod file creation and rotation
 - Dependency Security — Not verified from the available evidence: UI regression and DAST rerun
 
@@ -260,10 +261,9 @@ Replaced LDAP authentication with SSO to meet the current security requirements 
 
 ## Review Guide
 
-1. Review the authentication interceptor and callback session handling
-2. Review the logging configuration and request context injection
-3. Review manifest volume and runtime option changes
-4. Review hand-written JSP changes before vendored and minified dependency files
+1. Authentication — Review the authentication interceptor and callback session handling
+2. Logging and Platform — Review logging configuration and request context injection, then the manifest volume and runtime option changes
+3. Dependency Security — Review hand-written JSP changes before vendored and minified dependency files
 
 ## Related Issues
 

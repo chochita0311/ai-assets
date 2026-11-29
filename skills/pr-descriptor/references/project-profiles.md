@@ -6,17 +6,17 @@ Apply the claim provenance and operational wording rules in [evidence-model.md](
 
 ## Contents
 
-- Backend and API
-- Frontend and web UI
-- CI/CD, Jenkins, and scripts
-- Infrastructure and platform
-- Database and data
-- Library and SDK
-- Dependency and security
-- Documentation and configuration
-- Test-only, generated, and mechanical changes
-- Mixed and large changes
-- Cross-profile risk triggers
+- [Backend and API](#backend-and-api)
+- [Frontend and web UI](#frontend-and-web-ui)
+- [CI/CD, Jenkins, and scripts](#cicd-jenkins-and-scripts)
+- [Infrastructure and platform](#infrastructure-and-platform)
+- [Database and data](#database-and-data)
+- [Library and SDK](#library-and-sdk)
+- [Dependency and security](#dependency-and-security)
+- [Documentation and configuration](#documentation-and-configuration)
+- [Test-only, generated, and mechanical changes](#test-only-generated-and-mechanical-changes)
+- [Mixed and large changes](#mixed-and-large-changes)
+- [Cross-profile risk triggers](#cross-profile-risk-triggers)
 
 ## Backend and API
 
@@ -72,7 +72,7 @@ Emphasize:
 - Plan, diff, policy, manifest, or deployment validation actually performed
 - Apply order, drift, state, rollback, and recovery considerations
 
-Add `Impact` and `Deployment and Rollback` for material changes. Add `Migration` for state moves, resource replacement, or consumer transition.
+Add `Impact` and `Deployment and Rollback` for material changes. Keep a resource replacement handled by the normal apply in the rollout section. Add `Migration` for a [one-time transition](#cross-profile-risk-triggers), such as an explicit state move or consumer cutover.
 
 ## Database and data
 
@@ -86,7 +86,7 @@ Emphasize:
 - Data correctness, reconciliation, performance, and rollback evidence
 - Retention, privacy, and access implications when relevant
 
-Add `Migration` and `Deployment and Rollback` for executable schema or data changes. Add `Impact` for compatibility or runtime effects.
+Add `Deployment and Rollback` for executable schema or data changes. Include `Migration` only when the [one-time transition criterion](#cross-profile-risk-triggers) applies, such as a staged backfill or a consumer cutover. Add `Impact` for compatibility or runtime effects.
 
 ## Library and SDK
 
@@ -155,7 +155,7 @@ Require:
 
 Keep `Changes` at the concern level. Put only the highest-signal review entry points in `Review Guide`; do not attach a repeated file inventory to each concern. Separate vendored or minified dependency replacements from hand-written security and behavior changes.
 
-Include exact endpoints, environment identifiers, mount paths, or configuration values only when their literal correctness is a review target. Otherwise describe their purpose and direct reviewers to the relevant configuration entry point.
+Describe the purpose of operational values and point to the relevant configuration. Use the [core section rules](../SKILL.md#5-compose-the-core-sections) for literal values, reproducible commands, and review paths.
 
 ## Cross-profile risk triggers
 

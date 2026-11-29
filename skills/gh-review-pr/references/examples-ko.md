@@ -55,6 +55,8 @@ Summary는 finding의 제목이나 수정 방법을 반복하지 않습니다. T
 
 ## Zero findings
 
+아래 예시는 GitHub에 표시되는 요약이다. 제안만 있는 경우를 포함해 실질적인 문제 지적이 0건이면 [세션용 검토 근거](review-criteria.md#zero-material-finding-session-receipt)도 세션에 별도로 반환한다.
+
 ```markdown
 ## Review summary
 
@@ -83,6 +85,8 @@ Summary는 finding의 제목이나 수정 방법을 반복하지 않습니다. T
 
 ## Coverage gap
 
+이 예시에서 확인하지 못한 두 파일은 배포 패키지에서 제외되는 문서 자산입니다. 패키지 매니페스트로 제외 사실을 확인했고, 독립 검토자가 callback과 배포 경로를 실제 소비자까지 추적해 필수 검토를 마쳤습니다. 어느 한 파일 때문에 필수 검토가 미완료라면 [미완료 세션 초안](review-criteria.md#zero-finding-gate)을 반환하고 지적 0건 판정과 게시는 보류합니다.
+
 ```markdown
 ## Review summary
 
@@ -102,8 +106,8 @@ Summary는 finding의 제목이나 수정 방법을 반복하지 않습니다. T
 > [!WARNING]
 > **Coverage gaps:**
 >
-> - Provider가 patch를 생략한 binary 1개는 검토하지 못했습니다.
-> - Provider가 생략한 truncated diff 1개는 검토하지 못했습니다.
+> - 문서용 바이너리 이미지는 내용을 확인하지 못했습니다.
+> - 제공자가 자동 생성된 문서 색인의 diff를 잘라 전체 변경을 확인하지 못했습니다.
 
 ### Review evidence
 

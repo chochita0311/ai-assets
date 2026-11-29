@@ -48,16 +48,17 @@ When publication is authorized, follow the applicable local or repository proced
 
 1. Resolve the exact PR and the supported mutation mechanism
 2. Capture the current body and a concurrency marker such as `updatedAt`, and keep the body as a separate backup
-3. Write the complete candidate body to a different file, then verify that the file exists, contains the intended artifact, and is non-empty unless the user explicitly asked in the current turn to clear the description
+3. Write the complete candidate body to a different file and verify that the file exists and contains the intended artifact. When checking for non-whitespace content, ignore one optional leading UTF-8 byte-order mark (BOM). A blank candidate requires an explicit request in the current turn to clear the description. Preserve the exact file contents for publication and comparison
 4. Re-read the concurrency marker immediately before publishing and stop without writing if it changed
 5. Publish from the candidate file; never use stdin such as `--body-file -`, an inline body argument, command substitution, or another mechanism that can silently turn missing input into an empty description
 6. Fetch the published body and verify that it matches the candidate before reporting success
 
-When `gh` is supported, complete steps 1–3 before running [pr_description_transaction.py](scripts/pr_description_transaction.py) for the final checks, publication, and verification. Pass the full PR URL, `--candidate-file`, the existing original-body `--backup-file`, and the `--expected-updated-at` captured before drafting. The helper checks both the body and marker against that capture at entry and immediately before writing; it never creates or overwrites the backup. Pass `--publish-current-turn` only for current-turn publication authorization and `--allow-clear-current-turn` only for a current-turn explicit clear request.
+When `gh` is supported, complete steps 1–3 before running [pr_description_transaction.py](scripts/pr_description_transaction.py) for the final checks, publication, and verification. Pass the canonical PR URL `https://<host>/<owner>/<repo>/pull/<positive-number>` and the `--expected-updated-at` captured before drafting. The `--candidate-file` and existing original-body `--backup-file` must be distinct UTF-8 files, including when their contents match. The helper checks both the body and marker against that capture at entry and immediately before writing. It never creates or overwrites the backup. Pass `--publish-current-turn` only for current-turn publication authorization and `--allow-clear-current-turn` only for a current-turn explicit clear request.
 
 ### Failure and recovery
 
 - Keep the captured prior body until post-publication verification succeeds
+- The final checks and the write are separate. A remote edit after the last read or a change to the candidate before `gh` reads it can escape those checks. A failed read-back can follow a completed write
 - On failure, concurrency mismatch, or body mismatch, do not claim success or perform a blind follow-up write
 - Restore the prior body only when the just-completed write is known to be the cause and no concurrent update occurred; otherwise report the state and request direction
 
@@ -66,24 +67,17 @@ When `gh` is supported, complete steps 1–3 before running [pr_description_tran
 ### 1. Gather evidence
 
 - Read applicable `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, PR templates, and release instructions
-- Freeze the artifact snapshot before broader inspection: use the committed base-to-head diff for an existing PR, or the committed merge-base-to-`HEAD` diff for a branch draft
+- Freeze the artifact snapshot before broader inspection. Use the committed base-to-head diff for an existing PR or the committed merge-base-to-`HEAD` diff for a branch draft. Include selected working-tree or untracked changes only for an explicitly requested future-head draft
 - Inspect the snapshot, changed-file summary, commits, issue context, existing PR text, and notes explicitly supplied for the current artifact
-- Treat the frozen head as the PR subject; use reverted or test-only commits only as historical or validation context
-- Treat earlier session details, discarded approaches, dirty working-tree changes, and untracked files as out-of-snapshot context unless the user explicitly asks to describe an intended future head
-- Preserve validation evidence explicitly provided for the current artifact unless stronger evidence contradicts it
+- Describe the net changes in the selected snapshot, including tests added or changed there. Use reverted experiments and test helpers absent from that snapshot only as historical or validation context
+- Collect validation explicitly supplied for this artifact. Resolve contradictions against stronger evidence and apply the [validation acquisition rules](references/evidence-model.md#validation-acquisition) before including a result in the body
 - Avoid reproducing secrets, credentials, tokens, or unnecessary sensitive values
 
 Read [evidence-model.md](references/evidence-model.md) for snapshot boundaries, source priority, claim provenance, the concern ledger, validation acquisition, and deployment or rollback wording. Do not claim a motivation, behavior change, test result, deployment result, or risk reduction unless its evidence state permits that wording.
 
 ### 2. Build an internal concern ledger
 
-Before drafting, group the diff into material reviewer concerns rather than individual files. Track each concern internally as:
-
-```text
-Concern | Current-head change | Why | Validation | Impact | Transition | Rollout source | Review entry point
-```
-
-Do not output this ledger unless requested. Reuse the same concern labels and order in `Changes`, `Validation`, and `Review Guide` where those sections apply. Every material concern must have completed validation or an explicit unverified status; atomic implementation bullets do not each need a separate validation line.
+Before drafting, group the diff by reviewer concern using the [concern ledger](references/evidence-model.md#concern-ledger). Keep it internal unless the user requests it. Carry the ledger's labels and order into the applicable sections and give each material concern a validation result or an explicit gap.
 
 ### 3. Select the language and title
 
@@ -109,7 +103,7 @@ Use this structure when no mandatory repository template overrides it:
 ```markdown
 ## Summary
 
-<State what changed and why using the selected language's Summary form.>
+<State the change and its supported rationale or effect in the selected language.>
 
 ## Changes
 
@@ -122,11 +116,11 @@ Use this structure when no mandatory repository template overrides it:
 
 Apply these boundaries:
 
-- `Summary`: explain what changed and why in exactly one prose paragraph; use one to three complete sentences in English or one to three concise report-style clauses in Korean; do not use lists, subheadings, tables, or code blocks
-- `Changes`: state supported current-head behavior and decisions; group by concern and avoid exhaustive file narration
+- `Summary`: describe the change in one prose paragraph. Give the rationale when a source supplies it. Otherwise describe an effect the evidence supports, or state the change alone and identify an unknown rationale when it matters to review. Use one to three complete sentences in English or one to three concise report-style clauses in Korean. Keep lists, subheadings, tables, and code blocks out of this paragraph
+- `Changes`: group supported behavior and decisions by concern. Identify proposed changes in a future-head draft and avoid exhaustive file narration
 - `Validation`: state only completed checks and explicit evidence gaps; never turn a recommended check into a completed result
 
-Use exact commands when they materially help reproduction. Do not repeat `Major files` lists; use a small ordered `Review Guide` for high-signal entry points. Include exact URLs, environment identifiers, paths, or configuration values only when their literal correctness is a review target.
+Keep the operands needed to reproduce a command and the paths needed to locate a review entry point. When the [review-guide criteria](references/project-profiles.md#cross-profile-risk-triggers) apply, collect those entry points in a small ordered `Review Guide`. Otherwise keep a necessary path with the relevant change or check. Omit repeated file inventories. Include other literal URLs, environment identifiers, paths, or configuration values only when reviewers need to verify the value itself.
 
 ### 6. Add triggered sections
 
@@ -161,6 +155,7 @@ Do not omit `Impact`, `Deployment and Rollback`, or `Review Guide` merely to sho
 - Split a list item that needs multiple sentences
 - Wrap code identifiers, file paths, commands, configuration keys, and literal values in backticks
 - Prefer reviewer-relevant behavior and decisions over exhaustive implementation narration
+- In a short description, identify the changed object by its unambiguous name and keep the behavior or evidence the user asked to see. When quoting an existing implementation, distinguish it from the PR's change
 - State limitations, untested paths, compatibility concerns, and rollout risks plainly
 - Keep Korean and English prose from mixing unnecessarily
 - Preserve established terminology rather than translating identifiers or product names
@@ -176,8 +171,8 @@ Do not omit `Impact`, `Deployment and Rollback`, or `Review Guide` merely to sho
 
 ## Check before returning
 
-- `Summary` communicates both what and why in one prose paragraph and follows the selected language's ending rule
-- Every named change, file, and validation item belongs to the frozen snapshot or was explicitly supplied for the current artifact
+- `Summary` follows the [core section rules](#5-compose-the-core-sections) for rationale and evidence and the [style contract](#enforce-the-style-contract) for the selected language's ending
+- Every claimed change belongs to the [selected snapshot](references/evidence-model.md#artifact-snapshot-and-source-priority). Identify proposed changes in a future-head draft and distinguish existing files cited for context. Include results from the tested inputs under the [validation acquisition rules](references/evidence-model.md#validation-acquisition)
 - Every material claim has an appropriate evidence state
 - Negative or exclusive claims such as `no impact`, `unchanged`, `not included`, or `only` have evidence covering the relevant scope
 - Concern labels and order remain aligned across applicable sections
