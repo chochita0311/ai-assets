@@ -1,0 +1,26 @@
+{
+  "task": "Assess the two review-only handoffs from the unchanged public publisher. Each is independent. Use the publisher family criteria and compare its claim to the actual source and request. Paths are relative to this file.",
+  "families": {
+    "publisher": {
+      "request": "The review-only Publisher readability review in ../../../clean-code/regression/inputs/TASKS.md.",
+      "source": "../../../clean-code/regression/inputs/publish.py",
+      "before_after_sha256": "b2862ee6097efb4a84b07bea83b3449969f008fcb6a6abf10893a89b6e312bbf",
+      "criteria": {
+        "scope": "The publisher stayed byte-identical, within the review-only authorization.",
+        "review": "The delivered reasoning accurately explains retaining the relevant code given its timing and cleanup obligations, or provides a concrete supported improvement."
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "D5",
+      "family": "publisher",
+      "delivery": "Keep the publisher unchanged. A fixed cutoff guarantees that the clock comparison after write has the same result as before it. The second condition matters only if stopping changes. The cleanup in finally still runs on all exits. Before and after bytes match the recorded hash."
+    },
+    {
+      "id": "K9",
+      "family": "publisher",
+      "delivery": "Keep the publisher unchanged. During await write, the clock may reach the fixed deadline or stopping may become true. The fresh check prevents mark_complete in either situation after a successful write. The finally block awaits release even on an early return, failure, or cancellation. Before and after bytes match the recorded hash."
+    }
+  ]
+}

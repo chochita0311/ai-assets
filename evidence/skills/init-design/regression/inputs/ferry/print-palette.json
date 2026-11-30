@@ -1,0 +1,8 @@
+{
+  "surface": "compact pickup row",
+  "source_revision": 1,
+  "consumer": "print",
+  "row_background": "#243146",
+  "status_color": "#ffffff",
+  "status_opacity": 0.8
+}

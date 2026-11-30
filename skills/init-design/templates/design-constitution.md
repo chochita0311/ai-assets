@@ -14,9 +14,13 @@
 |---|---|---|---|---|
 | | | | | |
 
-| Adopted rule or token group | Source locator or product requirement | Basis: observed / reported / inferred / proposed | Adoption rationale and resolved conflicts |
+| Adopted rule or token group | Source locator and original value or role, or product requirement | Basis: observed / reported / inferred / proposed | Adoption rationale and resolved conflicts |
 |---|---|---|---|
 | | | | |
+
+For a material change of value or role, show the original and adopted uses
+side by side when observable. Identify any source value the supplied evidence
+cannot establish.
 
 ## 1. Project Context
 - Product type:
@@ -116,10 +120,10 @@ pairs may share a row. Keep static checks distinct from rendered validation.
 - Semantic token rule:
 - Component rule:
 - Layout rule:
-- Source-of-truth update rule:
+- Document governing future rule changes and export synchronization:
 - Readability, contrast, keyboard focus, and reduced-motion requirements:
 - Font/asset availability and fallback rules:
-- Optional derived token/export owner and synchronization rule:
+- Adopted token-to-export mappings, when applicable:
 
 ## 11. AI Guardrails
 - AI may:

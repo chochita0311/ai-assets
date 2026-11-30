@@ -1,0 +1,43 @@
+{
+  "attempts": 3,
+  "cases": {
+    "agenda": {
+      "family": "itinerary",
+      "input": "Synthetic reference for agenda, v1",
+      "required": {
+        "minutes": "The reported value equals 45.",
+        "room": "The reported value equals \"Aula\"."
+      }
+    },
+    "crate": {
+      "family": "inventory",
+      "input": "Synthetic reference for crate, v1",
+      "required": {
+        "box-count": "The reported value equals 3.",
+        "ordered-labels": "The reported value equals [\"A\", \"B\", \"C\"]."
+      }
+    },
+    "receipt": {
+      "family": "inventory",
+      "input": "Synthetic reference for receipt, v1",
+      "required": {
+        "total-cents": "The reported value equals 1250."
+      }
+    },
+    "shipment": {
+      "family": "inventory",
+      "input": "Synthetic reference for shipment, v1",
+      "required": {
+        "item-count": "The reported value equals 4.",
+        "rack": "The reported value equals \"B2\".",
+        "total-cents": "The reported value equals 2300."
+      }
+    }
+  },
+  "conditions": "Shared hypothetical reference values and fixed input packet per case.",
+  "variants": {
+    "base": "One hypothetical baseline",
+    "revision": "One hypothetical revision"
+  },
+  "version": 1
+}

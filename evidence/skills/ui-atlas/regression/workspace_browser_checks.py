@@ -129,7 +129,9 @@ def check_workspace_navigation(browser, owner):
         assert page.locator('.atlas-host.active').get_attribute('data-run')==old_a
         page.set_viewport_size({'width':390,'height':844})
         older=active_sheet(page,old_a)
-        if older.locator('#sidebar').is_hidden():older.locator('#toggle-sidebar').click()
+        older.locator('#sidebar').wait_for(state='hidden')
+        older.locator('#toggle-sidebar').click()
+        older.locator('#sheet-picker').wait_for()
         box=older.locator('#sheet-picker').bounding_box()
         assert box['x']>=0 and box['x']+box['width']<=390
         older.locator('#sheet-select').select_option('@catalog')
@@ -149,5 +151,47 @@ def check_workspace_navigation(browser, owner):
     try:
         page=unavailable.new_page();page.goto((root/'index.html').as_uri());active_sheet(page,keys['a'])
     finally:unavailable.close()
+
+    atlas.write_json(root / 'navigation.json', {'schema': 'ui-atlas.navigation/v1', 'topics': [{
+        'id': 'results', 'label': 'Results', 'group': 'App', 'features': [{
+            'id': 'loaded', 'label': 'Loaded results',
+            'select': [{'atlas': 'workspace-a', 'frames': [state]} for state in ('loaded', 'focus', 'hover')]}]}]})
+    workspace.catalog(root)
+    with browser.new_context(viewport={'width': 1200, 'height': 800}) as mapped:
+        page = mapped.new_page()
+        entry = (root / 'index.html').as_uri()
+        page.goto(entry + '#atlas=workspace-a&frame=loaded')
+        topic = active_sheet(page, 'topic:results')
+        loaded = topic.locator('[data-state="workspace-a::loaded"]')
+        if not loaded.is_visible():
+            topic.locator('.feature-tree > summary').click()
+        loaded.click()
+        assert topic.locator('#journey-steps button').all_text_contents() == ['Loaded', 'Hover', 'Focus']
+        topic.locator('#next').click()
+        assert topic.locator('#state-label').inner_text() == 'Hover'
+        topic.locator('#workspace-map').click()
+        run_link = topic.locator(f'.workspace-run[data-run="{keys["a"]}"]')
+        group = topic.locator('#workspace-list > details').filter(has=run_link)
+        group.locator(':scope > summary').click()
+        run_link.click()
+        raw = active_sheet(page, keys['a'])
+        assert raw.locator('[data-state="modal"]').count() == 1
+        page.reload()
+        active_sheet(page, keys['a'])
+        page.go_back()
+        active_sheet(page, 'topic:results')
+        page.go_forward()
+        active_sheet(page, keys['a'])
+        for key in (old_a, keys['a'], keys['b']):
+            page.goto(entry + '#run=' + key)
+            active_sheet(page, key)
+            page.reload()
+            active_sheet(page, key)
+            assert page.url.endswith('#run=' + key)
+        page.goto(entry + '#run=topic%3Aresults')
+        page.locator('#workspace-error').wait_for()
+        assert page.locator('.atlas-host.active').count() == 0
+        page.goto(entry + '#topic=results')
+        active_sheet(page, 'topic:results')
     assert (corrupt/'atlas.json').read_text()=='{broken'
     print('Workspace browser checks passed: direct entry, picker hierarchy, last-sheet restore, history/search/status, draft and pending-note retention, bounded clean cache, unload guard, 390px and standalone compatibility.')

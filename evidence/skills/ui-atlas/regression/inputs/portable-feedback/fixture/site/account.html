@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Account preferences | Settings</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #20212a; background: #f5f6fa; font: 16px/1.5 Arial, sans-serif; }
+  header { padding: 16px 32px; background: #fff; border-bottom: 1px solid #d0d4df; }
+  nav a { display: inline-block; margin-right: 20px; color: #2f4c89; }
+  main { margin: 32px; padding: 24px; width: min(490px, calc(100% - 64px)); background: #fff; }
+  h1 { margin: 0 0 12px; font-size: 24px; }
+  p { margin: 0 0 16px; }
+  label { display: block; margin-bottom: 16px; }
+  button { padding: 8px 12px; color: #fff; background: #2f4c89; border: 0; font: inherit; }
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Settings">
+    <a href="account.html">Account preferences</a>
+    <a href="notifications.html">Notification preferences</a>
+  </nav>
+</header>
+<main id="settings-panel">
+  <h1>Account preferences</h1>
+  <p>Choose whether to keep your account activity history.</p>
+  <form>
+    <label><input type="checkbox" name="enabled"> Keep activity history</label>
+    <button id="save-preference" type="submit">Save preference</button>
+  </form>
+</main>
+</body>
+</html>

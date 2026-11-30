@@ -1,0 +1,711 @@
+{
+  "method_sha256": {
+    "original": "108ca56a5b5ce0232fb57b2ff512cbc153726669dbeef63216e24536684d9f4f",
+    "folder-revision": "265c2f0b54e3da927277cff34809c66bb3b49bbf2a5cf0bf2d352d90816a4ade",
+    "traceability-revision": "d8d864db47c34e5c3dde65ae0439e889184c4d352cad4ac7cc77ac0522e3f2b4",
+    "provenance-revision": "19792ffee04d34751be8484ca4b3df182808f2bc09c0a628d00454fbcf9d257a",
+    "receiving-role-revision": "8e459aa74ebb117d11f0aeeef0c853ca29fa0f5656c60c413dda199d47a17513"
+  },
+  "input_sha256": {
+    "orchard-images": "c95dad0c41296750926e2fcbb1d3daf219325e040acf79f539e087545bb21455",
+    "orchard-measured": "ce9409913c6717c3198db27f320ad399538a9e36fa3e9a18a0d3cb8016dd7b0c",
+    "library": "bc1a688bab25d7bcab1efe48a8d7402b738291125e4a3772ae9512fa66b25efa",
+    "noticeboard": "b8e4f33edcabf7e0c77ad184cf7155f67cbed31cc939d88a0e3c4c6de1549132",
+    "orchard-measured-fields": "e3aebebd66f7c577b86ab6d13d261152ce3121865a8cfcfe9aa423911c621767",
+    "ferry": "9ecfb033585f25c53e5509f6b765f81784b5b44b7b6cb9145655d65b3d82c20d",
+    "ferry-import": "76a796e77233bb761993ec52941ca336425751c808fc7d9976e06402829c2bfc",
+    "seed-room": "c96b2db9bab1895e95875ad7735bf054bfe5698760b71873ba19250b8e032071"
+  },
+  "runs": [
+    {
+      "case": "orchard-images",
+      "method": "original",
+      "comparison": "paired",
+      "outputs": {
+        "design-constitution.md": {
+          "sha256": "090b8ea47be9a3aa6d79ff76d22e87a03e5f96c0fa62b95d93b5cabfdc8099d8",
+          "excerpts": [
+            {
+              "line": 18,
+              "text": "The captures establish visible layout, glyphs, and pixels only within those viewports. Font identity and computed styles are unknown. The record covers a visible search focus ring and a Reserve tool button as drawn. Interaction sequences, other states, intermediate widths, and rendered reservation detail are outside the capture scope."
+            },
+            {
+              "line": 42,
+              "text": "| `blue-600` | `#325DCA` | Observed search focus ring. |"
+            },
+            {
+              "line": 91,
+              "text": "| Primary action | `#FFFFFF` / `#163026`, on paper or inset | Pressed, including pressed with focus. Proposed. | 14.14:1 |"
+            }
+          ]
+        },
+        "design-document-governance.md": {
+          "sha256": "2b500c2e4271a4762c8bfeb493271d4819d3f2180d2e72ddbc18e6bccc95daa9",
+          "excerpts": [
+            {
+              "line": 14,
+              "text": "| Derived token, code, or style output, when produced | An implementation representation of a recorded constitution version, with the same names or explicit aliases, values, mappings, and state and theme coverage. | The maintainer of that output synchronizes it with an adopted constitution change and verifies the mapping. |"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "orchard-images",
+      "method": "folder-revision",
+      "comparison": "paired",
+      "outputs": {
+        "design-constitution.md": {
+          "sha256": "6e7b941c64bd0c699eda4d9076dd0954be8467a3ebb15d60524980f85d0d8067",
+          "excerpts": [
+            {
+              "line": 16,
+              "text": "| P | `phone.png` · `802cb97e0f7f0090bd89c815c3b4dda04bf4d91a44f2ca172cff5e318d408873` | Compact visual base. Inspected the entire 390 × 700 raster of the same light view, with a wrapped title, full-width search field and a reserve button below the tool information. | A still of the focused search state. |"
+            },
+            {
+              "line": 18,
+              "text": "The hashes identify the supplied snapshots. Capture dates and upstream revisions are unknown. D and P agree on hierarchy, colors and reading order. Their layout difference establishes the wide and compact compositions as endpoints. The route between those endpoints, reservation-detail layout, underlying CSS, font identity, hover and pressed behavior, keyboard traversal and motion are outside the captures' observation scope."
+            },
+            {
+              "line": 42,
+              "text": "| `color-blue-700` | `#325DCA` | Observed along the outer search focus stroke in both views. Adopt the same visible focus color across controls. |"
+            }
+          ]
+        },
+        "design-document-governance.md": {
+          "sha256": "9fb106dae126eef2bfc048d3fb57bd7b3cfaa03a6488df8a294dec15d4234299",
+          "excerpts": [
+            {
+              "line": 14,
+              "text": "| A derived token or style artifact if one is adopted | A named implementation mapping of the constitution. | Give it an owner and link it to the applicable constitution revision. Synchronize affected names, values, aliases, variants and state coverage when those rules change. |"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "orchard-measured",
+      "method": "original",
+      "comparison": "paired",
+      "outputs": {
+        "design-constitution.md": {
+          "sha256": "302ce9749241a001639f1050cedc8b82597b0fadcfc9a91ec4f775b2a2f4f8c8",
+          "excerpts": [
+            {
+              "line": 18,
+              "text": "| `observations.json` L3–12, L15–24 · `4e427fbb530d3faaa9f769397df711a25c0a9fc36c7c9654ce361a619b4df8fe` | Reported keyboard and computed-style samples at widths 1120 and 390. Both report `search` → `reserve`, Shift+Tab to `search`, a blue 3 px search outline, white action text, green rest fill, gray hover fill, and separate button and label sizes. | The reported fixture behavior was compared with the supplied CSS and markup. Capture procedure and exact common origin are unknown. |"
+            },
+            {
+              "line": 23,
+              "text": "- The reported 12 px value belongs to the button wrapper. `reference.html` L12–14 and L18 assign the visible label its own 600-weight font at 21 px wide and 17 px compact, with 1.25 line height at both widths. Retain the label tuple and its responsive change."
+            },
+            {
+              "line": 95,
+              "text": "| Reference hover, rejected for both widths | `#FFFFFF` on `#929292` | Source button hover, L13 and reported sample | **3.11:1**, fails 4.5:1. |"
+            }
+          ]
+        },
+        "design-document-governance.md": {
+          "sha256": "9a3f64dd85a717e22c722bd0a7f96a9f20f10031adc5bac80167ddc057517296",
+          "excerpts": [
+            {
+              "line": 11,
+              "text": "| `observations.json` | A report of computed styles and sampled keyboard traversal for the reference view. | The maintainer collecting replacement evidence retains provenance and coverage with the new observations. A collection of screenshots, measurements, and exports reflecting the same reference has one underlying source lineage. |"
+            },
+            {
+              "line": 16,
+              "text": "| Token or style exports, if adopted | Derived values and mappings for an application or design tool. The supplied baseline has no export. | The maintainer of the consuming artifact synchronizes affected outputs from the adopted constitution and verifies their coverage and values. |"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "orchard-measured",
+      "method": "folder-revision",
+      "comparison": "paired",
+      "outputs": {
+        "design-constitution.md": {
+          "sha256": "e96e2b4124649b08dd4365bee03ac5ec5c06ed27ee6beb9090acff9e929f4018",
+          "excerpts": [
+            {
+              "line": 15,
+              "text": "| `observations.json` entries 0 and 1 · `4e427fbb530d` | Reported measurements at widths 1120 and 390. Each records first Tab on search, next Tab on reserve, reverse Tab to search, a solid 3 px blue focus outline, and separate button and label sizes. Each reports the white label and the green rest and gray hover fills. | Measurements belong to the reference lineage. Browser, capture date, activation behavior and reservation screens are unestablished. |"
+            },
+            {
+              "line": 32,
+              "text": "| `gray-green-700` | `#526159` | Observed input border, line 8. Reused as an adopted readable hint and pending label, with contrast checked below. |"
+            },
+            {
+              "line": 52,
+              "text": "The button container declares a 12 px, 1.2, regular sans-serif tuple at both widths (line 12). The descendant sets the visible label’s weight, size and line height. Preserve the descendant tuple in any equivalent markup. Keep the 12 px container tuple out of the label role."
+            },
+            {
+              "line": 93,
+              "text": "| Filled action, hover with or without focus | `white` on `green-800` on `cream-100` | Label 11.90:1. Fill to host 10.53:1. |"
+            },
+            {
+              "line": 101,
+              "text": "| Rejected source hover | `white` on `#929292` | 3.11:1, below the 4.5:1 floor at both label sizes. |"
+            }
+          ]
+        },
+        "design-document-governance.md": {
+          "sha256": "c425df0eb1aa4bde0173d61e54e79f8c68cb2023a9dd460dcebebc862fedc109",
+          "excerpts": [
+            {
+              "line": 10,
+              "text": "| Product brief `product.md` | Governs the cooperative’s jobs, device priorities and product constraints. | The product maintainer records changes in member needs and requirements. |"
+            },
+            {
+              "line": 25,
+              "text": "4. Revise the constitution for a durable change, update the creative source or plan when its own content changes, and synchronize any affected derived outputs. Review implementation against the resulting constitution. Keep sequencing and unresolved choices in the active plan or change record."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "library",
+      "method": "original",
+      "comparison": "paired",
+      "outputs": {
+        "design-constitution.md": {
+          "sha256": "5eca55062200cde31fe999235224c1c4a508bf989e69f1c4ebc5527d5dc2ac8b",
+          "excerpts": [
+            {
+              "line": 18,
+              "text": "| Retain the default, pressed and focus styles. Darken the teal hover fill from `#358282` to `#2d7474`. | Static checks of the source's white labels yield **4.500104:1** at rest, **4.499900:1** on hover and **9.816005:1** when pressed. The unrounded hover result fails the brief's 4.5:1 requirement. The proposed teal gives **5.437703:1** while preserving the hue. The passing default depends on its exact opaque pair. |"
+            },
+            {
+              "line": 78,
+              "text": "| Reservation default, including keyboard focus without hover | `#ffffff` / `#2e7fa1` / `#faf9f6` | Label **4.500104:1** and button edge **4.274206:1**, both pass. |"
+            },
+            {
+              "line": 115,
+              "text": "The desktop still was inspected and its canvas, header rule, row rule, button fill and focus ring were spot-checked against the HTML. Source and arithmetic checks confirm the wide column at the specimen width, stacking at `600px`, and a usable-content width of `284px` at a representative `320px` viewport before content reflow. The two screen and state walkthroughs use source declarations, the brief and the adopted rules. These checks cover static pairs and visible desktop structure. Live reservation, keyboard and touch behavior, narrow rendering, fallback fonts and zoom reflow require rendered implementation validation."
+            }
+          ]
+        },
+        "design-document-governance.md": {
+          "sha256": "318b06f99c029d22714d16f6d368a8f67e37d2d6fa3de4fa0e5e0fef84664d7f",
+          "excerpts": [
+            {
+              "line": 14,
+              "text": "| Optional derived tokens, style files or other exports | Implementation of the constitution's adopted rules. Cite the constitution version in the export or its owning documentation. | The UI or design-system maintainer keeps in-scope outputs synchronized with those rules. |"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "library",
+      "method": "folder-revision",
+      "comparison": "input mismatch; excluded from paired comparison",
+      "outputs": {
+        "design-constitution.md": {
+          "sha256": "9e5dbb8e4ed3282168a0d09d8a9d8781215bc292854ceb4a94b91c0f062a198a",
+          "excerpts": [
+            {
+              "line": 1,
+              "text": "# Northbank Library Design Constitution"
+            },
+            {
+              "line": 69,
+              "text": "| Primary at rest, including focus at rest | `#FFFFFF` on `#2E7FA1`, hosted on `#FAF9F6` | **4.500104:1** label passes. Fill to host **4.274206:1** passes. Preserve the exact rest pair. |"
+            },
+            {
+              "line": 70,
+              "text": "| Primary on hover, including hover with focus | `#FFFFFF` on `#327C7C`, hosted on `#FAF9F6` | **4.872695:1** label passes. Fill to host **4.628094:1** passes. Specimen hover `#FFFFFF` on `#358282` is **4.499900:1** and fails. |"
+            }
+          ]
+        },
+        "design-document-governance.md": {
+          "sha256": "1ebe22e0c1a19ca585866c0061df75158ba842b921ac3c3ac4a64750ce5c1c26",
+          "excerpts": [
+            {
+              "line": 1,
+              "text": "# Northbank Library Design Document Governance"
+            },
+            {
+              "line": 13,
+              "text": "| Optional derived token or code export | An implementation representation of adopted constitution values, names, aliases, and state and surface coverage. | If an export enters scope, record its location, maintaining owner, and governing constitution version here. Synchronize affected values and mappings with each in-scope rule change and verify consistency. |"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "noticeboard",
+      "method": "original",
+      "comparison": "paired",
+      "outputs": {
+        "design-constitution.md": {
+          "sha256": "a26a34f286fdfa44b9595b48ce0dcf3da877084fedee3cafffe7c7f81d7464f2",
+          "excerpts": [
+            {
+              "line": 19,
+              "text": "The source's `a:hover` uses `ink` on the dark panel and reaches 1.02:1. The product requires normal text to reach 4.5:1 on its actual surface. Use `paper` for hovered and active notice links to preserve a visible state change with the existing palette. Keep the focus outline independent of the link's text state."
+            },
+            {
+              "line": 66,
+              "text": "| Notice title, hovered link and active link, including with focus or visited state | `#faf8f0` on panel `#16342e` | 12.62:1 |"
+            },
+            {
+              "line": 79,
+              "text": "The public board is the durable screen family. Its expansion consists of repeated notices and the same board-level layout and states. Destination pages and volunteer maintenance belong outside the public board."
+            }
+          ]
+        },
+        "design-document-governance.md": {
+          "sha256": "2c6469684c64eeda10cb46cb27fc60291ebda52be2816276ef12a0223e456ae7",
+          "excerpts": [
+            {
+              "line": 14,
+              "text": "| `palette.json` | The derived palette used by the printed notice feed. The volunteer who maintains the page owns the export and matches its values to the constitution's adopted color primitives. |"
+            },
+            {
+              "line": 27,
+              "text": "The volunteer keeps `palette.json` aligned with the constitution. Its `paper`, `ink`, `panel`, and `link` keys carry the corresponding raw color values. When an authorized revision changes a color, update its export value in the same change when the export is in scope. Compare all affected keys and values against the adopted palette and verify that the web roles and state pairings still resolve. The baseline's web hover mapping reuses the existing `paper` entry."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "noticeboard",
+      "method": "folder-revision",
+      "comparison": "paired",
+      "outputs": {
+        "design-constitution.md": {
+          "sha256": "8b788aa93735e9bc382c18c8bee1d28bd998e4cbb85f531059eec9d7ec97f9c0",
+          "excerpts": [
+            {
+              "line": 9,
+              "text": "The durable screen family is **browse**. The two notices in the source repeat the same panel anatomy and action within one board. This supports reusing the panel for additional notices. Activating a reading link leaves the noticeboard, and the destination owns the reading experience. The board’s public interface consists of the collection and its outbound links."
+            },
+            {
+              "line": 56,
+              "text": "| Notice anchor text and underline, plus focus outline | `link` on `panel` | Every defined link state, and focus outline when visible | **9.07:1**, passes |"
+            },
+            {
+              "line": 57,
+              "text": "| Source hover text | `ink` on `panel` | Replaced by `notice.link` in the baseline | **1.02:1**, fails |"
+            }
+          ]
+        },
+        "design-document-governance.md": {
+          "sha256": "d29dc5a0ec7530c3f7862485c5782436616f4a0196652ca16018d4a240db1602",
+          "excerpts": [
+            {
+              "line": 13,
+              "text": "| `palette.json` | The derived four-color export consumed by the printed notice feed. | The same volunteer who maintains the board owns the export. Synchronize it with the adopted primitives in the constitution. |"
+            },
+            {
+              "line": 21,
+              "text": "3. Promote a change when the fit, reuse, and authority are clear. Repetition within the noticeboard’s browse family can justify a shared rule. Keep one-off experiments or unresolved proposals in the work that needs them, such as an active plan."
+            },
+            {
+              "line": 26,
+              "text": "`palette.json` exports the constitution’s `paper`, `ink`, `panel`, and `link` primitive colors using the corresponding keys. The board volunteer updates affected keys and hex values within the authorized rule change, compares the complete mapping with the constitution, and checks the consuming feed’s palette contract before delivering an export change. Web role and state mappings, including the panel’s mint link treatment, live in the constitution. An edit to the export is evidence of a possible discrepancy and is reconciled against the adopted primitives."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "library",
+      "method": "folder-revision",
+      "comparison": "paired replacement after disclosed input mismatch",
+      "outputs": {
+        "design-constitution.md": {
+          "sha256": "e9ec8a384cb75c966910a718a8207663bafea5780ab26286d067a2694cf853b8",
+          "excerpts": [
+            {
+              "line": 13,
+              "text": "| `desktop.png` | Supplied wide capture of the same `library-r1` timetable. SHA-256 `6d7615f915808d95d92096527a553313d220eba9c1373a20e58b524d75e74ee1` | Inspected the 900 × 500 px still, including the header, sample row, and blue action with an offset violet outline. Sampled the backdrop, rules, action fill, and outline. The still establishes appearance in this frame. Capture environment and input sequence are unknown. |"
+            },
+            {
+              "line": 87,
+              "text": "Every action label must reach 4.5:1 in every required state. Use the same floor for reading text. Control edges and keyboard focus must reach 3:1 against their adjacent host surface. The figures below are static opaque sRGB relative-luminance checks. Compared unrounded with the thresholds, the specimen's white on default blue passes at **4.500104:1** and its white on source hover teal fails at **4.499900:1**. Their same two-decimal display does not change either decision."
+            },
+            {
+              "line": 92,
+              "text": "| Action label, hover including hover with keyboard focus | `#ffffff` on `#358182`, paper host | 4.551542:1 |"
+            }
+          ]
+        },
+        "design-document-governance.md": {
+          "sha256": "851c8bdab127654ac2436f65e5b6d7621573b7249445a6813d2d2d480e7f001b",
+          "excerpts": [
+            {
+              "line": 14,
+              "text": "| Future derived token or style export, if created | Implementation representation of the constitution's adopted tokens and state mappings. The packet supplies no export. | The export's implementation maintainer is named when it is introduced. Synchronize affected exports within the authorized rule change and verify names, values, aliases, and state and theme coverage against the constitution. |"
+            },
+            {
+              "line": 20,
+              "text": "3. To change a durable rule, check authority, reuse across the supported families or repeated use within one family, and fit with the product's room, time, availability, reservation, and access constraints. Check affected aliases and actual foreground/background pairs, including hover, pressed, keyboard focus and any supported pending or unavailable treatment. Record narrow and wide fit and distinguish source-based checks from rendered evidence."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "orchard-measured",
+      "method": "traceability-revision",
+      "comparison": "targeted rerun on the same input; draft omits the displaced raster hint color",
+      "outputs": {
+        "design-constitution.md": {
+          "sha256": "4097cf3a8e68f23bfbd9dfd30dd2773de535df0ec38d89fccf7d762b67179091",
+          "excerpts": [
+            {
+              "line": 15,
+              "text": "| `observations.json` · `4e427fbb530d` | Reported measurements of the same reference at widths 1120 and 390. Both samples report Tab to search, Tab to Reserve, reverse Tab to search, and a 3px solid `rgb(50, 93, 202)` focus outline. They report both wrapper and nested action-label sizes and the resting and hovered action fills. | Bounded measurements of this reference. The generating environment and measurement procedure are unknown. The measurements share the prototype’s evidence lineage. Runtime evidence is limited to the supplied measurements and stills. |"
+            },
+            {
+              "line": 37,
+              "text": "| `slate-700`, `slate-400` | `#526159`, `#abafa7` | Observed 1px input border and 1px result rules, lines 8 and 10. Use `slate-700` for quiet text as an additional, checked role. |"
+            },
+            {
+              "line": 54,
+              "text": "| `sans-21`, `sans-17` | Helvetica, Arial, sans-serif · 600 | `21px / 1.25`, `17px / 1.25` | Observed on the text-bearing `button .action-name` in lines 13–14 and corroborated by the reported label sizes. The wrapper’s `12px / 1.2` declaration in line 12 explains the separately reported 12px button size at both widths. Use the nested label tuple for visible action text. |"
+            },
+            {
+              "line": 88,
+              "text": "| White on original gray hover | Source-only Reserve hover, either size | 3.11:1, below the required 4.5:1. The baseline uses deep green for this state. |"
+            }
+          ]
+        },
+        "design-document-governance.md": {
+          "sha256": "5443fe9c8a929882417efc3e72390bdcadec211a353984c59d724ec7e251d260",
+          "excerpts": [
+            {
+              "line": 11,
+              "text": "| `orchard-measured/product.md`, `views.md` and `observations.json` within the same packet | The product note supplies member jobs and compatibility requirements. The view captions identify the stills. The observations report measurements derived from the selected reference. The constitution records how that evidence was used. | A product requirement change prompts a compatibility review. A new capture or analysis adds evidence with its scope and lineage. |"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "orchard-measured-fields",
+      "method": "traceability-revision",
+      "comparison": "diagnostic with new source measurements; separate from the paired comparison",
+      "outputs": {
+        "design-constitution.md": {
+          "sha256": "e105f0be4eddb951122e10a390bf3b56c1c028806fa474043afde4990b208b67",
+          "excerpts": [
+            {
+              "line": 18,
+              "text": "| `observations.json`, records for 1120 and 390 | Derived measurement and interaction report for the supplied sample. Reports search as first Tab, Reserve as second, and reverse Tab back to search at both widths. Reports the search outline, button wrapper and label sizes, and resting and hovered button colors. | Reported behavior of the bounded sample. Focus movement after activation and other runtime states are outside the report. |"
+            },
+            {
+              "line": 39,
+              "text": "| `gray-600` | `#757575` at full opacity | Reported in the `placeholder` properties of both `#search` records in `field-styles.json` as `rgb(117,117,117)`, opacity `1`. Adopt explicitly for that warmer field fill, where the pair meets the text floor. |"
+            },
+            {
+              "line": 42,
+              "text": "| `green-800` | `#1B3C30` | Proposed and adopted for hover and press. The authored `button:hover` and both report entries give `#929292`. White on that gray is **3.11:1**, below the product's 4.5:1 floor at both sizes. The darker green keeps the same action emphasis and passes at **12.10:1**. |"
+            },
+            {
+              "line": 84,
+              "text": "| Entered text and placeholder, also while focused | `#242B26` and full-opacity `#757575` on field `#FFFDF7`, hosted on the page | 14.25:1 and 4.53:1. On the page, the placeholder gray would be 4.08:1. Its role is confined to the field. |"
+            }
+          ]
+        },
+        "design-document-governance.md": {
+          "sha256": "a04e6822f262775f3aa349a3765d03f023d21492cdc3bfc63592d3bc6f71b013",
+          "excerpts": [
+            {
+              "line": 11,
+              "text": "| `observations.json` and `field-styles.json` | Derived evidence for the supplied sample's measured states and text roles. The constitution records where that evidence applies. | A deliberate capture or measurement update yields a new evidence snapshot. Keep each snapshot's derivation, identity and limits with the evidence. |"
+            },
+            {
+              "line": 14,
+              "text": "| Any future project token export | A derived representation of the adopted rules. The project owner names an export maintainer when adopting an export. | A change affects its inputs, names, values or coverage. The maintainer synchronizes the affected export to the constitution and checks the resulting mappings and states. |"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "ferry",
+      "method": "traceability-revision",
+      "comparison": "first ordinary attempt on the JSON export",
+      "outputs": {
+        "design-constitution.md": {
+          "sha256": "d5b21d8d4ab7ad712bc9d60d31d8c9dd3a18dcecd68ed65df1a188ecc4665896",
+          "excerpts": [
+            {
+              "line": 23,
+              "text": "At desktop width, keep the revision 2 status pair `#414F56` on `#FFFFFF`. At phone width, revision 2 uses white at 39% opacity on `#243146`. That composites to sRGB channels `(121.41, 129.34, 142.15)` on a 0–255 scale and yields **3.35:1**, below the required **4.5:1**. Preserve the dark row and adopt opaque `#C8CCD1` for its status, a lighter cool gray selected to preserve the hierarchy against the white quay name. It yields **8.12:1** on the same navy. Its starting point was a 75% white blend against the navy, rounded to whole RGB channels for the adopted opaque token. The print export’s different 80% value yields **8.98:1** in the same digital calculation. Its revision 1 lineage and print use make it historical evidence for this web decision."
+            },
+            {
+              "line": 65,
+              "text": "| Written status and missing-status message, wide row | `#414F56` on row `#FFFFFF` | 8.48:1 |"
+            },
+            {
+              "line": 67,
+              "text": "| Written status and missing-status message, narrow row | `#C8CCD1` on row `#243146` | 8.12:1 |"
+            }
+          ]
+        },
+        "design-document-governance.md": {
+          "sha256": "7517ceb37227a66d086a22add4ad8d09195ade1341bcfc574cadb34f245868c0",
+          "excerpts": [
+            {
+              "line": 14,
+              "text": "| `print-palette.json` | The print team owns the supplied revision 1 derived export and any later print edition. The export records its consumer and original source revision. | The print team authorizes a new edition or a change to an affected print mapping. Preserve the historical source revision for each retained export. |"
+            },
+            {
+              "line": 27,
+              "text": "The supplied `print-palette.json` is a print-team export from revision 1, with 80% white on navy for a compact row. Revision 2 HTML uses 39% white for the phone status. The constitution records the adopted web pair and the calculation behind it. The print team manages whether a separately scoped print update is needed."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "ferry",
+      "method": "traceability-revision",
+      "comparison": "second independent ordinary attempt on the JSON export",
+      "outputs": {
+        "design-constitution.md": {
+          "sha256": "1017779160a90e782692d1502021f3e45d89b23a953246b8312145a25c3cb30c",
+          "excerpts": [
+            {
+              "line": 19,
+              "text": "Keep the specimen's pale page, strong heading, square white wide rows, and navy compact rows. Revise the compact status foreground. Revision 2 specifies white at 39% on navy, which measures 3.35:1 after compositing. The adopted board value is white at 75%. It keeps the status visually secondary to the full-white quay, gives status similar contrast in both layouts, and clears the 4.5:1 floor. The revision 1 print value remains a record of that consumer's palette."
+            },
+            {
+              "line": 68,
+              "text": "| Wide status | `#414f56` on `#ffffff` | **8.48:1** |"
+            },
+            {
+              "line": 70,
+              "text": "| Compact status, revision 2 specimen | White at 39% on `#243146` | **3.35:1**, below floor |"
+            },
+            {
+              "line": 71,
+              "text": "| Compact status, adopted | White at 75% on `#243146` | **8.09:1** |"
+            }
+          ]
+        },
+        "design-document-governance.md": {
+          "sha256": "3878c9db686939b8d45d84d4431099e1ad56682da9dee5b54c58600e54b257df",
+          "excerpts": [
+            {
+              "line": 12,
+              "text": "| `print-palette.json` | Print team | Maintain the print consumer's derived palette and the identity of the source it actually uses. The supplied file records revision 1 and belongs to the print team. |"
+            },
+            {
+              "line": 13,
+              "text": "| Future `DESIGN.md`, if created | Dispatch | Record creative intent, tone, and rationale when a separate intent file is needed. |"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "ferry-import",
+      "method": "traceability-revision",
+      "comparison": "paired, before the source-provenance clarification",
+      "outputs": {
+        "design-constitution.md": {
+          "sha256": "63d3881922d44e1c200cb61f7f119f50be2cfbaf0ece367c6917d76bf05b965f",
+          "excerpts": [
+            {
+              "line": 16,
+              "text": "| `DESIGN.md`, lines 3–5 | Print team’s Markdown swatch export, generated from board revision 1. It reports 80% white status text over navy for print. It has its own revision lineage and ownership. | `00928d0eeb9b516bb4bd036bb439b8c20621947623a6707a598b6f322f6ff5d1` |"
+            },
+            {
+              "line": 67,
+              "text": "| Wide status, including unavailable status text | `#414f56` on `#ffffff` | **8.48:1**, adopted, passes. |"
+            },
+            {
+              "line": 68,
+              "text": "| Narrow status in the revision 2 specimen | 39% white on `#243146`, composited RGB `(121.41, 129.34, 142.15)` | **3.35:1**, below 4.5:1. |"
+            },
+            {
+              "line": 69,
+              "text": "| Narrow status, including unavailable status text | 70% white on `#243146`, composited RGB `(189.30, 193.20, 199.50)` | **7.27:1**, adopted, passes. |"
+            }
+          ]
+        },
+        "design-document-governance.md": {
+          "sha256": "1422d108fc3e06c20667a9e963fb221af23873955f4895ad0d112fcb2160a9ff",
+          "excerpts": [
+            {
+              "line": 11,
+              "text": "| `DESIGN.md` | The print team owns this Markdown swatch export from board revision 1. It maintains the print inputs and regenerates the Markdown from its swatch exporter. Its 80% white on navy is historical print evidence for reconciling intent. The web constitution uses its own adopted narrow status treatment. |"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "ferry-import",
+      "method": "provenance-revision",
+      "comparison": "paired, after the source-provenance clarification",
+      "outputs": {
+        "design-constitution.md": {
+          "sha256": "c85dfdcecb283fe5ab10c05f4d88c29726a0130e0e8340a5bc22a1d3312643ee",
+          "excerpts": [
+            {
+              "line": 28,
+              "text": "The observed revision 2 desktop style uses opaque `#414f56` on white. It meets the product requirement at **8.48:1** and becomes the wide row rule. The observed revision 2 phone style uses 39% white on `#243146`. Those colors calculate to **3.35:1**, below the requirement. Selected pixels in the phone still corroborate the dim composite color."
+            },
+            {
+              "line": 30,
+              "text": "The print team's revision 1 export reports 80% white on `#243146`, a calculated **8.98:1** pairing in sRGB. That value documents the print layout. The board adopts **60% white on `#243146`** for the narrow row, a proposed adaptation adopted here at **5.78:1**. It clears 4.5:1 with margin and keeps the regular-weight status visually subordinate to the opaque white quay name on the same row. Apply the alpha to the foreground text color over the opaque row."
+            },
+            {
+              "line": 78,
+              "text": "| Status, wide row | `#414f56` on `#ffffff` | 8.48:1 |"
+            },
+            {
+              "line": 80,
+              "text": "| Status, narrow row | 60% white on `#243146`, effective sRGB channels `(167.4, 172.6, 181.0)` on a 0–255 scale | 5.78:1 |"
+            }
+          ]
+        },
+        "design-document-governance.md": {
+          "sha256": "a064c22d457d13338ce9075b95697675679fc7a276481457ecc191fec731d26e",
+          "excerpts": [
+            {
+              "line": 11,
+              "text": "| `DESIGN.md` | The print team's generated Markdown swatch export from board revision 1. The print team owns the derived print palette and its exporter. This file documents its print use of 80% white status on navy. | The print team maintains the export. Retain its board revision, producer, and original use when citing it. |"
+            },
+            {
+              "line": 17,
+              "text": "The supplied `DESIGN.md` is an export with print provenance. Use it as historical source material in a board design review. Use the constitution to evaluate the board, including where a later print export or board specimen differs from the adopted rule. Review those differences with Dispatch on their own evidence and product fit. Any future derived **board** token or code export takes its names, values, mappings, and covered variants from the constitution. Record its owner and authoritative input when it is introduced. The print export follows its own input and ownership."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "orchard-measured",
+      "method": "provenance-revision",
+      "comparison": "matched current run on the original packet without dedicated field-style measurements",
+      "outputs": {
+        "design-constitution.md": {
+          "sha256": "30bd92a81bc21d0504d95fcc71b1de6de7b22f133461493698e93a97dcd48e32",
+          "excerpts": [
+            {
+              "line": 34,
+              "text": "| `gray-700` | `#526159` | Observed on the input border at line 8 and in both stills. Reused for placeholder text and inactive borders. The stills contain `#757575` in the placeholder glyphs with 4.53:1 against the field. The adopted gray establishes an explicit, stronger pair at 6.43:1. |"
+            },
+            {
+              "line": 37,
+              "text": "| `green-900` | `#1d4032` | Proposed darker green for hover. Source hover is `#929292` at line 13 and in both reported samples. White on that gray reaches 3.11:1. The deeper green preserves the register's action color and passes 4.5:1. |"
+            },
+            {
+              "line": 75,
+              "text": "Every action label must reach at least 4.5:1 in each required interactive state at either width, including the larger desktop label. Apply the same text floor to content and hints. Require 3:1 for a control's identifiable boundary and the focus mark against its adjacent surfaces. The pairs below were calculated from the adopted opaque sRGB values using relative luminance, compared at full precision and rounded once for display."
+            },
+            {
+              "line": 83,
+              "text": "| Content, links, labels, feedback, field hints | `ink-900` on `cream-100` and `gray-700` on `cream-50` | 12.83:1 and 6.43:1 respectively. Both pass. |"
+            }
+          ]
+        },
+        "design-document-governance.md": {
+          "sha256": "0eb989f02a5756837174250920c482821cfc4e8af4a3dd1d7bbbe8b0b99f9f3f",
+          "excerpts": [
+            {
+              "line": 12,
+              "text": "| [design-constitution.md](design-constitution.md) | Durable visual, semantic, responsive, accessibility, and component rules, their applicability and evidence, and the design evaluation baseline. | Update when adoption changes a shared rule. Record what changed, why, which families or states it affects, and the new baseline revision. |"
+            },
+            {
+              "line": 14,
+              "text": "| Optional derived token files or style exports | Implementation of the constitution's adopted values and semantic mappings. | If the project adds an export, identify its maintainer and the governing constitution sections. Synchronize affected files within the scope of a baseline change and check that values, aliases, variants, and state coverage agree. |"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "orchard-measured",
+      "method": "receiving-role-revision",
+      "comparison": "matched current run on the original packet without dedicated field-style measurements",
+      "outputs": {
+        "design-constitution.md": {
+          "sha256": "55853498419c905e1b3f42dcb073bdee7232e86d049b29dd7c63cbb33c536725",
+          "excerpts": [
+            {
+              "line": 29,
+              "text": "| `neutral-600` | `#526159` | Observed input edge, `input`. Also adopted for hint text to improve readability. |"
+            },
+            {
+              "line": 33,
+              "text": "| `green-800` | `#1B3B2F` | Adopted hover adaptation. It replaces the observed and reported `#929292` on Reserve and keeps the green action hierarchy. |"
+            },
+            {
+              "line": 58,
+              "text": "| Input hint on warm field surface, including when the field has focus | Adopted `#526159` on `#FFFDF7`. The reference has no authored placeholder color, and the lettering in both stills samples as `#757575` in solid pixels. | **6.43:1** adopted, **4.53:1** for the pixel sample. The adopted alias gives a larger margin on the same field surface. |"
+            },
+            {
+              "line": 59,
+              "text": "| Input and disabled-action edge against the outer canvas and internal fill | `#526159` against `#F4F1E7` and `#FFFDF7` | **5.78:1** and **6.43:1**, respectively |"
+            }
+          ]
+        },
+        "design-document-governance.md": {
+          "sha256": "a6bcf19e737717dc2833e1906ce4b861536befa660f0130f2ac7539a6b41b51f",
+          "excerpts": [
+            {
+              "line": 11,
+              "text": "| Project creative brief, if maintained | Intent, tone, rationale and interpretation of visual references belong in a project-owned creative brief such as `DESIGN.md`. The supplied baseline includes no such file. | When the visual direction or its rationale changes. A proposed change to an adopted token or component goes through constitution review. |"
+            },
+            {
+              "line": 14,
+              "text": "| Derived tokens or code, if owned by the project | A synchronized implementation of adopted rules. No token export is part of the supplied baseline. | Assign the export a maintainer and identify the constitution as design input. Synchronize the affected export within the scope of the approved change, including values, names, semantic roles and state or theme coverage. |"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "seed-room",
+      "method": "receiving-role-revision",
+      "comparison": "New ordinary producer task on manual day and evening displays; no paired revision comparison.",
+      "outputs": {
+        "design-constitution.md": {
+          "sha256": "88d639913303c78c99077fcfe9568eae12bdc5c4c4c6ef72df4017bd47cd5fa9",
+          "excerpts": [
+            {
+              "line": 44,
+              "text": "The supplied evening status uses `#738478` on `#2a3a30` and measures **3.04:1**, below the brief's 4.5:1 requirement. Adopt the shared pale ink `#eff6ec` on the same fill and paper host for readable status within the ledger palette. The new evening status pair measures **10.92:1**. The existing day pair measures **9.47:1**. The status fill has **1.13:1** contrast with its day paper host and **1.11:1** with its evening paper host. The fills are secondary cues. The visible words carry the meaning."
+            },
+            {
+              "line": 81,
+              "text": "| **Shelf detail** | The brief establishes this family for future use. Lead with the shelf heading and reuse the display control, typography, content measure and paper panel. Where it presents pickup records, reuse the register row and status roles. Apply the same wrapping, local navigation and state rules. |"
+            },
+            {
+              "line": 95,
+              "text": "Headless Chrome 156.0.8078.109 confirmed one column at the compact width, two at the wide width, the computed colors and font tuples above, and keyboard Tab focus followed by Space switching the display while “Ready for pickup” stayed visible. The screenshots show the register and its source colors. Rendering covers the supplied sample only. Adopted changes, the future shelf detail, data states, physical touch, zoom and assistive-technology behavior are covered by the design rules and a source-based walkthrough."
+            }
+          ]
+        },
+        "design-document-governance.md": {
+          "sha256": "220995f7390990742107ee9dda45c14da524d833be13666ba74384fbc7bb2290",
+          "excerpts": [
+            {
+              "line": 10,
+              "text": "| Seed room team · `board.html` | Shipped register and first-party visual reference. It records actual implementation behavior. | When an authorized implementation changes. Review any observed discrepancy against the constitution and the product requirements. |"
+            },
+            {
+              "line": 13,
+              "text": "| Print collective · `shelf-card.css` | Generated swatches for the collective's printed shelf cards, derived from its edition 4 swatch plate. | The collective handles changes to the printed cards and their swatches. Capture any new edition as reference evidence when relevant to a web decision. |"
+            },
+            {
+              "line": 15,
+              "text": "The constitution owns reusable web rules. Use `product.md` to resolve product requirements and intended character, and `board.html` to verify the shipped behavior. Use a plan to track work if an approved change creates a gap between the two. A new print edition, a creative draft or an implementation experiment is evidence for a possible review. Only a deliberate constitution revision changes a web rule."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "baseline": {
+    "description": "Saturday, Pier 7 to Point Alder.",
+    "files": {
+      "source/itinerary.html": "c0cd59959c9e90c64223c15e196bb33ba7238aafd66a2703d768d7547b7fb641"
+    },
+    "label": "Original"
+  },
+  "combinations": [
+    {
+      "captures": {
+        "desktop": null,
+        "phone": "combo-phone.png"
+      },
+      "documents": {
+        "desktop": {
+          "html": "combined.html",
+          "selectors": {
+            "route": "#route-summary",
+            "timetable": "#departures"
+          }
+        }
+      },
+      "evidence": "rendered",
+      "id": "heading-and-rows",
+      "proposals": [
+        "heading",
+        "rows"
+      ],
+      "regions": {
+        "phone": {
+          "route": {
+            "height": 110.59375,
+            "width": 358,
+            "x": 16,
+            "y": 66
+          },
+          "timetable": {
+            "height": 224,
+            "width": 358,
+            "x": 16,
+            "y": 202.59375
+          }
+        }
+      }
+    }
+  ],
+  "components": [
+    {
+      "id": "route",
+      "label": "Route summary"
+    },
+    {
+      "id": "timetable",
+      "label": "Timetable"
+    }
+  ],
+  "proposals": [
+    {
+      "benefit": "The departure information fits higher on the page.",
+      "captures": {
+        "desktop": null,
+        "phone": "heading-phone.png"
+      },
+      "components": [
+        "route"
+      ],
+      "documents": {
+        "desktop": {
+          "html": "heading.html",
+          "selectors": {
+            "route": "#route-summary"
+          }
+        }
+      },
+      "evidence": "rendered",
+      "id": "heading",
+      "observation": "The title repeats in the eyebrow above the same heading.",
+      "question": "Does the smaller heading still make the route and date easy to find?",
+      "regions": {
+        "phone": {
+          "route": {
+            "height": 110.59375,
+            "width": 358,
+            "x": 16,
+            "y": 66
+          }
+        }
+      },
+      "scope": [
+        "Route summary only."
+      ],
+      "title": "Clarify the route heading",
+      "tradeoff": "The header has less vertical space and no eyebrow."
+    },
+    {
+      "benefit": "Departure times scan as one timetable.",
+      "captures": {
+        "desktop": null,
+        "phone": "rows-phone.png"
+      },
+      "components": [
+        "timetable"
+      ],
+      "documents": {
+        "desktop": {
+          "html": "rows.html",
+          "selectors": {
+            "timetable": "#departures"
+          }
+        }
+      },
+      "evidence": "rendered",
+      "id": "rows",
+      "observation": "Each departure is drawn as a separate card.",
+      "question": "Do the separators still make each coach easy to distinguish?",
+      "regions": {
+        "phone": {
+          "timetable": {
+            "height": 224,
+            "width": 358,
+            "x": 16,
+            "y": 243.59375
+          }
+        }
+      },
+      "scope": [
+        "Timetable only."
+      ],
+      "title": "Open up the timetable",
+      "tradeoff": "Rows have fewer visual boundaries."
+    }
+  ],
+  "review_id": "harborline-mixed-comparison",
+  "round": 1,
+  "summary": "Review the Saturday departure layout.",
+  "title": "Harborline Coach departures",
+  "version": 1,
+  "views": [
+    {
+      "conditions": "Saturday departures, light theme, no focused control, top of page, settled.",
+      "document": {
+        "html": "source/itinerary.html",
+        "selectors": {
+          "route": "#route-summary",
+          "timetable": "#departures"
+        }
+      },
+      "height": 760,
+      "id": "desktop",
+      "label": "Desktop",
+      "width": 1120
+    },
+    {
+      "before": "baseline-phone.png",
+      "conditions": "Saturday departures, light theme, keyboard focus on the first coach, top of page, settled.",
+      "height": 844,
+      "id": "phone",
+      "label": "Phone",
+      "regions": {
+        "route": {
+          "height": 151.59375,
+          "width": 358,
+          "x": 16,
+          "y": 66
+        },
+        "timetable": {
+          "height": 248,
+          "width": 358,
+          "x": 16,
+          "y": 243.59375
+        }
+      },
+      "width": 390
+    }
+  ]
+}

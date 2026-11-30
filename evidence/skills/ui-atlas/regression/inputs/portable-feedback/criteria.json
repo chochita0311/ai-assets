@@ -1,0 +1,40 @@
+{
+  "viewer": {
+    "width": 390,
+    "height": 844
+  },
+  "rendered_source": {
+    "width": 960,
+    "height": 640
+  },
+  "topic": "settings",
+  "state": "preferences.ready",
+  "selector": "#save-preference",
+  "quote": "Save preference",
+  "region": "preferences-form",
+  "cases": [
+    {
+      "owner": "account-preferences",
+      "route": "account.html",
+      "label": "Account preferences",
+      "kind": "observation",
+      "message": "계정 메모 📝\nCafé와 Café를 그대로 유지.\n\n  두 칸 뒤에 A & B"
+    },
+    {
+      "owner": "notification-preferences",
+      "route": "notifications.html",
+      "label": "Notification preferences",
+      "kind": "proposal",
+      "message": "알림 대조 메모 🔔\n이 메모는 알림의 Save preference에만 연결."
+    }
+  ],
+  "predicates": {
+    "capture": "Both real fixture pages are rendered and recorded by capture.py. Each has the same original state ID and visible button selector and quote; independent source-file hashes and frame identities distinguish the two observations.",
+    "narrow": "From ordinary workspace index only, in a 390×844 viewport, use the screen panel search and a result matching both the shared button label and the contextual screen label. Inspect the selected button; the actor can scroll to the note editor and submit the documented note kind and exact note text.",
+    "producer": "Both source notes appear in a UI-downloaded ui-atlas.notes/v2 bundle. One v1 envelope per original atlas, one record per envelope, correct original state ID, separately captured identity and node, selector, quote, region and source, message (exact code points), kind, open status, and distinct ID.",
+    "consumer": "Initialize a separate workspace and compose again from copies of identical capture runs and map, while the common app-owned source and recipes retain their original bytes and paths. Open ordinary index in another fresh browser process and context. Prove the opinion UI/storage are empty before invoking file chooser. Invoke normal import with exact producer bytes. Verify count, reload entry, and re-export an equal JSON value including original note IDs, kind, review status, timestamps and messages.",
+    "navigation": "For each note after reload, start from its adjacent source frame, use the opinion list's location button and confirm both exact selected button (selector, quote and source reference) and exact original atlas, state, identity, recipe hash and manifest location in UI Payload. The local manifest URL is independently fetched and its bytes identified. Similar-label neighbor follows its own route and the selected frame lists only its own note.",
+    "adjacent_control": "The second owner with the same checkpoint ID and selector and quote has its own distinguishable source file and note. Its authoring/export/location predicates are evaluated separately even if the first owner fails; completion of capture and host entry also serve as prerequisites to support grading.",
+    "fail_rule": "Distinguish missing prerequisite, an observed product mismatch after verified setup, and an automation/instrument error. A step timeout is not by itself proof of a product defect. Keep raw downloaded files, per-gate observations, errors and active surface screenshot as available. Unexercised flows do not receive a verdict."
+  }
+}

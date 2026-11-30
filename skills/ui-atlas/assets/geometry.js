@@ -35,6 +35,7 @@ const geometry = (() => {
     return {x, y, width: right - x, height: bottom - y};
   };
   const visible = element => {
+    if (typeof element.checkVisibility === 'function' && !element.checkVisibility()) return false;
     if (getComputedStyle(element).visibility !== 'visible') return false;
     for (let node = element; node; node = node.parentElement) {
       const style = getComputedStyle(node);

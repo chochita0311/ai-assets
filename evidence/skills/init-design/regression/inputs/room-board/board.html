@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Booking desk</title>
+<style>
+* { box-sizing:border-box } body { margin:24px; font:16px/1.5 system-ui; color:#18322e; background:#f7f7f0 }
+h1 { border-left:5px solid #264d43; padding-left:12px; font-family:Georgia,serif } h2 { font-size:18px } h3 { font-size:16px; margin:0 }
+main { display:flex; flex-wrap:wrap; gap:16px; align-items:flex-start } .directory { width:min(100%,42rem) } .side { width:min(100%,15rem) }
+.panel { container:room / inline-size; } .card { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px; border:1px solid #899b93; background:white }
+.status { display:inline-flex; align-items:center; gap:6px } .dot { width:12px; height:12px; border-radius:50%; background:#196441 } .held .dot { background:#84500f }
+@container room (max-width:24rem) { .card { flex-direction:column; align-items:flex-start } .status-name { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap } }
+</style><h1>Booking desk</h1><main>
+<section class="panel directory"><h2>Room directory</h2><article class="card"><h3>Willow</h3><span class="status"><i aria-hidden="true" class="dot"></i><span class="status-name">Available</span></span></article></section>
+<aside class="panel side"><h2>Upcoming room</h2><article class="card"><h3>Aspen</h3><span class="status held"><i aria-hidden="true" class="dot"></i><span class="status-name">Held</span></span></article></aside>
+</main></html>

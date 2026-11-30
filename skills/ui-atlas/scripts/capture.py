@@ -152,16 +152,21 @@ def capture_frame(page, definitions, destination):
         preview.set_content(materialized["html"])
         preview.evaluate(browser_script("frame.js"),
                          {"token": "geometry-check", "scroll": materialized["scroll"]})
-        measured = preview.locator("[data-atlas-node]").evaluate_all("""nodes => Object.fromEntries(nodes.map(node => {
-            const r = node.getBoundingClientRect();
-            return [node.dataset.atlasNode, {x:r.x, y:r.y, width:r.width, height:r.height}];
-        }))""")
+        measured = preview.locator("[data-atlas-node]").evaluate_all("""nodes => {
+            /* ATLAS_GEOMETRY */
+            return Object.fromEntries(nodes.map(node => {
+                const r = node.getBoundingClientRect();
+                const visible = geometry.visible(node) && !!geometry.clip(r, node);
+                return [node.dataset.atlasNode, {x:r.x, y:r.y, width:r.width, height:r.height, visible}];
+            }));
+        }""".replace("/* ATLAS_GEOMETRY */", browser_script("geometry.js")))
         maximum = 0
         for element in materialized["elements"]:
-            if not element["visible"]:
-                continue
             actual = measured.get(element["id"])
             require(actual is not None, "A source DOM element is missing from its preview")
+            require(actual["visible"] == element["visible"], f"DOM visibility differs at {element['selector']}")
+            if not element["visible"]:
+                continue
             difference = max(abs(actual[key] - element["rect"][key]) for key in ("x", "y", "width", "height"))
             require(difference <= 3, f"DOM geometry differs by {difference:.2f}px at {element['selector']}")
             maximum = max(maximum, difference)

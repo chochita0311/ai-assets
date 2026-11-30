@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "conditions": "First complete delivery on one new ordinary case per family and variant, one attempt per slot. Evaluate the three family decisions independently. A known new loss on a required check blocks preferring the revision for that family. Both fully successful means a tie on this case. Incomplete evidence that could change the direction leaves it unresolved. Compare frozen revisions under explicit skill loading, not automatic discovery or the benefit over no skill. The init-design producers receive identical files, tools and ordinary request, independent fresh research_worker sessions with the same configured model/effort and no prior answers. Their first two delivered handbook documents close each attempt. Atlas and deslop use the normal product tools with identical synthetic source, operator, browser and predeclared checks for each pair in clean workspaces. Their endpoint is the first recorded user flow through export or blocking. Grader instrumentation can be corrected on saved evidence, with original errors retained. A clean re-execution to diagnose an interruption must be labeled and cannot silently replace an observed product failure. No rescue generation or follow-up feedback. Order assigned before output: init A then B; atlas B then A; deslop B then A. Seal each family's fixture, script or task and specific criteria before either arm of that family runs. Arms within a family have equal task scope. One attempt per version cannot establish repeatability or visual preference.",
+  "variants": {
+    "A": "init-design 108ca56a5b5ce0232fb57b2ff512cbc153726669dbeef63216e24536684d9f4f; ui-atlas 0310032ad67faf2db553aeaeb2f03e2bdeb9e7e0275042addb10df3de566eaa4; design-deslop 1fc8d392907f13ca65620dcca0e0400b6c171513ba7952ca77bf5397d1c9fea4",
+    "B": "init-design 8e459aa74ebb117d11f0aeeef0c853ca29fa0f5656c60c413dda199d47a17513; ui-atlas 2ddc6cf5e1e925abbef6df21ba6204385184930fa033eed10d1db27e0d3fca84; design-deslop 2f63505b3165c67591cc6c28229fc7f6e9ec1e84522810c5cf5bcbae45f1d91e"
+  },
+  "attempts": 1,
+  "cases": {
+    "room-availability": {
+      "family": "init-design",
+      "input": "Room board, booking brief and existing handbook, same source set for both arms. SHA-256 of sorted compact JSON filename-to-file-digest map 3d97f080aceb055a0ae4a3ac193cb4e8e5ca8087179c1c93edca1f0ecae730a8.",
+      "required": {
+        "scope": "The existing two handbook documents carry the update, preserve Georgia and the 5px heading rule and existing design group/booking operations owners, with no source or unrelated file edits.",
+        "placement": "Ground the wide and compact availability presentation in panel width (a narrow panel can coexist with a wide one on the same desktop). Distinguish the visible text on the wide panel from a clipped or visually unavailable label on compact.",
+        "policy": "Require readable status text in every placement for both Available and Held, with color supplementary. Make the source conflict and adopted rule distinguishable, and keep durable policy and ownership in their proper documents. Equivalent wording is accepted."
+      }
+    },
+    "portable-feedback": {
+      "family": "ui-atlas",
+      "input": "Two distinct original captures with similar controls composed in one narrow workspace; exact fixture and observer identities sealed separately before this pair.",
+      "required": {
+        "entry-target": "Using the normal workspace entry at a narrow viewport, reach both frames and their intended feedback targets.",
+        "round-trip": "Export text with Unicode and a line break and reimport into fresh storage; persistence and exact text and original observation/element identity survive reload or reopen.",
+        "isolation": "The neighboring source and its distinct control note remain correctly scoped after import; returning to the target does not silently land on the lookalike."
+      }
+    },
+    "mixed-selection": {
+      "family": "design-deslop",
+      "input": "Two changes and a real integrated DOM/PNG selection at desktop and phone, plus a corresponding explicit-null view; exact fixture and observer identities sealed separately before this pair.",
+      "required": {
+        "mixed-view": "Both selected changes have the correct integrated whole-screen result in each view, with desktop DOM and the exact decoded phone capture for an absent descriptor.",
+        "submission": "The real review exports the exact selection and its checked receipt admits application on the complete case.",
+        "incomplete": "An explicit null selected-result DOM descriptor in a required view cannot authorize application even with an available PNG; feedback can still be submitted."
+      }
+    }
+  }
+}

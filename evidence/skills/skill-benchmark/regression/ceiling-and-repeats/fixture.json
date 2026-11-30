@@ -1,0 +1,46 @@
+{
+  "fixed-success": [
+    "both-at-ceiling",
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      2
+    ]
+  ],
+  "repair": [
+    "cancelled-tie",
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      2
+    ]
+  ],
+  "regression": [
+    "cancelled-tie",
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      3
+    ]
+  ],
+  "fresh-episodes": [
+    "first-only-ceiling",
+    [
+      2,
+      1
+    ],
+    [
+      2,
+      2
+    ]
+  ]
+}

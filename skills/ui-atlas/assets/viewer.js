@@ -15,7 +15,7 @@
   const frames = atlas.frames.filter(frame => frame.status === 'rendered');
   const missing = atlas.frames.filter(frame => frame.status !== 'rendered');
   const frameById = new Map(frames.map(frame => [frame.id, frame]));
-  const catalog = new AtlasCatalog(frames);
+  const catalog = new AtlasCatalog(frames, atlas.composition?.observations);
   const mounted = new Map();
   const positions = new Map();
   const expandedNodes = new Map();

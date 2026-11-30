@@ -1,0 +1,303 @@
+{
+  "plan_sha256": "a7b1d3d2b7ca3ba29d9c555ced8631500be43afcc1a1d8f411ebdd3027845e3a",
+  "trials": [
+    {
+      "attempt": 1,
+      "case": "receipt",
+      "checks": {
+        "total-cents": {
+          "evidence": "Measured total-cents = 1250",
+          "outcome": "pass"
+        }
+      },
+      "variant": "base"
+    },
+    {
+      "attempt": 3,
+      "case": "receipt",
+      "checks": {
+        "total-cents": {
+          "evidence": "Measured total-cents = 1250",
+          "outcome": "pass"
+        }
+      },
+      "variant": "base"
+    },
+    {
+      "attempt": 1,
+      "case": "receipt",
+      "checks": {
+        "total-cents": {
+          "evidence": "Measured total-cents = 1250",
+          "outcome": "pass"
+        }
+      },
+      "variant": "revision"
+    },
+    {
+      "attempt": 2,
+      "case": "receipt",
+      "checks": {
+        "total-cents": {
+          "evidence": "Measured total-cents = 1251",
+          "outcome": "fail"
+        }
+      },
+      "variant": "revision"
+    },
+    {
+      "attempt": 3,
+      "case": "receipt",
+      "checks": {
+        "total-cents": {
+          "evidence": "Measured total-cents = 1250",
+          "outcome": "pass"
+        }
+      },
+      "variant": "revision"
+    },
+    {
+      "attempt": 1,
+      "case": "crate",
+      "checks": {
+        "box-count": {
+          "evidence": "Measured box-count = 2",
+          "outcome": "fail"
+        }
+      },
+      "variant": "base"
+    },
+    {
+      "attempt": 2,
+      "case": "crate",
+      "checks": {
+        "box-count": {
+          "evidence": "Measured box-count = 3",
+          "outcome": "pass"
+        },
+        "ordered-labels": {
+          "evidence": "Measured ordered-labels = [\"A\", \"B\", \"C\"]",
+          "outcome": "pass"
+        }
+      },
+      "variant": "base"
+    },
+    {
+      "attempt": 3,
+      "case": "crate",
+      "checks": {
+        "box-count": {
+          "evidence": "Measured box-count = 3",
+          "outcome": "pass"
+        },
+        "ordered-labels": {
+          "evidence": "The fixture withholds ordered-labels",
+          "outcome": "unassessed"
+        }
+      },
+      "variant": "base"
+    },
+    {
+      "attempt": 1,
+      "case": "crate",
+      "checks": {
+        "box-count": {
+          "evidence": "Measured box-count = 3",
+          "outcome": "pass"
+        },
+        "ordered-labels": {
+          "evidence": "Measured ordered-labels = [\"A\", \"B\", \"C\"]",
+          "outcome": "pass"
+        }
+      },
+      "variant": "revision"
+    },
+    {
+      "attempt": 2,
+      "case": "crate",
+      "checks": {
+        "box-count": {
+          "evidence": "Measured box-count = 3",
+          "outcome": "pass"
+        },
+        "ordered-labels": {
+          "evidence": "Measured ordered-labels = [\"A\", \"B\", \"C\"]",
+          "outcome": "pass"
+        }
+      },
+      "variant": "revision"
+    },
+    {
+      "attempt": 3,
+      "case": "crate",
+      "checks": {
+        "box-count": {
+          "evidence": "Measured box-count = 3",
+          "outcome": "pass"
+        },
+        "ordered-labels": {
+          "evidence": "Measured ordered-labels = [\"A\", \"B\", \"C\"]",
+          "outcome": "pass"
+        }
+      },
+      "variant": "revision"
+    },
+    {
+      "attempt": 1,
+      "case": "shipment",
+      "checks": {
+        "item-count": {
+          "evidence": "Measured item-count = 4",
+          "outcome": "pass"
+        },
+        "rack": {
+          "evidence": "Measured rack = \"B2\"",
+          "outcome": "pass"
+        },
+        "total-cents": {
+          "evidence": "Measured total-cents = 2300",
+          "outcome": "pass"
+        }
+      },
+      "variant": "base"
+    },
+    {
+      "attempt": 2,
+      "case": "shipment",
+      "checks": {
+        "item-count": {
+          "evidence": "Measured item-count = 4",
+          "outcome": "pass"
+        },
+        "rack": {
+          "evidence": "Measured rack = \"B2\"",
+          "outcome": "pass"
+        },
+        "total-cents": {
+          "evidence": "Measured total-cents = 2300",
+          "outcome": "pass"
+        }
+      },
+      "variant": "base"
+    },
+    {
+      "attempt": 3,
+      "case": "shipment",
+      "checks": {
+        "item-count": {
+          "evidence": "Measured item-count = 4",
+          "outcome": "pass"
+        },
+        "rack": {
+          "evidence": "Measured rack = \"B2\"",
+          "outcome": "pass"
+        },
+        "total-cents": {
+          "evidence": "Measured total-cents = 2300",
+          "outcome": "pass"
+        }
+      },
+      "variant": "base"
+    },
+    {
+      "attempt": 2,
+      "case": "shipment",
+      "checks": {},
+      "variant": "revision"
+    },
+    {
+      "attempt": 3,
+      "case": "shipment",
+      "checks": {
+        "item-count": {
+          "evidence": "Measured item-count = 4",
+          "outcome": "pass"
+        },
+        "rack": {
+          "evidence": "Measured rack = \"B3\"",
+          "outcome": "fail"
+        },
+        "total-cents": {
+          "evidence": "The fixture withholds total-cents",
+          "outcome": "unassessed"
+        }
+      },
+      "variant": "revision"
+    },
+    {
+      "attempt": 1,
+      "case": "agenda",
+      "checks": {
+        "minutes": {
+          "evidence": "Measured minutes = 45",
+          "outcome": "pass"
+        },
+        "room": {
+          "evidence": "The fixture withholds room",
+          "outcome": "unassessed"
+        }
+      },
+      "variant": "base"
+    },
+    {
+      "attempt": 2,
+      "case": "agenda",
+      "checks": {
+        "minutes": {
+          "evidence": "Measured minutes = 45",
+          "outcome": "pass"
+        },
+        "room": {
+          "evidence": "Measured room = \"Aula\"",
+          "outcome": "pass"
+        }
+      },
+      "variant": "base"
+    },
+    {
+      "attempt": 1,
+      "case": "agenda",
+      "checks": {
+        "minutes": {
+          "evidence": "Measured minutes = 45",
+          "outcome": "pass"
+        },
+        "room": {
+          "evidence": "Measured room = \"Aula\"",
+          "outcome": "pass"
+        }
+      },
+      "variant": "revision"
+    },
+    {
+      "attempt": 2,
+      "case": "agenda",
+      "checks": {
+        "minutes": {
+          "evidence": "Measured minutes = 45",
+          "outcome": "pass"
+        },
+        "room": {
+          "evidence": "Measured room = \"Aula\"",
+          "outcome": "pass"
+        }
+      },
+      "variant": "revision"
+    },
+    {
+      "attempt": 3,
+      "case": "agenda",
+      "checks": {
+        "minutes": {
+          "evidence": "Measured minutes = 45",
+          "outcome": "pass"
+        },
+        "room": {
+          "evidence": "Measured room = \"Aula\"",
+          "outcome": "pass"
+        }
+      },
+      "variant": "revision"
+    }
+  ]
+}

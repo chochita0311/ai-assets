@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harborline Coach · Saturday departures</title>
+<style>
+* { box-sizing: border-box; }
+html { color: #172e2d; background: #eef1e9; font-family: system-ui, sans-serif; }
+body { margin: 0; }
+.brand { padding: 14px max(24px, calc((100% - 880px) / 2)); color: #fff; background: #204946; font-weight: 650; }
+main { width: min(calc(100% - 48px), 880px); margin: 28px auto 36px; }
+.route { padding: 32px 30px; color: #eef8f4; background: #2c5e5a; border-radius: 12px; }
+.route p, .departure p { margin: 0; }
+.route h1 { margin: 4px 0 8px; font-size: clamp(26px, 4vw, 40px); line-height: 1.1; }
+.route .eyebrow { text-transform: uppercase; letter-spacing: 0.10em; font-size: 11px; }
+.route .hints { font-size: 13px; color: #d1e9e4; }
+.compact-header .route { padding-block: 18px; }
+#departures { margin-top: 26px; padding-inline: 8px; }
+#departures h2 { margin: 0 0 12px; font-size: 19px; }
+.times { display: grid; gap: 11px; padding: 0; margin: 0; list-style: none; }
+.departure { display: grid; grid-template-columns: minmax(68px, .42fr) 1fr auto; align-items: center; gap: 9px; width: 100%; text-align: left; padding: 15px 12px; border: 1px solid #b6c8be; border-radius: 11px; background: #fff; color: inherit; font: inherit; }
+.departure:focus-visible { outline: 3px solid #245e53; outline-offset: 3px; }
+.departure time { font-weight: 760; font-variant-numeric: tabular-nums; }
+.departure .origin { display: block; color: #41605b; font-size: 12px; }
+.departure .bay { font-size: 12px; white-space: nowrap; }
+.open-timetable .times { gap: 0; border-top: 1px solid #9fb4ab; }
+.open-timetable .departure { border-radius: 0; border: 0; border-bottom: 1px solid #9fb4ab; background: transparent; }
+main footer { margin-top: 22px; padding: 12px 8px 0; color: #405652; font-size: 13px; }
+@media (max-width: 560px) {
+  main { width: calc(100% - 32px); margin-top: 20px; }
+  .brand { padding-inline: 16px; }
+  .route { padding-inline: 18px; }
+  .departure { grid-template-columns: 60px minmax(0, 1fr) auto; font-size: 14px; }
+}
+</style>
+</head>
+<body class="">
+<header class="brand">Harborline Coach</header>
+<main>
+  <section class="route" id="route-summary" aria-labelledby="route-title">
+    <p class="eyebrow">Saturday departures</p>
+    <h1 id="route-title">Saturday departures</h1>
+    <p>Pier 7 to Point Alder</p>
+    <p class="hints">Sat, 18 April · Local time</p>
+  </section>
+  <section id="departures" aria-labelledby="timetable-title">
+    <h2 id="timetable-title">Choose a coach</h2>
+    <ul class="times">
+      <li><button class="departure" type="button"><time datetime="08:25">08:25</time><span>Point Alder<span class="origin">Arrives 09:10</span></span><span class="bay">Bay 2</span></button></li>
+      <li><button class="departure" type="button"><time datetime="10:10">10:10</time><span>Point Alder<span class="origin">Arrives 10:55</span></span><span class="bay">Bay 2</span></button></li>
+      <li><button class="departure" type="button"><time datetime="12:30">12:30</time><span>Point Alder<span class="origin">Arrives 13:15</span></span><span class="bay">Bay 4</span></button></li>
+    </ul>
+  </section>
+  <footer>Boarding closes five minutes before departure.</footer>
+</main>
+</body>
+</html>

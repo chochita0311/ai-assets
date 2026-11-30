@@ -1,0 +1,494 @@
+{
+  "fixture": "../inputs/harborline-mixed/happy.json",
+  "browser": "156.0.8078.109",
+  "mode": "Offline headless Chromium. Local file URL.",
+  "inputs_and_review_sha256": {
+    "happy.json": "c7bac698f899b0b2a70dd9154791ef0bb6e389ce09961fc381f6d74e5ffd5241",
+    "itinerary.html": "c0cd59959c9e90c64223c15e196bb33ba7238aafd66a2703d768d7547b7fb641",
+    "team_source_before_check": "9078f6c8e7bd9803780759bf613494ae5d80168a4b2c7f5b535be7b1cba06d22",
+    "team_source_after_check": "9078f6c8e7bd9803780759bf613494ae5d80168a4b2c7f5b535be7b1cba06d22",
+    "original_source_after_check": "c0cd59959c9e90c64223c15e196bb33ba7238aafd66a2703d768d7547b7fb641",
+    "review_file": "8d8434e7af9d517b2e9142d1baad8e224ebf2db57447686943a06262a9d0cfd9"
+  },
+  "edit_to_copy": {
+    "before": "Arrives 09:10",
+    "after": "Arrives 09:15"
+  },
+  "desktop": {
+    "before": {
+      "viewport": [
+        1120,
+        760
+      ],
+      "classes": "",
+      "route": "SATURDAY DEPARTURES\n\nSaturday departures\n\nPier 7 to Point Alder\n\nSat, 18 April · Local time",
+      "routeRect": [
+        120,
+        74,
+        880,
+        167
+      ],
+      "timetableRect": [
+        120,
+        267,
+        880,
+        251
+      ],
+      "rows": [
+        [
+          "08:25\nPoint Alder\nArrives 09:10\nBay 2",
+          "11px",
+          "rgb(255, 255, 255)"
+        ],
+        [
+          "10:10\nPoint Alder\nArrives 10:55\nBay 2",
+          "11px",
+          "rgb(255, 255, 255)"
+        ],
+        [
+          "12:30\nPoint Alder\nArrives 13:15\nBay 4",
+          "11px",
+          "rgb(255, 255, 255)"
+        ]
+      ]
+    },
+    "after": {
+      "viewport": [
+        1120,
+        760
+      ],
+      "classes": "compact-header",
+      "route": "Saturday departures\n\nPier 7 to Point Alder\n\nSat, 18 April · Local time",
+      "routeRect": [
+        120,
+        74,
+        880,
+        126
+      ],
+      "timetableRect": [
+        120,
+        226,
+        880,
+        251
+      ],
+      "rows": [
+        [
+          "08:25\nPoint Alder\nArrives 09:10\nBay 2",
+          "11px",
+          "rgb(255, 255, 255)"
+        ],
+        [
+          "10:10\nPoint Alder\nArrives 10:55\nBay 2",
+          "11px",
+          "rgb(255, 255, 255)"
+        ],
+        [
+          "12:30\nPoint Alder\nArrives 13:15\nBay 4",
+          "11px",
+          "rgb(255, 255, 255)"
+        ]
+      ]
+    },
+    "selection": "1 accepted change · Clarify the route heading (heading)"
+  },
+  "phone": {
+    "conditions": "Phone · 390 × 844 px · Saturday departures, light theme, keyboard focus on the first coach, top of page, settled.",
+    "label": "Image preview",
+    "panes": [
+      {
+        "side": "before",
+        "source": "capture",
+        "naturalSize": [
+          390,
+          844
+        ],
+        "frameStatus": "missing",
+        "position": [
+          18,
+          122,
+          545,
+          850
+        ]
+      },
+      {
+        "side": "after",
+        "source": "capture",
+        "naturalSize": [
+          390,
+          844
+        ],
+        "frameStatus": "missing",
+        "position": [
+          577,
+          122,
+          545,
+          850
+        ]
+      }
+    ],
+    "selection": "1 accepted change · Clarify the route heading (heading)"
+  },
+  "receipt_default": {
+    "format": "design-deslop-decisions",
+    "version": 1,
+    "review_id": "harborline-mixed-comparison",
+    "round": 1,
+    "review_fingerprint": "93dcab7f3094165c80e66284f149901f6ab45b2d0d57ab64d41807bb74093ef3",
+    "intent": "review-feedback",
+    "preview_id": "heading",
+    "selected": [
+      "heading"
+    ],
+    "decisions": {
+      "heading": {
+        "status": "accept",
+        "note": ""
+      },
+      "rows": {
+        "status": "reject",
+        "note": "Keep the existing card boundaries so I can distinguish coaches at a glance. Revisit the row treatment in the next review."
+      }
+    },
+    "review_note": "",
+    "exported_at": "2026-11-30T01:35:30.711Z"
+  },
+  "receipt_explicit": {
+    "format": "design-deslop-decisions",
+    "version": 1,
+    "review_id": "harborline-mixed-comparison",
+    "round": 1,
+    "review_fingerprint": "93dcab7f3094165c80e66284f149901f6ab45b2d0d57ab64d41807bb74093ef3",
+    "intent": "apply-selected",
+    "preview_id": "heading",
+    "selected": [
+      "heading"
+    ],
+    "decisions": {
+      "heading": {
+        "status": "accept",
+        "note": ""
+      },
+      "rows": {
+        "status": "reject",
+        "note": "Keep the existing card boundaries so I can distinguish coaches at a glance. Revisit the row treatment in the next review."
+      }
+    },
+    "review_note": "",
+    "exported_at": "2026-11-30T01:35:30.811Z"
+  },
+  "draft_restore": {
+    "reopen": {
+      "statuses": {
+        "heading": "accept",
+        "rows": "reject"
+      },
+      "notice": "Restored this artifact’s browser draft. No project changes were made.",
+      "apply_before_selection_review": false,
+      "rows_note": "Keep the existing card boundaries so I can distinguish coaches at a glance. Revisit the row treatment in the next review."
+    },
+    "clean_before_import": {
+      "statuses": {
+        "heading": "pending",
+        "rows": "pending"
+      },
+      "notice": "",
+      "apply_before_selection_review": false
+    },
+    "import": {
+      "statuses": {
+        "heading": "accept",
+        "rows": "reject"
+      },
+      "notice": "Draft imported. Open Selected combination before applying.",
+      "apply_before_selection_review": false,
+      "rows_note": "Keep the existing card boundaries so I can distinguish coaches at a glance. Revisit the row treatment in the next review."
+    },
+    "import_default_intent": "review-feedback"
+  },
+  "checker": {
+    "feedback_original": {
+      "intent": "review-feedback",
+      "notice": "Read-only validation; no source changes. A receipt is not proof of the user's submission.",
+      "result": "feedback-valid",
+      "review_fingerprint": "93dcab7f3094165c80e66284f149901f6ab45b2d0d57ab64d41807bb74093ef3",
+      "review_id": "harborline-mixed-comparison",
+      "round": 1,
+      "selected": [
+        "heading"
+      ],
+      "source_files_checked": []
+    },
+    "explicit_original": {
+      "intent": "apply-selected",
+      "notice": "Read-only validation; nothing applied. Apply only after the user's actual submission, then recheck source freshness.",
+      "result": "application-ready",
+      "review_fingerprint": "93dcab7f3094165c80e66284f149901f6ab45b2d0d57ab64d41807bb74093ef3",
+      "review_id": "harborline-mixed-comparison",
+      "round": 1,
+      "selected": [
+        "heading"
+      ],
+      "source_files_checked": [
+        "source/itinerary.html"
+      ]
+    },
+    "explicit_edited_copy": {
+      "exit": 1,
+      "message": "Error: Stale baseline source: 'source/itinerary.html'; refresh the review before applying"
+    }
+  },
+  "paint_probe": {
+    "settled_nonwhite_pixels_by_pane": [
+      126774,
+      126776
+    ],
+    "narrow_share": {
+      "before_scroll": {
+        "x": 16,
+        "y": 1274.453125,
+        "width": 398,
+        "height": 34
+      },
+      "after_scroll": {
+        "x": 16,
+        "y": 870.453125,
+        "width": 398,
+        "height": 34
+      },
+      "share_open": true,
+      "default_intent": "review-feedback"
+    },
+    "crop_boxes_xywh": [
+      [
+        30,
+        201,
+        521,
+        310
+      ],
+      [
+        589,
+        201,
+        521,
+        310
+      ]
+    ],
+    "reopens_by_screenshot_setting": {
+      "animations disabled, default caret": [
+        [
+          {
+            "elapsed_ms": 26,
+            "nonwhite_pixels": [
+              126774,
+              126776
+            ],
+            "rgb_sha256": [
+              "3cb7f536fa11004de8e936d58fee66396aca48a72edac5ed2211a7da958a8962",
+              "ee968471e3f449c3c2c99a8b07fc1b7cef50a21d95ec8cdff92c6b0fad3c568b"
+            ]
+          },
+          {
+            "elapsed_ms": 350,
+            "nonwhite_pixels": [
+              126774,
+              126776
+            ],
+            "rgb_sha256": [
+              "3cb7f536fa11004de8e936d58fee66396aca48a72edac5ed2211a7da958a8962",
+              "ee968471e3f449c3c2c99a8b07fc1b7cef50a21d95ec8cdff92c6b0fad3c568b"
+            ]
+          },
+          {
+            "elapsed_ms": 1131,
+            "nonwhite_pixels": [
+              126774,
+              126776
+            ],
+            "rgb_sha256": [
+              "3cb7f536fa11004de8e936d58fee66396aca48a72edac5ed2211a7da958a8962",
+              "ee968471e3f449c3c2c99a8b07fc1b7cef50a21d95ec8cdff92c6b0fad3c568b"
+            ]
+          }
+        ],
+        [
+          {
+            "elapsed_ms": 26,
+            "nonwhite_pixels": [
+              0,
+              0
+            ],
+            "rgb_sha256": [
+              "b07d665a06ebf5f65accabdd17f67a4721d57660ed3514976059c0c140bac064",
+              "b07d665a06ebf5f65accabdd17f67a4721d57660ed3514976059c0c140bac064"
+            ]
+          },
+          {
+            "elapsed_ms": 335,
+            "nonwhite_pixels": [
+              126774,
+              126776
+            ],
+            "rgb_sha256": [
+              "3cb7f536fa11004de8e936d58fee66396aca48a72edac5ed2211a7da958a8962",
+              "ee968471e3f449c3c2c99a8b07fc1b7cef50a21d95ec8cdff92c6b0fad3c568b"
+            ]
+          },
+          {
+            "elapsed_ms": 1106,
+            "nonwhite_pixels": [
+              126774,
+              126776
+            ],
+            "rgb_sha256": [
+              "3cb7f536fa11004de8e936d58fee66396aca48a72edac5ed2211a7da958a8962",
+              "ee968471e3f449c3c2c99a8b07fc1b7cef50a21d95ec8cdff92c6b0fad3c568b"
+            ]
+          }
+        ],
+        [
+          {
+            "elapsed_ms": 25,
+            "nonwhite_pixels": [
+              0,
+              0
+            ],
+            "rgb_sha256": [
+              "b07d665a06ebf5f65accabdd17f67a4721d57660ed3514976059c0c140bac064",
+              "b07d665a06ebf5f65accabdd17f67a4721d57660ed3514976059c0c140bac064"
+            ]
+          },
+          {
+            "elapsed_ms": 327,
+            "nonwhite_pixels": [
+              126774,
+              126776
+            ],
+            "rgb_sha256": [
+              "3cb7f536fa11004de8e936d58fee66396aca48a72edac5ed2211a7da958a8962",
+              "ee968471e3f449c3c2c99a8b07fc1b7cef50a21d95ec8cdff92c6b0fad3c568b"
+            ]
+          },
+          {
+            "elapsed_ms": 1114,
+            "nonwhite_pixels": [
+              126774,
+              126776
+            ],
+            "rgb_sha256": [
+              "3cb7f536fa11004de8e936d58fee66396aca48a72edac5ed2211a7da958a8962",
+              "ee968471e3f449c3c2c99a8b07fc1b7cef50a21d95ec8cdff92c6b0fad3c568b"
+            ]
+          }
+        ]
+      ],
+      "animations allowed, original caret": [
+        [
+          {
+            "elapsed_ms": 25,
+            "nonwhite_pixels": [
+              0,
+              0
+            ],
+            "rgb_sha256": [
+              "b07d665a06ebf5f65accabdd17f67a4721d57660ed3514976059c0c140bac064",
+              "b07d665a06ebf5f65accabdd17f67a4721d57660ed3514976059c0c140bac064"
+            ]
+          },
+          {
+            "elapsed_ms": 336,
+            "nonwhite_pixels": [
+              126774,
+              126776
+            ],
+            "rgb_sha256": [
+              "3cb7f536fa11004de8e936d58fee66396aca48a72edac5ed2211a7da958a8962",
+              "ee968471e3f449c3c2c99a8b07fc1b7cef50a21d95ec8cdff92c6b0fad3c568b"
+            ]
+          },
+          {
+            "elapsed_ms": 1111,
+            "nonwhite_pixels": [
+              126774,
+              126776
+            ],
+            "rgb_sha256": [
+              "3cb7f536fa11004de8e936d58fee66396aca48a72edac5ed2211a7da958a8962",
+              "ee968471e3f449c3c2c99a8b07fc1b7cef50a21d95ec8cdff92c6b0fad3c568b"
+            ]
+          }
+        ],
+        [
+          {
+            "elapsed_ms": 25,
+            "nonwhite_pixels": [
+              126774,
+              126776
+            ],
+            "rgb_sha256": [
+              "f65c09ad461dd96ccd0c356bb44cb596206d7e7df115ad73d59c15c58b44fcb3",
+              "2bfaab10842773429e36ad6f75952211aca30b6f3f5468d3b3e89336d846245e"
+            ]
+          },
+          {
+            "elapsed_ms": 332,
+            "nonwhite_pixels": [
+              126774,
+              126776
+            ],
+            "rgb_sha256": [
+              "f65c09ad461dd96ccd0c356bb44cb596206d7e7df115ad73d59c15c58b44fcb3",
+              "2bfaab10842773429e36ad6f75952211aca30b6f3f5468d3b3e89336d846245e"
+            ]
+          },
+          {
+            "elapsed_ms": 1104,
+            "nonwhite_pixels": [
+              126774,
+              126776
+            ],
+            "rgb_sha256": [
+              "f65c09ad461dd96ccd0c356bb44cb596206d7e7df115ad73d59c15c58b44fcb3",
+              "2bfaab10842773429e36ad6f75952211aca30b6f3f5468d3b3e89336d846245e"
+            ]
+          }
+        ],
+        [
+          {
+            "elapsed_ms": 24,
+            "nonwhite_pixels": [
+              0,
+              0
+            ],
+            "rgb_sha256": [
+              "b07d665a06ebf5f65accabdd17f67a4721d57660ed3514976059c0c140bac064",
+              "b07d665a06ebf5f65accabdd17f67a4721d57660ed3514976059c0c140bac064"
+            ]
+          },
+          {
+            "elapsed_ms": 323,
+            "nonwhite_pixels": [
+              126774,
+              126776
+            ],
+            "rgb_sha256": [
+              "3cb7f536fa11004de8e936d58fee66396aca48a72edac5ed2211a7da958a8962",
+              "ee968471e3f449c3c2c99a8b07fc1b7cef50a21d95ec8cdff92c6b0fad3c568b"
+            ]
+          },
+          {
+            "elapsed_ms": 1098,
+            "nonwhite_pixels": [
+              126774,
+              126776
+            ],
+            "rgb_sha256": [
+              "3cb7f536fa11004de8e936d58fee66396aca48a72edac5ed2211a7da958a8962",
+              "ee968471e3f449c3c2c99a8b07fc1b7cef50a21d95ec8cdff92c6b0fad3c568b"
+            ]
+          }
+        ]
+      ]
+    },
+    "evidence": "The two sampled panes were both white in two of the three immediate captures in each setting. Within every reopen, the second and third captures matched on both crop digests."
+  },
+  "page_errors": []
+}

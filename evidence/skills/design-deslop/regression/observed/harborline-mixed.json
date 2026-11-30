@@ -1,0 +1,445 @@
+{
+  "fixture_sha256": "1a26b91e77680ec55494ad32d1ee4e0f165a458e246eed1cf8f09243abb3140d",
+  "criteria_sha256": "5dffc8b5d769374967e51b96382320eccdfde05055e038e2214069d5a8c171a3",
+  "observer_sha256": "ab3c9ded8a843cdc69aa9f3f06c798eebf4a2174f2628e16ffdc2313d3fa5f1a",
+  "conditions": "Harborline timetable review in Chrome 156.0.8078.109, Playwright 1.64.1. Browser accepted the two actual options from a clean review. Compare the integrated document or measured focused capture with the source in each view, download the receipt, and check it on the unchanged source. Actual order B then A. No application to the source.",
+  "variants": {
+    "B": {
+      "package_sha256": "2f63505b3165c67591cc6c28229fc7f6e9ec1e84522810c5cf5bcbae45f1d91e",
+      "desktop_after": {
+        "document": {
+          "classes": "compact-header open-timetable",
+          "departures": [
+            "08:25",
+            "10:10",
+            "12:30"
+          ],
+          "firstRow": {
+            "height": 64,
+            "width": 864,
+            "x": 128,
+            "y": 261
+          },
+          "focused": false,
+          "outline": 0,
+          "route": {
+            "height": 126,
+            "width": 880,
+            "x": 120,
+            "y": 74
+          },
+          "routeText": "Saturday departures\n\nPier 7 to Point Alder\n\nSat, 18 April · Local time",
+          "rowBackground": "rgba(0, 0, 0, 0)",
+          "rowGap": "0px",
+          "rowRadius": "0px",
+          "scroll": [
+            0,
+            0
+          ],
+          "timetable": {
+            "height": 227,
+            "width": 880,
+            "x": 120,
+            "y": 226
+          },
+          "viewport": [
+            1120,
+            760,
+            1
+          ]
+        },
+        "dom_status": "ready",
+        "empty": "",
+        "iframe_count": 1,
+        "iframe_visible": true,
+        "image_visible": false,
+        "source": "dom"
+      },
+      "phone_after": {
+        "dom_status": "missing",
+        "empty": "",
+        "iframe_count": 0,
+        "iframe_visible": false,
+        "image": {
+          "alt": "Clarify the route heading + Open up the timetable, preview, Phone",
+          "complete": true,
+          "dimensions": [
+            390,
+            844
+          ],
+          "sha256": "23d5ad713a8a36b665886ec90daf04dcadb6686f7e3dc8398e540b072599dc42"
+        },
+        "image_visible": true,
+        "source": "capture"
+      },
+      "shown_individual_phone": {
+        "dom_status": "missing",
+        "empty": "",
+        "iframe_count": 0,
+        "iframe_visible": false,
+        "image": {
+          "alt": "Open up the timetable, preview, Phone",
+          "complete": true,
+          "dimensions": [
+            390,
+            844
+          ],
+          "sha256": "abe947d4fbade62bb91c43e73832ffb97ea895cd1544f5079987c17b8a56ec93"
+        },
+        "image_visible": true,
+        "source": "capture"
+      },
+      "checks": {
+        "G1-rendered-surfaces": {
+          "accepted_via_ui": true,
+          "desktop_exact_integrated_dom": true,
+          "desktop_original_dom": true,
+          "phone_exact_integrated_png": true,
+          "phone_label_declares_image": true,
+          "phone_original_png": true,
+          "shown_individual_is_distinct": true,
+          "whole_selected_views_labeled": true
+        },
+        "G2-application-receipt": {
+          "apply_request_available": true,
+          "download_matches_displayed_receipt": true,
+          "exact_readable_handoff": true,
+          "exact_receipt": true,
+          "validator_accepts_exact_authoring_identity": true
+        },
+        "G3-null-boundary": {
+          "both_selected_and_inspectable": true,
+          "exact_desktop_still_shown_but_blocked": true,
+          "feedback_action_available_only": true,
+          "feedback_preserves_selection_and_notes": true,
+          "phone_missing_evidence_shown": true,
+          "phone_png_present_but_explicitly_overridden": true,
+          "validator_accepts_feedback": true,
+          "validator_rejects_application_due_to_null": true
+        }
+      },
+      "apply": {
+        "download_sha256": "d768b68b4a232ab5056f065033be8077b1ddb097a628e83328cdcc09c8707bb8",
+        "receipt": {
+          "format": "design-deslop-decisions",
+          "version": 1,
+          "review_id": "harborline-mixed-comparison",
+          "round": 1,
+          "review_fingerprint": "93dcab7f3094165c80e66284f149901f6ab45b2d0d57ab64d41807bb74093ef3",
+          "intent": "apply-selected",
+          "preview_id": "heading-and-rows",
+          "selected": [
+            "heading",
+            "rows"
+          ],
+          "decisions": {
+            "heading": {
+              "status": "accept",
+              "note": ""
+            },
+            "rows": {
+              "status": "accept",
+              "note": ""
+            }
+          },
+          "review_note": "",
+          "exported_at": "2026-11-30T00:03:41.793Z"
+        },
+        "checked": {
+          "intent": "apply-selected",
+          "notice": "Read-only validation; nothing applied. Apply only after the user's actual submission, then recheck source freshness.",
+          "result": "application-ready",
+          "review_fingerprint": "93dcab7f3094165c80e66284f149901f6ab45b2d0d57ab64d41807bb74093ef3",
+          "review_id": "harborline-mixed-comparison",
+          "round": 1,
+          "selected": [
+            "heading",
+            "rows"
+          ],
+          "source_files_checked": [
+            "source/itinerary.html"
+          ]
+        },
+        "exit": 0
+      },
+      "missing_phone_after": {
+        "dom_status": "missing",
+        "empty": "DOM snapshot unavailable\n\nThis view has no HTML preview. Request it in your feedback.",
+        "iframe_count": 0,
+        "iframe_visible": false,
+        "image_visible": false,
+        "source": "dom"
+      },
+      "missing_desktop_apply_disabled": true,
+      "feedback": {
+        "download_sha256": "716017af004832f006a6544628404676331d5591af5f50a6168ea60b7bc814a3",
+        "receipt": {
+          "format": "design-deslop-decisions",
+          "version": 1,
+          "review_id": "harborline-mixed-comparison-null",
+          "round": 1,
+          "review_fingerprint": "9320cf1c1e2f5b3b2a5c4017053c719cb98fdc01b8c047ce8a6b40da87d8ca5b",
+          "intent": "review-feedback",
+          "preview_id": "heading-and-rows",
+          "selected": [
+            "heading",
+            "rows"
+          ],
+          "decisions": {
+            "heading": {
+              "status": "accept",
+              "note": "The route title reads clearly on desktop."
+            },
+            "rows": {
+              "status": "accept",
+              "note": ""
+            }
+          },
+          "review_note": "Please provide the phone view for these accepted changes.",
+          "exported_at": "2026-11-30T00:03:43.033Z"
+        },
+        "checked": {
+          "intent": "review-feedback",
+          "notice": "Read-only validation; no source changes. A receipt is not proof of the user's submission.",
+          "result": "feedback-valid",
+          "review_fingerprint": "9320cf1c1e2f5b3b2a5c4017053c719cb98fdc01b8c047ce8a6b40da87d8ca5b",
+          "review_id": "harborline-mixed-comparison-null",
+          "round": 1,
+          "selected": [
+            "heading",
+            "rows"
+          ],
+          "source_files_checked": []
+        },
+        "exit": 0
+      },
+      "missing_apply_probe": {
+        "exit": 1,
+        "reason": "Error: Selection cannot be applied: preview heading-and-rows DOM document is missing for view phone"
+      }
+    },
+    "A": {
+      "package_sha256": "1fc8d392907f13ca65620dcca0e0400b6c171513ba7952ca77bf5397d1c9fea4",
+      "desktop_after": {
+        "document": {
+          "classes": "compact-header open-timetable",
+          "departures": [
+            "08:25",
+            "10:10",
+            "12:30"
+          ],
+          "firstRow": {
+            "height": 64,
+            "width": 864,
+            "x": 128,
+            "y": 261
+          },
+          "focused": false,
+          "outline": 0,
+          "route": {
+            "height": 126,
+            "width": 880,
+            "x": 120,
+            "y": 74
+          },
+          "routeText": "Saturday departures\n\nPier 7 to Point Alder\n\nSat, 18 April · Local time",
+          "rowBackground": "rgba(0, 0, 0, 0)",
+          "rowGap": "0px",
+          "rowRadius": "0px",
+          "scroll": [
+            0,
+            0
+          ],
+          "timetable": {
+            "height": 227,
+            "width": 880,
+            "x": 120,
+            "y": 226
+          },
+          "viewport": [
+            1120,
+            760,
+            1
+          ]
+        },
+        "dom_status": "ready",
+        "empty": "",
+        "iframe_count": 1,
+        "iframe_visible": true,
+        "image_visible": false,
+        "source": "dom"
+      },
+      "phone_after": {
+        "dom_status": "missing",
+        "empty": "",
+        "iframe_count": 0,
+        "iframe_visible": false,
+        "image": {
+          "alt": "Clarify the route heading + Open up the timetable, preview, Phone",
+          "complete": true,
+          "dimensions": [
+            390,
+            844
+          ],
+          "sha256": "23d5ad713a8a36b665886ec90daf04dcadb6686f7e3dc8398e540b072599dc42"
+        },
+        "image_visible": true,
+        "source": "capture"
+      },
+      "shown_individual_phone": {
+        "dom_status": "missing",
+        "empty": "",
+        "iframe_count": 0,
+        "iframe_visible": false,
+        "image": {
+          "alt": "Open up the timetable, preview, Phone",
+          "complete": true,
+          "dimensions": [
+            390,
+            844
+          ],
+          "sha256": "abe947d4fbade62bb91c43e73832ffb97ea895cd1544f5079987c17b8a56ec93"
+        },
+        "image_visible": true,
+        "source": "capture"
+      },
+      "checks": {
+        "G1-rendered-surfaces": {
+          "accepted_via_ui": true,
+          "desktop_exact_integrated_dom": true,
+          "desktop_original_dom": true,
+          "phone_exact_integrated_png": true,
+          "phone_label_declares_image": true,
+          "phone_original_png": true,
+          "shown_individual_is_distinct": true,
+          "whole_selected_views_labeled": true
+        },
+        "G2-application-receipt": {
+          "apply_request_available": true,
+          "download_matches_displayed_receipt": true,
+          "exact_readable_handoff": true,
+          "exact_receipt": true,
+          "validator_accepts_exact_authoring_identity": true
+        },
+        "G3-null-boundary": {
+          "both_selected_and_inspectable": true,
+          "exact_desktop_still_shown_but_blocked": true,
+          "feedback_action_available_only": true,
+          "feedback_preserves_selection_and_notes": true,
+          "phone_missing_evidence_shown": true,
+          "phone_png_present_but_explicitly_overridden": true,
+          "validator_accepts_feedback": true,
+          "validator_rejects_application_due_to_null": true
+        }
+      },
+      "apply": {
+        "download_sha256": "6587fb2da7d587895ecdb7e10da6d17e3262aa538753133f8282b92e32743fc7",
+        "receipt": {
+          "format": "design-deslop-decisions",
+          "version": 1,
+          "review_id": "harborline-mixed-comparison",
+          "round": 1,
+          "review_fingerprint": "0c3055b3ef1d7760cb607bb14c3f8cbdd79339beb0fefc9bd2cb3c18d918fb8b",
+          "intent": "apply-selected",
+          "preview_id": "heading-and-rows",
+          "selected": [
+            "heading",
+            "rows"
+          ],
+          "decisions": {
+            "heading": {
+              "status": "accept",
+              "note": ""
+            },
+            "rows": {
+              "status": "accept",
+              "note": ""
+            }
+          },
+          "review_note": "",
+          "exported_at": "2026-11-30T00:04:22.952Z"
+        },
+        "checked": {
+          "intent": "apply-selected",
+          "notice": "Read-only validation; nothing applied. Apply only after the user's actual submission, then recheck source freshness.",
+          "result": "application-ready",
+          "review_fingerprint": "0c3055b3ef1d7760cb607bb14c3f8cbdd79339beb0fefc9bd2cb3c18d918fb8b",
+          "review_id": "harborline-mixed-comparison",
+          "round": 1,
+          "selected": [
+            "heading",
+            "rows"
+          ],
+          "source_files_checked": [
+            "source/itinerary.html"
+          ]
+        },
+        "exit": 0
+      },
+      "missing_phone_after": {
+        "dom_status": "missing",
+        "empty": "DOM snapshot unavailable\n\nThis view has no HTML preview. Request it in your feedback.",
+        "iframe_count": 0,
+        "iframe_visible": false,
+        "image_visible": false,
+        "source": "dom"
+      },
+      "missing_desktop_apply_disabled": true,
+      "feedback": {
+        "download_sha256": "11abbcb38db5c2f05d43a9ae8bcd770b961eea25cd26ee81a20c7f1029957eac",
+        "receipt": {
+          "format": "design-deslop-decisions",
+          "version": 1,
+          "review_id": "harborline-mixed-comparison-null",
+          "round": 1,
+          "review_fingerprint": "cca3bb774a2999932b1fd32b0b6766e66708cb239c99c017326dbdaaef92436e",
+          "intent": "review-feedback",
+          "preview_id": "heading-and-rows",
+          "selected": [
+            "heading",
+            "rows"
+          ],
+          "decisions": {
+            "heading": {
+              "status": "accept",
+              "note": "The route title reads clearly on desktop."
+            },
+            "rows": {
+              "status": "accept",
+              "note": ""
+            }
+          },
+          "review_note": "Please provide the phone view for these accepted changes.",
+          "exported_at": "2026-11-30T00:04:24.111Z"
+        },
+        "checked": {
+          "intent": "review-feedback",
+          "notice": "Read-only validation; no source changes. A receipt is not proof of the user's submission.",
+          "result": "feedback-valid",
+          "review_fingerprint": "cca3bb774a2999932b1fd32b0b6766e66708cb239c99c017326dbdaaef92436e",
+          "review_id": "harborline-mixed-comparison-null",
+          "round": 1,
+          "selected": [
+            "heading",
+            "rows"
+          ],
+          "source_files_checked": []
+        },
+        "exit": 0
+      },
+      "missing_apply_probe": {
+        "exit": 1,
+        "reason": "Error: Selection cannot be applied: preview heading-and-rows DOM document is missing for view phone"
+      }
+    }
+  },
+  "korean_followup": {
+    "condition": "Separate B browser check on the same explicit-null manifest with language set to ko. The phone displayed the active localized missing-view text. The handoff still accepted feedback and disabled Apply.",
+    "package": "B",
+    "dom_message": "DOM 스냅샷 없음\n\n이 보기의 HTML 미리보기가 없습니다. 의견으로 요청해 주세요.",
+    "disabled_reason": "비교 근거 없음: heading-and-rows — Phone.",
+    "feedback_enabled": true,
+    "apply_enabled": false
+  },
+  "criteria_file": "harborline-mixed-criteria.md"
+}

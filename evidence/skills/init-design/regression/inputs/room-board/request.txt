@@ -1,0 +1,1 @@
+Use init-design to update our existing room-board design constitution and its document governance using the supplied availability board and booking brief. Establish how room availability should work across board placements. Keep the adopted page identity and the existing document owners. Work only on the two governed design documents.

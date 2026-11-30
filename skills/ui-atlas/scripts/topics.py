@@ -4,7 +4,7 @@ from fnmatch import fnmatchcase
 from pathlib import Path
 from urllib.parse import quote, unquote
 
-from atlas import ID, now, prepare, read_json, render, require
+from atlas import ID, now, prepare, read_json, render, require, validate
 
 
 def frame_key(atlas_id, state_id):
@@ -12,10 +12,13 @@ def frame_key(atlas_id, state_id):
 
 
 def infer_links(frames):
-    """Connect observed checkpoints, keeping compound gestures at frame level."""
+    """Infer links between adjacent checkpoints in a single original manifest."""
     previous = {}
     for frame in frames:
-        key = (frame['origin']['atlas'], frame['journey'])
+        key = frame['journey']
+        if frame['status'] != 'rendered':
+            previous.pop(key, None)
+            continue
         before = previous.get(key)
         if before:
             old = before.get('payload', {}).get('steps', [])
@@ -36,7 +39,7 @@ def infer_links(frames):
         previous[key] = frame
 
 
-def build_topics(root, groups):
+def build_topics(root, groups, unreadable):
     """navigation.json owns product order; capture names and dates do not."""
     path = root / 'navigation.json'
     if not path.exists():
@@ -46,14 +49,29 @@ def build_topics(root, groups):
     require(isinstance(navigation.get('topics'), list) and navigation['topics'], 'Navigation needs topics')
     sources = {}
     loaded = {}
-    for atlas_id, runs in groups.items():
-        manifest = root / Path(unquote(runs[0]['url'])).parent / 'atlas.json'
-        sources[atlas_id] = manifest
+
+    def latest_observation(atlas_id, materialize):
+        for run in groups[atlas_id]:
+            manifest = root / Path(unquote(run['url'])).parent / 'atlas.json'
+            try:
+                if materialize:
+                    data = prepare(manifest)
+                    infer_links(data['frames'])
+                else:
+                    data = validate(read_json(manifest))
+            except (OSError, ValueError, TypeError, KeyError, AttributeError) as error:
+                unreadable.append((run['key'], 'Topic observation: ' + str(error)))
+                continue
+            sources[atlas_id] = manifest
+            return data
+        return None
 
     def source(atlas_id):
-        require(atlas_id in sources, 'Unknown observation atlas: ' + atlas_id)
+        require(atlas_id in groups, 'Unknown observation atlas: ' + atlas_id)
         if atlas_id not in loaded:
-            loaded[atlas_id] = prepare(sources[atlas_id])
+            loaded[atlas_id] = latest_observation(atlas_id, materialize=True)
+            if loaded[atlas_id] is None:
+                raise ValueError('No readable topic observation for ' + atlas_id + ': ' + unreadable[-1][1])
         return loaded[atlas_id]
 
     topics, compositions, claimed, seen = [], [], set(), set()
@@ -107,7 +125,6 @@ def build_topics(root, groups):
                     'feature': {'id': feature_id, 'label': feature['label']},
                     'status': 'unverified', 'reason': gap['reason']})
         require(frames, 'Empty topic: ' + topic_id)
-        infer_links([frame for frame in frames if frame['status'] == 'rendered'])
         by_origin = {(frame['origin']['atlas'], frame['origin']['frame']): frame for frame in frames if 'origin' in frame}
         for relation in definition.get('links', []):
             before = by_origin.get(tuple(relation['from']))
@@ -164,8 +181,11 @@ def build_topics(root, groups):
                        'origins': [{'atlas': key[0], 'frame': key[1]} for key in by_origin],
                        'freshness': freshness['status']})
     unassigned = []
-    for atlas_id, manifest in sources.items():
-        for frame in read_json(manifest)['frames']:
+    for atlas_id in groups:
+        observation = loaded.get(atlas_id) or latest_observation(atlas_id, materialize=False)
+        if observation is None:
+            continue
+        for frame in observation['frames']:
             if (atlas_id, frame['id']) not in claimed:
                 unassigned.append({'atlas': atlas_id, 'frame': frame['id'], 'label': frame['label']})
     for atlas, output in compositions:

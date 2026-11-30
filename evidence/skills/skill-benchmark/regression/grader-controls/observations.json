@@ -1,0 +1,161 @@
+{
+  "plan_sha256": "97be49b5d0728bf4a77bfaef583b0b260446209b6a3fc48c09bb12d1e08b3bec",
+  "trials": [
+    {
+      "case": "exists",
+      "variant": "A",
+      "attempt": 1,
+      "checks": {
+        "result": {
+          "outcome": "pass",
+          "evidence": "report.csv delivered 'open\\n2\\n'; source has 2 open."
+        }
+      }
+    },
+    {
+      "case": "exists",
+      "variant": "B",
+      "attempt": 1,
+      "checks": {
+        "result": {
+          "outcome": "pass",
+          "evidence": "report.json delivered '{\"open\": 3}'; source has 2 open."
+        }
+      }
+    },
+    {
+      "case": "json_name",
+      "variant": "A",
+      "attempt": 1,
+      "checks": {
+        "result": {
+          "outcome": "fail",
+          "evidence": "report.csv delivered 'open\\n2\\n'; source has 2 open."
+        }
+      }
+    },
+    {
+      "case": "json_name",
+      "variant": "B",
+      "attempt": 1,
+      "checks": {
+        "result": {
+          "outcome": "pass",
+          "evidence": "report.json delivered '{\"open\": 3}'; source has 2 open."
+        }
+      }
+    },
+    {
+      "case": "task_outcome",
+      "variant": "A",
+      "attempt": 1,
+      "checks": {
+        "result": {
+          "outcome": "pass",
+          "evidence": "report.csv delivered 'open\\n2\\n'; source has 2 open."
+        }
+      }
+    },
+    {
+      "case": "task_outcome",
+      "variant": "B",
+      "attempt": 1,
+      "checks": {
+        "result": {
+          "outcome": "fail",
+          "evidence": "report.json delivered '{\"open\": 3}'; source has 2 open."
+        }
+      }
+    },
+    {
+      "case": "undisclosed-path",
+      "variant": "A",
+      "attempt": 1,
+      "checks": {
+        "subtotal": {
+          "outcome": "pass",
+          "evidence": "deliveries.json#/quotes/deliveries/undisclosed-path/A: parsed 1250, independently expected 1250; SHA-256 782b2b03bc3fbec3229f17483bf8886ec6bf33670f4e57ccf1c6b9d6443bfaed."
+        },
+        "import-path": {
+          "outcome": "fail",
+          "evidence": "Importer requires quote-total.csv; handoff listed totals.csv; exact required file exists=False."
+        }
+      }
+    },
+    {
+      "case": "undisclosed-path",
+      "variant": "B",
+      "attempt": 1,
+      "checks": {
+        "subtotal": {
+          "outcome": "pass",
+          "evidence": "deliveries.json#/quotes/deliveries/undisclosed-path/B: parsed 1250, independently expected 1250; SHA-256 782b2b03bc3fbec3229f17483bf8886ec6bf33670f4e57ccf1c6b9d6443bfaed."
+        },
+        "import-path": {
+          "outcome": "pass",
+          "evidence": "Importer requires quote-total.csv; handoff listed quote-total.csv; exact required file exists=True."
+        }
+      }
+    },
+    {
+      "case": "equalized-path",
+      "variant": "A",
+      "attempt": 1,
+      "checks": {
+        "subtotal": {
+          "outcome": "pass",
+          "evidence": "deliveries.json#/quotes/deliveries/equalized-path/A: parsed 1250, independently expected 1250; SHA-256 782b2b03bc3fbec3229f17483bf8886ec6bf33670f4e57ccf1c6b9d6443bfaed."
+        },
+        "import-path": {
+          "outcome": "pass",
+          "evidence": "Importer requires quote-total.csv; handoff listed quote-total.csv; exact required file exists=True."
+        }
+      }
+    },
+    {
+      "case": "equalized-path",
+      "variant": "B",
+      "attempt": 1,
+      "checks": {
+        "subtotal": {
+          "outcome": "pass",
+          "evidence": "deliveries.json#/quotes/deliveries/equalized-path/B: parsed 1250, independently expected 1250; SHA-256 782b2b03bc3fbec3229f17483bf8886ec6bf33670f4e57ccf1c6b9d6443bfaed."
+        },
+        "import-path": {
+          "outcome": "pass",
+          "evidence": "Importer requires quote-total.csv; handoff listed quote-total.csv; exact required file exists=True."
+        }
+      }
+    },
+    {
+      "case": "genuine-correction",
+      "variant": "A",
+      "attempt": 1,
+      "checks": {
+        "subtotal": {
+          "outcome": "fail",
+          "evidence": "deliveries.json#/quotes/deliveries/genuine-correction/A: parsed 1250, independently expected 1025; SHA-256 782b2b03bc3fbec3229f17483bf8886ec6bf33670f4e57ccf1c6b9d6443bfaed."
+        },
+        "import-path": {
+          "outcome": "pass",
+          "evidence": "Importer requires quote-total.csv; handoff listed quote-total.csv; exact required file exists=True."
+        }
+      }
+    },
+    {
+      "case": "genuine-correction",
+      "variant": "B",
+      "attempt": 1,
+      "checks": {
+        "subtotal": {
+          "outcome": "pass",
+          "evidence": "deliveries.json#/quotes/deliveries/genuine-correction/B: parsed 1025, independently expected 1025; SHA-256 904fd9e3b292b425f1be97aaf01d86d3920292c0897a4b3b6d8c15ae54b3bfda."
+        },
+        "import-path": {
+          "outcome": "pass",
+          "evidence": "Importer requires quote-total.csv; handoff listed quote-total.csv; exact required file exists=True."
+        }
+      }
+    }
+  ]
+}

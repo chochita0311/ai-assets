@@ -1,0 +1,36 @@
+{
+  "schema": "ui-atlas.navigation/v1",
+  "topics": [
+    {
+      "id": "settings",
+      "label": "Settings",
+      "group": "Fixture application",
+      "features": [
+        {
+          "id": "preferences",
+          "label": "Preferences",
+          "select": [
+            {
+              "atlas": "account-preferences",
+              "frames": [
+                "preferences.ready"
+              ],
+              "labels": {
+                "preferences.ready": "Account preferences"
+              }
+            },
+            {
+              "atlas": "notification-preferences",
+              "frames": [
+                "preferences.ready"
+              ],
+              "labels": {
+                "preferences.ready": "Notification preferences"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

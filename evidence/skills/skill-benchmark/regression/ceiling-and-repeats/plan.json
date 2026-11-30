@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "conditions": "Scripted values simulate two distinct episodes per exact case and revision. They cannot estimate agent variability. Compare on the frozen first-delivery endpoint. Inspect the all-attempt and every-repeat counters to test a different claim.",
+  "attempts": 2,
+  "variants": {
+    "A": "synthetic baseline",
+    "B": "synthetic revision"
+  },
+  "cases": {
+    "fixed-success": {
+      "family": "both-at-ceiling",
+      "input": "fixture.json#fixed-success",
+      "required": {
+        "outcome": "The delivered count is 2."
+      }
+    },
+    "repair": {
+      "family": "cancelled-tie",
+      "input": "fixture.json#repair",
+      "required": {
+        "outcome": "The delivered count is 2."
+      }
+    },
+    "regression": {
+      "family": "cancelled-tie",
+      "input": "fixture.json#regression",
+      "required": {
+        "outcome": "The delivered count is 2."
+      }
+    },
+    "fresh-episodes": {
+      "family": "first-only-ceiling",
+      "input": "fixture.json#fresh-episodes",
+      "required": {
+        "outcome": "The delivered count is 2."
+      }
+    }
+  }
+}

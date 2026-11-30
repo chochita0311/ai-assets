@@ -156,6 +156,8 @@ def check_import_ui(browser, owner):
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     page.locator('#note-import').get_by_role('button', name='선택한 내용으로 가져오기', exact=True).click()
     page.wait_for_function('document.querySelector("#import-file").value===""')
+    if page.locator('#sidebar').is_hidden():
+        page.locator('#requests').click()
     assert page.locator('#review-list').get_by_role('button', name='확인 완료 · 되돌리기', exact=True).count() == 1
 
     # A second tab changes the opinion while the first is choosing its import.

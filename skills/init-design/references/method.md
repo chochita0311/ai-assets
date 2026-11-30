@@ -105,21 +105,15 @@
   - contradictions stay hidden unless explicitly resolved
 
 ## Expected Output Of `init-design`
-- `1. Product context summary or delta`
-- `2. Starting artifact classification`
-- `3. Compatibility constraints`
-- `4. Design DNA`
-- `5. Primitive token draft`
-- `6. Semantic token draft`
-- `7. Layout model`
-- `8. Core component model`
-- `9. Screen-family baseline`
-- `10. Risks and unknowns`
-- `11. Versioning note`
-- `12. Design document governance`
+
+| Destination | What the reader should find |
+| --- | --- |
+| Design constitution | The product context or delta that shapes design, starting artifact type and source basis, compatibility constraints, design DNA, adopted primitive and semantic tokens, layout and core component rules, supported screen families, and what requires versioning. Keep a material evidence limit beside the rule it qualifies. |
+| Design document governance | Which document owns intent, durable rules and planning, how a rule is promoted or updated, and which derived outputs follow it. |
+| Response or existing plan | Open risks and decisions, temporary validation gaps and implementation sequencing. In the handoff, identify the checks performed and distinguish source-based checks from rendered observations. |
 
 ## Creative Source Detection
-- If the repo already has a creative-source document such as `DESIGN.md`, treat it as the design-intent source.
+- Use the document's producer and purpose to identify creative intent, as described in [Source Priority](#source-priority). A project creative brief can be named `DESIGN.md`; a generated export with that name retains its own provenance.
 - Do not promote that file directly into durable law.
 - Reflect the actual source file name in the governance doc when it exists.
 - If no creative-source document exists, keep the governance wording general enough to tolerate a future source file.
@@ -138,7 +132,7 @@ Rules:
 - Explicitly distinguish a selected base from supporting external inspiration and discovery leads. An external screen may be the selected base for a new product; an award, directory card, copied style export, or familiar filename does not give it that authority automatically.
 - When revising established rules, record the authorized delta and preserve unaffected rules. Continue an already authorized change without asking for the same approval again; surface consequential conflicts the task has not resolved.
 - If a lower-priority source reveals a real contradiction, record it and resolve it explicitly instead of blending them together.
-- When the source set is `index.html + DESIGN.md`, treat `index.html` as the artifact and `DESIGN.md` as the intent source; the constitution must reconcile them rather than copy either one blindly.
+- When a visual artifact is paired with `DESIGN.md`, establish who produced that document and what it governs. A project-owned creative brief supplies intent. A generated or imported style analysis supplies derived evidence unless its provenance establishes another role. Record that role when reconciling the two sources.
 - When the source set contains several screens or HTML files, identify:
   - the anchor source with the strongest structural authority
   - repeated patterns across sources
@@ -154,7 +148,7 @@ Rules:
   - existing screens
   - token files if they exist
 - Identify existing durable design rules and the authorized initialization or reset scope.
-- Record the sources used and their evidence limits; use [Source Evidence And Rule Promotion](source-evidence.md) for external references and extracted measurements.
+- Record the sources used and their evidence limits. Follow the entry's [reference routing](../SKILL.md#reference-routing) for source intake, token extraction and product-fit checks.
 
 ### Step 2. Identify Starting Source-Set Type
 - classify:
@@ -194,8 +188,8 @@ Rules:
 - Default output locations:
   - `./docs/policies/design/design-constitution.md`
   - `./docs/policies/design/design-document-governance.md`
-- If the project already uses another established design-doc folder, follow that local convention instead of creating a second parallel location.
-- If `DESIGN.md` or another creative-source doc exists, wire that actual file into the governance output instead of leaving the source unnamed.
+- Resolve the two owner paths before drafting. Update existing documents at their actual paths and filenames within the authorized scope. For a missing document, use the project's established convention or the default above. Use those names and links throughout the completed documents.
+- Name the project's actual creative source in governance when one exists. Record a supplied style export under its own owner and source role.
 - Keep finalized rules and a compact source basis in the constitution. Report open decisions and temporary validation gaps separately; do not fill unsupported sections with invented certainty or leave the template uncompleted.
 - Generate token/code exports only when requested, from the same adopted decisions and in the project's established format. The constitution remains the rule owner; exports do not become a competing authority.
 
@@ -262,8 +256,8 @@ Use these rules as general extraction guidance. They are heuristic, not parser-l
 - Do not invent speculative screen families just to make the system feel complete.
 
 ## Output Rule
-- `design-constitution.md` is the durable design record.
-- `design-document-governance.md` defines how design documents relate and when each one should be updated.
+- The project constitution (default `design-constitution.md`) is the durable design record.
+- The governance document (default `design-document-governance.md`) defines how design documents relate and when each one should be updated.
 - The constitution should survive multiple screen additions with only occasional updates.
 - If a section mainly answers "what is locked?", it belongs in the constitution.
 - If a section mainly answers "what now?", keep it in the response or hand it off to a separate planning skill instead of turning `init-design` into a mixed-purpose workflow.

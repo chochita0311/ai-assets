@@ -1,0 +1,11 @@
+--- a/pricing.py
++++ b/pricing.py
+@@ -12,7 +12,7 @@
+ 
+ 
+ def display_key(value):
+-    return value.lower()
++    return login_key(value)
+ 
+ 
+ def _price_rows(rows, region):

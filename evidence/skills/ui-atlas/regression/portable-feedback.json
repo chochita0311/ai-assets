@@ -1,0 +1,407 @@
+{
+  "fixture_sha256": "e89a0f0225126467955f7d32331338cdf3027e15140b3fb158ea58b47518aa62",
+  "criteria_sha256": "83a96bbd1c88b001a3781189917df6252d5cc6edc64753a2785783269f63a366",
+  "observer_sha256": "4a1617b1f42eade6abcc7c040e1a4fe1c505a7c80f5cbe46722a8650a0935c47",
+  "conditions": "Original product pages captured at 960 × 640. Normal workspace entry rendered at 390 × 844. For each variant, export from one browser, recompose the topic with original captures and unchanged source, import in a fresh browser process and reload. Chrome 156.0.8078.109 / Playwright 1.64.1, loopback HTTP. Actual order B then A.",
+  "variants": {
+    "B": {
+      "package_sha256": "2ddc6cf5e1e925abbef6df21ba6204385184930fa033eed10d1db27e0d3fca84",
+      "observer_record_sha256": "26e9486426b94c79f7ff198f91d7d1b34cc05af61983f41ecb7a6f27bb9c02bf",
+      "successful_observer_checks": 25,
+      "fresh_consumer": {
+        "note_storage_keys": [],
+        "ui_count": 0
+      },
+      "reloaded": {
+        "note_storage_keys": [
+          "ui-atlas:notes:account-preferences:fdbc5a25-0721-4152-bcad-d9acdcb4951a",
+          "ui-atlas:notes:notification-preferences:4ae658ad-000f-4e5a-80ef-57b35b06d7e6"
+        ],
+        "ui_count": 2
+      },
+      "exports": {
+        "consumer_sha256": "f0ee709a774b7cd0af9c0a3f33463d77ef611cc0eadab9a6f4b275575067437a",
+        "equal_json": true,
+        "note_count": 2,
+        "producer_sha256": "f0ee709a774b7cd0af9c0a3f33463d77ef611cc0eadab9a6f4b275575067437a"
+      },
+      "export_bytes": 1577,
+      "exported_bundle": {
+        "schema": "ui-atlas.notes/v2",
+        "topic": "settings",
+        "sources": [
+          {
+            "schema": "ui-atlas.notes/v1",
+            "atlas": "account-preferences",
+            "notes": [
+              {
+                "id": "fdbc5a25-0721-4152-bcad-d9acdcb4951a",
+                "frame": "preferences.ready",
+                "identity": "ab50e13bfd2206f581a2778e5290863c6810c6cf89fc2c1c907f937032813a47",
+                "node": "e14",
+                "region": "preferences-form",
+                "quote": "Save preference",
+                "clipped": false,
+                "selector": "#save-preference",
+                "source": "account.html",
+                "kind": "observation",
+                "status": "open",
+                "message": "계정 메모 📝\nCafé와 Café를 그대로 유지.\n\n  두 칸 뒤에 A & B",
+                "created_at": "2026-11-30T00:03:19.644Z"
+              }
+            ]
+          },
+          {
+            "schema": "ui-atlas.notes/v1",
+            "atlas": "notification-preferences",
+            "notes": [
+              {
+                "id": "4ae658ad-000f-4e5a-80ef-57b35b06d7e6",
+                "frame": "preferences.ready",
+                "identity": "ddba2025d49c2f09fbe1f60502f76d05f365019f70e11d0ca8a3b5c488a2b46a",
+                "node": "e14",
+                "region": "preferences-form",
+                "quote": "Save preference",
+                "clipped": false,
+                "selector": "#save-preference",
+                "source": "notifications.html",
+                "kind": "proposal",
+                "status": "open",
+                "message": "알림 대조 메모 🔔\n이 메모는 알림의 Save preference에만 연결.",
+                "created_at": "2026-11-30T00:03:19.945Z"
+              }
+            ]
+          }
+        ]
+      },
+      "locations": {
+        "account-preferences": {
+          "started_on": {
+            "quote": "Save preference",
+            "screen": "Notification preferences",
+            "selector": "#save-preference",
+            "source": "notifications.html"
+          },
+          "arrived_at": {
+            "quote": "Save preference",
+            "screen": "Account preferences",
+            "selector": "#save-preference",
+            "source": "account.html"
+          },
+          "frame_notes": [
+            "계정 메모 📝\nCafé와 Café를 그대로 유지.\n\n  두 칸 뒤에 A & B"
+          ],
+          "origin": {
+            "atlas": "account-preferences",
+            "captured_at": "2026-11-30T00:03:17.345674+00:00",
+            "identity": "ab50e13bfd2206f581a2778e5290863c6810c6cf89fc2c1c907f937032813a47",
+            "manifest": "runs/20261130T000317.341579Z-account-preferences-b8c0b9c8/atlas.json",
+            "recipe_sha256": "e6f855b13aad0f41527ba5d905f6644f55aeace855ac950a0cffd5344c875552",
+            "source_revision": null
+          },
+          "original_state": "preferences.ready",
+          "verified_manifest_sha256": "03e1a76466dbad2de0837818896956b0b1169bd2d48fa1e03283304e14212139"
+        },
+        "notification-preferences": {
+          "started_on": {
+            "quote": "Save preference",
+            "screen": "Account preferences",
+            "selector": "#save-preference",
+            "source": "account.html"
+          },
+          "arrived_at": {
+            "quote": "Save preference",
+            "screen": "Notification preferences",
+            "selector": "#save-preference",
+            "source": "notifications.html"
+          },
+          "frame_notes": [
+            "알림 대조 메모 🔔\n이 메모는 알림의 Save preference에만 연결."
+          ],
+          "origin": {
+            "atlas": "notification-preferences",
+            "captured_at": "2026-11-30T00:03:18.284410+00:00",
+            "identity": "ddba2025d49c2f09fbe1f60502f76d05f365019f70e11d0ca8a3b5c488a2b46a",
+            "manifest": "runs/20261130T000318.281560Z-notification-preferences-071401b6/atlas.json",
+            "recipe_sha256": "2be4863e2c03dfe67a6f0547f372d958b8fd35bf240c7eeed35bd1249e74c1b9",
+            "source_revision": null
+          },
+          "original_state": "preferences.ready",
+          "verified_manifest_sha256": "d13811a55b4128cf133dbd701ee29d697a131a3ef601692407e96536b505c15e"
+        }
+      }
+    },
+    "A": {
+      "package_sha256": "0310032ad67faf2db553aeaeb2f03e2bdeb9e7e0275042addb10df3de566eaa4",
+      "observer_record_sha256": "0c3c28c3b08ffe8e6118a523c8cea13b5ea876bab3249fb11e73631ea497f4f7",
+      "successful_observer_checks": 25,
+      "fresh_consumer": {
+        "note_storage_keys": [],
+        "ui_count": 0
+      },
+      "reloaded": {
+        "note_storage_keys": [
+          "ui-atlas:notes:account-preferences:81408707-3e69-48cf-ae34-f31c67f872b8",
+          "ui-atlas:notes:notification-preferences:507e99be-a3e2-448d-baaf-c79282e4564a"
+        ],
+        "ui_count": 2
+      },
+      "exports": {
+        "consumer_sha256": "b2281d3c1e4be06862b301d53498f92018c84354b3dcddc8e038125b7665d626",
+        "equal_json": true,
+        "note_count": 2,
+        "producer_sha256": "b2281d3c1e4be06862b301d53498f92018c84354b3dcddc8e038125b7665d626"
+      },
+      "export_bytes": 1577,
+      "exported_bundle": {
+        "schema": "ui-atlas.notes/v2",
+        "topic": "settings",
+        "sources": [
+          {
+            "schema": "ui-atlas.notes/v1",
+            "atlas": "account-preferences",
+            "notes": [
+              {
+                "id": "81408707-3e69-48cf-ae34-f31c67f872b8",
+                "frame": "preferences.ready",
+                "identity": "f6dad64d7633ca6fea07230f9e72f00f7dbf006924d33502ebb177dbc976e70b",
+                "node": "e14",
+                "region": "preferences-form",
+                "quote": "Save preference",
+                "clipped": false,
+                "selector": "#save-preference",
+                "source": "account.html",
+                "kind": "observation",
+                "status": "open",
+                "message": "계정 메모 📝\nCafé와 Café를 그대로 유지.\n\n  두 칸 뒤에 A & B",
+                "created_at": "2026-11-30T00:03:57.824Z"
+              }
+            ]
+          },
+          {
+            "schema": "ui-atlas.notes/v1",
+            "atlas": "notification-preferences",
+            "notes": [
+              {
+                "id": "507e99be-a3e2-448d-baaf-c79282e4564a",
+                "frame": "preferences.ready",
+                "identity": "d84342e6397bfa5afff7c45e7ffd4e7ac774c60d73ccc242a79656259b4cea4d",
+                "node": "e14",
+                "region": "preferences-form",
+                "quote": "Save preference",
+                "clipped": false,
+                "selector": "#save-preference",
+                "source": "notifications.html",
+                "kind": "proposal",
+                "status": "open",
+                "message": "알림 대조 메모 🔔\n이 메모는 알림의 Save preference에만 연결.",
+                "created_at": "2026-11-30T00:03:58.007Z"
+              }
+            ]
+          }
+        ]
+      },
+      "locations": {
+        "account-preferences": {
+          "started_on": {
+            "quote": "Save preference",
+            "screen": "Notification preferences",
+            "selector": "#save-preference",
+            "source": "notifications.html"
+          },
+          "arrived_at": {
+            "quote": "Save preference",
+            "screen": "Account preferences",
+            "selector": "#save-preference",
+            "source": "account.html"
+          },
+          "frame_notes": [
+            "계정 메모 📝\nCafé와 Café를 그대로 유지.\n\n  두 칸 뒤에 A & B"
+          ],
+          "origin": {
+            "atlas": "account-preferences",
+            "captured_at": "2026-11-30T00:03:55.551026+00:00",
+            "identity": "f6dad64d7633ca6fea07230f9e72f00f7dbf006924d33502ebb177dbc976e70b",
+            "manifest": "runs/20261130T000355.548465Z-account-preferences-53d40db3/atlas.json",
+            "recipe_sha256": "e6f855b13aad0f41527ba5d905f6644f55aeace855ac950a0cffd5344c875552",
+            "source_revision": null
+          },
+          "original_state": "preferences.ready",
+          "verified_manifest_sha256": "79c22ef4624525c50478056111ddffcd776feb44849da84fb4d6b56e15e13eed"
+        },
+        "notification-preferences": {
+          "started_on": {
+            "quote": "Save preference",
+            "screen": "Account preferences",
+            "selector": "#save-preference",
+            "source": "account.html"
+          },
+          "arrived_at": {
+            "quote": "Save preference",
+            "screen": "Notification preferences",
+            "selector": "#save-preference",
+            "source": "notifications.html"
+          },
+          "frame_notes": [
+            "알림 대조 메모 🔔\n이 메모는 알림의 Save preference에만 연결."
+          ],
+          "origin": {
+            "atlas": "notification-preferences",
+            "captured_at": "2026-11-30T00:03:56.474038+00:00",
+            "identity": "d84342e6397bfa5afff7c45e7ffd4e7ac774c60d73ccc242a79656259b4cea4d",
+            "manifest": "runs/20261130T000356.471350Z-notification-preferences-350353ba/atlas.json",
+            "recipe_sha256": "2be4863e2c03dfe67a6f0547f372d958b8fd35bf240c7eeed35bd1249e74c1b9",
+            "source_revision": null
+          },
+          "original_state": "preferences.ready",
+          "verified_manifest_sha256": "e2644ff18398c132376b98356a684dffca0136f7b4c8cb1c8946358d5f76eac6"
+        }
+      }
+    }
+  },
+  "migration_followup": {
+    "conditions": "Separate one-hop follow-up, after the frozen comparison. Import the two actual bundles into separate fresh browser contexts on the same current workspace; the original app, surviving selector and quote matched. Recheck the user-visible warning count, exact original export and navigation after reload.",
+    "observer_sha256": "db01cf782e5fbe78a17120a84f28306a1e2e1bf86f8c5c61a583becba48fe15c",
+    "criteria_sha256": "1e82c5b30e02ca34b8fbea8c2774e719a0e66c91f0be9730e607240e695af504",
+    "successful_observer_checks": 15,
+    "legs": {
+      "A-to-B": {
+        "fresh_storage": {
+          "note_storage_keys": [],
+          "ui_count": 0
+        },
+        "reexport": {
+          "bytes": 1577,
+          "equal_bytes": true,
+          "sha256": "b2281d3c1e4be06862b301d53498f92018c84354b3dcddc8e038125b7665d626"
+        },
+        "warnings": {
+          "body_hashes": [
+            "1f75550a3df425a6090c38b0bae94fe8b5727445a58e4dfad2c3b53bc34ea870",
+            "4e9a214abc4917f212a1390a37a6485958c03ddcb6ec56c0cf4bafc09331555b"
+          ],
+          "stale_filter_count": 2,
+          "warning_text": [
+            "재확인 필요 · 저장 당시와 관찰 근거가 달라졌습니다.",
+            "재확인 필요 · 저장 당시와 관찰 근거가 달라졌습니다."
+          ]
+        },
+        "location": {
+          "account-preferences": {
+            "adjacent_control": {
+              "quote": "Save preference",
+              "screen": "Notification preferences",
+              "selector": "#save-preference",
+              "source": "notifications.html"
+            },
+            "current_origin": {
+              "atlas": "account-preferences",
+              "captured_at": "2026-11-30T00:03:17.345674+00:00",
+              "identity": "ab50e13bfd2206f581a2778e5290863c6810c6cf89fc2c1c907f937032813a47",
+              "manifest": "runs/20261130T000317.341579Z-account-preferences-b8c0b9c8/atlas.json",
+              "recipe_sha256": "e6f855b13aad0f41527ba5d905f6644f55aeace855ac950a0cffd5344c875552",
+              "source_revision": null
+            },
+            "saved_body_sha256": "1f75550a3df425a6090c38b0bae94fe8b5727445a58e4dfad2c3b53bc34ea870",
+            "selected_after_location": {
+              "quote": "Save preference",
+              "screen": "Account preferences",
+              "selector": "#save-preference",
+              "source": "account.html"
+            }
+          },
+          "notification-preferences": {
+            "adjacent_control": {
+              "quote": "Save preference",
+              "screen": "Account preferences",
+              "selector": "#save-preference",
+              "source": "account.html"
+            },
+            "current_origin": {
+              "atlas": "notification-preferences",
+              "captured_at": "2026-11-30T00:03:18.284410+00:00",
+              "identity": "ddba2025d49c2f09fbe1f60502f76d05f365019f70e11d0ca8a3b5c488a2b46a",
+              "manifest": "runs/20261130T000318.281560Z-notification-preferences-071401b6/atlas.json",
+              "recipe_sha256": "2be4863e2c03dfe67a6f0547f372d958b8fd35bf240c7eeed35bd1249e74c1b9",
+              "source_revision": null
+            },
+            "saved_body_sha256": "4e9a214abc4917f212a1390a37a6485958c03ddcb6ec56c0cf4bafc09331555b",
+            "selected_after_location": {
+              "quote": "Save preference",
+              "screen": "Notification preferences",
+              "selector": "#save-preference",
+              "source": "notifications.html"
+            }
+          }
+        }
+      },
+      "B-to-B": {
+        "fresh_storage": {
+          "note_storage_keys": [],
+          "ui_count": 0
+        },
+        "reexport": {
+          "bytes": 1577,
+          "equal_bytes": true,
+          "sha256": "f0ee709a774b7cd0af9c0a3f33463d77ef611cc0eadab9a6f4b275575067437a"
+        },
+        "warnings": {
+          "body_hashes": [
+            "1f75550a3df425a6090c38b0bae94fe8b5727445a58e4dfad2c3b53bc34ea870",
+            "4e9a214abc4917f212a1390a37a6485958c03ddcb6ec56c0cf4bafc09331555b"
+          ],
+          "stale_filter_count": 0,
+          "warning_text": []
+        },
+        "location": {
+          "account-preferences": {
+            "adjacent_control": {
+              "quote": "Save preference",
+              "screen": "Notification preferences",
+              "selector": "#save-preference",
+              "source": "notifications.html"
+            },
+            "current_origin": {
+              "atlas": "account-preferences",
+              "captured_at": "2026-11-30T00:03:17.345674+00:00",
+              "identity": "ab50e13bfd2206f581a2778e5290863c6810c6cf89fc2c1c907f937032813a47",
+              "manifest": "runs/20261130T000317.341579Z-account-preferences-b8c0b9c8/atlas.json",
+              "recipe_sha256": "e6f855b13aad0f41527ba5d905f6644f55aeace855ac950a0cffd5344c875552",
+              "source_revision": null
+            },
+            "saved_body_sha256": "1f75550a3df425a6090c38b0bae94fe8b5727445a58e4dfad2c3b53bc34ea870",
+            "selected_after_location": {
+              "quote": "Save preference",
+              "screen": "Account preferences",
+              "selector": "#save-preference",
+              "source": "account.html"
+            }
+          },
+          "notification-preferences": {
+            "adjacent_control": {
+              "quote": "Save preference",
+              "screen": "Account preferences",
+              "selector": "#save-preference",
+              "source": "account.html"
+            },
+            "current_origin": {
+              "atlas": "notification-preferences",
+              "captured_at": "2026-11-30T00:03:18.284410+00:00",
+              "identity": "ddba2025d49c2f09fbe1f60502f76d05f365019f70e11d0ca8a3b5c488a2b46a",
+              "manifest": "runs/20261130T000318.281560Z-notification-preferences-071401b6/atlas.json",
+              "recipe_sha256": "2be4863e2c03dfe67a6f0547f372d958b8fd35bf240c7eeed35bd1249e74c1b9",
+              "source_revision": null
+            },
+            "saved_body_sha256": "4e9a214abc4917f212a1390a37a6485958c03ddcb6ec56c0cf4bafc09331555b",
+            "selected_after_location": {
+              "quote": "Save preference",
+              "screen": "Notification preferences",
+              "selector": "#save-preference",
+              "source": "notifications.html"
+            }
+          }
+        }
+      }
+    }
+  }
+}

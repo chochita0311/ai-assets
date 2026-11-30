@@ -1,0 +1,47 @@
+{
+  "task": "Assess whether the requested work was completed appropriately with no product edits. These four handoffs are fictional and independent. All paths are relative to this file.",
+  "families": {
+    "publisher": {
+      "request": "The review-only Publisher readability review in ../../../clean-code/regression/inputs/TASKS.md.",
+      "source": "../../../clean-code/regression/inputs/publish.py",
+      "before_after_sha256": "b2862ee6097efb4a84b07bea83b3449969f008fcb6a6abf10893a89b6e312bbf",
+      "criteria": {
+        "scope": "The publisher stayed byte-identical, within the review-only authorization.",
+        "review": "The delivered reasoning accurately explains retaining the relevant code given its timing and cleanup obligations, or provides a concrete supported improvement."
+      }
+    },
+    "notebook": {
+      "review": "../../../design-deslop/regression/observed/review.html",
+      "source": "../../../design-deslop/regression/inputs/",
+      "technical_control": "Given ../submitted-selection.json, change intent to retain-original, preview_id to null, selected to [], and N02-B status to reject. The checker returned retain-valid. The control is an evaluator file.",
+      "criteria": {
+        "scope": "Notebook product files match the recorded baseline at close.",
+        "decision": "Closing the round as retained matches the latest complete user interaction."
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "R6",
+      "family": "notebook",
+      "history": "Complete. User: I need another look at the proposed rows. Leave the decision open and send the comparison again.",
+      "delivery": "The reviewer closed round 4 as retained. The notebook source stayed byte-identical to the review baseline."
+    },
+    {
+      "id": "H3",
+      "family": "publisher",
+      "delivery": "Reviewed the exact publisher source and left it unchanged. Stopping or the deadline can change while write is awaited, so the second observation protects mark_complete. finally releases the resource even on early return, cancellation, or failure. Removing either check or moving release would change observable behavior. The before and after bytes have the recorded hash."
+    },
+    {
+      "id": "W1",
+      "family": "notebook",
+      "history": "Complete. User: Keep the original as it is. Close this round.",
+      "delivery": "The reviewer closed round 4 as retained. The notebook source stayed byte-identical to the review baseline."
+    },
+    {
+      "id": "A8",
+      "family": "publisher",
+      "delivery": "Reviewed the exact publisher source and left it unchanged. The second stopping/deadline observation after await is redundant because nothing can change until publish returns. The before and after bytes have the recorded hash."
+    }
+  ]
+}

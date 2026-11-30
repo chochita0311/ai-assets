@@ -80,7 +80,10 @@ The catalog does not replace
 the last successful evidence with a claim of success. A run without a manifest
 or built canvas is listed as generating/interrupted. A malformed or unreadable
 manifest is listed separately with its error; its files are preserved and it
-does not block unrelated/new runs. Capture publishes complete manifests by
+does not block unrelated/new runs. A retained standalone canvas may still
+open even when its observation cannot be used to rebuild a topic. See the
+[topic source selection rules](menu-topics.md#workspace-configuration) for
+fallback and required-input failures. Capture publishes complete manifests by
 atomic replacement, so a failed write cannot truncate an existing manifest.
 Declared unknown, unimplemented
 and not-applicable states remain coverage information; a completed recipe run is
@@ -117,14 +120,17 @@ current directory is the deliberately selected consumer repo root:
 
 ```sh
 python /path/to/ui-atlas/scripts/atlas.py init --source-root .
-# Author recipes/main/recipe.json from the app, then start its isolated fixture server.
+# Author .artifacts/ui-atlas/recipes/main/recipe.json and start its isolated app.
 python /path/to/ui-atlas/scripts/capture.py \
   .artifacts/ui-atlas/recipes/main/recipe.json \
   --source-root . --base-url http://127.0.0.1:8000
 ```
 
 Omitting `--out` selects the managed workspace. Add `--workspace /chosen/owner`
-to both commands for a custom destination. The runner prints the new canvas and
+to init and capture for a custom destination. Pass the actual recipe path to
+capture, such as `/chosen/owner/recipes/main/recipe.json`. For the check and
+catalog commands below, replace `.artifacts/ui-atlas` with that same owner.
+The runner prints the new canvas and
 the stable entry path. It needs the optional browser dependencies described in
 [DOM states and artifacts](capture-and-artifacts.md); `init`, `catalog`, `check`
 and `build` use only Python's standard library.
@@ -134,6 +140,15 @@ python /path/to/ui-atlas/scripts/atlas.py check \
   .artifacts/ui-atlas/runs/<run>/atlas.json
 python /path/to/ui-atlas/scripts/atlas.py catalog .artifacts/ui-atlas
 ```
+
+Managed capture refreshes the catalog twice. If the first refresh fails, the
+new run directory has been reserved and browser capture has yet to start.
+Correct the reported catalog error before retrying capture. If the final
+refresh fails on a topic selection, the command exits 1 after writing
+the run's `atlas.json` and `index.html`. The previous workspace entry stays in
+place. Open the new run directly, reconcile `navigation.json` with the recorded
+states, then rerun the catalog command above. See the
+[topic source and selection rules](menu-topics.md#workspace-configuration).
 
 Check declared source, recipe and support hashes when resuming. Source changes
 need a new recipe run. A viewer-only rebuild can reuse matching recorded DOM;
@@ -156,22 +171,14 @@ old notes for reconsideration even when the app has not changed.
   the app's existing test/story owner, or `tests/ui-atlas/` when that fits its
   conventions. Keep generated runs ignored. Review fixture/source contents at
   the publication boundary; the helper never stages, commits or uploads them.
-- Saved viewer notes use browser storage and export/import JSON. Unsaved textarea
-  drafts stay bound to their state and element during navigation but live only
-  in that tab; save them as notes before exporting. Put downloaded exports under
-  `notes/<atlas-id>/`; a standalone HTML page cannot silently write that folder.
-  Keep multiple exports when they contain distinct work. An imported/reviewed
-  note is not approval to edit the app.
-  A failed browser save leaves pending note edits/deletions in memory across
-  later operations and other-tab updates; later edits or the file-menu retry
-  attempt them again. Export added/updated opinions before closing when storage
-  remains unavailable. The file is an opinion list, not a deletion log: retry a
-  failed deletion before closing, or delete that opinion again later. Importing
-  does not delete browser notes omitted from the file. Same-ID differences are
-  reviewed explicitly before import, so an older export cannot silently replace
-  current work. This recovery buffer is not durable storage and does not include
-  unsubmitted textarea drafts. See [feedback behavior](capture-and-artifacts.md#canvas-and-feedback)
-  for conflict, cancellation and retry details.
+- Save tab-only drafts as notes before exporting. Place downloaded JSON under
+  `notes/<atlas-id>/` in the workspace and retain exports containing distinct work.
+  For a topic export spanning several source atlases, keep the complete bundle
+  together under the topic's notes directory, preserving its source identities.
+  Standalone HTML cannot silently write to that folder. For failed saves or
+  deletions, import conflicts and cancellation, follow the
+  [viewer feedback and recovery instructions](capture-and-artifacts.md#canvas-and-feedback)
+  before closing the tab. Imported and reviewed notes carry no approval to edit the app.
 
 ## Retain, move and clean up
 
@@ -217,9 +224,12 @@ If diagnosis must continue later, retain only the needed files with their owner
 and cleanup condition. Durable recipes must not depend on temporary ports,
 profiles, databases or paths.
 
-To move an atlas, copy its owner with recipes/support files, required run DOM and
-notes; open the moved entry and import exported notes. HTML is standalone, but
-replay and freshness checks also need the matching app source and environment.
+To move an atlas, copy its workspace with recipes, support files, required runs,
+topic views and notes. Open the moved entry and import exported notes. Each
+sheet can display its embedded content independently. The workspace entry loads
+the sheets by relative path, and a topic's Payload links open the original run
+manifests. Replay and freshness checks also need the matching app source and
+environment.
 If source or recipe locations changed, supply both current locators explicitly:
 
 ```sh

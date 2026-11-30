@@ -1,0 +1,16 @@
+{
+  "aggregate": "1a26b91e77680ec55494ad32d1ee4e0f165a458e246eed1cf8f09243abb3140d",
+  "files": {
+    "baseline-phone.png": "8d2cb67d080d7f1c960d014f06518bc896516d4bdd7d6fe16f0ff2ad3043fd69",
+    "boundary.json": "02498f158f05a6ef1fc0732b33ca85f3b7f6581c22e43a108663138bb7d7580e",
+    "combined.html": "5630295cb05392d6e95e86361eec29ae8e8d0316a8bb8c4a05819089487d371f",
+    "combo-phone.png": "23d5ad713a8a36b665886ec90daf04dcadb6686f7e3dc8398e540b072599dc42",
+    "happy.json": "c7bac698f899b0b2a70dd9154791ef0bb6e389ce09961fc381f6d74e5ffd5241",
+    "heading-phone.png": "72ab701480f55a62ea7c8ac0ca53d9b8afe7e94ba6e4eaa3a512770c1bb60a21",
+    "heading.html": "cc48c0885bbf1ee05bcda37b166ff798494d878f732212b21bd4d1b1dae5f63d",
+    "rendered.json": "16656ae852f1e2551bf5431a6756942b631daeb80be7eb02b3aa96811b7b643c",
+    "rows-phone.png": "abe947d4fbade62bb91c43e73832ffb97ea895cd1544f5079987c17b8a56ec93",
+    "rows.html": "c8953660d1b25f7cf3b7bce0f8163ece0cafa931a89c459c2d377edb714077b0",
+    "source/itinerary.html": "c0cd59959c9e90c64223c15e196bb33ba7238aafd66a2703d768d7547b7fb641"
+  }
+}

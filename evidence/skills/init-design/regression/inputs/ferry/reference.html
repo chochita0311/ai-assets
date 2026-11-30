@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-board-revision="2">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferry pickup board</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; font: 16px/1.5 system-ui, sans-serif; background: #eef2f3; color: #243146; }
+  main { max-width: 48rem; margin: auto; }
+  h1 { font-size: 1.75rem; margin: 0 0 1rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem; background: white; }
+  li + li { margin-top: 0.5rem; }
+  .status { color: #414f56; font-size: 16px; }
+  @media (max-width: 40rem) {
+    li { flex-direction: column; gap: 0.25rem; background: #243146; color: white; }
+    .status { color: rgb(255 255 255 / 39%); }
+  }
+</style>
+<main>
+  <h1>Ferry pickup board</h1>
+  <ul>
+    <li><strong>East quay</strong><span class="status">Boarding</span></li>
+    <li><strong>North quay</strong><span class="status">Waiting at dock</span></li>
+  </ul>
+</main>
+</html>

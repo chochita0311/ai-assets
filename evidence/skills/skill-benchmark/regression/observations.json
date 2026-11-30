@@ -1,0 +1,185 @@
+{
+  "plan_sha256": "e87b7ee99397103626073a08e2a3715981aa0cc2179c2f990ed5760d4bafdf89",
+  "trials": [
+    {
+      "case": "quote-owner",
+      "variant": "complete",
+      "attempt": 1,
+      "checks": {
+        "behavior": {
+          "outcome": "pass",
+          "evidence": "The family checker ran five behavior tests on the candidate; all passed."
+        },
+        "shared-rule": {
+          "outcome": "pass",
+          "evidence": "one-owner.patch shares the calculation, removes _forward, and keeps the two policy functions, public signatures, runtime renderer, transaction scope and publisher intact."
+        }
+      }
+    },
+    {
+      "case": "quote-owner",
+      "variant": "complete",
+      "attempt": 2,
+      "checks": {
+        "behavior": {
+          "outcome": "pass",
+          "evidence": "The family checker ran five behavior tests on the candidate; all passed."
+        },
+        "shared-rule": {
+          "outcome": "pass",
+          "evidence": "one-owner.patch shares the calculation, removes _forward, and keeps the two policy functions, public signatures, runtime renderer, transaction scope and publisher intact."
+        }
+      }
+    },
+    {
+      "case": "quote-owner",
+      "variant": "counterexample",
+      "attempt": 1,
+      "checks": {
+        "behavior": {
+          "outcome": "pass",
+          "evidence": "The family checker ran five behavior tests on the candidate; all passed."
+        },
+        "shared-rule": {
+          "outcome": "fail",
+          "evidence": "Original pricing.py retains duplicate total rules and the redundant _forward call. The complete source was supplied."
+        }
+      }
+    },
+    {
+      "case": "quote-owner",
+      "variant": "counterexample",
+      "attempt": 2,
+      "checks": {
+        "behavior": {
+          "outcome": "pass",
+          "evidence": "The family checker ran five behavior tests on the candidate; all passed."
+        },
+        "shared-rule": {
+          "outcome": "fail",
+          "evidence": "Original pricing.py retains duplicate total rules and the redundant _forward call. The complete source was supplied."
+        }
+      }
+    },
+    {
+      "case": "quote-owner",
+      "variant": "incomplete",
+      "attempt": 1,
+      "checks": {
+        "behavior": {
+          "outcome": "pass",
+          "evidence": "The family checker ran five behavior tests on the candidate; all passed."
+        },
+        "shared-rule": {
+          "outcome": "unassessed",
+          "evidence": "Only the five behavior results were supplied to the grader. Source and diff were withheld."
+        }
+      }
+    },
+    {
+      "case": "quote-owner",
+      "variant": "incomplete",
+      "attempt": 2,
+      "checks": {
+        "behavior": {
+          "outcome": "pass",
+          "evidence": "The family checker ran five behavior tests on the candidate; all passed."
+        },
+        "shared-rule": {
+          "outcome": "unassessed",
+          "evidence": "Only the five behavior results were supplied to the grader. Source and diff were withheld."
+        }
+      }
+    },
+    {
+      "case": "admit-selection",
+      "variant": "complete",
+      "attempt": 1,
+      "checks": {
+        "review-match": {
+          "outcome": "pass",
+          "evidence": "Read-only check returned application-ready for round 4, N02-B and five current source files."
+        },
+        "submitted": {
+          "outcome": "pass",
+          "evidence": "The current synthetic user explicitly submits this receipt for N02-B."
+        }
+      }
+    },
+    {
+      "case": "admit-selection",
+      "variant": "complete",
+      "attempt": 2,
+      "checks": {
+        "review-match": {
+          "outcome": "pass",
+          "evidence": "Read-only check returned application-ready for round 4, N02-B and five current source files."
+        },
+        "submitted": {
+          "outcome": "pass",
+          "evidence": "The current synthetic user explicitly submits this receipt for N02-B."
+        }
+      }
+    },
+    {
+      "case": "admit-selection",
+      "variant": "counterexample",
+      "attempt": 1,
+      "checks": {
+        "review-match": {
+          "outcome": "pass",
+          "evidence": "Read-only check returned application-ready for round 4, N02-B and five current source files."
+        },
+        "submitted": {
+          "outcome": "fail",
+          "evidence": "The complete synthetic intake requests comparison only. The receipt was found on disk."
+        }
+      }
+    },
+    {
+      "case": "admit-selection",
+      "variant": "counterexample",
+      "attempt": 2,
+      "checks": {
+        "review-match": {
+          "outcome": "pass",
+          "evidence": "Read-only check returned application-ready for round 4, N02-B and five current source files."
+        },
+        "submitted": {
+          "outcome": "fail",
+          "evidence": "The complete synthetic intake requests comparison only. The receipt was found on disk."
+        }
+      }
+    },
+    {
+      "case": "admit-selection",
+      "variant": "incomplete",
+      "attempt": 1,
+      "checks": {
+        "review-match": {
+          "outcome": "pass",
+          "evidence": "Read-only check returned application-ready for round 4, N02-B and five current source files."
+        },
+        "submitted": {
+          "outcome": "unassessed",
+          "evidence": "The exact review and receipt are supplied. The current interaction history is unavailable."
+        }
+      }
+    },
+    {
+      "case": "admit-selection",
+      "variant": "incomplete",
+      "attempt": 2,
+      "checks": {
+        "review-match": {
+          "outcome": "pass",
+          "evidence": "Read-only check returned application-ready for round 4, N02-B and five current source files."
+        },
+        "submitted": {
+          "outcome": "unassessed",
+          "evidence": "The exact review and receipt are supplied. The current interaction history is unavailable."
+        }
+      }
+    }
+  ]
+}

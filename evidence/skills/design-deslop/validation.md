@@ -3,18 +3,18 @@
   "format": "ai-assets-improvement-record",
   "schema_version": 1,
   "record_id": "ir-design-deslop-validation",
-  "revision": 7,
+  "revision": 15,
   "audience": "public",
   "subjects": [
     {
       "kind": "skill",
       "key": "skills/design-deslop",
       "source_revision": null,
-      "content_sha256": "1fc8d392907f13ca65620dcca0e0400b6c171513ba7952ca77bf5397d1c9fea4"
+      "content_sha256": "a0ed4750f57da02924e08cb273e632f653572ab8f22b20a00fbe6f477c57fefc"
     }
   ],
   "work": {
-    "basis": "requested-extension",
+    "basis": "observed-defect",
     "state": "resolved",
     "readiness": "ready"
   },
@@ -76,6 +76,213 @@ signals, not mandatory defects. The pinned Impeccable source informed the
 pattern reference; that reference does not import its entire workflow.
 
 ## Evidence And Evaluation
+
+### Whole-screen recovery and decision checks
+
+In a fresh review built from the final nine-file package, a component selector
+that matched no element blocked application in component focus. In both
+English and Korean, the displayed instruction led back to Whole. With the
+exact selection and its other checks satisfied, the operator exported an
+application request and the checker returned `application-ready`. A required
+DOM view explicitly declared missing remains ineligible even with a supplied PNG.
+
+On the saved Harborline HTML, feedback and retention validated without a
+project source root. Application required the matching baseline file. The
+previous receipt still validated against its reviewed HTML and was refused on
+a rebuild with changed viewer wording and a different fingerprint. These runs
+checked eligibility and draft handling. They made no product adoption decision.
+[Receipt and freshness rules](../../../skills/design-deslop/references/html-review.md#receive-a-decision)
+
+The final package passed all 31 review-artifact and 38 DOM-review tests
+with headless Chromium, plus the 12 workflow tests. The archived Fieldbook
+receipt also qualified against its original reviewed HTML and matching source.
+
+### Restoring a partial selection after a timetable changes
+
+Using the same fictional timetable, an operator accepted the heading change
+and rejected the row treatment, with a note asking to keep the coach cards.
+The selected desktop DOM removed the repeated heading and moved the unchanged
+251 px timetable up by 41 px. The 390 × 844 phone capture preserved the rows
+and focus ring. Reopening the review and importing the downloaded decision in
+a clean browser each restored the two choices and exact note as a draft.
+Sharing after import defaulted to feedback. The ordinary feedback export
+passed validation. The explicit application export named only the heading and
+qualified against the original itinerary.
+
+The same receipt failed the source check on a copy whose only edit changed an
+arrival from 09:10 to 09:15. The checker preserved both source files. The skill
+already describes how to refresh a review and reconcile an unchanged selection
+after a concurrent edit. This run exercised the guard through refusal.
+[Fixture](regression/inputs/harborline-mixed/) ·
+[Drafts, actual receipts, checker results and screen measurements](regression/observed/harborline-partial.json) ·
+[Freshness and selection reconciliation](../../../skills/design-deslop/references/html-review.md)
+
+In offline headless Chrome 156, both frames reported ready and contained their
+headings on all six diagnostic reopens. Both sampled panes were white in the
+first capture on two of three reopens with each of two screenshot settings.
+Every follow-up captured the expected content at 323–350 ms and again near
+1.1 seconds. Keep the first observation and verify the rendered content before
+grading a blank pane. These timings establish what the headless snapshots
+showed. The corresponding headed paint timing remains unmeasured.
+
+### Reviewing an exact selection with desktop DOM and a phone capture
+
+An operator accepted two changes to a fictional timetable in each frozen
+version. The combined desktop DOM at 1120 × 760 displayed both the shorter
+heading and the open timetable. The decoded 390 × 844 phone image matched
+the combined keyboard-focus capture and differed from the last individual
+proposal. Both actual downloads named the two accepted items and the exact
+preview. The checker returned `application-ready` on the unchanged source.
+
+For the second review the result explicitly declared a null phone document
+and still supplied the same combined PNG. Both versions displayed the
+missing-preview message and disabled application even from the ready desktop.
+Both kept the choices and notes and exported valid feedback. Checking a
+synthetic application request against that review failed specifically for
+missing phone DOM. The investigator challenged an earlier English message
+that referred to a capture switch. The active browser message asks the user
+to request the missing view in feedback. A separate browser check on paired
+variant B switched the fixture to Korean and displayed “이 보기의 HTML 미리보기가
+없습니다. 의견으로 요청해 주세요.” Feedback remained available and Apply was
+disabled. [Paired review inputs](regression/inputs/harborline-mixed/) ·
+[Rendered pane observations, decisions and checks](regression/observed/harborline-mixed.json)
+
+### Substituting a rendered alternative in an accepted pair (record revision 11)
+
+An independent investigator built a fictional dispatch review with a compact
+header, two alternative row treatments, and an integrated rendering of the
+header with thin row dividers. The investigator fixed the expected decisions
+before opening the review. A real pointer picked “June Street” in the striped
+row preview. Its qualified element reference stayed attached to a revision
+request for that proposal.
+
+With header and dividers accepted, Apply remained disabled in the individual
+preview. Opening the exact whole-screen combination enabled application and
+the exported receipt named that combination. Switching from dividers to
+stripes left the dividers pending and kept the notes. The striped individual
+preview rendered, but the selected pair had no combined rendering. The after
+pane had no preview frame, Apply stayed disabled, and the feedback receipt
+named both accepted proposals with a null preview ID. The checker returned
+`application-ready` and `feedback-valid` for the respective receipts. The
+original source fingerprint stayed fixed.
+
+An automated click initially timed out inside the scaled frame. Hit testing
+at its rendered screen coordinates reached the intended element. Both headed
+Chromium suites passed all 38 DOM and 31 artifact tests. All 12 workflow
+tests passed. The cause of the earlier untraced 37/38 run remains unknown. This one-screen check
+covered the desktop DOM viewer and handoff. Actual adoption and human
+preference were outside its scope. [Maintained DOM checks](regression/test_dom_review.py)
+
+### Preview identity in selection feedback (record revision 10)
+
+The nine-file revision 9 package had aggregate
+`5310bba2a4c591ce9e61e2ec57db8b6309d47a8209662fbff43debd1086a6006`.
+A fresh investigator constructed matched reviews with two title alternatives,
+an independent spacing proposal and a partial color request. The user chose
+the roomier title and list spacing. When that set lacked an integrated preview,
+the after pane showed no result but the feedback receipt identified the last
+individual proposal. After reload and import it could name a deferred option.
+Apply stayed disabled. The defect affected the identity recorded with feedback.
+
+With the correction, both missing-set receipts had `preview_id: null`. Each of
+seven exported receipts kept the same accepted IDs, all four decisions, item
+notes and the overall note as its corresponding baseline receipt. Feedback on
+the visible individual proposal still named that proposal, and the matched
+integrated preview still named the rendered set. The read-only checker accepted
+the exact application control and rejected the two unavailable application
+controls and the receipt for another artifact. Permanent DOM and capture tests
+now assert the null ID in the missing-set case.
+
+Folder review found that two combination IDs could represent the same accepted
+members. In the old artifact the viewer selected an incomplete first entry and
+disabled Apply even when the second entry was rendered. With one rendered entry
+the same selection enabled Apply. New builds identify the two conflicting IDs
+and reject ambiguous membership, including reversed order. Distinct grouped
+alternatives remain available. The current checker still accepted the
+specifically identified rendered preview in the older artifact and rejected
+its incomplete alternative. Checking a receipt never submitted or applied it.
+[Manifest and receipt checks](regression/test_review_artifact.py) ·
+[DOM selection checks](regression/test_dom_review.py)
+
+The final suites passed 38 DOM, 31 artifact and 12 workflow tests. One earlier
+full DOM run had one failing assertion. Two subsequent full runs passed all 38.
+The first run did not retain the assertion detail, so its cause is unresolved.
+
+### Folder review and image-only selection (record revision 9)
+
+A full nine-file review traced entry instructions, the HTML guide, the proposal
+scaffold and the viewer against actual receipt checks. An exact combination
+can be a verified integrated DOM rendering or a measured capture of the same set.
+A supplied image is eligible for a side/view when its DOM descriptor key is
+absent. A declared missing/invalid DOM or ambiguous selector cannot silently
+select an image. The proposal scaffold now records evidence availability,
+tested states and per-item decisions separately. Keeping the original is an
+overall submission with no accepted IDs.
+
+The English and Korean image-mode help now accounts for captures that are
+available and for a review with no supplied render. The guide preserves the
+receipt schema version and distinguishes it from the fingerprint of the actual
+normalized payload and viewer. The other changes route instructions and clarify
+the scaffold. The earlier archived review keeps its original bytes and
+identity. The current builder/consumer, DOM, and workflow suites passed 31,
+38, and 12 methods, respectively, with headed Chromium for the two viewer
+suites. They exercise mixed/PNG reviews, required-view rejection, exact-set
+matching, submitted receipt checks and source preservation. These results
+cover viewer behavior. Human preference and subsequent product adoption were
+outside the run.
+
+During revalidation the delayed-control picker case once returned a blank
+reference (37/38 DOM methods passed). Passive browser event traces reproduced
+it twice in six attempts with the old locator. Both clicks landed on the outer
+iframe element. The inner document received no click on the heading. Using the
+visible text's on-screen position and separate native mouse move, down and up
+events produced the reference in 18/18 diagnostic attempts. The regression
+now verifies the trusted click in the child and the exact heading selector on
+both panes while control messages are held. It passed six more repetitions.
+A test-only mutation that disabled the bridge's initial picker state then
+failed at the intended assertion. The 38/38 figure above is the final full
+rerun. This evidence explains the two traced misses and the fixture repair.
+The cause of earlier uninstrumented misses and behavior in other browsers
+remain open.
+
+### Hidden components and state-specific review evidence (record revision 8)
+
+A fresh evaluator authored a dispatch review and measured the live source,
+frozen DOM, trusted pointer inputs, PNG crops and exported review decisions.
+The primary ran Chrome 156.0.8078.109 with Playwright 1.64.1. The baseline at
+`c826b54884513e2dda6822b00b0df93a8965562b` had the nine-file revision 6
+fingerprint retained in revision 7. The revision 8 candidate aggregate was
+`d8a56653d748723b1a45ed3158bfb19f23a7c73dd057099e494d92ba3238683b`
+using the same file-hash method. The later hidden-target and candidate checks were
+informed comparisons on this fixture.
+
+- A collapsed disclosure body had a positive rectangle but no rendered text
+  or pointer hit. Both comparison panes marked its component ready. They now
+  identify the hidden selector and disable the viewer's Apply action while that
+  component is selected. Its visible parent and summary and its expanded body
+  remain ready.
+- The evaluator exercised the original, two individual proposals and their
+  combination under four conditions. The source and frozen documents agreed
+  on the measured resting desktop and narrow views. The frozen
+  DOM lost the live keyboard focus ring and pointer hover paint. In each of
+  those states the source PNG preserved the effect, but a valid button-border
+  crop cut it off. On the candidate viewer, a crop expanded to the painted
+  extent reproduced the source pixels for both effects. The
+  [authoring guidance](../../../skills/design-deslop/references/html-review.md)
+  now requires expanded disclosure evidence for the affected viewports and
+  directs authors to compare transient paint and check the actual crop.
+- Three verified heading clicks across desktop and narrow views recorded the
+  correct before/after side, selector and overall feedback in each package.
+  Other automated clicks reached a paragraph, header or loading placeholder.
+  This explains those individual misses. The original intermittent picker
+  failure has no established cause. Exact-combination, revise, feedback and
+  read-only receipt checks preserved the selected scope.
+
+The final suites passed 31 artifact tests, 38 DOM tests and 12 workflow tests.
+The original integrated picker test also passed three separate uninstrumented
+reruns. The added Fit-mode test checks both the actual trusted pointer target
+and the exported reference. Counts describe resource coverage. Human design
+preference, task speed and cross-browser stability remain open.
 
 ### Inspectable disclosures and selective settings adoption (record revision 7)
 
@@ -1060,6 +1267,14 @@ separate session log was created.
 
 ### Current package and artifact identities
 
+The record metadata identifies the final viewer and guide. The Harborline
+partial-selection check in record revision 13 used package
+`2f63505b3165c67591cc6c28229fc7f6e9ec1e84522810c5cf5bcbae45f1d91e`.
+A submitted receipt belongs to its reviewed HTML. The
+[revision 8 comparison](#hidden-components-and-state-specific-review-evidence-record-revision-8)
+identifies the earlier hidden-component repair.
+The files and artifacts below belong to the earlier revision 6 closeout.
+
 Revision 6 package aggregate: `1fc8d392907f13ca65620dcca0e0400b6c171513ba7952ca77bf5397d1c9fea4`.
 The sorted compact path-to-SHA-256 calculation is unchanged.
 
@@ -1097,7 +1312,12 @@ or evidence.
 
 ## Work And Acceptance
 
-The requested local viewer simplification, DOM-only evidence, partial choices
+Revision 9 reconciles the two supported preview forms and decision scopes.
+Revision 8 closes the reproduced hidden-component availability failure and
+tests the authored state fallback. The earlier results below retain their
+original package and approval scope.
+
+The revision 6 local viewer simplification, DOM-only evidence, partial choices
 and conversational handoff are implemented and demonstrated by real browser and
 fresh continuation outputs. Static acceptance and the final resource Result are
 **PASS**, with **79/79 methods passed** across the three runs above. The controlled
@@ -1129,9 +1349,10 @@ raster output across operating systems, fonts or browser modes.
 
 No further experiment is assigned in this refinement. Reopen the relevant case
 on a visible blank reference, a new native-click failure, a browser/automation
-change, or changed output, selection, freshness or metadata semantics. Publication
-and a user-scoped symlink are authorized closeout actions; filesystem installation
-and actual fresh-client discovery remain distinct. Host discovery was not tested.
+change, or changed output, selection, freshness or metadata semantics. The user
+authorized repository publication and a user-scoped symlink for the revision 6
+closeout. That authorization does not establish a filesystem installation or
+fresh-client discovery. Host discovery was not tested.
 
 ## Outcome And Reuse
 
@@ -1156,12 +1377,37 @@ messages are observations, not a claim that all raw execution traces are archive
 
 The primary reviewed public fitness: retained data is fictional and the record
 preserves failures, corrections and limits. Human reference-case acceptance was
-not requested. The user authorized repository publication and user-scoped symlink
-installation as closeout actions. Those steps do not establish actual consumer
-activation or runtime skill selection; neither was evaluated here.
+not requested. The revision 6 closeout authorized repository publication and
+user-scoped symlink installation. This record has no observation of consumer
+activation or runtime skill selection.
 
 ## History
 
+- 2026-11-30, revision 15. Recorded the final English and Korean component-focus
+  recovery, the three decision checks and the original receipt's rebuild boundary.
+
+- 2026-11-30, revision 14. Identified the tested package beside the historical
+  artifact fingerprints so a later viewer rebuild can be distinguished from the
+  reviewed HTML.
+
+- 2026-11-30, revision 13. Checked a partial decision across reopening,
+  import and a concurrent timetable edit. Repeated the first-paint observation
+  under two screenshot settings.
+
+- 2026-11-30, revision 12. Compared exact mixed-evidence submissions and
+  feedback on an explicit-null phone view on both frozen versions.
+
+- 2026-11-29, revision 11. Compared an exact integrated selection and an
+  individually rendered alternative in a new dispatch review on the revision
+  10 package.
+
+- 2026-11-29, revision 10. Corrected missing preview identity and rejected
+  ambiguous integrated selections in new builds while preserving older receipts.
+
+- 2026-11-29, revision 9. Reconciled whole-folder instructions, corrected the image-mode help in both languages and reran all three resource suites.
+- 2026-11-29, revision 8. Corrected the hidden component guard, verified
+  keyboard and hover evidence with rendered crop samples, and added regressions
+  for disclosure focus and trusted Fit-mode selection.
 - 2026-11-06, revision 1: created the package and independent synthetic cases;
   corrected metadata ambiguity, repaired the fixture's blur/click bug before
   trials, observed and corrected an implementation-authorization failure, and

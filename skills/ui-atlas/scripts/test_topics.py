@@ -94,6 +94,38 @@ class TopicTests(unittest.TestCase):
         self.configure([self.definition('first', selection), self.definition('second', selection)])
         with self.assertRaisesRegex(ValueError, 'more than one primary'): workspace.catalog(self.root)
 
+    def test_topic_uses_latest_usable_run_and_reports_rejected_observations(self):
+        older = self.observation('alpha', stamp='20260101')
+        broken = self.observation('alpha', stamp='20260102')
+        newest = self.observation('alpha', stamp='20260103')
+        bad_steps = self.observation('alpha', stamp='20260104')
+        step_data = atlas.read_json(bad_steps / 'atlas.json')
+        first = step_data['frames'][0]
+        step_data['frames'].append(dict(first, id='next', payload={'steps': first['payload']['steps'] + [{}]}))
+        atlas.write_json(bad_steps / 'atlas.json', step_data)
+        (broken / 'frames/entry.html').unlink()
+        malformed = atlas.read_json(newest / 'atlas.json')
+        del malformed['schema']
+        atlas.write_json(newest / 'atlas.json', malformed)
+        self.configure([self.definition('settings', [{'atlas': 'alpha', 'frames': ['entry']}])])
+        catalog = workspace.catalog(self.root)
+        view = self.payload(self.root / 'topics/settings.html')
+        self.assertEqual(view['frames'][0]['origin']['manifest'], (older / 'atlas.json').relative_to(self.root).as_posix())
+        report = json.loads(re.search(r'id="workspace-data">(.*?)</script>', catalog.read_text(), re.S)[1])
+        self.assertEqual([row['name'] for row in report['unreadable']], [bad_steps.name, newest.name, broken.name])
+        self.assertEqual(atlas.read_json(newest / 'atlas.json'), malformed)
+
+        previous = catalog.read_bytes()
+        (older / 'frames/entry.html').unlink()
+        with self.assertRaisesRegex(ValueError, 'No readable topic observation for alpha'):
+            workspace.catalog(self.root)
+        self.assertEqual(catalog.read_bytes(), previous)
+
+        self.observation('alpha', frame='replacement', stamp='20260105')
+        with self.assertRaisesRegex(ValueError, 'No states matched'):
+            workspace.catalog(self.root)
+        self.assertEqual(catalog.read_bytes(), previous)
+
     def test_link_trigger_must_match_exactly_one_visible_element(self):
         self.observation('alpha')
         self.observation('beta')
@@ -174,11 +206,37 @@ class TopicTests(unittest.TestCase):
         view = self.payload(self.root / 'topics/settings.html')
         self.assertIn('20260101 synthetic', view['frames'][0]['origin']['manifest'])
 
+    def test_legacy_links_use_adjacent_run_checkpoints_before_topic_selection(self):
+        manifest = self.observation('alpha') / 'atlas.json'
+        original = atlas.read_json(manifest)
+        base = original['frames'][0]
+        steps = base['payload']['steps'].copy()
+        for state in ('options', 'ready'):
+            steps.extend([{'action': 'click', 'selector': '#open'}, {'action': 'frame', 'id': state}])
+            original['frames'].append(dict(base, id=state, label=state, payload={'steps': steps.copy()}))
+        atlas.write_json(manifest, original)
+
+        for order, targets in ((['entry', 'ready', 'options'], ['alpha::options']),
+                               (['entry', 'ready'], [])):
+            self.configure([self.definition('settings', [{'atlas': 'alpha', 'frames': [state]} for state in order])])
+            workspace.catalog(self.root)
+            frames = self.payload(self.root / 'topics/settings.html')['frames']
+            self.assertEqual([frame['origin']['frame'] for frame in frames], order)
+            self.assertEqual([link['target'] for link in frames[0]['transitions']], targets)
+        self.assertEqual(atlas.read_json(manifest), original)
+
+        original['frames'][1] = {'id': 'options', 'journey': 'entry', 'surface': 'Settings',
+                                 'label': 'Options', 'status': 'render-failed', 'reason': 'No capture'}
+        atlas.write_json(manifest, original)
+        workspace.catalog(self.root)
+        frames = self.payload(self.root / 'topics/settings.html')['frames']
+        self.assertEqual(frames[0]['transitions'], [])
+
     def test_compound_gesture_does_not_become_a_single_control_jump(self):
-        first = {'id': 'a::one', 'origin': {'atlas': 'a'}, 'journey': 'flow', 'label': 'Before',
+        first = {'id': 'one', 'status': 'rendered', 'journey': 'flow', 'label': 'Before',
                  'payload': {'steps': [{'action': 'frame', 'id': 'one'}]},
-                 'transitions': [{'target': 'a::two', 'selector': '#open', 'label': 'Canceled'}]}
-        second = {'id': 'a::two', 'origin': {'atlas': 'a'}, 'journey': 'flow', 'label': 'Canceled',
+                 'transitions': [{'target': 'two', 'selector': '#open', 'label': 'Canceled'}]}
+        second = {'id': 'two', 'status': 'rendered', 'journey': 'flow', 'label': 'Canceled',
                   'payload': {'steps': first['payload']['steps'] + [{'action': 'click', 'selector': '#open'},
                               {'action': 'press', 'key': 'Escape'}, {'action': 'frame', 'id': 'two'}]}}
         topics.infer_links([first, second])
@@ -186,9 +244,9 @@ class TopicTests(unittest.TestCase):
         self.assertEqual(first['transitions'][0]['action'], 'sequence')
 
     def test_response_only_result_is_a_frame_link_with_no_invented_trigger(self):
-        first = {'id': 'a::one', 'origin': {'atlas': 'a'}, 'journey': 'flow', 'label': 'Pending',
+        first = {'id': 'one', 'status': 'rendered', 'journey': 'flow', 'label': 'Pending',
                  'payload': {'steps': [{'action': 'frame', 'id': 'one'}]}}
-        second = {'id': 'a::two', 'origin': {'atlas': 'a'}, 'journey': 'flow', 'label': 'Ready',
+        second = {'id': 'two', 'status': 'rendered', 'journey': 'flow', 'label': 'Ready',
                   'payload': {'steps': first['payload']['steps'] + [{'action': 'respond', 'route': 'settings'}, {'action': 'frame', 'id': 'two'}]}}
         topics.infer_links([first, second])
         self.assertEqual(first['transitions'][0]['selector'], '')
@@ -196,10 +254,10 @@ class TopicTests(unittest.TestCase):
 
     def test_control_after_response_or_navigation_is_not_anchored_to_earlier_state(self):
         for action in ('respond', 'goto'):
-            first = {'id': 'a::one', 'origin': {'atlas': 'a'}, 'journey': 'flow', 'label': 'Before',
+            first = {'id': 'one', 'status': 'rendered', 'journey': 'flow', 'label': 'Before',
                      'payload': {'steps': [{'action': 'frame', 'id': 'one'}]},
-                     'transitions': [{'target': 'a::two', 'selector': '#later', 'label': 'After'}]}
-            second = {'id': 'a::two', 'origin': {'atlas': 'a'}, 'journey': 'flow', 'label': 'After',
+                     'transitions': [{'target': 'two', 'selector': '#later', 'label': 'After'}]}
+            second = {'id': 'two', 'status': 'rendered', 'journey': 'flow', 'label': 'After',
                       'payload': {'steps': first['payload']['steps'] + [{'action': action},
                                   {'action': 'click', 'selector': '#later'}, {'action': 'frame', 'id': 'two'}]}}
             topics.infer_links([first, second])

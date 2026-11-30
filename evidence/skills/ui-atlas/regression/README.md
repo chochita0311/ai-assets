@@ -23,6 +23,15 @@ navigation and retained drafts; the full command also runs existing viewer check
 The test owns a temporary directory, loopback HTTP fixture and browser. It
 removes its artifacts and stops its processes. It does not install dependencies.
 
+The [portable-feedback fixture](inputs/portable-feedback/) uses two distinct
+settings pages with identical save buttons. Serve that directory as the
+loopback web root so the recipes' `/fixture/site/` routes resolve. Use its
+`fixture/site` directory as the capture source root, capture both recipes
+into one workspace, copy `fixture/navigation.json` to the workspace, and
+rebuild its catalog. The [criteria](inputs/portable-feedback/criteria.json)
+give the exact note texts and import, reload and location actions.
+[Recorded comparison](portable-feedback.json)
+
 The twenty contract checks cover standalone/inert packaging, source and recipe
 support-file drift, DOM ownership/inventory, refusal of active DOM and screen-image
 substitutes, incomplete evidence, required inspection arrays, region bounds and
@@ -123,14 +132,25 @@ identities. SMIL color animation is explicitly refused, with static SVG retained
 as the successful materialization control. These refusal checks also run through
 the alternative-materializer builder boundary.
 
-The current [package manifest](package-manifest.json) identifies the package with
-direct workspace entry, sheet navigation and the hand/Space pan repair. The
+The [final documentation review manifest](package-manifest-r18.json) identifies
+the 26 files after the workspace, capture and menu references were clarified.
+The [26-file manifest used for the revision 13 reruns](package-manifest.json)
+includes the recorded-order and topic-source fallback changes. The [revision 12 manifest](package-manifest-r12.json)
+identifies the earlier consumer command and reference-routing clarifications.
+The [revision 11 manifest](package-manifest-r11.json)
+identifies the same runtime and its earlier four Markdown files for topic/run
+routing and display-aware DOM capture. The browser witnesses check closed,
+opened and reclosed disclosures, author-displayed closed content, search and
+exact raw links through reload and history. The
+[21-file manifest from revisions 9 and 10](package-manifest-r10.json) identifies
+the package with direct workspace entry, sheet navigation and the hand/Space
+pan repair. The
 [record-revision-8 closeout manifest](package-manifest-closeout-r8.json) preserves
 the earlier package with its closeout documentation clarifications. The
 [v6 manifest](package-manifest-v6.json) identifies the final repair candidate
 reviewed and exercised before that earlier closeout; runtime code, the entry
 contract and UI metadata were unchanged between v6 and the record-revision-8
-snapshot. The current package changes runtime and the entry contract.
+snapshot. The subsequent workspace/navigation repair changed runtime and the entry contract.
 These manifests preserve package identities through file hashes; they are not
 source archives. Re-executing an older implementation requires its separately
 retained source, while the current package and checks are available here.

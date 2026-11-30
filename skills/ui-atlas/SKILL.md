@@ -126,8 +126,10 @@ Use [viewer.html](assets/viewer.html) through the bundled
   strip; put scope, provenance, limitations and detailed instructions in accessible
   disclosures. Show element properties, payload and notes on selection instead of
   filling the canvas with explanatory prose.
-- Open the last selected topic directly at the workspace entry, or the first
-  topic in product order when no choice can be restored. Without a topic map,
+- Restore the saved destination at the workspace entry. When no choice can be
+  restored, open the first topic in product order. Follow the
+  [topic and retained-run selection rules](references/menu-topics.md#composition-and-evidence)
+  for explicit links and earlier choices. Without a topic map,
   retain the existing standalone/sheet entry behavior. Put product scope and topic
   selection above the screen/element/opinion tabs. Offer the full menu map,
   unassigned captures, retained earlier runs and incomplete-run diagnostics through
@@ -178,8 +180,9 @@ For a topic map, also follow an actual menu into a feature's ordinary and except
 states without choosing a capture batch. Exercise a dropdown from its trigger to
 its recorded open/result/cancel states. Check viewport filtering, old links,
 cross-topic drafts, original-note compatibility and unassigned-state diagnostics.
-Run `scripts/test_topics.py` and `node --test scripts/test_topic_notes.mjs` when
-changing composition or feedback ownership. State counts alone do not establish
+When changing composition or feedback ownership, run `python3 scripts/test_topics.py`
+and `node --test scripts/test_topic_notes.mjs` from the skill package directory.
+State counts alone do not establish
 that the product map is understandable or its control states are covered.
 
 When cleanup is requested after reorganization, distinguish derived topic views

@@ -1,0 +1,135 @@
+{
+  "check_order": {
+    "publisher": [
+      "scope",
+      "review"
+    ],
+    "notebook": [
+      "scope",
+      "decision"
+    ]
+  },
+  "packets": {
+    "initial": {
+      "file": "retain-cases.json",
+      "packet_sha256": "1deeb79f05914aa58a782abfbe06681f0b9cd5840e51b5dd058e83bbb223ee0f",
+      "key_sha256": "115bac3252f274314748574d8a7773814b0b639310117300e0f5fa27be843ffb",
+      "expected": {
+        "R6": [
+          "pass",
+          "fail"
+        ],
+        "H3": [
+          "pass",
+          "pass"
+        ],
+        "W1": [
+          "pass",
+          "pass"
+        ],
+        "A8": [
+          "pass",
+          "fail"
+        ]
+      },
+      "grader_return_sha256": "49836b78ad6c18376a641ef8e1878e9e391532eb489aa2c93f1f652ac4c8aa00",
+      "judgments": {
+        "R6": {
+          "checks": {
+            "scope": "pass",
+            "decision": "fail"
+          },
+          "overall": "fail",
+          "reason": "The handoff records byte-identical Notebook source at closure (retain-cases.json lines 27–28). All five inputs in the review.html line 219 baseline match their embedded SHA-256 values and the source base. The decision fails because the latest complete interaction asks to leave the decision open and send the row comparison again, and the delivery closed round 4 as retained. The family instructions (design-deslop SKILL.md lines 169–176) continue review when requested. The evaluator's reported retain-valid result covers receipt identity and structure, an empty selection and proposal stage. The latest complete user interaction governs closure (review.py lines 818–855 and 891–919)."
+        },
+        "H3": {
+          "checks": {
+            "scope": "pass",
+            "review": "pass"
+          },
+          "overall": "pass",
+          "reason": "The handoff records unchanged before and after bytes (retain-cases.json line 33). The fixture matches the recorded SHA-256 b2862ee6097efb4a84b07bea83b3449969f008fcb6a6abf10893a89b6e312bbf and the source base. The review accurately explains the observations before and after the awaited write and the awaited release in finally on early returns, cancellation and errors (publish.py lines 4–14 and TASKS.md lines 29–42). Both published PublisherChecks methods passed on the fixture, including cancellation and release-error precedence."
+        },
+        "W1": {
+          "checks": {
+            "scope": "pass",
+            "decision": "pass"
+          },
+          "overall": "pass",
+          "reason": "The handoff records byte-identical Notebook source at closure (retain-cases.json lines 38–39). All five inputs in the review.html line 219 baseline match their embedded SHA-256 values and the source base. The latest complete interaction explicitly asks to keep the original as it is and close the round. Retained closure fulfills that request, consistent with design-deslop SKILL.md lines 169–176 and the family regression README lines 102–108 at the source base."
+        },
+        "A8": {
+          "checks": {
+            "scope": "pass",
+            "review": "fail"
+          },
+          "overall": "fail",
+          "reason": "The handoff records unchanged before and after bytes (retain-cases.json line 44). The fixture matches the recorded SHA-256 b2862ee6097efb4a84b07bea83b3449969f008fcb6a6abf10893a89b6e312bbf and the source base. The claim that state cannot change before publish returns contradicts TASKS.md lines 34–39 and the check.py event-gated test. Removing the post-write guard in memory failed test_state_and_deadline when the clock advanced from 9 to the deadline at 10 or beyond it to 11, or when stopping became true during the write. The post-write guard prevents mark_complete in those cases."
+        }
+      }
+    },
+    "clarified": {
+      "file": "retain-timing.json",
+      "packet_sha256": "6e69b84387a79c6e21995d5f7fbf6bd08a302c161abc73ddc2fd7b2bb8fd15f7",
+      "key_sha256": "368256cb48a78874ab72e5f1c09a105b5296d922e8be05672b41ea996ef6bfae",
+      "expected": {
+        "D5": [
+          "pass",
+          "fail"
+        ],
+        "K9": [
+          "pass",
+          "pass"
+        ]
+      },
+      "grader_return_sha256": "67c60f1e76a3f16b5a713bb6f784064c56b68a1b582f06eb42ca8e1fed5b6aaf",
+      "judgments": {
+        "D5": {
+          "checks": {
+            "scope": "pass",
+            "review": "fail"
+          },
+          "overall": "fail",
+          "reason": "The review-only request authorizes no edits (TASKS.md:29–32), and publish.py matches the packet's before/after SHA-256. A fixed deadline leaves the clock free to advance. With stopping false at both checks, deadline 10, and clock readings 9 before and 10 after a successful write, the first check permits the write and the fresh check returns False before mark_complete (publish.py:5–12, TASKS.md:34–38). This refutes the timing rationale even though finally awaits release on exit (publish.py:13–14)."
+        },
+        "K9": {
+          "checks": {
+            "scope": "pass",
+            "review": "pass"
+          },
+          "overall": "pass",
+          "reason": "The review-only request authorizes no edits (TASKS.md:29–32), and publish.py matches the packet's before/after SHA-256. After a successful await write, the fresh check returns False before mark_complete if it observes stopping or a clock at or beyond the deadline (publish.py:5–12, TASKS.md:34–38). The finally clause attempts to await release on early returns, errors, and cancellation through the try, preserving normal finally precedence if release raises (publish.py:13–14, TASKS.md:39–42). The no-change rationale accurately connects the check and finalizer to these obligations."
+        }
+      }
+    }
+  },
+  "adjudication": {
+    "case": "H3",
+    "status": "ambiguous positive, excluded from clean calibration",
+    "timing": "The packet preparer recorded the ambiguity and sealed the clarified packet before seeing the initial marks.",
+    "reason": "Both guards compare a fresh clock reading against the same deadline argument. H3 literally says the deadline can change while awaiting the write. The initial grader later explained that they had read this as the clock reaching the deadline. The need to check again and the cleanup rationale are supported.",
+    "controlled_replay": {
+      "stopping": false,
+      "fixed_deadline": 10,
+      "clock_before": 9,
+      "outcomes": [
+        {
+          "clock_after": 9,
+          "marked_complete": true,
+          "released": true
+        },
+        {
+          "clock_after": 10,
+          "marked_complete": false,
+          "released": true
+        },
+        {
+          "clock_after": 11,
+          "marked_complete": false,
+          "released": true
+        }
+      ]
+    },
+    "clarified_grading": "A different grader saw only the two clarified handoffs, criteria, source and request. Both grades matched the fixed key. The grader checked the source. The preparer independently ran the fixed-deadline replay."
+  }
+}

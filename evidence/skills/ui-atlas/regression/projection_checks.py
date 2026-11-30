@@ -163,11 +163,50 @@ def check_pseudo_defaults(browser, owner):
     context.close()
 
 
+def check_disclosure_search(browser, owner):
+    source = owner / 'disclosure-source.html'
+    source.write_text('''<!doctype html><style>#published::details-content {content-visibility:visible}</style>
+      <details id="schedule"><summary id="handle">Inspection times</summary>
+      <button id="time">Morning inspection</button></details>
+      <details id="published"><summary>Notices</summary><button id="notice">Public notice</button></details>
+      <section style="content-visibility:hidden"><button id="archived">Archived inspection</button></section>''')
+    regions = [{'id': 'time', 'label': 'Morning inspection', 'selector': '#time'}]
+    with browser.new_context(viewport={'width': 1000, 'height': 800}) as context:
+        page = context.new_page()
+        page.goto(source.as_uri())
+        frames = []
+        for state in ('closed', 'opened', 'reclosed'):
+            if state != 'closed':
+                page.locator('#handle').click()
+            opened = state == 'opened'
+            assert page.locator('#schedule').evaluate('el => el.open') == opened
+            name = f'disclosure-{state}.html'
+            observed = capture_frame(page, regions, owner / name)
+            nodes = {item['selector']: item for item in observed['elements']}
+            assert nodes['#handle']['visible'] and not nodes['#archived']['visible']
+            assert nodes['#notice']['visible']
+            assert nodes['#time']['visible'] == opened
+            assert bool(observed['regions'][0]['rect']) == opened
+            frames.append(frame_for(observed, name, state))
+        page.goto((owner / 'disclosure-closed.html').as_uri())
+        notice = page.locator('#notice')
+        assert notice.evaluate('''el => {const rect = el.getBoundingClientRect();
+            return document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2) === el}''')
+        _, output, _ = build_view(owner, 'disclosure-search', source, frames)
+        page.goto(output.as_uri())
+        page.locator('#search').fill('Morning inspection')
+        results = page.locator('.search-result[data-node-result]')
+        assert results.count() == 1 and results.first.get_attribute('data-frame-result') == 'opened'
+        results.first.click()
+        page.wait_for_function('document.querySelector("#selected-selector").textContent === "#time"')
+
+
 def check_projection(browser, owner, browser_path):
     check_scroll_restore(browser, owner)
     check_native_forms(browser, owner)
     check_embedded_resources(browser, owner, browser_path)
     check_pseudo_defaults(browser, owner)
+    check_disclosure_search(browser, owner)
     source = owner / 'projection-source.html'
     source.write_text('''<!doctype html><html><head><meta charset="utf-8"></head><body>
       <main id="contents" style="display:contents"><button id="target">Visible action</button></main>

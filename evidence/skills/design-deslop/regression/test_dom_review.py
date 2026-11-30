@@ -324,6 +324,34 @@ class DOMBrowserTests(unittest.TestCase):
         self.assertIsNotNone(frame, "The native DOM frame must exist")
         return frame
 
+    def click_visible_heading(self, side):
+        # The text can occupy only a small part of a transformed frame's heading box.
+        frame = self.frame(side)
+        point = frame.locator("#page-heading").evaluate("""heading => {
+            const range = document.createRange();
+            range.selectNodeContents(heading);
+            const rect = range.getBoundingClientRect();
+            const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
+            window.pickerHit = null;
+            addEventListener('click', event => {
+                window.pickerHit = [event.target.id, event.isTrusted];
+            }, {once:true, capture:true});
+            return {x, y, width:innerWidth, height:innerHeight, hit:document.elementFromPoint(x, y)?.id};
+        }""")
+        self.assertEqual(point["hit"], "page-heading")
+        hit = self.page.locator("#" + side + "-frame").evaluate("""(frame, point) => {
+            const rect = frame.getBoundingClientRect();
+            const scale = rect.width / point.width;
+            const x = rect.left + point.x * scale, y = rect.top + point.y * rect.height / point.height;
+            return {x, y, scale, frame:document.elementFromPoint(x, y)?.id};
+        }""", point)
+        self.assertEqual(hit["frame"], side + "-frame")
+        self.page.mouse.move(hit["x"], hit["y"])
+        self.page.mouse.down()
+        self.page.mouse.up()
+        self.assertEqual(frame.evaluate("window.pickerHit"), ["page-heading", True])
+        return hit["scale"]
+
     def wait_ready(self):
         from playwright.sync_api import TimeoutError
         try:
@@ -611,7 +639,7 @@ class DOMBrowserTests(unittest.TestCase):
         self.assertNotEqual(self.page.locator("#after-dom-host").get_attribute("data-status"), "ready")
         receipt = self.export()
         self.assertEqual(set(receipt["selected"]), {"P1", "P3"})
-        self.assertNotEqual(receipt["preview_id"], "C12")
+        self.assertIsNone(receipt["preview_id"])
 
     def test_picker_reference_copy_and_proposal_or_overall_feedback(self):
         self.context.add_init_script("""Object.defineProperty(navigator, 'clipboard', {
@@ -659,6 +687,23 @@ class DOMBrowserTests(unittest.TestCase):
         self.assertIn(combined_ref, receipt["review_note"])
         self.assertIn(text, receipt["decisions"]["P1"]["note"])
         self.assert_apply(True)
+
+    def test_fit_picker_routes_the_actual_pointer_target_to_combined_feedback(self):
+        from playwright.sync_api import expect
+        self.load()
+        self.choose("P1")
+        self.choose("P2")
+        self.integrated()
+        self.wait_ready()
+        self.page.locator("#zoom-fit").click()
+        self.page.locator("#element-picker").click()
+        self.assertLess(self.click_visible_heading("after"), 1)
+        reference = self.page.locator("#element-reference")
+        expect(reference).to_have_value(re.compile(r"side=after;.*preview=C12.*selector: #page-heading", re.DOTALL))
+        self.page.locator("#add-reference").click()
+        receipt = self.export()
+        self.assertEqual(set(receipt["selected"]), {"P1", "P2"})
+        self.assertIn("selector: #page-heading", receipt["review_note"])
 
     def test_picker_structural_selector_manual_copy_and_no_source_activation(self):
         self.context.add_init_script("""Object.defineProperty(navigator, 'clipboard', {
@@ -724,25 +769,25 @@ class DOMBrowserTests(unittest.TestCase):
         self.choose("P2")
         self.integrated()
         self.wait_ready()
-        # No control release or interactive frame read precedes the native pick
-        # in the new frame. Its initial picker state must already be usable.
-        self.frame("before").locator("#page-heading").click()
+        # The native input targets the visible text while queued picker controls
+        # remain held. Its initial picker state must already be usable.
+        self.click_visible_heading("before")
         reference = self.page.locator("#element-reference")
         from playwright.sync_api import expect
-        expect(reference).to_have_value(re.compile(r"side=before;.*preview=baseline", re.DOTALL))
-        self.frame("after").locator("#page-heading").click()
-        expect(reference).to_have_value(re.compile(r"side=after;.*preview=C12", re.DOTALL))
+        expect(reference).to_have_value(re.compile(r"side=before;.*preview=baseline.*selector: #page-heading", re.DOTALL))
+        self.click_visible_heading("after")
+        expect(reference).to_have_value(re.compile(r"side=after;.*preview=C12.*selector: #page-heading", re.DOTALL))
         combined_ref = reference.input_value()
         for side in ["before", "after"]:
             frame = self.frame(side)
             frame.wait_for_function("window.__queuedPickerControls.some(message => message.enabled === true)")
             frame.evaluate("window.__releasePickerControls()")
         self.page.locator("#element-picker").click()
-        self.frame("before").locator("#page-heading").click()
+        self.click_visible_heading("before")
         self.assertEqual(reference.input_value(), combined_ref, "The disabled picker must not replace the reference")
         self.page.locator("#element-picker").click()
-        self.frame("before").locator("#page-heading").click()
-        expect(reference).to_have_value(re.compile(r"side=before;.*preview=baseline", re.DOTALL))
+        self.click_visible_heading("before")
+        expect(reference).to_have_value(re.compile(r"side=before;.*preview=baseline.*selector: #page-heading", re.DOTALL))
 
     def test_loading_edits_cannot_become_the_freshness_baseline(self):
         script = (ASSETS / "dom-preview.js").read_text(encoding="utf-8")
@@ -1016,6 +1061,34 @@ body > article:last-child {color:rgb(15,85,125); padding-top:17px}
             self.component("intro")
             self.assert_apply(True)
             self.assertEqual(self.frame("after").evaluate(measure), expected)
+
+    def test_disclosure_focus_requires_a_displayed_target_in_both_panes(self):
+        from playwright.sync_api import expect
+        for view in self.manifest["views"]:
+            opened = view["id"] == "phone"
+            file = self.fixture.root / ("disclosure-" + view["id"] + ".html")
+            file.write_text('<!doctype html><html><head><title>Inspection</title></head>'
+                            '<body><details' + (' open' if opened else '') + '>'
+                            '<summary id="record">Inspection times</summary>'
+                            '<p id="intro">Morning inspection</p></details></body></html>')
+            descriptor = {"html": file.name, "selectors": {"record": "#record", "intro": "#intro"}}
+            view["document"] = descriptor
+            self.manifest["proposals"][0]["documents"][view["id"]] = descriptor
+        self.load()
+        self.choose("P1")
+        self.integrated()
+        self.wait_ready()
+        self.component("record")
+        self.assert_apply(True)
+        self.page.locator("#component-select").select_option("intro")
+        for side in ("before", "after"):
+            expect(self.page.locator(f"#{side}-dom-host")).to_have_attribute("data-status", "selector-missing")
+        expect(self.page.locator("#dom-status")).to_be_visible()
+        self.assert_apply(False)
+        self.page.locator("#view-select").select_option("phone")
+        self.wait_ready()
+        self.assertTrue(self.frame("after").locator("details").evaluate("el => el.open"))
+        self.assert_apply(True)
 
     def test_missing_documents_and_selector_errors_cannot_fall_back_to_hidden_pngs(self):
         variants = {

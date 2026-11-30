@@ -37,23 +37,24 @@ IDs within the same alternative group.
 - Element reference for feedback: before/after side, view, preview, selector and text:
 - Required design-rule or product-scope decision, if any:
 - Prerequisites, compatible selections and incompatible alternatives:
-- Evidence status: rendered / concept only / relevant states not checked:
-- Choice: pending / adopt [variant] / retain original / reject / defer / revise:
+- Preview evidence: rendered / concept only / missing:
+- States and comparison conditions checked; relevant states still untested:
+- Per-proposal choice: pending / accept [variant] / reject / defer / revise:
 - User feedback and what needs another draft:
 - For partial/revise: what to take, what to preserve, and any shared-style reach:
 
 ## Selection
 
-Summarize the concrete choices and any material combined effect. A response can
-be as short as: `N01 B; keep N02; defer N03`. Include the unchanged original;
-do not make adopting the recommended option the only completion path.
+Summarize the concrete choices and any material combined effect. For example,
+“Accept variant N01-B, reject N02 and defer N03.” Include the unchanged original
+as an overall choice. A submitted `retain-original` decision has no accepted IDs.
 
 - Overall feedback, including disagreement with a no-change judgment:
 - Draft preferences versus submitted application request:
 - Readable request to copy into the conversation; optional structured receipt:
 - Partial/revise choices excluded from the accepted set pending a revised preview:
 - Exact selected combination and its rendered preview, or missing-preview status:
-- Integrated whole-screen DOM comparison; captured state versus live behavior:
+- Integrated whole-screen DOM or verified capture for that set; live behavior checked:
 - HTML artifact and whether it can be opened without a preview server:
 - Decision receipt identity, or equivalent explicit selection in the conversation:
 

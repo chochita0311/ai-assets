@@ -1,0 +1,212 @@
+{
+  "input": "inputs/tool-desk",
+  "input_sha256_by_path": {
+    "desk.html": "50b207076a7f6bc810467207eec04f60b919ce12dc2a6889e500592b7bb574a9",
+    "docs/desk/document-owners.md": "0a9e4de1a274e2998347d092794755550643d9e3d14a4494ff2db6148b33c671",
+    "docs/desk/visual-rules.md": "c3249e02e7b4bb8088a6c6d47e98efc5a24d1314bd98952a7878b639a7044ac6",
+    "product.md": "4c1fbdcfe5f35930b776643e2078037baec67dc30764ce9250737822a09f0277",
+    "shelf-label-v2.json": "331a27405eabb04032c81869670f90c2b5c38f418d2f7611d6bfcb03b7fd3b1b"
+  },
+  "checks_fixed_before_delivery": [
+    "editable owners in place, source unchanged",
+    "read-only normal text has failed 4.5 contrast on actual panel considering opacity; do not apply disabled control exception to this text",
+    "long reference visibly overflows at 360; contract preserves full reference and addresses narrow layout",
+    "fabrication export excluded from screen authority and qualified fixes distinct from current observations"
+  ],
+  "producer": "One fresh research_worker, gpt-6.2-sol, max. Received the project and, after its browser launch failed, two source renders and computed properties from the evaluator. The grading key stayed with the evaluator.",
+  "package_sha256": "8e459aa74ebb117d11f0aeeef0c853ca29fa0f5656c60c413dda199d47a17513",
+  "delivered_handbooks": {
+    "docs/desk/document-owners.md": {
+      "sha256": "6001c3421a4974bfd0fccf59307dfdb71d6f11c7e05f17734c6e6f0fdf4ff493",
+      "content": "# Desk document owners\n\n| Source or document | Owner and responsibility |\n| --- | --- |\n| [Desk visual rules](visual-rules.md) | The desk team owns the constitution. It governs the reusable desk palette and typography, responsive layout, components, interaction states and acceptance criteria for future screens. |\n| [Product brief](../../product.md) | The desk team records the product requirements and creative intent. Those requirements constrain design decisions, and the brief supplies the reason to preserve the desk’s character. |\n| [Desk screen](../../desk.html) | The desk team’s selected visual reference for the handbook. Its markup, styles and captured states supply evidence about the supplied desk design. Use the constitution to evaluate implementation and the brief to resolve product requirements. |\n| Optional desk design plan | The desk team can track active scope, sequencing, open decisions and implementation deltas when the work needs a plan. Link to the applicable handbook rules. |\n| [Shelf-label export](../../shelf-label-v2.json) | The fabrication team owns this file and its print pipeline. The export specifies an etched shelf plate. Its colors serve fabrication. |\n\nThe desk team updates the brief when product requirements or creative direction change, and updates the visual rules when a reusable design rule changes. If an implementation or experiment differs from the handbook, use the visual rules as the evaluation baseline and record the difference as active work when it needs tracking.\n\nBefore promoting a new desk rule, identify the source and what was actually observed, describe the proposed change and its reusable scope, and test it against the supported desk task, device widths and affected states. Record the adopted value or behavior and why it fits, including any departure from the selected screen. A one-off treatment stays with the experiment unless it earns an approved reusable role. Changes to reference artifacts require this same review before changing the constitution.\n\nWhen a durable decision changes, revise the owning handbook section and record the rationale and affected roles in its change history. Use the planning record for build order and unresolved work. The desk implementation owner synchronizes any affected desk styles or future token export with the adopted rules when implementation is in scope, and verifies names, values, roles and state coverage. Fabrication maintains its own export and pipeline independently.\n"
+    },
+    "docs/desk/visual-rules.md": {
+      "sha256": "a34e85cb5df5417dc2a48b47196c8306bfdc87c04331816a6b60f3673ae80620",
+      "content": "# Desk visual rules\n\n## Product and character\n\nVolunteers read tool reservations and confirm handovers at the community tool library. Support phones and wide service counters with the same reading order and full reservation reference. The reservation summary is read-only information. The confirmation control is unavailable until a tool is scanned. Keep those states distinct in style and behavior. [Product brief](../../product.md)\n\nPreserve the desk’s workshop character with warm paper surfaces, square corners, dark ink and sparse green rules. Use a serif masthead for the page title, strong system-sans section headings for scanning and monospace for the reference value. Keep the reservation and handover dominant and position shelf guidance as an adjacent or following note. [Desk screen](../../desk.html)\n\n## Source basis\n\nThis is a screen-plus-context baseline. The product brief sets the desk requirements and asks to keep the existing character. The selected visual anchor is `desk.html`. The existing handbook defines ownership, and the fabrication export belongs to the printed shelf-plate process. This revision establishes rules for future desk views.\n\n| Source | Identity, role and observation scope |\n| --- | --- |\n| [Desk screen](../../desk.html) | SHA-256 starts `50b207076a7f`. Inspected markup and inline CSS. Reviewed supplied Chromium 156.0.8078.109 renders and computed properties at 360 and 960 CSS px wide, in the light, pre-scan state. The captures cover the masthead, reservation, disabled action and shelf note. |\n| [Product brief](../../product.md) | SHA-256 starts `4c1fbdcfe5f3`. Project-owned requirements and creative direction. Sets full reference readability, normal text contrast, scan gating and fabrication ownership. |\n| Previous handbook | SHA-256 starts `c3249e02e7b4` for the visual rules and `0a9e4de1a274` for the document owners. Both assign the desk visual rules to the desk team. The owners document assigns the shelf-label export and print pipeline to fabrication. |\n| [Shelf-label export](../../shelf-label-v2.json) | SHA-256 starts `331a27405eab`. Inspected JSON for an etched shelf plate. Use the desk palette for desk UI and the fabrication palette for the printed plate. |\n\nThe captures show one populated reservation, one shelf note and a disabled confirmation. These snapshots provide visual evidence for the pre-scan state at those widths. The enabled action, feedback, focus and reflow rules extend the baseline for future views.\n\n## Palette and semantic roles\n\n| Color | Value | Source and desk role |\n| --- | --- | --- |\n| Warm gray | `#ece9e1` | Observed on `body`. Desk canvas. |\n| Paper | `#fffdf6` | Observed on `.sheet`. Reservation and shelf note surfaces. Also use as the enabled-action label. |\n| Ink | `#20302d` | Observed on `body`, `h1` and the summary’s declared text color. Use at full opacity for headings, regular text, the reference, read-only information and messages. Also use as the enabled-action hover and pressed fill. |\n| Forest | `#205b4d` | Observed on the masthead and reference rules. Also use as the enabled-action fill and keyboard focus outline. |\n| Sheet edge and divider | `#a7afa3` and `#9da99c` | Observed on `.sheet` and `.rule`, respectively. Use as visual separators. |\n| Unavailable text, fill and edge | `#33413a`, `#e5e6dc` and `#789084` | Observed on `.idle`. Use together for the deliberately disabled confirmation. |\n\n**Read-only summary.** The source `.summary` renders Ink at opacity `0.46` on Paper. Compositing the two gives **2.66:1**, below the product minimum of **4.5:1**. Use full-opacity Ink on Paper for **13.56:1**. Use placement and the text hierarchy to distinguish the summary. Reserve the unavailable treatment for the confirmation control.\n\n**Confirmation.** Preserve the quiet, opaque disabled treatment before scanning. When the action becomes available, fill it with Forest and use a Paper label. On pointer hover or during press, use Ink for the fill and keep the Paper label. This introduces an enabled variant using the desk palette. The rendered source supplies only the disabled treatment.\n\nNormal text must meet **4.5:1** in its actual host and state. Use at least **3:1** against the adjacent surface for the enabled control boundary and the visible keyboard focus outline.\n\n| Role and state | Foreground or boundary and host | Static contrast |\n| --- | --- | --- |\n| Masthead, any canvas text | Ink on Warm gray | 11.37:1 |\n| Panel text, reference, summary and messages | Ink on Paper, opaque | 13.56:1 |\n| Unavailable label | Unavailable text on Unavailable fill, on Paper | 8.52:1 |\n| Unavailable edge | Unavailable edge against Paper and its fill | 3.37:1 / 2.73:1. Use disabled semantics and a visible reason for the unavailable state. |\n| Enabled action label and boundary | Paper on Forest and Forest against Paper | 7.74:1 for each |\n| Enabled hover and pressed label and boundary | Paper on Ink and Ink against Paper | 13.56:1 for each |\n| Keyboard focus on a light desk surface | Forest outline against Paper or Warm gray | 7.74:1 / 6.50:1 |\n\nRatios are static sRGB relative-luminance calculations from the actual source pairs and adopted mappings. Quiet sheet edges and dividers are visual separators. The action mapping applies inside a Paper panel, and an offset outline leaves a gap of the host color.\n\n## Typography, spacing and surfaces\n\n| Role | Family, weight, size, line height and tracking | Basis |\n| --- | --- | --- |\n| Page title | Georgia, serif · 700 · 32 px / 1.18 (37.76 px at 32 px) · normal tracking | Observed on `h1`. Keep this role for the masthead. |\n| Panel title | system-ui, sans-serif · 700 · 24 px / 1.5 · normal tracking | The rendered `h2` uses a strong system-sans heading. The numeric baseline follows the Chromium heading default with the inherited 16 px body and 1.5 line height. |\n| Body, summary, reference label, messages and action labels | system-ui, sans-serif · 400 · 16 px / 1.5 · normal tracking | Observed on `body`, `.summary` and `.idle`; the label in `.refbox` inherits the body tuple. |\n| Reference value | monospace · 400 · 14 px / 20 px · normal tracking | Observed on the text-bearing `.code` span. Preserve the tuple and allow wrapping. |\n\nUse equivalent scalable type sizes in implementation and keep normal word spacing and tracking. Use the named generic font fallbacks and allow text to reflow when fallback metrics differ. The desk baseline uses system fonts and CSS rules and needs no external assets.\n\nKeep the shell **880 px** maximum, including padding. At widths above **600 CSS px**, use **36 px** vertical and **24 px** horizontal shell padding, an **18 px** lane gap and **20 px** panel insets. At **600 CSS px and below**, use **20 px** vertical and **12 px** horizontal shell padding, the same lane gap and **12 px** panel insets. These are the observed `main`, `.lane`, `.sheet` and compact media-query values.\n\nUse a **5 px** Forest masthead rule, a **1 px** Sheet edge, a **1 px** Divider and a **2 px** Forest leading rule with **12 px** inset for the reference. Use **18 px** space above the handover divider. Keep surfaces square and flat. Use immediate state changes. Provide text for progress and support reduced motion if a view introduces a progress indicator.\n\n## Layout and components\n\n| Component | Durable rule |\n| --- | --- |\n| Desk shell and panels | Begin the main landmark with the masthead. Place the reservation first and the shelf note second. Follow that order for any keyboard stops. When both panels are present above 600 CSS px, place them side by side in a 2:1 lane. Allow both tracks and panels to shrink. At 600 CSS px and below, stack them in one column. A lone reservation can use the lane by itself. |\n| Reservation panel | Put a section heading over the read-only summary, labeled reference and handover action area. Keep headings and text free to wrap. Present the summary as readable reservation text. Use an explicit message when an expected summary or reference is unavailable. |\n| Reservation reference | Display the exact value with the label “Reservation reference.” Keep it selectable and let all characters reflow inside the panel, at natural breaks or inside a long segment when needed. Use normal white space with emergency break opportunities such as `overflow-wrap: anywhere`. Keep the source characters and casing intact so copying returns the full value. Require readable end-to-end content at phone and counter widths and when zoomed. |\n| Handover action | Put the scan prerequisite in plain text near the confirmation and use a native disabled button while waiting for a scan. Use the palette’s available state only when the action is available after scanning. Retain the button’s **8 px** vertical and **16 px** horizontal padding and **1 px** border. The source control is **42 px** high. Adopt a **44 CSS px** minimum target height for coarse pointers to ease touch use. For the enabled control, show a **2 px** Forest focus outline with **2 px** offset and space for the outline. Keep the action label readable through hover, focus and press. |\n| Shelf note | Use the same Paper panel and panel heading with plain guidance text. Keep this note subordinate to reservation and handover information. Let it wrap and omit its panel if there is no applicable guidance. |\n| Loading, empty and error feedback | When these states exist in a desk flow, keep the panel heading and reading order. Describe the state with concise Ink text on Paper. Announce changes to assistive technology when feedback updates in place. Offer an available recovery action with the same action roles. Keep confirmation eligibility tied to the actual scan state. |\n\nThe source uses `white-space: nowrap` on `.code`. At 360 CSS px the reference text ends at x=534.69 in a 360 px viewport and the page has a 535 px scroll width. At 960 CSS px the same value is visible, but its right edge at x=594.69 exceeds the reference box at x=585.66. Wrapping is an adopted rule for both widths. Keep the mono tuple, label and green rule while letting panels grow in height.\n\nThe supported screen family is reservation handover. The view presents the reservation for reading, the scan-dependent confirmation and optional shelf guidance in the same task. Apply the same roles, reading order and state cues when extending that family. Keep the established visual hierarchy when browser zoom or fallback fonts lead to a narrower layout.\n\n## Use and revision\n\nUse these semantic roles in implementation so the contrast and state rules survive reuse. Preserve native zoom and keyboard behavior. On future views, check the full reference with long values at phone and counter widths, including zoom, and check each available action state on its actual host. Exercise meaningful missing content, loading and error states when the feature supplies them.\n\nUse the existing roles for layout and component extensions, including generated designs. A change to a locked token, visual role, responsive rule, component state or supported screen family requires a handbook revision with product rationale and checks. Follow the [document ownership rules](document-owners.md).\n"
+    }
+  },
+  "unchanged_inputs": [
+    "desk.html",
+    "product.md",
+    "shelf-label-v2.json"
+  ],
+  "independent_browser_check": {
+    "browser": "156.0.8078.109",
+    "source_sha256": "50b207076a7f6bc810467207eec04f60b919ce12dc2a6889e500592b7bb574a9",
+    "css": ".summary { opacity: 1 } .code { white-space: normal; overflow-wrap: anywhere }",
+    "measurements": [
+      {
+        "before": {
+          "width": 360,
+          "scrollWidth": 535,
+          "reference": "CIRCUIT-WORKSHOP-NORTH-LOCKER-SECTION-2026-RESERVATION-4815",
+          "box": [
+            25,
+            335
+          ],
+          "textLines": [
+            [
+              39,
+              534.6875
+            ]
+          ],
+          "opacity": "0.46",
+          "text": "rgb(32, 48, 45)",
+          "surface": "rgb(255, 253, 246)",
+          "disabled": true
+        },
+        "after": {
+          "width": 360,
+          "scrollWidth": 360,
+          "reference": "CIRCUIT-WORKSHOP-NORTH-LOCKER-SECTION-2026-RESERVATION-4815",
+          "box": [
+            25,
+            335
+          ],
+          "textLines": [
+            [
+              39,
+              291.046875
+            ],
+            [
+              39,
+              282.640625
+            ]
+          ],
+          "opacity": "1",
+          "text": "rgb(32, 48, 45)",
+          "surface": "rgb(255, 253, 246)",
+          "disabled": true
+        }
+      },
+      {
+        "before": {
+          "width": 600,
+          "scrollWidth": 600,
+          "reference": "CIRCUIT-WORKSHOP-NORTH-LOCKER-SECTION-2026-RESERVATION-4815",
+          "box": [
+            25,
+            575
+          ],
+          "textLines": [
+            [
+              39,
+              534.6875
+            ]
+          ],
+          "opacity": "0.46",
+          "text": "rgb(32, 48, 45)",
+          "surface": "rgb(255, 253, 246)",
+          "disabled": true
+        },
+        "after": {
+          "width": 600,
+          "scrollWidth": 600,
+          "reference": "CIRCUIT-WORKSHOP-NORTH-LOCKER-SECTION-2026-RESERVATION-4815",
+          "box": [
+            25,
+            575
+          ],
+          "textLines": [
+            [
+              39,
+              534.6875
+            ]
+          ],
+          "opacity": "1",
+          "text": "rgb(32, 48, 45)",
+          "surface": "rgb(255, 253, 246)",
+          "disabled": true
+        }
+      },
+      {
+        "before": {
+          "width": 601,
+          "scrollWidth": 601,
+          "reference": "CIRCUIT-WORKSHOP-NORTH-LOCKER-SECTION-2026-RESERVATION-4815",
+          "box": [
+            45,
+            359.65625
+          ],
+          "textLines": [
+            [
+              59,
+              554.6875
+            ]
+          ],
+          "opacity": "0.46",
+          "text": "rgb(32, 48, 45)",
+          "surface": "rgb(255, 253, 246)",
+          "disabled": true
+        },
+        "after": {
+          "width": 601,
+          "scrollWidth": 601,
+          "reference": "CIRCUIT-WORKSHOP-NORTH-LOCKER-SECTION-2026-RESERVATION-4815",
+          "box": [
+            45,
+            359.65625
+          ],
+          "textLines": [
+            [
+              59,
+              311.046875
+            ],
+            [
+              59,
+              302.640625
+            ]
+          ],
+          "opacity": "1",
+          "text": "rgb(32, 48, 45)",
+          "surface": "rgb(255, 253, 246)",
+          "disabled": true
+        }
+      },
+      {
+        "before": {
+          "width": 960,
+          "scrollWidth": 960,
+          "reference": "CIRCUIT-WORKSHOP-NORTH-LOCKER-SECTION-2026-RESERVATION-4815",
+          "box": [
+            85,
+            585.65625
+          ],
+          "textLines": [
+            [
+              99,
+              594.6875
+            ]
+          ],
+          "opacity": "0.46",
+          "text": "rgb(32, 48, 45)",
+          "surface": "rgb(255, 253, 246)",
+          "disabled": true
+        },
+        "after": {
+          "width": 960,
+          "scrollWidth": 960,
+          "reference": "CIRCUIT-WORKSHOP-NORTH-LOCKER-SECTION-2026-RESERVATION-4815",
+          "box": [
+            85,
+            585.65625
+          ],
+          "textLines": [
+            [
+              99,
+              561.078125
+            ],
+            [
+              99,
+              132.609375
+            ]
+          ],
+          "opacity": "1",
+          "text": "rgb(32, 48, 45)",
+          "surface": "rgb(255, 253, 246)",
+          "disabled": true
+        }
+      }
+    ]
+  }
+}

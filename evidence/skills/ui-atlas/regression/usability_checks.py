@@ -92,6 +92,7 @@ def check_usability(browser, owner):
         '(el) => { /* ATLAS_GEOMETRY */ return geometry.clip(el.getBoundingClientRect(), el); }'.replace(
             '/* ATLAS_GEOMETRY */', (atlas.ASSETS / 'geometry.js').read_text())) is None
     view.set_viewport_size({'width': 390, 'height': 844})
+    view.locator('#sidebar').wait_for(state='hidden')
     select('#a', 'Draft alpha'); view.wait_for_timeout(100)
     bounds = view.locator('#canvas').bounding_box(); inspector = view.locator('#inspector').bounding_box()
     assert bounds['width'] == 390 and bounds['height'] > 250

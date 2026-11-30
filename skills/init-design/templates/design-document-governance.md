@@ -6,16 +6,22 @@
 - Prevent design drift as the product expands across screens, states, and features.
 
 ## Governance Model
+Use the project's actual paths and filenames in the delivered governance
+document. Link to its constitution in the hierarchy, replace the default
+`design-constitution.md` throughout, and name the actual creative source when one exists.
+
 - Creative source:
   - usually `DESIGN.md` or another repo-specific design-intent document
 - Supporting external references:
   - name the actual selected references and distinguish them from the project's creative source
+- Independently maintained source exports, when supplied:
+  - record what each export describes, its owner and its upstream input when known
 - Durable design source of truth:
   - `design-constitution.md`
 - Optional future planning track:
   - `docs/plans/design/` when the repo later needs tracked design planning
 - Optional derived token/code outputs:
-  - name actual outputs only when requested or already present; derive them from adopted rules in the constitution
+  - name existing project outputs that implement the constitution and their authoritative input. Generate new outputs only when requested.
 
 These documents are related, but they are not peers. Each one owns a different kind of information and should be updated for different reasons.
 
@@ -77,13 +83,14 @@ If documents conflict:
 - Update a future design plan only when active scope, sequencing, or uncertainty needs durable tracking.
 - Do not update all documents by default. Update only the document that owns the change.
 - Changes to an external site or export do not automatically revise the baseline. Review their product impact and deliberately update the constitution when a durable change is authorized.
-- When a rule changes, synchronize affected derived outputs within scope and verify that names, values, semantic mappings, and state/theme coverage still agree.
+- Name the owner and authoritative input of each existing output that implements the constitution.
+- When a rule changes, synchronize the affected implementation outputs within scope and verify that names, values, semantic mappings, and state/theme coverage still agree. Independently maintained source exports follow their own owners and inputs.
 
 ## Rule Promotion
 When new design input appears:
 1. Review the input against the creative source and `design-constitution.md`.
 2. Identify what changed: intent, durable rule, or active work.
-3. Promote a change into the constitution only if it is durable, reusable, and likely to affect more than one screen, state, or component family.
+3. Promote a durable rule when its evidence or design rationale, product fit, authority and reusable scope are clear. A pattern repeated within one supported screen family can qualify.
 4. Keep one-off experiments and temporary polish out of the constitution.
 5. If later sequencing becomes substantial, record it in a separate design planning track instead of expanding this governance doc.
 

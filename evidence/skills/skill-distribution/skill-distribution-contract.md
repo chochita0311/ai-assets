@@ -3,7 +3,7 @@
   "format": "ai-assets-improvement-record",
   "schema_version": 1,
   "record_id": "ir-skill-distribution-contract",
-  "revision": 4,
+  "revision": 6,
   "audience": "public",
   "subjects": [{"kind": "skill", "key": "skills", "source_revision": null, "content_sha256": null}],
   "work": {"basis": "planned-work", "state": "open", "readiness": "not-assessed"},
@@ -14,11 +14,20 @@
 }
 ---
 
-# Skill distribution and removal contract
+# Open questions for skill distribution and removal
 
 ## Context And Applicability
 
-Skill installation automation needs an explicit distribution contract for adoption, synchronization and removal. The owning boundary is repository-wide skill quality and distribution; target-specific discovery and metadata must remain distinguishable from portable skill content.
+This record tracks the open design of a skill adoption, synchronization and
+removal contract for installation automation. The [skill quality guide](../../../skills/SKILL-QUALITY.md#14-canonical-source-and-distribution-lifecycle)
+owns the shared lifecycle rules. Target-specific installation procedures belong
+with the [runtime adapters](../../../agents/adapters/). Their discovery paths
+and metadata must remain distinguishable from the portable skill content.
+
+For an existing single-package procedure, see the Codex adapter's
+[standalone research skill installation](../../../agents/adapters/codex/README.md#standalone-research-skill).
+It covers the complete `research-sadr` package when local discovery is requested
+and installation is approved. The cross-runtime design below is still open.
 
 ## Evidence And Evaluation
 
@@ -66,3 +75,7 @@ Pending distribution design. Reuse the completed contract in later authorized sk
 - Revision 4, 2026-10-23: moved into the repository-level evidence layer,
   retaining the same subject ownership, record ID, conditions and assessment
   states. This location change adds no execution, closure or empirical support.
+- Revision 5, 2026-11-30. Identified the owners of shared lifecycle rules
+  and target-specific procedures. The design question remains open.
+- Revision 6, 2026-11-30. Linked the existing Codex procedure and identified
+  its package and runtime scope. The shared design remains open.

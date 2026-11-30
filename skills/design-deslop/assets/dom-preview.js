@@ -45,6 +45,7 @@
       catch (error) { return `Invalid selector for ${focusId}: ${selector}`; }
       if (matches.length !== 1) return `Selector for ${focusId} matches ${matches.length} elements: ${selector}`;
       const element = matches[0];
+      if (typeof element.checkVisibility === "function" && !element.checkVisibility()) return `The component ${focusId} is hidden: ${selector}`;
       const rect = element.getBoundingClientRect();
       if (!rect.width || !rect.height) return `The component ${focusId} has no visible DOM area: ${selector}`;
       if (getComputedStyle(element).visibility !== "visible") return `The component ${focusId} is hidden: ${selector}`;

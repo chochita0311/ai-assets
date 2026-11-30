@@ -17,8 +17,9 @@ scratch. For each source used, record:
 - an identifier and original locator: URL or project-relative file/section;
 - revision, capture/access date, or another available snapshot identity; mark an
   unavailable identity as unknown rather than inventing one;
-- its role: product base, creative intent, external inspiration, discovery lead,
-  or derived analysis/export, and the source it derives from when known;
+- the roles it serves, such as visual base, product requirements, existing
+  durable policy, creative intent, external inspiration, discovery lead or
+  derived analysis/export. For a derived source, identify its input when known;
 - actual observation scope: page/region, viewport or device, theme and state,
   plus whether evidence came from rendered inspection, source code, a still
   image, a recording, or a third-party description;
@@ -72,6 +73,11 @@ them with plausible values.
 
 For material tokens or coherent token groups, retain the source locator,
 original value and context, chosen value, and reason for any normalization.
+When reusing a value for a different role, also trace the treatment it replaces
+on the receiving component. Compare both treatments on that component's actual
+surface. If the original is visible only in a still, describe it or report a
+qualified pixel sample. Keep any unavailable source declaration or measurement
+explicit when explaining the change.
 Use a compact table or an adjacent note; no separate evidence database is
 required. Distinguish these bases:
 

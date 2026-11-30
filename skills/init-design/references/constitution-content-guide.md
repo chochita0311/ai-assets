@@ -21,6 +21,11 @@ The procedural workflow remains in [method.md](method.md). Output structure rema
 ## Department Structure
 - Think of `init-design` as seven departments.
 - Each department answers a different kind of design question.
+- Use the property lists within the product's scope. Define its design DNA,
+  primitive and semantic tokens, layout and core component rules. Within those
+  areas, cover applicable properties and required states, and omit unused
+  scaffold entries. Mark adopted adaptations and report unresolved decisions
+  separately. A listed component alone does not establish that the product uses it.
 
 ### Department 1. Product Context
 - Purpose:

@@ -3,7 +3,7 @@
   "format": "ai-assets-improvement-record",
   "schema_version": 1,
   "record_id": "hc-skill-trigger-example",
-  "revision": 5,
+  "revision": 7,
   "audience": "public",
   "subjects": [{"kind": "skill", "key": "example/document-link-audit", "source_revision": null, "content_sha256": null}],
   "work": {"basis": "not-applicable", "state": "not-applicable", "readiness": "not-applicable"},
@@ -74,9 +74,15 @@ illustration and publication review are not empirical evidence maturity.
 
 ## Work And Acceptance
 
-No maintenance task is assigned by this reference. Before any authorized
-comparison, use the conditions and explicit/implicit/negative controls above.
-Human case acceptance remains pending; neither import nor reading supplies it.
+No maintenance task is assigned by this reference. For an authorized comparison,
+use the conditions above and run the explicit, implicit and negative requests
+through the intended discovery configuration. For each request and description,
+record the expected selection, observed invocation and task outcome separately.
+Retain missed invocations. Mark invocation unknown when the execution record
+cannot establish it, and identify the loaded revision when the record supports
+it. The [shared comparison criteria](../../../skills/SKILL-QUALITY.md#optional-benchmarks-across-revisions)
+explain how to interpret those observations. Human case acceptance remains
+pending. Reading or importing the example does not supply that acceptance.
 
 ## Outcome And Reuse
 
@@ -85,7 +91,9 @@ evidence supports a discovery defect, then compare explicit, implicit and
 negative requests while retaining the baseline. Confidence in a behavioral
 benefit is unestablished; no durable empirical lesson is claimed.
 
-The owning skill package controls its description and domain method. The
+Each skill package owns its trigger description and domain method. The
+[shared discovery criteria](../../../skills/SKILL-QUALITY.md#1-clear-discovery-and-trigger-boundary)
+apply when reviewing the description of a real skill. The
 [Harness Improvement policy](../../../harness/policies/harness-improvement.md)
 owns the comparison and public-case boundary. Revisit after actual evidence,
 changed skill scope, model/tool changes or contrary outcomes.
@@ -117,3 +125,8 @@ publication, consumer installation and runtime activation: not established.
   after its source relocation. Retained the fictional subject, unknown source
   identities, synthetic inputs, controls and assessment states. Navigation
   maintenance adds no execution, empirical support or installation evidence.
+- Revision 6, 2026-11-30. Linked the shared discovery criteria for subsequent
+  reviews. The fictional requests and expected selections remain unexecuted.
+- Revision 7, 2026-11-30. Specified which observations to retain if the
+  descriptions are compared, including missed and unobservable invocations.
+  The example remains unexecuted.

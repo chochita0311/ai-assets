@@ -768,6 +768,15 @@ def build(manifest_path: Path, output_path: Path) -> dict:
     input_paths = {manifest_path, TEMPLATE_PATH.resolve()}
     payload = normalize_manifest(parse_json(read_utf8(manifest_path, "manifest"), "manifest"),
                                  capture_reader(manifest_path, input_paths), document_reader(manifest_path, input_paths))
+    # The viewer chooses an integrated preview by membership. Keep existing
+    # artifacts readable by applying this authoring check only to new builds.
+    combinations_by_selection = {}
+    for combination in payload["combinations"]:
+        members = frozenset(combination["proposals"])
+        if members in combinations_by_selection:
+            fail(f"Combinations {combinations_by_selection[members]} and {combination['id']} have the same selection. "
+                 "Use distinct grouped proposals for alternative designs.")
+        combinations_by_selection[members] = combination["id"]
     input_paths.update((manifest_path.parent / name).resolve() for name in payload["baseline"]["files"])
     template = read_utf8(TEMPLATE_PATH, "review template")
     if DOM_MARKER in template:

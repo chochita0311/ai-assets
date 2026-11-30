@@ -35,10 +35,12 @@ scripts and viewer assets; generated sheets embed app DOM and resources and
 grow with the selected states and retained runs. An example sheet's size is not
 the skill's fixed installation cost.
 
-Start the app with its isolated data/fixture setup. The runner blocks unmatched
-non-GET/HEAD requests and requests outside its base origin. It blocks service
-workers. These controls are not a security sandbox and do not isolate backend
-startup, server-to-server calls, WebSockets or side effects performed by GETs.
+Start the app with its isolated data/fixture setup. The runner checks recipe
+routes first. A matching request can be held or answered from a fixture,
+including one for an external origin. Forwarding requires a GET to the base
+origin. Of the unmatched requests, only GET and HEAD to that origin continue.
+The runner blocks service workers. These controls are not a security sandbox
+and do not isolate backend startup, server-to-server calls, WebSockets or side effects performed by GETs.
 Keep the environment isolated independently. Mocked requests bypass their real
 service; they establish UI presentation under those inputs, not end-to-end success.
 
@@ -132,16 +134,28 @@ not in descriptions presented as observed behavior.
 
 ## Generate and replay
 
+From the consumer root, use the [managed workspace commands](artifact-workspace.md#generate-and-refresh)
+for initialization, ordinary capture and catalog refresh. Standalone capture and
+targeted replay use the actual recipe path and a running isolated app. To check
+or rebuild a retained run, pass its manifest to the installed package. The app
+can be offline for these two commands.
+
 ```sh
-python scripts/atlas.py init --source-root /path/to/app
-python scripts/capture.py recipe.json --source-root /path/to/app \
-  --base-url http://127.0.0.1:8000
-python scripts/capture.py recipe.json --source-root /path/to/app \
+python /path/to/ui-atlas/scripts/capture.py /path/to/recipe.json --source-root . \
+  --base-url http://127.0.0.1:8000 --out /path/to/new-run
+python /path/to/ui-atlas/scripts/capture.py /path/to/recipe.json --source-root . \
   --base-url http://127.0.0.1:8000 --replay inbox.loading
-python scripts/atlas.py check /path/to/atlas/runs/new-run/atlas.json
-python scripts/atlas.py build /path/to/atlas/runs/new-run/atlas.json \
-  --out /path/to/atlas/runs/new-run/index.html
+python /path/to/ui-atlas/scripts/atlas.py check /path/to/new-run/atlas.json
+python /path/to/ui-atlas/scripts/atlas.py build /path/to/new-run/atlas.json \
+  --out /path/to/new-run/rebuilt.html
 ```
+
+Use a checkpoint ID from the recipe for replay. Both capture commands accept
+`--browser /path/to/chromium` for an existing executable. Once the outputs are
+built, a capture with matching sources and no journey failure exits 0. Recorded
+journey failures or a freshness result other than `matched` give exit 2.
+For a managed run, a catalog error can interrupt the command at a different
+stage. See [managed capture and recovery](artifact-workspace.md#generate-and-refresh).
 
 Without `--out`, `capture.py` creates a uniquely named run in the default workspace
 and refreshes its entry catalog. Its `--workspace` selects an alternative owner.
@@ -245,8 +259,10 @@ substitute a screenshot or claim these surfaces have complete element coverage.
 Each captured document first passes the builder's inert-DOM validation inside
 the checkpoint boundary. An unsupported document becomes a failed state while
 other journeys can still produce a partial canvas.
-For each visible inventoried element, the runner compares source and restored
-DOM rectangles at the original viewport. A delta above 3 CSS pixels fails the
+At the original viewport, each inventoried element must retain its visible or
+hidden state in the restored DOM. This includes disclosure bodies whose
+`::details-content` visibility is set by the app. For visible elements the
+runner also compares source and restored rectangles. A delta above 3 CSS pixels fails the
 state; a delta above 1 pixel within that tolerance is a recorded warning. Source
 text and region geometry must also match before and after materialization.
 Control real inputs/timing when these checks fail, or retain the missing state.
@@ -277,7 +293,8 @@ frozen states is an ordered sequence, not video or a live app transition.
 
 ## Canvas and feedback
 
-Opening a workspace entry shows its last selected sheet directly. Use the sheet
+Opening the workspace entry resolves the URL and the saved choice using the
+[topic and raw-run selection rules](menu-topics.md#composition-and-evidence). Use the sheet
 selector above the screen/element/opinion tabs to switch, or choose the full
 catalog to search sheets and inspect earlier, partial or interrupted runs. Sheet
 switching preserves target-owned drafts and pending note operations in tab memory;
@@ -334,8 +351,11 @@ selection, trusted frame messages and controls.
 Unsubmitted drafts stay attached to their state/element during navigation, in
 that tab's memory. Closing with pending text prompts the browser's unsaved-work
 guard when supported. Add drafts as notes before export or moving the atlas.
-Saved notes use local browser storage when available. Standalone source exports
-use `ui-atlas.notes/v1`; topic exports use `ui-atlas.notes/v2` bundles, with imports
+Saved notes use local browser storage when available. In the Opinions tab
+(`의견`), `모아 복사` copies the grouped request for a work session. In the file
+menu, `의견 파일 저장` downloads portable JSON and `의견 파일 가져오기` imports it.
+Standalone source exports use `ui-atlas.notes/v1`; topic exports use
+`ui-atlas.notes/v2` bundles, with imports
 described in [topic opinion compatibility](menu-topics.md#opinions-and-compatibility).
 Preserve exports when moving the atlas; local-file storage is browser-dependent. Separate per-note keys and storage events preserve
 independent additions/deletions across tabs. Pending failed writes/deletions remain

@@ -3,14 +3,14 @@
   "format": "ai-assets-improvement-record",
   "schema_version": 1,
   "record_id": "ir-ui-atlas-validation",
-  "revision": 10,
+  "revision": 18,
   "audience": "public",
   "subjects": [
     {
       "kind": "skill",
       "key": "skills/ui-atlas",
       "source_revision": null,
-      "content_sha256": "fde12dab7511314b6264155bb67ba231d17940ca5fa8c243b4e7303cf45fd202"
+      "content_sha256": "5c7c08a3064928dbcaa9f4a7714cd97c4ef3ca614ad1e45a50ec89b94860943f"
     }
   ],
   "work": {
@@ -89,6 +89,192 @@ output size from the reusable skill itself.
 
 ## Evidence And Evaluation
 
+The [revision 18 package manifest](regression/package-manifest-r18.json)
+identifies the 26 files after the final documentation review. Three references
+now describe saved topic and raw-run routing, width filters, managed catalog
+recovery, and the distinction between copying a request and exporting portable
+feedback. The viewer and capture resources match the
+[package used in the recorded-order and feedback runs](regression/package-manifest.json).
+On the final package, the 20 regression tests, 17 topic tests and nine note
+tests passed. The Chromium viewer also exercised the capture, navigation,
+projection, feedback and workspace recovery paths on the synthetic fixture.
+
+### Recovering notes after a topic loses one of its captures
+
+An operator used the existing settings fixture to save separate notes on two
+“Save preference” buttons. Both controls had the same state ID, selector and
+node ID. From the full topic each note located the button in its own capture.
+The operator then recomposed the topic with only Notification preferences
+and reopened the workspace from a local file URL. The topic showed and
+exported the notification note. The **Unassigned captures** menu still opened
+the original Account viewer, which showed the account note after reopening.
+The two storage entries and the six original files (two manifests, frame
+documents and viewers) survived recomposition.
+
+In fresh browser storage the narrower topic rejected the two-source bundle
+with zero notes added. It accepted its own notification-only export. The
+original Account viewer accepted the matching account note from the full
+bundle. Both imports located the note on its correct source button. The run
+used headless Chrome 156, loopback capture and local-file viewing. It observed
+no page errors. Other browser storage implementations and removal of the
+target element remain outside this case. [Fixture](regression/inputs/portable-feedback/fixture/) ·
+[Exported bundles, import outcomes and unchanged files](regression/partial-topic-feedback.json)
+
+### Moving two same-label notes into a fresh workspace
+
+At a 390 × 844 viewer size, the operator opened a topic through the normal
+workspace entry and saved separate notes on two “Save preference” buttons.
+The two real captures share their state ID, selector, node ID and visible text.
+Account and notification settings have different original owners. In each
+frozen version the operator imported the exported bundle into a fresh Chrome
+process with an empty note store and a recomposed workspace. After reload,
+the re-export matched all 1,577 original bytes, including the Unicode text,
+blank line, indentation, IDs and timestamps. From the neighboring screen
+each note's location opened the correct element, its sole local note and
+the matching original manifest. The 25 observer checks passed on each
+version. A separate migration check then imported each saved bundle into the
+current viewer. Both notes from the earlier renderer were marked for recheck.
+The same-build control had zero warnings. Both imports re-exported their
+original bytes and navigated to the correct owner and element through the
+still-unique selector and quote. This one-hop test used loopback HTTP; file-URL
+storage and resolution after the target element disappears were outside it.
+[Inputs and criteria](regression/inputs/portable-feedback/) ·
+[Both exports and return locations](regression/portable-feedback.json)
+
+### A filter option shares the trigger's label (record revision 14)
+
+An independent investigator fixed the expected results before running a
+fictional dispatch app. Applying “Assigned to me” hid the option, gave its text
+to the filter button, and reduced the list from four jobs to two. Reopening
+the filter and pressing Escape closed it, retained the two jobs, and returned
+focus to the trigger. A separate Chrome session captured six states from the
+entry screen through cancellation. All six rendered in the atlas.
+
+The topic viewer retained the same filter button at the same center and 105%
+zoom when its label changed. With the option selected instead, advancing to
+the closed menu cleared the selection, displayed the missing-element message
+and preserved 200% zoom within 0.05 CSS px of the previous position. Reopening
+reselected the original option at its original center. The viewer followed
+the recorded action links, retained the Escape step and original observation
+identity, and made no requests to the source app.
+
+The first test looked for that identity in the raw manifest. The builder
+assigns it in the standalone HTML. Comparing the topic payload with the
+generated standalone payload passed the predeclared identity check. These
+observations cover one local workflow in Chrome 156, using an 800 × 500 app
+and a 1440 × 900 viewer. The 20 package/workspace, 17 topic and nine note
+tests also passed. The [package manifest used in this run](regression/package-manifest.json)
+identifies all 26 tested files. [Element correspondence rules](../../../skills/ui-atlas/references/capture-and-artifacts.md)
+
+### Recorded order after topic reorganization (record revision 13)
+
+A fresh investigator captured a fictional export workflow twice in Chromium
+156 with Playwright 1.64.1. Both raw runs recorded Start → Options → Ready.
+On revision 12, changing
+only the authored topic order to Start, Ready, Options made the inspector's
+Next button jump from Start to Ready. It also created a frame-level shortcut.
+The element-specific trigger still led to Options. Moving Start to another
+topic preserved the note's original identity, text, review status and warning
+that the captured wording had changed. [Revision 12 package](regression/package-manifest-r12.json)
+
+The revised package infers legacy links
+from adjacent checkpoints in the source journey before selecting topic states.
+The inspector uses that run's recorded order. The same two-capture replay
+kept Next on Options after reordering, removed the shortcut and preserved the
+note when its state moved. Both original manifests and all six captured DOM
+files remained byte-identical across recomposition within each replay.
+The permanent browser check exercises the actual Next button on an independently
+reordered topic. The legacy case covers reordered states, an omitted middle
+state and a failed capture between two observed states. [Revision 13 package](regression/package-manifest.json)
+
+Folder review also reproduced a newer manifest without a schema blocking an older
+usable run. Topic selection now tries the latest run whose evidence it can
+prepare and records rejected candidates in the catalog. Regressions exercise a
+missing schema, a missing DOM file and malformed recorded steps. When the latest
+readable run has no matching state, the authored selection still fails. When no
+required run is usable, the workspace keeps its previous catalog. The controls
+preserve both original files and the separate raw canvas route. All 20 package
+and workspace tests, 17 topic tests, nine note tests and the Chromium suite
+passed on the final package. [Topic tests](../../../skills/ui-atlas/scripts/test_topics.py) ·
+[Workspace browser check](regression/workspace_browser_checks.py)
+
+### Folder review and consumer commands (record revision 12)
+
+The complete 26-file [package manifest](regression/package-manifest-r12.json)
+identifies the reviewed working bytes. Four Markdown files changed since
+revision 11. All runtime resources and UI metadata match that earlier candidate.
+The workspace reference owns managed commands and export locations. The
+capture reference owns isolated capture, replay, offline checks and rebuilds,
+and recovery of feedback. The topic reference now identifies which topic a
+legacy atlas/frame link can open, the latest-raw fallback for an unmapped
+origin, the exact raw link, and the saved destination at a direct entry.
+
+Independent folder review checked document roles against the script and viewer
+interfaces. A concrete failure was mixing the consumer working directory with
+a skill-relative script path. The final commands name the installed package
+and distinguish a new output directory from a rebuilt HTML file. The full
+Chromium resource workflow passed, including direct entry, raw links, history,
+projection, drafts, imports and recovery. The 20 package/workspace, 15 topic
+and nine note tests passed. A separate consumer root exercised 15 offline CLI
+invocations for default/custom init, catalog, check, build, source drift and
+relocation. It preserved the original manifest and DOM. On changed source,
+check exited 2 and build emitted a viewer labeled changed. The final examples
+specify the correct recipe, manifest and catalog paths for a custom owner.
+Human navigation time and unobserved products remain outside this evidence.
+
+### Disclosure visibility and exact raw links (record revision 11)
+
+An earlier pottery timetable probe reported material instructions in search
+results for all 19 states, including 16 where the disclosure was closed.
+After the capture code checked visibility in the browser, a fresh capture
+returned only the three states where the text was visible. Reopening and
+canceling shelf selection preserved the earlier
+selection in the source app. The mobile selection result was left unverified.
+Composing the menu before its source captures existed stopped the first
+build. Capturing the source first allowed composition. The public packet
+has no raw trace for this probe. The dispatch comparison below used a
+separate fixture and denominator.
+
+A fresh evaluator built a synthetic dispatch workflow around the package at
+`c826b54884513e2dda6822b00b0df93a8965562b` (26-file SHA-256
+`0310032ad67faf2db553aeaeb2f03e2bdeb9e7e0275042addb10df3de566eaa4`).
+The evaluator defined the expected results from the running app and the link
+contract before inspecting the correction. The primary ran the browser and
+the evaluator compared both reports on the same inputs in Chrome 156.0.8078.109
+with Playwright 1.64.1. The [revision 11 manifest](regression/package-manifest-r11.json)
+identifies those 26 candidate files. The earlier
+[21-file manifest](regression/package-manifest-r10.json) identifies the package
+reported in revisions 9 and 10.
+
+- A closed disclosure and CSS-skipped content still supplied positive DOM
+  rectangles. Their controls appeared in regions and search, although the
+  browser could not hit them. Open and reclosed states now follow browser
+  visibility. Visible descendants, the summary, disabled buttons and SVG
+  controls remain inspectable. A counterexample used author CSS to display
+  content inside a structurally closed disclosure. The earlier frozen page hid
+  its button despite a maximum geometry difference of 0.016 CSS pixels. The
+  corrected page preserves both the button hit and the closed native state.
+  Removing only the disclosure visibility rule in a disposable copy produced
+  a `render-failed` frame with a visibility mismatch.
+- Opening the latest raw capture behind a topic initially showed the right
+  sheet, then rewrote the link so reload or Forward opened the topic. Explicit
+  raw addresses now retain the exact run. A topic key passed as a raw key
+  reports the missing run. Legacy atlas/frame links still select the owning
+  sheet. A mixed-version local-file workspace reopened an actual baseline-built
+  viewer before and after reload. Its selected state and Payload matched the
+  old manifest and all eight old files stayed byte-identical. The current raw
+  and composed sheets retained their own observation identity.
+
+For this one workflow, 107/125 criteria matched before and 125/125 after.
+The 18 deviations included 13 visibility/region/search observations and five
+raw-route observations. The corrected comparison excludes exact in-sheet focus
+from legacy-link criteria because the earlier contract only selects a sheet.
+The 20 package/workspace, 15 topic and nine note tests passed, as did the full
+browser regression workflow. The responsive and conflict tests now wait for
+their actual UI preconditions. These results cover resource behavior in this
+browser. Other products, capture runtimes, and the accuracy of previously saved
+inventories require their own checks.
+
 ### Consumer settings observations and explicit refresh (record revision 10)
 
 A later generalized private observation reviewed settings, recovery and connected
@@ -122,12 +308,11 @@ their consumer owner; they are not distributed as public fixtures.
 
 ### Workspace navigation and pan repair (record revision 9)
 
-Observed on 2026-11-08. The current [package manifest](regression/package-manifest.json)
+Observed on 2026-11-08. The [historical package manifest](regression/package-manifest-r10.json)
 identifies the portable package after these changes. The earlier closeout identity
 is preserved separately in the
 [record-revision-8 manifest](regression/package-manifest-closeout-r8.json).
-The metadata fingerprint identifies this pre-commit working tree; Git records
-the subsequent publication rather than a self-referential commit inside it.
+The revision 9–10 manifest identifies the working tree used in those checks.
 
 Result: **PASS** for the executed static/resource checks and the adjudicated
 documentation criteria. Evidence Coverage: **partial**; highest level:
@@ -716,7 +901,12 @@ or test-completeness claim is made.
 
 ## Work And Acceptance
 
-The record-revision-9 pan/workspace changes are complete against their executed
+Revision 12 reconciles the consumer-facing instructions and offline rebuild boundaries.
+Revision 11 addresses the reproduced visibility and raw-route failures in the
+tested package and generated artifacts. Its comparative browser evidence and
+limits are recorded above.
+
+The record-revision-9 pan/workspace changes were completed against their executed
 synthetic/resource criteria. The user authorized repository commit and push after
 the independent documentation reviews, necessary repairs and required checks;
 only session-owned reusable changes are eligible for that publication. Current
@@ -751,10 +941,10 @@ closing the reusable-package repair.
 
 ## Outcome And Reuse
 
-The pan/workspace changes passed the bounded checks above, including the
+The revision 9 pan/workspace changes passed their bounded checks, including the
 regressions for retained feedback. Reuse the metadata-driven selector and keep
-transient inspection state distinct from saved opinions. Publication is authorized
-after final checks; this record does not itself prove a successful push.
+transient inspection state distinct from saved opinions. The authorization to
+publish after final checks applied to that earlier revision.
 
 In the earlier repair phase, the two previously open findings and all additional
 accepted candidates were closed for those criteria. No known actionable defect
@@ -764,6 +954,28 @@ or publish the work.
 
 ## History
 
+- 2026-11-30, revision 18. Linked the final documentation revision to its
+  own manifest and preserved the original identities of the browser runs.
+
+- 2026-11-30, revision 17. Identified the retained 26-file manifest by the
+  revision tested in the recorded runs.
+
+- 2026-11-30, revision 16. Verified a local-file reopen, a topic narrowed to
+  one source, and both scoped import and recovery through the original capture.
+
+- 2026-11-30, revision 15. Compared portable feedback on the same-label pair
+  using two frozen packages and clean browser processes.
+
+- 2026-11-29, revision 14. Tested a same-label visible trigger and disappearing
+  option against six fresh captures on the revision 13 package.
+
+- 2026-11-29, revision 13. Preserved recorded journey order through menu
+  changes and recovered topic evidence from the most recent usable run.
+
+- 2026-11-29, revision 12. Reviewed folder ownership, aligned command examples, feedback recovery and entry behavior, and reran the resource checks.
+- 2026-11-29, revision 11. Compared disclosure and routing behavior before and
+  after repair, verified a preserved earlier viewer, and reconciled the current
+  and historical file manifests.
 - 2026-11-09, revision 10: added bounded consumer evidence for injected error
   provenance, omitted connected-source states and explicit Atlas refresh.
   Retained package identities, earlier resource checks, independent states and

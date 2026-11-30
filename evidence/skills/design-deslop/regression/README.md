@@ -3,10 +3,25 @@
 This evaluation resource belongs to the [validation record](../validation.md),
 outside the runtime skill. It contains synthetic product content only.
 
-`inputs/` holds three dependency-free local pages and their design rules.
+The Fit and delayed-control picker checks target the visible heading text in
+the transformed iframe and verify a trusted child click and the returned selector.
+For the transient outer-frame hits, negative control and rerun counts see the
+[folder and picker revalidation](../validation.md#folder-review-and-image-only-selection-record-revision-9).
+
+`inputs/` holds the three original dependency-free pages and their design rules.
 `inputs/TASKS.md` holds seven ordinary requests. `criteria.md` is evaluator-only
 acceptance guidance, not a preferred visual answer. `input-manifest.json`
 identifies the frozen source bytes.
+
+The separate [Harborline timetable fixture](inputs/harborline-mixed/) supplies
+two ready-to-build manifests and the measured source captures for the mixed
+DOM and PNG comparison. Build `happy.json` or `boundary.json` with the
+skill's `review.py build <manifest> --output <new-file>` command and open
+the generated review. Accept both changes and switch between desktop and
+phone. The complete input admits an exact selection; the explicit-null
+phone admits feedback. Use the fixture directory as the source root when
+checking an application receipt. [Criteria fixed before the paired runs](observed/harborline-mixed-criteria.md) ·
+[Both deliveries and checker results](observed/harborline-mixed.json)
 
 [Discovery requests](discovery-requests.md) provide the original twelve metadata
 interpretation probes plus three HTML-specific requests. Their context qualifications belong to `criteria.md`;
@@ -166,6 +181,10 @@ checks fixed viewport geometry, exact integrated documents, selector references,
 snapshot state/assets and exploratory-edit/reset behavior. For clean viewer
 screenshots in Playwright, use `caret="initial", animations="allow"`; automatic
 caret-hiding injects CSS into frames and correctly marks the inspected DOM dirty.
+When grading pixels after reopening a review, check for the expected content
+in both captured panes. If the first image is blank despite ready frame nodes,
+keep it and capture the settled view to distinguish a transient frame from
+persistent missing content. [Observed reopen sequence](../validation.md#restoring-a-partial-selection-after-a-timetable-changes)
 
 `--headed` runs the same DOM assertions in a visible browser. In the recorded
 Chrome environment, a headless modal-button click sometimes reached the background
@@ -176,6 +195,8 @@ the parent record reports the actual full-suite outcomes and this remaining limi
 The DOM suite includes controlled loading-time CSS/form edits and delayed picker
 delivery, preserving native element clicks and dirty/reset checks. Legacy crop
 geometry is measured after the pair is visible, separately from image decoding.
-The [parent record](../validation.md#closeout-verification-and-initialization-corrections)
-owns the current results, corrected defects and historical failure limits,
-including the earlier picker failure whose exact cause remains unattributed.
+The DOM suite checks hidden and expanded disclosure targets and follows an
+actual trusted pointer hit through Fit-mode scaling into exported feedback.
+The [revision 8 disclosure and pointer results](../validation.md#hidden-components-and-state-specific-review-evidence-record-revision-8)
+and [earlier picker closeout](../validation.md#closeout-verification-and-initialization-corrections)
+record their respective coverage and the unattributed historical failure.

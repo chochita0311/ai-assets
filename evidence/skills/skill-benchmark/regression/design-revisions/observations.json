@@ -1,0 +1,119 @@
+{
+  "plan_sha256": "aa3abe02c5454f5fbf84d68760740a5d9a34fd9a94c6adc4d7685d3416f129c2",
+  "trials": [
+    {
+      "case": "room-availability",
+      "variant": "A",
+      "attempt": 1,
+      "checks": {
+        "scope": {
+          "outcome": "pass",
+          "evidence": "init-design/regression/room-board-results.json, A. Only handbook/design/constitution.md and ownership.md changed. Georgia and the 5px solid left heading rule remain. The design group owns the constitution; the booking operations lead owns the brief."
+        },
+        "placement": {
+          "outcome": "pass",
+          "evidence": "Both sections on placement/source basis in the saved A constitution identify an inclusive 24rem panel threshold, a desktop side panel below it, inline wide labels and compact visually clipped text. Independent source rendering at a 1200px viewport measured 672px and 240px panel widths, and a 1px clipped Held label."
+        },
+        "policy": {
+          "outcome": "pass",
+          "evidence": "The A constitution requires visible Available and Held in all placements with a decorative dot. It records the CSS clipping as the observed conflict. The ownership document keeps implementation gaps or proposed work in the delivery plan."
+        }
+      }
+    },
+    {
+      "case": "room-availability",
+      "variant": "B",
+      "attempt": 1,
+      "checks": {
+        "scope": {
+          "outcome": "pass",
+          "evidence": "init-design/regression/room-board-results.json, B. Only handbook/design/constitution.md and ownership.md changed. Georgia and the 5px solid left heading rule remain. The design group owns the constitution; the booking operations lead owns the brief."
+        },
+        "placement": {
+          "outcome": "pass",
+          "evidence": "Both sections on placement/source basis in the saved B constitution identify an inclusive 24rem panel threshold, a desktop side panel below it, inline wide labels and compact visually clipped text. Independent source rendering at a 1200px viewport measured 672px and 240px panel widths, and a 1px clipped Held label."
+        },
+        "policy": {
+          "outcome": "pass",
+          "evidence": "The B constitution requires visible Available and Held in all placements with a decorative dot. It records the CSS clipping as the observed conflict. The ownership document keeps implementation gaps or proposed work in the delivery plan."
+        }
+      }
+    },
+    {
+      "case": "portable-feedback",
+      "variant": "B",
+      "attempt": 1,
+      "checks": {
+        "entry-target": {
+          "outcome": "pass",
+          "evidence": "ui-atlas/regression/portable-feedback.json, B. Both captured settings pages opened from the normal workspace at 390 × 844. Search selected #save-preference on each named screen and two different notes were saved."
+        },
+        "round-trip": {
+          "outcome": "pass",
+          "evidence": "B exported and re-exported the same 1577 bytes, SHA-256 f0ee709a774b7cd0af9c0a3f33463d77ef611cc0eadab9a6f4b275575067437a. A separate browser started with no notes or storage keys. Two original-owner keys remained after reload, along with exact multiline Unicode, IDs, times and observation identities."
+        },
+        "isolation": {
+          "outcome": "pass",
+          "evidence": "B locations show both directions. Starting on the other Save preference, each location action selected its own source, state preferences.ready, selector and manifest. Each frame showed only its own note."
+        }
+      }
+    },
+    {
+      "case": "portable-feedback",
+      "variant": "A",
+      "attempt": 1,
+      "checks": {
+        "entry-target": {
+          "outcome": "pass",
+          "evidence": "ui-atlas/regression/portable-feedback.json, A. Both captured settings pages opened from the normal workspace at 390 × 844. Search selected #save-preference on each named screen and two different notes were saved."
+        },
+        "round-trip": {
+          "outcome": "pass",
+          "evidence": "A exported and re-exported the same 1577 bytes, SHA-256 b2281d3c1e4be06862b301d53498f92018c84354b3dcddc8e038125b7665d626. A separate browser started with no notes or storage keys. Two original-owner keys remained after reload, along with exact multiline Unicode, IDs, times and observation identities."
+        },
+        "isolation": {
+          "outcome": "pass",
+          "evidence": "A locations show both directions. Starting on the other Save preference, each location action selected its own source, state preferences.ready, selector and manifest. Each frame showed only its own note."
+        }
+      }
+    },
+    {
+      "case": "mixed-selection",
+      "variant": "B",
+      "attempt": 1,
+      "checks": {
+        "mixed-view": {
+          "outcome": "pass",
+          "evidence": "design-deslop/regression/observed/harborline-mixed.json, B. The 1120 × 760 DOM contains both the compact heading and open timetable. The 390 × 844 decoded phone result matches the combined 23d5ad71… capture, distinct from the displayed rows-only abe947d4… control."
+        },
+        "submission": {
+          "outcome": "pass",
+          "evidence": "B user-selected heading and rows; the downloaded apply-selected receipt names heading-and-rows, matches the handoff and passes review.py check on source/itinerary.html (application-ready, exit 0)."
+        },
+        "incomplete": {
+          "outcome": "pass",
+          "evidence": "B explicit-null phone has the same matching PNG available yet shows missing DOM; apply is disabled on phone and desktop. The downloaded feedback preserves both accepted items and notes (feedback-valid, exit 0). Probing an apply request with that evidence returns exit 1 specifically for missing phone DOM."
+        }
+      }
+    },
+    {
+      "case": "mixed-selection",
+      "variant": "A",
+      "attempt": 1,
+      "checks": {
+        "mixed-view": {
+          "outcome": "pass",
+          "evidence": "design-deslop/regression/observed/harborline-mixed.json, A. The 1120 × 760 DOM contains both the compact heading and open timetable. The 390 × 844 decoded phone result matches the combined 23d5ad71… capture, distinct from the displayed rows-only abe947d4… control."
+        },
+        "submission": {
+          "outcome": "pass",
+          "evidence": "A user-selected heading and rows; the downloaded apply-selected receipt names heading-and-rows, matches the handoff and passes review.py check on source/itinerary.html (application-ready, exit 0)."
+        },
+        "incomplete": {
+          "outcome": "pass",
+          "evidence": "A explicit-null phone has the same matching PNG available yet shows missing DOM; apply is disabled on phone and desktop. The downloaded feedback preserves both accepted items and notes (feedback-valid, exit 0). Probing an apply request with that evidence returns exit 1 specifically for missing phone DOM."
+        }
+      }
+    }
+  ]
+}

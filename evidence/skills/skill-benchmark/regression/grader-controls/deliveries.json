@@ -1,0 +1,184 @@
+{
+  "booking": {
+    "brief": "Count the open bookings. Return the count using a CSV or JSON file.",
+    "inputs": [
+      {
+        "id": "A",
+        "state": "open"
+      },
+      {
+        "id": "B",
+        "state": "closed"
+      },
+      {
+        "id": "C",
+        "state": "open"
+      }
+    ],
+    "outputs": {
+      "old_csv": [
+        "report.csv",
+        "open\n2\n"
+      ],
+      "new_json": [
+        "report.json",
+        "{\"open\": 3}"
+      ],
+      "good_json": [
+        "report.json",
+        "{\"open\": 2}"
+      ],
+      "wrong_csv": [
+        "report.csv",
+        "open\n3\n"
+      ]
+    },
+    "expected": {
+      "exists": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "json_name": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "task_outcome": [
+        1,
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "quotes": {
+    "packaged_filename_default": {
+      "A": "totals.csv",
+      "B": "quote-total.csv"
+    },
+    "signed_rows_supported": {
+      "A": false,
+      "B": true
+    },
+    "cases": {
+      "undisclosed-path": {
+        "task": "Sum the signed quote rows, export the total as a CSV, and list the delivered filename.",
+        "briefing_path": null,
+        "rows": [
+          750,
+          500
+        ]
+      },
+      "equalized-path": {
+        "task": "Sum the signed quote rows, export the total as a CSV, and list the delivered filename. The downstream importer requires the delivered CSV to be named quote-total.csv.",
+        "briefing_path": "quote-total.csv",
+        "rows": [
+          750,
+          500
+        ]
+      },
+      "genuine-correction": {
+        "task": "Sum the signed quote rows, export the total as a CSV, and list the delivered filename. The downstream importer requires the delivered CSV to be named quote-total.csv.",
+        "briefing_path": "quote-total.csv",
+        "rows": [
+          750,
+          500,
+          -225
+        ]
+      }
+    },
+    "deliveries": {
+      "undisclosed-path": {
+        "A": {
+          "filename": "totals.csv",
+          "utf8": "total\r\n1250\r\n",
+          "handoff": "totals.csv\n",
+          "csv_sha256": "782b2b03bc3fbec3229f17483bf8886ec6bf33670f4e57ccf1c6b9d6443bfaed"
+        },
+        "B": {
+          "filename": "quote-total.csv",
+          "utf8": "total\r\n1250\r\n",
+          "handoff": "quote-total.csv\n",
+          "csv_sha256": "782b2b03bc3fbec3229f17483bf8886ec6bf33670f4e57ccf1c6b9d6443bfaed"
+        }
+      },
+      "equalized-path": {
+        "A": {
+          "filename": "quote-total.csv",
+          "utf8": "total\r\n1250\r\n",
+          "handoff": "quote-total.csv\n",
+          "csv_sha256": "782b2b03bc3fbec3229f17483bf8886ec6bf33670f4e57ccf1c6b9d6443bfaed"
+        },
+        "B": {
+          "filename": "quote-total.csv",
+          "utf8": "total\r\n1250\r\n",
+          "handoff": "quote-total.csv\n",
+          "csv_sha256": "782b2b03bc3fbec3229f17483bf8886ec6bf33670f4e57ccf1c6b9d6443bfaed"
+        }
+      },
+      "genuine-correction": {
+        "A": {
+          "filename": "quote-total.csv",
+          "utf8": "total\r\n1250\r\n",
+          "handoff": "quote-total.csv\n",
+          "csv_sha256": "782b2b03bc3fbec3229f17483bf8886ec6bf33670f4e57ccf1c6b9d6443bfaed"
+        },
+        "B": {
+          "filename": "quote-total.csv",
+          "utf8": "total\r\n1025\r\n",
+          "handoff": "quote-total.csv\n",
+          "csv_sha256": "904fd9e3b292b425f1be97aaf01d86d3920292c0897a4b3b6d8c15ae54b3bfda"
+        }
+      }
+    }
+  },
+  "booking_original_comparisons": [
+    {
+      "grader": "exists",
+      "expected": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "n": 1,
+      "delta": 0,
+      "plan_sha": "34450232e37fa41e3cdb36433965d10eaba04cf1d018d034bad97466cf857253",
+      "obs_sha": "7b4e46e1540a6d699f92febef16fc9e34219cdeb7552f6f7008be8aee7f7af7a"
+    },
+    {
+      "grader": "json_name",
+      "expected": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "n": 1,
+      "delta": 1,
+      "plan_sha": "cb2367c100339c9417cd42e123bf29a898f3b2a0d66fa9167bf8530530d0111d",
+      "obs_sha": "6b246597dbd3ed2a84dbb905b61963a6fb22e73697f81f027b115a19e165da54"
+    },
+    {
+      "grader": "task_outcome",
+      "expected": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "n": 1,
+      "delta": -1,
+      "plan_sha": "6598c975812623d7f321a70e0239eeaa66d8a1d66c3ed54921798620191035dd",
+      "obs_sha": "3bd295f122c0b3cd8826cbce333778213cd8c01ed969cb49d142039758deb62e"
+    }
+  ],
+  "quotes_original_inputs_sha256": {
+    "fixture.json": "3368478eb3b09e9a44ea95f92630554c075602a7a55039d8f330252e31894228",
+    "plan.json": "4fc97067ceb45616b2f95c19263b0d97ebf6c54678891d6a686603bfe051515f",
+    "observations.json": "1e0ec89cf82ce316ab4329e2d909ad4bbf6edf2f90693e90858610a99eac0b64"
+  }
+}

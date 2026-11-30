@@ -32,7 +32,8 @@ Use this as the final binary validation pass after drafting the constitution and
 - Does it distinguish creative intent, durable law, and optional active planning?
 - Is the update owner clear for each kind of future change?
 - Are one-off experiments prevented from becoming durable law automatically?
-- Are external reference changes prevented from silently changing locked rules, and are any derived exports assigned an owner and synchronization rule?
+- Do locked rules stay in force when an external reference changes unless a revision is authorized?
+- Does governance name the owner and synchronization rule for outputs that implement the constitution? For independently maintained source exports, does it identify the upstream owner and input where known and leave missing details open?
 
 ## Evidence And Handoff
 

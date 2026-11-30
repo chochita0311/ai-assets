@@ -137,10 +137,98 @@
 - Static validation is required for changed packages but does not prove output behavior.
 - A forward-test is not comparable rerun evidence unless it rechecks the same target skill and class of failure after the revision.
 - Frame forward-tests as ordinary user tasks rather than requests to review or simulate the skill.
-- Give a fresh evaluator only the minimum task-local context and raw artifacts needed for the task. Isolate or clean prior outputs between passes so later runs cannot discover earlier conclusions.
+- When planning a refinement, use relevant earlier runs to identify observed failures, successful behavior to preserve and open questions to retest. The [evidence catalog](../evidence/README.md#select-records) indexes shared records for reuse.
+- Give a fresh producer the task and the raw inputs needed to perform it, including a prior output when reviewing that output is the task. Withhold the grading key, proposed fix and earlier conclusions. A fresh evaluator receives the criteria, the delivered output and the evidence needed to judge it. Isolate other generated outputs and prior judgments across independent passes.
 - Substantial contract revisions and fragile workflows should normally reach a fresh forward-test; when they do not, report the reason and the resulting behavioral evidence gap.
 - Not every change requires every level, but the final report must name missing evidence and whether the gap blocks the claimed quality result.
 - Do not claim refinement stability from file polish or one successful pass. When real output evidence exists, compare the failure directly and require a comparable rerun before claiming that the revised behavior is stable.
+
+#### Optional benchmarks across revisions
+
+A maintainer or an agent refining a skill can choose a benchmark when a
+repeatable task and its outcome can settle a comparison.
+Each skill owns its intended behavior. Derive case-specific acceptance checks
+from the user task and the skill's contract. Keep those checks, fixtures and
+observations with the task at its evidence owner. A skill can run independently
+of benchmark tooling.
+The benchmark verdict applies to a planned task attempt. A package review
+continues to report its own Result and Evidence Coverage.
+
+- Before producing outputs, freeze the question, task version/input, required
+  outcomes, variants and attempt count. When retries are possible, define the
+  delivery endpoint and recovery budget at this stage. For a revision decision,
+  freeze the main outcome and denominator, the smallest gain that would matter
+  to the user, the outcomes that must hold, and the evidence needed for the
+  intended claim. A gain can be a specific observable correction or a numerical
+  margin in the outcome's units. A performance claim across tasks needs
+  representative distinct cases and a precision rule appropriate to the design.
+  Record model or operator, tools, access, environment and budget where they
+  affect comparability. Give each variant the same conditions apart from the
+  intended change. To estimate the value of a skill, include the same ordinary
+  task without its guidance. For a revision claim, compare frozen revisions.
+  If discovery matters, use ordinary requests and record the expected and
+  observed invocation, including missed invocations, separately from task
+  success. Mark invocation unknown when the execution record cannot establish
+  it. If live conditions vary, pair runs by case, randomize order within pairs
+  where feasible and record actual order. Reserve fresh cases for claims of
+  generalization.
+- Check observable results using the family’s own tests, source, rendered
+  artifact or submitted interaction evidence. Calibrate the criteria with a
+  known good result, a plausible wrong result and a case lacking evidence.
+  Accept other valid solutions. If a grader could reward an incidental feature
+  such as a filename, test a permitted alternative and a plausible wrong result
+  with that feature. Trace each deciding requirement to the task, an accessible
+  source or a real convention supplied by the skill. If that convention could
+  explain a gain attributed to better execution, keep the ordinary-task result.
+  Repeat the comparison with the requirement available to both variants,
+  withholding the solution, when the distinction matters to the decision.
+  Record each check and its evidence or gap.
+  To test the grader itself, withhold the answer key and earlier judgments,
+  grade fresh cases, then compare the reasons and the key with the underlying
+  evidence. When a judge can decide the result, report false passes among known
+  failures, false failures among known successes, and cases it could not judge,
+  with their denominators. If the key is ambiguous, preserve the original
+  result and check the clarified criterion on a fresh case.
+- A trial passes when every required outcome is supported. A demonstrated
+  required failure makes it fail. An unresolved requirement leaves it
+  unassessed when the other requirements have no known failure. Keep incomplete
+  and skipped trials in the planned denominator. Report first attempts, every
+  attempt and cases satisfying every planned repeat by family and variant.
+  Preserve per-case results and limits, including differences in conditions.
+  Share the matching plan and observations with the counts so readers can
+  distinguish a changed outcome, a missing attempt and a grading error.
+  Keep an earlier judgment and its reason when regrading the same artifact.
+  Record a new delivery after the endpoint as a separate execution. If unresolved
+  outcomes could change the decision, show the possible range and the evidence
+  needed to settle it.
+- Compare the same cases on the chosen outcome. Show which improved, regressed
+  or stayed the same. Inspect protected requirements individually, even when
+  the two case verdicts match. A verified blocker rules out recommending that
+  revision on the benchmark. A matched failure corrected with passing controls
+  can establish a fix for that case. Recommend a revision on the benchmark
+  when it meets the minimum gain, its protected outcomes hold and the evidence
+  supports the claimed scope. Report a complete tie or a gain below the minimum
+  as no demonstrated material gain on that outcome for the cases tested.
+  When both versions reach the maximum on the chosen outcome for every case,
+  retain those cases as regression checks. To test for additional capability,
+  freeze a representative new case or a user-relevant measure with room for
+  the gain before the next comparison. Fresh repeats of the same case can
+  still test consistency.
+  Hold the decision if an unresolved requirement or the uncertainty in the
+  measured gain could change it. State separately any reasons for adoption.
+- Report numerical measures with their units, denominators and the decisions
+  they support. Use elapsed time or task errors for an efficiency question
+  when actually measured. For visual preference, use equivalent renderings,
+  blind randomized order where feasible, and allow ties or insufficient
+  evidence. Keep human preference separate from task success and adoption.
+  Combining unlike task families into one score requires a separately justified
+  common construct and weighting.
+
+The [reporter guide](../scripts/skill-benchmark-format.md) describes its JSON
+inputs, counts and paired comparisons. The [benchmark record](../evidence/skills/skill-benchmark/skill-benchmark-prerequisites.md)
+preserves prior cases, counterexamples and limits for later refinements. The
+[experiment template](../harness/templates/harness-experiment.md) provides a
+place for richer trial details when a project uses the harness.
 
 ### 14. Canonical Source And Distribution Lifecycle
 - Name the canonical package before editing or syncing. For repository-owned packages, `skills/<skill-name>/` becomes the canonical source after an approved import.

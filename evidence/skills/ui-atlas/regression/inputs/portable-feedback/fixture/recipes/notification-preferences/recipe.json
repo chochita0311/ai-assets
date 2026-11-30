@@ -1,0 +1,48 @@
+{
+  "schema": "ui-atlas.recipe/v1",
+  "id": "notification-preferences",
+  "title": "Notification preferences",
+  "scope": "Notification preferences initial screen",
+  "source_files": [
+    "notifications.html"
+  ],
+  "journeys": [
+    {
+      "id": "preferences",
+      "surface": "Settings",
+      "label": "Notification preferences",
+      "evidence": "synthetic",
+      "conditions": "Local synthetic settings page without a backend.",
+      "viewport": {
+        "width": 960,
+        "height": 640
+      },
+      "locale": "en-US",
+      "reduced_motion": "reduce",
+      "regions": [
+        {
+          "id": "preferences-form",
+          "label": "Preferences form",
+          "selector": "#settings-panel",
+          "source": "notifications.html"
+        }
+      ],
+      "steps": [
+        {
+          "action": "goto",
+          "url": "/fixture/site/notifications.html"
+        },
+        {
+          "action": "wait",
+          "selector": "#save-preference",
+          "text": "Save preference"
+        },
+        {
+          "action": "frame",
+          "id": "preferences.ready",
+          "label": "Preferences"
+        }
+      ]
+    }
+  ]
+}

@@ -12,19 +12,24 @@
   const loading = document.querySelector('#workspace-loading');
   let selected = null, serial = 0;
 
+  function topicForAtlas(atlasId, frameId) {
+    return topics.find(topic => topic.origins.some(origin =>
+      origin.atlas === atlasId && (!frameId || origin.frame === frameId)));
+  }
   function initialRun() {
     const query = new URLSearchParams(location.hash.slice(1));
-    if (query.has('run')) return runs.get(query.get('run')) || null;
+    const runKey = query.get('run');
+    if (runKey !== null) return runKey.startsWith('topic:') ? null : (runs.get(runKey) || null);
     const topic = topics.find(item => item.id === query.get('topic'));
     if (topic) return topic;
     const group = groups.find(item => item.id === query.get('atlas'));
-    if (group) return topics.find(item => item.origins.some(origin => origin.atlas === group.id && (!query.get('frame') || origin.frame === query.get('frame')))) || runs.get(group.runs[0].key);
+    if (group) return topicForAtlas(group.id, query.get('frame')) || runs.get(group.runs[0].key);
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey));
       if (saved?.topic && runs.has(saved.topic)) return runs.get(saved.topic);
       if (saved?.run && runs.has(saved.run)) return runs.get(saved.run);
       const previous = groups.find(item => item.id === saved?.atlas);
-      if (previous) return topics.find(item => item.origins.some(origin => origin.atlas === previous.id)) || runs.get(previous.runs[0].key);
+      if (previous) return topicForAtlas(previous.id) || runs.get(previous.runs[0].key);
     } catch { /* The first available sheet also works without browser storage. */ }
     return topics[0] || (groups.length ? runs.get(groups[0].runs[0].key) : null);
   }
@@ -34,7 +39,10 @@
     try { localStorage.setItem(storageKey, JSON.stringify(isTopic ? {topic: run.key} : {atlas: run.atlasId, run: latest ? null : run.key})); }
     catch { /* Preference storage must not prevent opening a sheet. */ }
     if (historyMode !== 'none') {
-      const hash = new URLSearchParams(isTopic ? {topic: run.id} : latest ? {atlas: run.atlasId} : {run: run.key});
+      // A legacy atlas link can resolve to a topic. Keep the raw selection addressable.
+      const pinned = new URLSearchParams(location.hash.slice(1)).get('run') === run.key;
+      const useAtlasLink = latest && !pinned && !topicForAtlas(run.atlasId);
+      const hash = new URLSearchParams(isTopic ? {topic: run.id} : useAtlasLink ? {atlas: run.atlasId} : {run: run.key});
       history[historyMode === 'push' ? 'pushState' : 'replaceState'](null, '', '#' + hash);
     }
   }

@@ -40,7 +40,7 @@ Use this skill to turn an initial source set into a stable design starting point
 - For every run, read [Source Priority](references/method.md#source-priority), [Workflow Of `init-design`](references/method.md#workflow-of-init-design), [Output Rule](references/method.md#output-rule), and [Constitution vs Plan](references/method.md#constitution-vs-plan).
 - Read [Starting Artifact Types](references/method.md#starting-artifact-types) when the source-set type is unclear.
 - Read [Source-Set Extraction Rules](references/method.md#source-set-extraction-rules) when extracting rules from several artifacts or reconciling source differences.
-- Read [source-evidence.md](references/source-evidence.md) when using external references, style exports, screenshots, video, or tool-extracted measurements. It owns source intake, observation limits, token traceability, and promotion checks.
+- When adopting tokens or component rules, follow [Extract Traceable Tokens](references/source-evidence.md#extract-traceable-tokens) and [Test Product Fit](references/source-evidence.md#test-product-fit), including for first-party HTML/CSS. For external references, style exports, screenshots, video or tool-extracted measurements, also use the [source intake and observation guidance](references/source-evidence.md).
 - Read [Screen Expansion Rules](references/method.md#screen-expansion-rules) only when the constitution needs durable screen-family guidance.
 - Read [constitution-content-guide.md](references/constitution-content-guide.md) only when detailed property definitions, token examples, the department model, or design terminology are needed.
 - Use [references/checklist.md](references/checklist.md) as the final quick validation pass.
@@ -82,7 +82,7 @@ Use this skill to turn an initial source set into a stable design starting point
 - Write project outputs under split policy/plan folders by default:
   - `./docs/policies/design/design-constitution.md`
   - `./docs/policies/design/design-document-governance.md`
-- Only use another folder if the project already has an established convention.
+- When the project already has either document, update its actual path and filename in place within the authorized scope. Use the project's established design-document convention for a missing document and the default paths above when there is no convention.
 - Complete the documents with usable decisions and source references, not unfilled scaffolds. Keep unresolved decisions and temporary validation work in the response or an existing plan.
 - Token code or exports are optional, explicitly requested derived outputs; keep their format and location aligned with the project and their values aligned with the constitution. Do not change application code or install reference tools merely to produce the two documents.
 

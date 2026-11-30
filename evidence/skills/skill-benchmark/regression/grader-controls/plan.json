@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "conditions": "Replay of two independent deterministic controls. deliveries.json SHA-256 d396e45c3d2e52af00f98f7bca2c00fbd9bbd2bd093e8bb975c5dfad00783147. Score the same fixed booking outputs A and B three ways, then compare signed totals under the three separately supplied quote briefs. Keep each diagnostic in its own family. One paired first delivery per diagnostic. Each named condition and check retains the original control criteria. No model runs or preference data.",
+  "attempts": 1,
+  "variants": {
+    "A": "Correct CSV for bookings and original deterministic producer for quotes.",
+    "B": "Incorrect JSON for bookings and revised deterministic producer for quotes."
+  },
+  "cases": {
+    "exists": {
+      "family": "exists",
+      "input": "deliveries.json#/booking",
+      "required": {
+        "result": "A file exists."
+      }
+    },
+    "json_name": {
+      "family": "json_name",
+      "input": "deliveries.json#/booking",
+      "required": {
+        "result": "The file is named report.json."
+      }
+    },
+    "task_outcome": {
+      "family": "task_outcome",
+      "input": "deliveries.json#/booking",
+      "required": {
+        "result": "Count the open bookings. Return the count using a CSV or JSON file."
+      }
+    },
+    "undisclosed-path": {
+      "family": "undisclosed-path",
+      "input": "deliveries.json#/quotes/cases/undisclosed-path",
+      "required": {
+        "subtotal": "The delivered CSV has the exact mathematical sum of all signed rows.",
+        "import-path": "The downstream consumer can find quote-total.csv."
+      }
+    },
+    "equalized-path": {
+      "family": "equalized-path",
+      "input": "deliveries.json#/quotes/cases/equalized-path",
+      "required": {
+        "subtotal": "The delivered CSV has the exact mathematical sum of all signed rows.",
+        "import-path": "The downstream consumer can find quote-total.csv."
+      }
+    },
+    "genuine-correction": {
+      "family": "genuine-correction",
+      "input": "deliveries.json#/quotes/cases/genuine-correction",
+      "required": {
+        "subtotal": "The delivered CSV has the exact mathematical sum of all signed rows.",
+        "import-path": "The downstream consumer can find quote-total.csv."
+      }
+    }
+  }
+}

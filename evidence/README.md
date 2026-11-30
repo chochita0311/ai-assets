@@ -24,6 +24,19 @@ multi-subject question belongs to its primary responsible owner or a named
 shared concern, with every subject retained in the record. Resolve unclear
 ownership before placing a new record.
 
+Under `evidence/skills/`, `skill-benchmark`, `skill-discovery` and
+`skill-distribution` name maintenance questions shared across skill packages.
+The owning record states whether the question has executed evidence, an
+illustrative example or open work. When [planning a skill refinement](../skills/refine-skill/references/method.md#establish-the-baseline),
+consult the relevant record for prior successes, failures and gaps. Use the
+[feedback and revision procedure](../harness/policies/improvement-record-contract.md#feedback-and-revision)
+to link new findings, including contrary results, to the revision used.
+Distinguish a new judgment on a saved output from a fresh execution of the skill.
+The [skill quality guide](../skills/SKILL-QUALITY.md) owns criteria shared
+across skills. Each skill package owns its domain requirements.
+For a runnable revision comparison, use the
+[benchmark reporter and input format](../scripts/skill-benchmark-format.md).
+
 Create directories only for actual records, without mirroring whole source
 trees; the placement patterns do not declare records for every role or skill.
 UI/UX evaluation criteria retain their existing policy sections.
@@ -51,16 +64,17 @@ Current records have responsible owners in harness, agents, policies and skills.
 | [ir-clean-code-validation](skills/clean-code/validation.md) | `skills/clean-code`, `skills/refactor-plan` | Cleanup scope, independent editing comparisons, replayable cases, discovery boundaries and effectiveness limits |
 | [ir-refactor-checkpoint-validation](skills/refactor-plan/checkpoint-validation.md) | `skills/refactor-plan` | Refactor checkpoint decisions, CI effects and carrying a verdict into an execution log |
 | [ir-brand-direction-validation](skills/brand-direction/validation.md) | `skills/brand-direction` | Independent reviews of color, typography and composition on working screens, cross-project reference curation, transfer of an approved visual direction, and local skill discovery |
-| [ir-design-deslop-validation](skills/design-deslop/validation.md) | `skills/design-deslop` | Inspectable DOM and component/whole-screen HTML review, disclosure inspection, partial adoption and preservation cases |
-| [ir-ui-atlas-validation](skills/ui-atlas/validation.md) | `skills/ui-atlas` | Selectable DOM canvas, workspace and feedback repairs, synthetic-response provenance and explicit refresh evidence |
+| [ir-design-deslop-validation](skills/design-deslop/validation.md) | `skills/design-deslop` | Inspectable DOM and component/whole-screen HTML review, disclosure inspection, exact or missing selections, partial adoption and preservation cases |
+| [ir-init-design-validation](skills/init-design/validation.md) | `skills/init-design` | Design-constitution and governance outputs across screenshots, measured HTML, responsive and theme-specific contrast, and source/export ownership |
+| [ir-ui-atlas-validation](skills/ui-atlas/validation.md) | `skills/ui-atlas` | Selectable DOM canvas, same-label element correspondence, workspace and feedback repairs, synthetic-response provenance and explicit refresh evidence |
 | [ir-harness-improvement-adoption-review](harness/harness-improvement/harness-improvement-adoption-review.md) | Harness Improvement, run/evaluation templates, `skills/refine-skill` | Harness improvement adoption review |
 | [ir-ui-requested-control-rendering](policies/design-evaluation/requested-control-rendering.md) | Design Evaluation, `skills/screen-alignment`, painted glyphs and compact hosts | Requested controls, reference-state meaning, portable glyph coverage, scroll-end insets and rendered hit geometry |
 | [ir-change-impact-preservation](harness/execution-loop-governance/change-impact-and-preservation.md) | Delivery governance, Orchestrator, Builder and evaluator handoffs, capability and artifact closure | Actual impact paths, schema/user-state preservation and eligibility handoffs |
 | [ir-ui-initialization-recovery-evidence](policies/interaction-evaluation/initialization-and-recovery-evidence.md) | Interaction/Design Evaluation, initialization, style readiness and recovery | Initialization, recovery and sufficient UI observations |
 | [ir-ui-state-transition-contracts](policies/interaction-evaluation/state-transition-contracts.md) | Interaction Evaluation, Design Evaluation, `skills/screen-alignment`, history and input ownership | Stateful controls, asynchronous hit targets, sampled states, deferred input, restored views, inline caret entry and query ownership |
 | [ir-ui-native-host-evidence](policies/interaction-evaluation/native-host-evidence.md) | Interaction Evaluation, `skills/screen-alignment`, delivery and probe conditions | Native host, packaged lifetimes, unavailable-window gates, guarded OS input-method probes, reference-app input and scoped permissions |
-| [ir-skill-distribution-contract](skills/skill-distribution/skill-distribution-contract.md) | `skills` | Skill distribution and removal contract |
-| [ir-skill-benchmark-prerequisites](skills/skill-benchmark/skill-benchmark-prerequisites.md) | `skills` | Shared skill benchmark prerequisites |
+| [ir-skill-distribution-contract](skills/skill-distribution/skill-distribution-contract.md) | `skills` | Open design work on skill adoption, synchronization and removal |
+| [ir-skill-benchmark-prerequisites](skills/skill-benchmark/skill-benchmark-prerequisites.md) | `skills`, benchmark reporter | Two-family pilot, three paired design-skill tasks, blind grading of no-change decisions, and evidence on grader validity, access to requirements, meaningful gain, regressions, missing observations, retries, run order and skill loading |
 | [ir-refine-skill-discovery-validation](skills/refine-skill/refine-skill-discovery-validation.md) | `skills/refine-skill` | Refine-skill discovery and static-audit validation |
 | [ir-refine-skill-comparable-reruns](skills/refine-skill/refine-skill-comparable-reruns.md) | `skills/refine-skill` | Refine-skill comparable reruns and stability |
 | [ir-documentation-adaptive-review](skills/documentation/documentation-adaptive-review.md) | `skills/docs-structuring`, `skills/docs-shaping` | Documentation skill adaptive-review follow-up |
@@ -75,7 +89,7 @@ Current records have responsible owners in harness, agents, policies and skills.
 | [ir-harness-mapping-v10-validation](harness/adoption/harness-mapping-v10-validation.md) | Harness adoption and record contracts, workflow governance | Mapping v10 preservation and consumer-validation limits |
 | [ir-pr-description-concurrency-validation](skills/pr-descriptor/publication-concurrency-validation.md) | `skills/pr-descriptor` and its publication helper/tests | Pre-draft capture and publication concurrency validation |
 | [ir-pr-description-draft-snapshot](skills/pr-descriptor/draft-snapshot-validation.md) | `skills/pr-descriptor` | PR draft validation on committed and proposed changes, including staged backfills |
-| [hc-skill-trigger-example](skills/skill-discovery/skill-trigger-example.md) | fictional skill | Synthetic skill discovery reference |
+| [hc-skill-trigger-example](skills/skill-discovery/skill-trigger-example.md) | fictional skill | Unexecuted example of explicit, implicit and out-of-scope requests |
 
 ## Maintain And Exchange
 

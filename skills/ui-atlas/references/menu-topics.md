@@ -24,7 +24,10 @@ control is covered, or hide unobserved states behind a successful batch count.
 
 ## Workspace configuration
 
-Author `<workspace>/navigation.json` as private, app-owned atlas input. Its
+Plan the menu from the product before capturing. Write or extend
+`<workspace>/navigation.json` after each referenced atlas has a readable run
+containing the selected frames, then rebuild the catalog. The file is private,
+app-owned atlas input. Its
 `ui-atlas.navigation/v1` schema has an ordered `topics` array. Each topic has a
 stable `id`, readable `label`, product `group`, optional `description`, and ordered
 `features`. Each feature has a stable `id`, `label`, and `select` entries:
@@ -48,9 +51,16 @@ stable `id`, readable `label`, product `group`, optional `description`, and orde
 
 `atlas` identifies an original observation atlas. `frames` contains shell-style
 patterns over its stable state IDs, resolved against its latest readable run.
+If a newer manifest or its captured DOM cannot be used, the catalog records
+the reason and the topic links to the most recent usable run. A readable
+latest run with no matching state is a selection error. If a required atlas
+has no usable run, rebuilding stops before replacing the workspace entry.
 Each selection must match at least one state. Optional `labels` maps original
 state IDs to shorter presentation labels; `flow_label` names a journey branch.
-`variant` can be `wide` or `narrow`; otherwise the observed viewport supplies it.
+`variant` can be `wide` or `narrow`. Without an override, a viewport up to
+600 CSS px is narrow. A wider viewport or an absent width defaults to wide. Topics
+open with the Wide filter (`넓게`). For a narrow-only topic, choose Narrow
+(`좁게`) or Show both (`함께 보기`) in the width selector to see its frames.
 Keep a presentation label distinct from evidence of what the app displays.
 
 Each original atlas/state pair has one primary topic/feature. Duplicate ownership,
@@ -58,8 +68,9 @@ unknown observations and unmatched selections stop the build. Unassigned states
 are listed in the menu map and remain accessible in original captures. Treat an
 unexpected unassigned state as an organization gap, not silent deletion.
 
-Run `python scripts/atlas.py catalog <workspace>` after writing the map or adding
-observations. It builds `topics/<topic-id>.html` and updates the workspace entry.
+After writing the map or adding observations, run the
+[workspace catalog command](artifact-workspace.md#generate-and-refresh).
+It builds `topics/<topic-id>.html` and updates the workspace entry.
 Without `navigation.json`, ordinary sheet hosting is unchanged. Keep authored
 configuration and reusable capture recipes; topic HTML is a rebuildable view.
 
@@ -75,19 +86,34 @@ source revision and recipe hash, with a link to the complete original manifest.
 Composition does not rewrite manifests, move source frames or recapture the app.
 
 Topic layout groups features and keeps original journeys separate within them.
+The inspector's observation list and Previous/Next controls follow the original
+run order among the states present in the topic. Menu order only places them
+in the product map. When a middle state belongs elsewhere, moving to the next
+included state does not establish a direct action between the two.
 Canvas links identify observed transitions; rows alone do not assert temporal
 order between independent journeys. Viewport filtering never substitutes a
 different observation for a missing variant. A note or search result can reveal
 the variant containing its actual target.
 
-The entry remembers the topic. Product-group/topic selection and the complete
+Product-group/topic selection and the complete
 menu map replace flat capture-batch navigation. Fully mapped latest captures are
 backing inputs and do not repeat as menu entries. Unassigned captures and retained
 earlier runs remain under a disclosure; omit it when neither exists. Payload
-retains access to its required source manifest. Old `#atlas=` links resolve to the
-owning topic; explicit `#run=` links open that run while retained. A missing
-explicit run reports its absence instead of silently opening a different
-observation. Unsaved drafts and pending
+retains access to its required source manifest.
+
+A legacy `#atlas=` link for a known atlas opens the first topic with a matching
+origin. A supplied, nonempty `frame` narrows the match to that frame. With no
+matching topic the link opens the atlas's latest readable raw run. Opening a raw
+capture behind a topic keeps its exact `#run=` address through reload and browser
+history. An explicit run link opens its retained raw capture or shows a missing-run
+diagnostic if the key is absent or names a topic. With no explicit link, the
+entry restores an available saved topic or historical run. Choosing the latest
+raw run saves its atlas as the preference. On the next bare entry that atlas
+opens its first matching topic, or its latest raw run if no topic matches.
+If no saved choice can be restored, the entry opens the first topic in product
+order or the first available raw atlas when there are no topics.
+
+Unsaved drafts and pending
 note operations retain their existing owner and close/reload guards while topics
 change. Reorganization does not itself authorize pruning observations or resetting
 feedback. For requested cleanup, follow
@@ -101,8 +127,10 @@ action. Compound gestures and response-only changes stay frame-level links
 instead of implying that one control performs the whole sequence. This ties inspection of the recorded control to the following observed
 state. Read-only response releases and other non-control steps remain in Payload.
 
-Older captures can infer checkpoint links from a shared recorded step prefix;
-these remain frame-level when the trigger cannot be identified reliably. To join
+For older captures, infer links from a shared step prefix only between adjacent
+rendered checkpoints in the originating journey, before selecting topic states.
+A capture gap breaks that inference. Links remain frame-level when the trigger
+cannot be identified reliably. To join
 separately captured but verified related states, author a topic `links` entry:
 
 ```json
@@ -114,9 +142,11 @@ separately captured but verified related states, author a topic `links` entry:
 }
 ```
 
-Both endpoints must belong to that topic. A failed or unobserved endpoint stays
-a qualified gap; do not infer its trigger or focus, and keep other observations
-available. For rendered endpoints, `element_selector` must exactly match
+Both endpoints must be selected original atlas/state pairs in that topic. A
+topic-local `missing` row has no original pair and cannot be a link endpoint.
+If either selected original state is non-rendered, the link remains visible as
+unavailable. Leave its trigger and focus unverified and keep the other
+observations available. For rendered endpoints, `element_selector` must exactly match
 one visible inventory selector; alternatively use a uniquely matched
 `element_label`. Missing or ambiguous triggers stop the build. Optional `focus_selector` identifies
 exactly one visible element in the result, such as the opened popover. It focuses

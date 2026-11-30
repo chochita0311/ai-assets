@@ -1,0 +1,242 @@
+{
+  "fixture": "inputs/portable-feedback/fixture",
+  "viewer": "Local file URL opened from the generated workspace entry. Captures used loopback HTTP.",
+  "versions": {
+    "chromium": "156.0.8078.109",
+    "python": "3.11.15",
+    "playwright": "1.64.1"
+  },
+  "full_topic": {
+    "visible": {
+      "source_ids": [
+        "account-preferences",
+        "notification-preferences"
+      ],
+      "note_count": 2,
+      "rows": [
+        {
+          "id": "[\"account-preferences\",\"d2ffc60b-6ccc-44e9-b846-c44313e07efc\"]",
+          "message": "Account review: confirm that Save preference applies the activity-history choice.",
+          "quote": "Save preference",
+          "label": "Account preferences",
+          "recheck": null
+        },
+        {
+          "id": "[\"notification-preferences\",\"ce2bc015-f0dd-418d-a9da-dbdfc1ba2627\"]",
+          "message": "Notification review: confirm that Save preference applies the weekly-summary choice.",
+          "quote": "Save preference",
+          "label": "Notification preferences",
+          "recheck": null
+        }
+      ]
+    },
+    "locations": {
+      "account-preferences": {
+        "state_label": "Account preferences",
+        "frame": "account-preferences::preferences.ready",
+        "selector": "#save-preference",
+        "quote": "Save preference",
+        "source": "account.html"
+      },
+      "notification-preferences": {
+        "state_label": "Notification preferences",
+        "frame": "notification-preferences::preferences.ready",
+        "selector": "#save-preference",
+        "quote": "Save preference",
+        "source": "notifications.html"
+      }
+    },
+    "download": {
+      "schema": "ui-atlas.notes/v2",
+      "topic": "settings",
+      "sources": [
+        {
+          "schema": "ui-atlas.notes/v1",
+          "atlas": "account-preferences",
+          "notes": [
+            {
+              "id": "d2ffc60b-6ccc-44e9-b846-c44313e07efc",
+              "frame": "preferences.ready",
+              "identity": "ab50e13bfd2206f581a2778e5290863c6810c6cf89fc2c1c907f937032813a47",
+              "node": "e14",
+              "region": "preferences-form",
+              "quote": "Save preference",
+              "clipped": false,
+              "selector": "#save-preference",
+              "source": "account.html",
+              "kind": "observation",
+              "status": "open",
+              "message": "Account review: confirm that Save preference applies the activity-history choice.",
+              "created_at": "2026-11-30T01:29:42.807Z"
+            }
+          ]
+        },
+        {
+          "schema": "ui-atlas.notes/v1",
+          "atlas": "notification-preferences",
+          "notes": [
+            {
+              "id": "ce2bc015-f0dd-418d-a9da-dbdfc1ba2627",
+              "frame": "preferences.ready",
+              "identity": "ddba2025d49c2f09fbe1f60502f76d05f365019f70e11d0ca8a3b5c488a2b46a",
+              "node": "e14",
+              "region": "preferences-form",
+              "quote": "Save preference",
+              "clipped": false,
+              "selector": "#save-preference",
+              "source": "notifications.html",
+              "kind": "observation",
+              "status": "open",
+              "message": "Notification review: confirm that Save preference applies the weekly-summary choice.",
+              "created_at": "2026-11-30T01:29:42.974Z"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "notification_only": {
+    "visible_after_reopen": {
+      "source_ids": [
+        "notification-preferences"
+      ],
+      "note_count": 1,
+      "rows": [
+        {
+          "id": "[\"notification-preferences\",\"ce2bc015-f0dd-418d-a9da-dbdfc1ba2627\"]",
+          "message": "Notification review: confirm that Save preference applies the weekly-summary choice.",
+          "quote": "Save preference",
+          "label": "Notification preferences",
+          "recheck": null
+        }
+      ]
+    },
+    "location": {
+      "state_label": "Notification preferences",
+      "frame": "notification-preferences::preferences.ready",
+      "selector": "#save-preference",
+      "quote": "Save preference",
+      "source": "notifications.html"
+    },
+    "download": {
+      "schema": "ui-atlas.notes/v2",
+      "topic": "settings",
+      "sources": [
+        {
+          "schema": "ui-atlas.notes/v1",
+          "atlas": "notification-preferences",
+          "notes": [
+            {
+              "id": "ce2bc015-f0dd-418d-a9da-dbdfc1ba2627",
+              "frame": "preferences.ready",
+              "identity": "ddba2025d49c2f09fbe1f60502f76d05f365019f70e11d0ca8a3b5c488a2b46a",
+              "node": "e14",
+              "region": "preferences-form",
+              "quote": "Save preference",
+              "clipped": false,
+              "selector": "#save-preference",
+              "source": "notifications.html",
+              "kind": "observation",
+              "status": "open",
+              "message": "Notification review: confirm that Save preference applies the weekly-summary choice.",
+              "created_at": "2026-11-30T01:29:42.974Z"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "account_original": {
+    "visible_after_reopen": {
+      "source_ids": [],
+      "note_count": 1,
+      "rows": [
+        {
+          "id": "d2ffc60b-6ccc-44e9-b846-c44313e07efc",
+          "message": "Account review: confirm that Save preference applies the activity-history choice.",
+          "quote": "Save preference",
+          "label": "Preferences",
+          "recheck": null
+        }
+      ]
+    },
+    "location": {
+      "state_label": "Preferences",
+      "frame": "preferences.ready",
+      "selector": "#save-preference",
+      "quote": "Save preference",
+      "source": "account.html"
+    }
+  },
+  "narrow_import_in_clean_storage": {
+    "initial_count": 0,
+    "full_bundle_notice": "이 주제에 속한 원본 시트의 의견 파일인지 확인해 주세요.",
+    "after_full_bundle": {
+      "source_ids": [
+        "notification-preferences"
+      ],
+      "note_count": 0,
+      "rows": []
+    },
+    "scoped_bundle_notice": "선택한 의견을 반영했습니다. 변경된 화면의 의견은 재확인이 필요합니다.",
+    "after_scoped_bundle": {
+      "source_ids": [
+        "notification-preferences"
+      ],
+      "note_count": 1,
+      "rows": [
+        {
+          "id": "[\"notification-preferences\",\"ce2bc015-f0dd-418d-a9da-dbdfc1ba2627\"]",
+          "message": "Notification review: confirm that Save preference applies the weekly-summary choice.",
+          "quote": "Save preference",
+          "label": "Notification preferences",
+          "recheck": null
+        }
+      ]
+    },
+    "location": {
+      "state_label": "Notification preferences",
+      "frame": "notification-preferences::preferences.ready",
+      "selector": "#save-preference",
+      "quote": "Save preference",
+      "source": "notifications.html"
+    }
+  },
+  "original_account_import_in_clean_storage": {
+    "initial_count": 0,
+    "full_bundle_notice": "선택한 의견을 반영했습니다. 변경된 화면의 의견은 재확인이 필요합니다.",
+    "after_full_bundle": {
+      "source_ids": [],
+      "note_count": 1,
+      "rows": [
+        {
+          "id": "d2ffc60b-6ccc-44e9-b846-c44313e07efc",
+          "message": "Account review: confirm that Save preference applies the activity-history choice.",
+          "quote": "Save preference",
+          "label": "Preferences",
+          "recheck": null
+        }
+      ]
+    },
+    "location": {
+      "state_label": "Preferences",
+      "frame": "preferences.ready",
+      "selector": "#save-preference",
+      "quote": "Save preference",
+      "source": "account.html"
+    }
+  },
+  "unchanged_note_store_keys": [
+    "ui-atlas:notes:account-preferences:d2ffc60b-6ccc-44e9-b846-c44313e07efc",
+    "ui-atlas:notes:notification-preferences:ce2bc015-f0dd-418d-a9da-dbdfc1ba2627"
+  ],
+  "unchanged_original_files_sha256": {
+    "runs/20261130T012939.878504Z-account-preferences-5c9e866a/atlas.json": "8815706495c3b3b79db1546dfb2ff26d735cb873a830476f805103d03666a21d",
+    "runs/20261130T012939.878504Z-account-preferences-5c9e866a/frames/preferences.ready.html": "8a7806b64cdd22f08614058d7e16a3786b7f8b282b5d6f668eae53232be42585",
+    "runs/20261130T012939.878504Z-account-preferences-5c9e866a/index.html": "b5a5a70715dfd4c2d6fe0348bc70f9f300304b65e7b85edfcfba4162b1c34166",
+    "runs/20261130T012940.940651Z-notification-preferences-848d9962/atlas.json": "394e61bebb1e3187445d6266bc2de26b330f1d102c08cf4998931d71b8f195db",
+    "runs/20261130T012940.940651Z-notification-preferences-848d9962/frames/preferences.ready.html": "4d2a282b634e723b0631271c08a5f9b300410e3329f0e90668e905d51ca4ad55",
+    "runs/20261130T012940.940651Z-notification-preferences-848d9962/index.html": "ac59a2a54016063fba69636d59ee03451af33628dfb57b0dc95914b8d38a0926"
+  },
+  "page_errors": []
+}

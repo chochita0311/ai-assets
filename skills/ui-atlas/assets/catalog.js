@@ -1,6 +1,7 @@
 class AtlasCatalog {
-  constructor(frames) {
+  constructor(frames, observations = {}) {
     this.frames = frames;
+    this.observations = observations;
     this.byFrame = new Map(frames.map(frame => [frame.id, frame]));
     this.indices = new Map();
     this.sections = new Map();
@@ -42,7 +43,13 @@ class AtlasCatalog {
     this.sections = new Map([...this.allSections].map(([id, section]) => [id, {...section, frames: section.frames.filter(frame => variant === 'all' || frame.variant === variant)}]).filter(([, section]) => section.frames.length));
   }
   section(frame) { return this.sections.get(this.sectionKey(frame)) || this.allSections.get(this.sectionKey(frame)); }
-  flow(frame) { return frame.origin ? this.frames.filter(other => other.journey === frame.journey && other.origin?.atlas === frame.origin.atlas) : this.section(frame).frames; }
+  flow(frame) {
+    if (!frame.origin) return this.section(frame).frames;
+    const owner = frame.origin.atlas;
+    const states = this.observations[owner]?.states;
+    if (!states) return this.frames.filter(other => other.origin?.atlas === owner && other.journey === frame.journey);
+    return states.map(id => this.byFrame.get(owner + '::' + id)).filter(other => other?.journey === frame.journey);
+  }
   index(frame) { return this.indices.get(frame.id); }
   name(frame, element) {
     const region = frame.regions.find(region => this.index(frame).regions.get(region.id)?.id === element.id);

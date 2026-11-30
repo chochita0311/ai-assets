@@ -1,0 +1,370 @@
+{
+  "browser": "156.0.8078.109",
+  "observations": {
+    "desktop": {
+      "baseline": {
+        "classes": "",
+        "departures": [
+          "08:25",
+          "10:10",
+          "12:30"
+        ],
+        "firstRow": {
+          "height": 65,
+          "width": 864,
+          "x": 128,
+          "y": 301
+        },
+        "focused": false,
+        "outline": 0,
+        "route": {
+          "height": 167,
+          "width": 880,
+          "x": 120,
+          "y": 74
+        },
+        "routeText": "SATURDAY DEPARTURES\n\nSaturday departures\n\nPier 7 to Point Alder\n\nSat, 18 April · Local time",
+        "rowBackground": "rgb(255, 255, 255)",
+        "rowGap": "11px",
+        "rowRadius": "11px",
+        "scroll": [
+          0,
+          0
+        ],
+        "timetable": {
+          "height": 251,
+          "width": 880,
+          "x": 120,
+          "y": 267
+        },
+        "viewport": [
+          1120,
+          760,
+          1
+        ]
+      },
+      "combo": {
+        "classes": "compact-header open-timetable",
+        "departures": [
+          "08:25",
+          "10:10",
+          "12:30"
+        ],
+        "firstRow": {
+          "height": 64,
+          "width": 864,
+          "x": 128,
+          "y": 261
+        },
+        "focused": false,
+        "outline": 0,
+        "route": {
+          "height": 126,
+          "width": 880,
+          "x": 120,
+          "y": 74
+        },
+        "routeText": "Saturday departures\n\nPier 7 to Point Alder\n\nSat, 18 April · Local time",
+        "rowBackground": "rgba(0, 0, 0, 0)",
+        "rowGap": "0px",
+        "rowRadius": "0px",
+        "scroll": [
+          0,
+          0
+        ],
+        "timetable": {
+          "height": 227,
+          "width": 880,
+          "x": 120,
+          "y": 226
+        },
+        "viewport": [
+          1120,
+          760,
+          1
+        ]
+      },
+      "heading": {
+        "classes": "compact-header",
+        "departures": [
+          "08:25",
+          "10:10",
+          "12:30"
+        ],
+        "firstRow": {
+          "height": 65,
+          "width": 864,
+          "x": 128,
+          "y": 260
+        },
+        "focused": false,
+        "outline": 0,
+        "route": {
+          "height": 126,
+          "width": 880,
+          "x": 120,
+          "y": 74
+        },
+        "routeText": "Saturday departures\n\nPier 7 to Point Alder\n\nSat, 18 April · Local time",
+        "rowBackground": "rgb(255, 255, 255)",
+        "rowGap": "11px",
+        "rowRadius": "11px",
+        "scroll": [
+          0,
+          0
+        ],
+        "timetable": {
+          "height": 251,
+          "width": 880,
+          "x": 120,
+          "y": 226
+        },
+        "viewport": [
+          1120,
+          760,
+          1
+        ]
+      },
+      "rows": {
+        "classes": "open-timetable",
+        "departures": [
+          "08:25",
+          "10:10",
+          "12:30"
+        ],
+        "firstRow": {
+          "height": 64,
+          "width": 864,
+          "x": 128,
+          "y": 302
+        },
+        "focused": false,
+        "outline": 0,
+        "route": {
+          "height": 167,
+          "width": 880,
+          "x": 120,
+          "y": 74
+        },
+        "routeText": "SATURDAY DEPARTURES\n\nSaturday departures\n\nPier 7 to Point Alder\n\nSat, 18 April · Local time",
+        "rowBackground": "rgba(0, 0, 0, 0)",
+        "rowGap": "0px",
+        "rowRadius": "0px",
+        "scroll": [
+          0,
+          0
+        ],
+        "timetable": {
+          "height": 227,
+          "width": 880,
+          "x": 120,
+          "y": 267
+        },
+        "viewport": [
+          1120,
+          760,
+          1
+        ]
+      }
+    },
+    "phone": {
+      "baseline": {
+        "classes": "",
+        "departures": [
+          "08:25",
+          "10:10",
+          "12:30"
+        ],
+        "firstRow": {
+          "height": 64,
+          "width": 342,
+          "x": 24,
+          "y": 277.59375
+        },
+        "focused": true,
+        "outline": 6,
+        "png": {
+          "file": "baseline-phone.png",
+          "sha256": "8d2cb67d080d7f1c960d014f06518bc896516d4bdd7d6fe16f0ff2ad3043fd69",
+          "size": [
+            390,
+            844
+          ]
+        },
+        "route": {
+          "height": 151.59375,
+          "width": 358,
+          "x": 16,
+          "y": 66
+        },
+        "routeText": "SATURDAY DEPARTURES\n\nSaturday departures\n\nPier 7 to Point Alder\n\nSat, 18 April · Local time",
+        "rowBackground": "rgb(255, 255, 255)",
+        "rowGap": "11px",
+        "rowRadius": "11px",
+        "scroll": [
+          0,
+          0
+        ],
+        "timetable": {
+          "height": 248,
+          "width": 358,
+          "x": 16,
+          "y": 243.59375
+        },
+        "viewport": [
+          390,
+          844,
+          1
+        ]
+      },
+      "combo": {
+        "classes": "compact-header open-timetable",
+        "departures": [
+          "08:25",
+          "10:10",
+          "12:30"
+        ],
+        "firstRow": {
+          "height": 63,
+          "width": 342,
+          "x": 24,
+          "y": 237.59375
+        },
+        "focused": true,
+        "outline": 6,
+        "png": {
+          "file": "combo-phone.png",
+          "sha256": "23d5ad713a8a36b665886ec90daf04dcadb6686f7e3dc8398e540b072599dc42",
+          "size": [
+            390,
+            844
+          ]
+        },
+        "route": {
+          "height": 110.59375,
+          "width": 358,
+          "x": 16,
+          "y": 66
+        },
+        "routeText": "Saturday departures\n\nPier 7 to Point Alder\n\nSat, 18 April · Local time",
+        "rowBackground": "rgba(0, 0, 0, 0)",
+        "rowGap": "0px",
+        "rowRadius": "0px",
+        "scroll": [
+          0,
+          0
+        ],
+        "timetable": {
+          "height": 224,
+          "width": 358,
+          "x": 16,
+          "y": 202.59375
+        },
+        "viewport": [
+          390,
+          844,
+          1
+        ]
+      },
+      "heading": {
+        "classes": "compact-header",
+        "departures": [
+          "08:25",
+          "10:10",
+          "12:30"
+        ],
+        "firstRow": {
+          "height": 64,
+          "width": 342,
+          "x": 24,
+          "y": 236.59375
+        },
+        "focused": true,
+        "outline": 6,
+        "png": {
+          "file": "heading-phone.png",
+          "sha256": "72ab701480f55a62ea7c8ac0ca53d9b8afe7e94ba6e4eaa3a512770c1bb60a21",
+          "size": [
+            390,
+            844
+          ]
+        },
+        "route": {
+          "height": 110.59375,
+          "width": 358,
+          "x": 16,
+          "y": 66
+        },
+        "routeText": "Saturday departures\n\nPier 7 to Point Alder\n\nSat, 18 April · Local time",
+        "rowBackground": "rgb(255, 255, 255)",
+        "rowGap": "11px",
+        "rowRadius": "11px",
+        "scroll": [
+          0,
+          0
+        ],
+        "timetable": {
+          "height": 248,
+          "width": 358,
+          "x": 16,
+          "y": 202.59375
+        },
+        "viewport": [
+          390,
+          844,
+          1
+        ]
+      },
+      "rows": {
+        "classes": "open-timetable",
+        "departures": [
+          "08:25",
+          "10:10",
+          "12:30"
+        ],
+        "firstRow": {
+          "height": 63,
+          "width": 342,
+          "x": 24,
+          "y": 278.59375
+        },
+        "focused": true,
+        "outline": 6,
+        "png": {
+          "file": "rows-phone.png",
+          "sha256": "abe947d4fbade62bb91c43e73832ffb97ea895cd1544f5079987c17b8a56ec93",
+          "size": [
+            390,
+            844
+          ]
+        },
+        "route": {
+          "height": 151.59375,
+          "width": 358,
+          "x": 16,
+          "y": 66
+        },
+        "routeText": "SATURDAY DEPARTURES\n\nSaturday departures\n\nPier 7 to Point Alder\n\nSat, 18 April · Local time",
+        "rowBackground": "rgba(0, 0, 0, 0)",
+        "rowGap": "0px",
+        "rowRadius": "0px",
+        "scroll": [
+          0,
+          0
+        ],
+        "timetable": {
+          "height": 224,
+          "width": 358,
+          "x": 16,
+          "y": 243.59375
+        },
+        "viewport": [
+          390,
+          844,
+          1
+        ]
+      }
+    }
+  },
+  "playwright": "1.64.1"
+}

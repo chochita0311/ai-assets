@@ -333,6 +333,8 @@ class BuilderAndReceiptTests(unittest.TestCase):
         changed("invalid ID", lambda m: m["proposals"][0].update({"id": "P/1"}))
         changed("duplicate ID", lambda m: m["proposals"][1].update({"id": "P1"}))
         changed("colliding combination ID", lambda m: m["combinations"][0].update({"id": "P1"}))
+        changed("same selection in reverse order", lambda m: m["combinations"].append(
+            dict(m["combinations"][0], id="C21", proposals=["P2", "P1"])))
         changed("unknown capture view", lambda m: m["proposals"][0]["captures"].update({"tablet": None}))
         changed("missing capture view", lambda m: m["proposals"][0]["captures"].pop("phone"))
         changed("wrong PNG width", lambda m: m["views"][0].update({"before": "before-phone.png"}))
@@ -973,7 +975,7 @@ class BrowserReviewTests(unittest.TestCase):
         self.assert_apply(False)
         receipt = self.export()
         self.assertEqual(set(receipt["selected"]), {"P1", "P3"})
-        self.assertNotEqual(receipt["preview_id"], "C12")
+        self.assertIsNone(receipt["preview_id"])
         self.assertFalse(self.images()[1].is_visible(), "A member image cannot stand in for the exact combination")
         self.assertTrue(self.page.locator("#after-empty").is_visible())
         self.assertTrue(self.page.locator("#preview-notice").is_visible())
@@ -1379,7 +1381,7 @@ class BrowserReviewTests(unittest.TestCase):
         self.assertTrue(self.page.locator("#after-empty").is_visible())
         receipt = self.export()
         self.assertEqual(set(receipt["selected"]), {"P1", "P3"})
-        self.assertNotEqual(receipt["preview_id"], "C12")
+        self.assertIsNone(receipt["preview_id"])
         self.assertEqual(self.fixture.check(receipt).returncode, 0)
 
     def test_combination_sparse_regions_are_not_replaced_by_member_geometry(self):

@@ -78,6 +78,8 @@ def catalog(root):
                 f'<span>{entry["status"]} · {entry["rendered"]}개 장면 · 실패 {entry["failed"]} · 범위 확인 {entry["gaps"]}</span>'
                 f'<span>{entry["freshness"]}</span><small>{escape(entry["key"])}</small>')
 
+    from topics import build_topics
+    topics, unassigned = build_topics(root, groups, unreadable)
     sections = []
     for atlas_id, entries in groups.items():
         history = '<details><summary>이전 실행</summary><ul>' + ''.join('<li>' + entry_html(item) + '</li>' for item in entries[1:]) + '</ul></details>' if len(entries) > 1 else ''
@@ -90,8 +92,6 @@ def catalog(root):
         catalog_html += '<section><h2>읽을 수 없는 실행</h2><p>원본 파일은 보존했습니다. 다른 실행은 계속 열거나 생성할 수 있습니다.</p><ul>'
         catalog_html += ''.join('<li>' + escape(name) + '<small>' + escape(reason) + '</small></li>' for name, reason in unreadable)
         catalog_html += '</ul></section>'
-    from topics import build_topics
-    topics, unassigned = build_topics(root, groups)
     payload = json.dumps({"topics": topics, "unassigned": unassigned, "groups": [{"id": key, "runs": entries} for key, entries in groups.items()],
                           "unfinished": unfinished,
                           "unreadable": [{"name": name, "reason": reason} for name, reason in unreadable]},

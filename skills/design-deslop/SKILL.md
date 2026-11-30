@@ -131,8 +131,9 @@ Component focus is inspection, not a new adoption boundary: keep inseparable
 changes bundled and name every affected component in that bundle’s adoption scope.
 
 Offer a direct integrated whole-screen view of the user's exact selected set.
-Use its actual combined document, not fragments assembled from individual options;
-show a missing combination honestly. Let element references carry the before/after
+Show the actual integrated render for that set, using its DOM or a verified
+[capture fallback](references/html-review.md#inspectable-dom). If that render
+is unavailable, mark the combination missing. Let element references carry the before/after
 side, view, preview and selector into feedback. DevTools edits are exploratory:
 they do not update the proposal or source files. Restore the recorded preview
 before application, or turn the requested edits into a new reviewed proposal.

@@ -117,6 +117,11 @@ async (definitions) => {
       if (pseudo === '::backdrop' ? !original.matches(':modal') : pseudo === '::marker' ? getComputedStyle(original).display !== 'list-item' : ['none', 'normal', ''].includes(state.content)) continue;
       computedRules.push({selector: `[data-atlas-node="${id}"]${pseudo}`, properties: await computed(original, pseudo)});
     }
+    // Authors can expose closed disclosure contents or hide them while open.
+    if (original.localName === 'details' && CSS.supports('selector(::details-content)')) {
+      const visibility = getComputedStyle(original, '::details-content').contentVisibility;
+      rules.push(`[data-atlas-node="${id}"]::details-content{content-visibility:${visibility}}`);
+    }
     for (const attribute of [...copy.attributes]) {
       if (/^on/i.test(attribute.name) || ['is','autofocus','action','formaction','ping','srcset','sizes','target','download','nonce','integrity'].includes(attribute.name)) copy.removeAttribute(attribute.name);
     }

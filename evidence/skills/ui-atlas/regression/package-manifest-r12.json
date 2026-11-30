@@ -1,0 +1,32 @@
+{
+  "schema": "ui-atlas-package-evidence/v1",
+  "package_sha256": "ae01a281aa833981fc9a25aeccd5306db8240d976d8c7e3a2f6b6e45a36c9edf",
+  "files": {
+    "SKILL.md": "b71d528b0814ebe727e56e243a7d9eeebc81fb7fb8ffe7ce40b1e9852b38ab24",
+    "agents/openai.yaml": "39dfa4880841a49c7e2d7798e23168721f3bcc999b858f4d76e75b4d1ddcc7e7",
+    "assets/canvas.js": "410c44764dedc28a49ff2b6e5cebf2344d139e90b876e9cc590b9b68bb5a1700",
+    "assets/catalog.js": "74bbe9957f143ee550a84bc31acf18ddfbf1b79486df6f214f893f61aa936bd3",
+    "assets/frame.js": "454566005eb1a1f994bd1ac9e37915a73e592edf227ba3d43db7af18f14c37cc",
+    "assets/geometry.js": "05a4663ea73ce3991ff3885365cb203bf7ac8d6500a34d7a43c0042cf3f06a53",
+    "assets/notes.js": "683a92e8fd18aa53497f739deee44f1694d9e0396db25a1e7ba050977f7b6f7d",
+    "assets/observe.js": "56f8dc822c3461f73fe4fa5fe229722936e97dd5655069d5cb0af4e10542b141",
+    "assets/sections.js": "d201956e90e597b53bf22fdcbd3f8951aab8c475f2dacedd527b863a1a1a4e5a",
+    "assets/sheet-picker.js": "56df8a9ba3004389051e78314c760b6a638f3f87745eea8a068ead4ff0a018d6",
+    "assets/snapshot.js": "516793a8518b55b7b211fed151d70b192bcb406da2f8479ca6c351b581896789",
+    "assets/topic-notes.js": "b2161f07cb2d97bfbddb280be0edc2b7c845705a73d5cf003a5a60d273b91860",
+    "assets/viewer.css": "2f4cfbee257693cbc52e2daad9a2495545d9c4a580440e80eec6fa6fcd41cb84",
+    "assets/viewer.html": "defb0a13419c8b17745a6d3e3094edea87a68a1e4db07b046e4a57a68beb78e2",
+    "assets/viewer.js": "587437138f03d4463120448d31f6343ef2861cdf88cf1cf6179cba24ba2e722d",
+    "assets/workspace.html": "38a79873acc561b83eb21c749c41c1f4a1800228488cec72a6bdbe3092a9fe17",
+    "assets/workspace.js": "edb209534ad640a79c20d79491cbf43fc3c6cf6f4b303d7cdac93f321b456dbc",
+    "references/artifact-workspace.md": "d595840f59c17f0beeab098c58808bcf1633480aa7ef8cf7375716d4682e2f12",
+    "references/capture-and-artifacts.md": "fb968fee68201aebbb92743f69c3e9fccb9c9d08867406ef4f13d3a21ea900e7",
+    "references/menu-topics.md": "19586303ffdbbc948b18eb2fd75d3d744d835834891ad2b97ba664aedaad375e",
+    "scripts/atlas.py": "2b0d835b5ea3a8e56c78c75242b3719360ef4ab1054155fade4a41eb2313a269",
+    "scripts/capture.py": "ab7ad0516d6817888ad4e0e17150d5fd46ee6be5d35a11afdd04520ea4c16c04",
+    "scripts/test_topic_notes.mjs": "359ba92aa93e7d376e48b175f17eb8998601f99952ed0ae74bffe1cc4d774f06",
+    "scripts/test_topics.py": "4124a25f4fa4894fa2f1d5903739995743d476234c0c8ac80cffa78da7ca3b41",
+    "scripts/topics.py": "7b495f506da4b14b8c812ba35833c9f4f3cf9739a97cc5f88edcf368546bfaf4",
+    "scripts/workspace.py": "5ee59b3f97539e5e64b6d23ab44500b4049ee223702a792df623351a13d63946"
+  }
+}

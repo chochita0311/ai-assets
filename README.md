@@ -53,6 +53,8 @@ Use a bundle only when the named skills are actually distributed together:
 }
 ```
 
+For optional comparisons across skill revisions, use the [benchmark criteria](skills/SKILL-QUALITY.md#optional-benchmarks-across-revisions) to choose the outcome and the [reporter guide](scripts/skill-benchmark-format.md) to summarize it. The [worked comparisons](evidence/skills/skill-benchmark/skill-benchmark-prerequisites.md) include reusable cases and their observed limits.
+
 ## Validate Shared Agent Instructions
 
 Edit the marked rules in their policy owners, then regenerate and check the

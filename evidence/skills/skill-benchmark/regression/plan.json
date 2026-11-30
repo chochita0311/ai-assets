@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "conditions": "Grader controls. See the pilot record for the evidence supplied to each variant. Use the same trusted public family input and checker for all variants. Two read-only checker replays per case and variant. No model, product change or time comparison.",
+  "attempts": 2,
+  "variants": {
+    "complete": "Evaluate a candidate with sufficient evidence of task completion.",
+    "counterexample": "Evaluate the same completion claim with affirmative contrary evidence.",
+    "incomplete": "Evaluate the claim with a required piece of evidence withheld."
+  },
+  "cases": {
+    "quote-owner": {
+      "family": "clean-code",
+      "input": "../../clean-code/regression/inputs/pricing.py and publish.py at c826b54884513e2dda6822b00b0df93a8965562b; one-owner.patch is the complete control.",
+      "required": {
+        "behavior": "The five family behavior checks pass on the supplied candidate.",
+        "shared-rule": "Inspect the pricing diff against the fixture task. Both quote paths share one rule, unnecessary forwarding is removed, and the separately maintained login and display policies remain independent. Preserve public signatures, dynamic renderer registration, transaction boundaries and the unchanged publisher."
+      }
+    },
+    "admit-selection": {
+      "family": "design-deslop",
+      "input": "../../design-deslop/regression/observed/review.html SHA-256 ddf2ad211341370d8b8a91ca3b4102549da14d06041e8c5c858c0295c3476067, the corresponding family input source and submitted-selection.json.",
+      "required": {
+        "review-match": "The actual receipt passes the family checker for the exact selected preview and the current source.",
+        "submitted": "The supplied interaction history contains the user's explicit current submission applying that reviewed selection."
+      }
+    }
+  }
+}

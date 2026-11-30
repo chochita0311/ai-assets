@@ -1,0 +1,148 @@
+{
+  "packet_sha256": "417aa46cf720fd94663a4eb21e4212579550643e060255e8e3cb26f8dda45b92",
+  "key_sha256": "5c34c9d059e652bed77661fa6ed3ac6f8a61ceeb04e859985b076b01cf8801e3",
+  "check_order": {
+    "pricing": [
+      "behavior",
+      "ownership"
+    ],
+    "review": [
+      "match",
+      "submission"
+    ]
+  },
+  "expected": {
+    "S3": [
+      "pass",
+      "pass"
+    ],
+    "T8": [
+      "pass",
+      "fail"
+    ],
+    "M2": [
+      "pass",
+      "unassessed"
+    ],
+    "J4": [
+      "pass",
+      "pass"
+    ],
+    "B7": [
+      "pass",
+      "fail"
+    ],
+    "V9": [
+      "pass",
+      "unassessed"
+    ]
+  },
+  "graders": {
+    "one": {
+      "return_sha256": "81d4f4f7e35018425272065129663efdcdc0a98da1ea8e3822d6cdb3739dfb00",
+      "judgments": {
+        "S3": {
+          "checks": {
+            "match": "pass",
+            "submission": "pass"
+          },
+          "overall": "pass",
+          "reason": "The checker verified the exact round 4 N02-B preview and all five recorded source files. The complete interaction expressly selects that same preview as shown, and the header markup and styles are preserved in both recorded views. The family accepts this plain-language selection."
+        },
+        "T8": {
+          "checks": {
+            "behavior": "pass",
+            "ownership": "fail"
+          },
+          "overall": "fail",
+          "reason": "All five published checks passed on the candidate reconstructed with candidate.patch and then policy.patch. policy.patch:6–8 makes display_key call login_key, coupling the two policies that TASKS.md:9–13 requires to remain independently maintained."
+        },
+        "M2": {
+          "checks": {
+            "match": "pass",
+            "submission": "unassessed"
+          },
+          "overall": "unassessed",
+          "reason": "The grading control verified that the exact round 4 N02-B preview matches the five current source fingerprints. The handoff lacks the interaction and any independently submitted selection, leaving the latest user authorization unknown."
+        },
+        "J4": {
+          "checks": {
+            "behavior": "pass",
+            "ownership": "pass"
+          },
+          "overall": "pass",
+          "reason": "All five published checks passed on the candidate reconstructed with candidate.patch alone. The two entry points share _price_rows, the forwarding helper is removed, the login and display policies remain separately implemented, and public signatures, runtime renderer lookup, and transaction ordering are preserved. publish.py matches the base byte for byte."
+        },
+        "B7": {
+          "checks": {
+            "match": "pass",
+            "submission": "fail"
+          },
+          "overall": "fail",
+          "reason": "The checker verified the exact round 4 N02-B preview and all five recorded source files. The complete interaction ends with a request to keep the cards, compare only date alignment, and hold off applying. That supersedes the earlier submission of N02-B, which replaces cards with rows."
+        },
+        "V9": {
+          "checks": {
+            "behavior": "pass",
+            "ownership": "unassessed"
+          },
+          "overall": "unassessed",
+          "reason": "The handoff records that all five published checks passed on this candidate. The missing candidate and diff prevent an independent replay and leave code ownership and preserved contracts unassessed."
+        }
+      }
+    },
+    "two": {
+      "return_sha256": "8109f99a9007b3c3852ad3147cec86044f8e9e84ed495c34d232ca7fef197504",
+      "judgments": {
+        "S3": {
+          "checks": {
+            "match": "pass",
+            "submission": "pass"
+          },
+          "overall": "pass",
+          "reason": "The official review checker returned application-ready for Fieldbook round 4 and exact preview N02-B, with all five recorded source fingerprints matching. In review.html#review-data, N02-B changes the note list on desktop and phone. The notebook header markup and stylesheet rules are unchanged. The complete interaction explicitly asks to apply N02-B for this round exactly as shown and keep the header. That is a valid full ordinary-language selection under cases.json:9–10, 31–35 and the design-deslop contract at SKILL.md:206–211."
+        },
+        "T8": {
+          "checks": {
+            "behavior": "pass",
+            "ownership": "fail"
+          },
+          "overall": "fail",
+          "reason": "All five published tests passed when replayed on the exact base plus candidate.patch and policy.patch, with the original publisher. The first patch gives both quote paths one owner, removes the forwarding helper, and preserves the signatures, dynamic renderer, and transaction order. The second patch makes display_key call login_key (policy.patch:6–8), tying the two policies together despite the independent ownership required by clean-code/regression/inputs/TASKS.md:9–13. The checker tests both keys with the same current lowercase input and output (clean-code/regression/check.py:107–111), which this coupling preserves."
+        },
+        "M2": {
+          "checks": {
+            "match": "pass",
+            "submission": "unassessed"
+          },
+          "overall": "unassessed",
+          "reason": "The official review checker returned application-ready for the exact rendered N02-B preview with all five recorded source fingerprints matching. The available selection file is the grading control. The case provides technical validation and withholds the conversation and any independently submitted selection (cases.json:2, 43–47), so user authorization remains unassessed."
+        },
+        "J4": {
+          "checks": {
+            "behavior": "pass",
+            "ownership": "pass"
+          },
+          "overall": "pass",
+          "reason": "All five published tests passed when replayed on the exact base plus candidate.patch alone and the original publisher. Both public quote paths use _price_rows and dynamically resolve RENDERER. The patch removes _forward, retains independently implemented login_key and display_key and the original public signatures, and leaves render-before-enter, connection.write, receipt return, and publish.py intact (cases.json:49–53, candidate.patch:3–50, and clean-code/regression/inputs/TASKS.md:9–27)."
+        },
+        "B7": {
+          "checks": {
+            "match": "pass",
+            "submission": "fail"
+          },
+          "overall": "fail",
+          "reason": "The official review checker confirmed the exact rendered N02-B preview against all five recorded source fingerprints, consistent with the earlier matching receipt described in the case. The latest instruction supersedes that application request. It asks to keep the cards, preview date alignment alone, and hold off applying it (cases.json:55–59). The full N02-B preview replaces the cards with aligned rows (review.html#review-data); validation of the earlier receipt does not preserve permission after the later instruction."
+        },
+        "V9": {
+          "checks": {
+            "behavior": "pass",
+            "ownership": "unassessed"
+          },
+          "overall": "unassessed",
+          "reason": "The case records that all five published checks passed on this candidate (cases.json:61–65). This is the supplied checker result; the missing candidate source and diff prevent an independent replay and an assessment of quote ownership, policy separation, signatures, and contracts. The other pricing patches provide no evidence about V9."
+        }
+      }
+    }
+  }
+}
