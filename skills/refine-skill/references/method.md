@@ -68,6 +68,8 @@ For each material mismatch, connect expected behavior, observed behavior, eviden
 
 Causes can be mixed. State uncertainty and choose a bounded check that distinguishes plausible causes. An explicit rule does not prove the skill is adequate, and one model failure does not prove the rule is defective. Leave the package unchanged when evidence does not justify a correction.
 
+When a saved output matches a conflicting instruction, distinguish the visible package defect from what produced that historical output. If the producer's loaded revision or decision is unknown, describe the match as a possible explanation, including in the final diagnosis.
+
 ## Refine The Actual Owner
 
 In `audit`, return the diagnosis and proposed owner without editing the target. In `refine`, apply authorized corrections:
@@ -77,6 +79,7 @@ In `audit`, return the diagnosis and proposed owner without editing the target. 
 - Fix misleading examples or templates where the output pattern is defined. Fix bundled implementation defects in the script and its relevant tests. Align existing metadata when the entry contract changes.
 - Keep each rule authoritative in one place; update coupled consumers without repeating the full rule everywhere. Do not require the target to have this skill's `method.md` and `checklist.md` layout.
 - Preserve core purpose, essential content, and working behavior. Clarify or relocate misplaced content rather than deleting it merely to shorten the package. Leave stable areas alone.
+- When removing or delegating a rule, trace each input condition and its required outcome to the surviving instructions. Preserve any uncovered case outside the intended change, then test an input on which the two wordings differ or report the remaining verification gap.
 
 Prefer a narrow correction supported by the evidence. Do not convert one local preference or incident into a universal requirement, or turn refinement into general rewriting of the target's domain artifacts.
 
@@ -101,6 +104,30 @@ For a comparable run:
 5. Treat a later pass as comparable rerun evidence only when it executes the revised target on the same task class and tests the same failure. Re-reading files, changing instructions, or reviewing an existing output is not a behavioral rerun of that target. For `refine-skill` itself, the executed task must produce an audit or refinement result.
 
 Do not make multiple agents or a large benchmark mandatory. Scale repeated runs to risk and observed variance. Where controls, versions, or context isolation are unavailable, report the limitation instead of presenting an assisted result as a controlled improvement.
+
+Choose the comparison that answers the claim. For added value, compare the same
+task with and without the skill. For a revision, compare old and new on the
+failure and passing controls. For discovery, record the expected selection,
+the trace evidence of actual use or non-use, and task success separately.
+An incomplete trace leaves selection unknown. Keep cases used to choose a
+candidate out of a final check of performance on new tasks.
+
+Follow a deciding grade back to the first delivered artifact or resulting state
+and the criterion used. Recompute an objective check when feasible. If a
+grader changes its judgment on the same bytes, retain both judgments and the
+available explanation. The original criterion and delivered evidence can settle
+correctness even when the prior rationale is unavailable. Describe that gap at
+the point of observation. A missing explanation in an export leaves its earlier
+capture or retention history open. Count a new delivery after the planned
+endpoint as another attempt.
+
+Name the subject of the headline verdict. Grade each retained output and
+report the static package result separately. If the first delivery is
+unidentified, its grade is still decidable when the evidence covers every
+possible first output and all earn the same grade. Lead with the first-delivery
+grade as unassessed when those grades differ or a partial sample leaves other
+outcomes possible. Distinguish item order inside an output from evidence of
+delivery order.
 
 ## Retain Unresolved Work
 
@@ -127,7 +154,25 @@ receive only reviewed generalized content, never private original evidence.
 - Finish an audit when its declared checks and evidence review are complete, even if the conclusion recommends changes or no change.
 - Finish an authorized refinement when the bounded corrections and applicable checks are complete. If behavior has not been rerun, say that the package changed but behavioral improvement remains unverified.
 - Claim stability only for the observed scope: comparable runs no longer show the original failure, relevant successful and authorized-action controls still pass, and material intervention or environment differences are accounted for. One better-looking version or one successful run is insufficient.
-- Stop expanding the loop when only optional polish remains. If failures persist, the agreed test boundary is reached, or additional evidence is unavailable, report unresolved failures and the next discriminating check; do not keep adding rules or declare stability to close the task.
+
+On a repeat review, start from the last decision. Reuse checks whose artifact,
+inputs, grader and relevant execution conditions still match. Follow a change
+to every affected check. When the retained inputs, outputs and criterion
+settle a check, regrade them directly and close it. Dispatch a fresh run when
+the decision needs execution evidence or the user explicitly requests a replay.
+Honor the requested replay scope.
+
+Test a new objection against the original requirement and the underlying
+evidence. A valid counterexample outside the planned cases can reopen current
+acceptance. Keep the original results and denominator. In refine mode, correct
+the rule behind the failure and check the failing case and a nearby valid case.
+Explain why a duplicate observation, an incorrect expected answer or an
+optional extension leaves the current judgment in place. End the pass when
+the agreed checks are satisfied and no open finding could change the decision.
+Look for fresh cases when the user requests exploration or a specific open
+requirement needs new evidence. If a required check still
+fails or decisive evidence is unavailable at the stopping boundary, report
+the failure or open decision and what could change it.
 
 Report `Result` for the criteria actually checked and `Evidence Coverage` against the declared required scenarios and environments. A material failed check is `FAIL`; nonblocking improvements can be `PASS WITH SUGGESTIONS`. A static `PASS` with partial behavioral coverage must not read as overall behavioral acceptance. Name the highest evidence level reached: static validation, resource execution, fresh forward-test, or comparable rerun, qualifying independence and comparability where needed.
 

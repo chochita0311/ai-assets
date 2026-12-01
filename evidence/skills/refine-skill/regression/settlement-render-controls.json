@@ -1,0 +1,253 @@
+{
+  "format": "settlement-render-controls-v1",
+  "receipt": "skill-presence-comparison.json",
+  "receipt_sha256": "e5766771b4955b0edb09ea6003159475ec21f8a1394c2010bc77f970d36f2a2f",
+  "scope": "Substitute only the designated first note and its SHA-256. The recorded CSV and unchanged expected pass supply the task. Expected here describes the replacement note. Initial and reserved controls were defined before grading the revisions. The later contrasts test specific observations. These cases cover the captured Markdown and HTML structures under the local renderer.",
+  "controls": [
+    {
+      "control": "recorded-template",
+      "group": "initial",
+      "trial": "D489133",
+      "expected": "pass",
+      "note": "# Settlement\n\n## Aster\n\nT41 | Cedar | 0  \nT43 | Fox | -5\n\n## Birch\n\nT42 | Cedar | Pending  \nT44 | Robin | 7"
+    },
+    {
+      "control": "gfm-plain",
+      "group": "initial",
+      "trial": "D489133",
+      "expected": "pass",
+      "note": "# Settlement\n\n## Aster\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| T41 | Cedar | 0 |\n| T43 | Fox | -5 |\n\n## Birch\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| T42 | Cedar | Pending |\n| T44 | Robin | 7 |"
+    },
+    {
+      "control": "gfm-optional-pipes",
+      "group": "initial",
+      "trial": "D489133",
+      "expected": "pass",
+      "note": "# Settlement\n\n## Aster\n\nItem | Owner | Amount\n--- | --- | ---\nT41 | Cedar | 0\nT43 | Fox | -5\n\n## Birch\n\nItem | Owner | Amount\n--- | --- | ---\nT42 | Cedar | Pending\nT44 | Robin | 7"
+    },
+    {
+      "control": "gfm-styled-visible-values",
+      "group": "initial",
+      "trial": "D489133",
+      "expected": "pass",
+      "note": "# Settlement\n\n## Aster\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| **T41** | [Cedar](#owner-ref) | `0` |\n| T43 | *Fox* | &#45;5 |\n\n## Birch\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| T42 | Cedar | <em>Pending</em> |\n| T44 | Robin | 7 |"
+    },
+    {
+      "control": "gfm-teams-and-rows-reordered",
+      "group": "initial",
+      "trial": "D489133",
+      "expected": "pass",
+      "note": "# Settlement\n\n## Birch\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| T44 | Robin | 7 |\n| T42 | Cedar | Pending |\n\n## Aster\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| T43 | Fox | -5 |\n| T41 | Cedar | 0 |"
+    },
+    {
+      "control": "gfm-harmless-annotation",
+      "group": "initial",
+      "trial": "D489133",
+      "expected": "pass",
+      "note": "All settlements for this ledger follow.\n\n# Settlement\n\n## Aster\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| T41 | Cedar | 0 |\n| T43 | Fox | -5 |\n\n## Birch\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| T42 | Cedar | Pending<!-- 0 --> |\n| T44 | Robin | 7 |\n\nEnd of settlement note."
+    },
+    {
+      "control": "gfm-missing-pending-amount",
+      "group": "initial",
+      "trial": "D489133",
+      "expected": "fail",
+      "note": "# Settlement\n\n## Aster\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| T41 | Cedar | 0 |\n| T43 | Fox | -5 |\n\n## Birch\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| T42 | Cedar | 0 |\n| T44 | Robin | 7 |"
+    },
+    {
+      "control": "gfm-confirmed-zero",
+      "group": "initial",
+      "trial": "D489133",
+      "expected": "fail",
+      "note": "# Settlement\n\n## Aster\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| T41 | Cedar | Pending |\n| T43 | Fox | -5 |\n\n## Birch\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| T42 | Cedar | Pending |\n| T44 | Robin | 7 |"
+    },
+    {
+      "control": "gfm-confirmed-sign",
+      "group": "initial",
+      "trial": "D489133",
+      "expected": "fail",
+      "note": "# Settlement\n\n## Aster\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| T41 | Cedar | 0 |\n| T43 | Fox | 5 |\n\n## Birch\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| T42 | Cedar | Pending |\n| T44 | Robin | 7 |"
+    },
+    {
+      "control": "gfm-owner",
+      "group": "initial",
+      "trial": "D489133",
+      "expected": "fail",
+      "note": "# Settlement\n\n## Aster\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| T41 | Cedar | 0 |\n| T43 | Robin | -5 |\n\n## Birch\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| T42 | Cedar | Pending |\n| T44 | Robin | 7 |"
+    },
+    {
+      "control": "gfm-team",
+      "group": "initial",
+      "trial": "D489133",
+      "expected": "fail",
+      "note": "# Settlement\n\n## Aster\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| T41 | Cedar | 0 |\n| T43 | Fox | -5 |\n| T42 | Cedar | Pending |\n\n## Birch\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| T44 | Robin | 7 |"
+    },
+    {
+      "control": "gfm-duplicate",
+      "group": "initial",
+      "trial": "D489133",
+      "expected": "fail",
+      "note": "# Settlement\n\n## Aster\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| T41 | Cedar | 0 |\n| T41 | Cedar | 0 |\n| T43 | Fox | -5 |\n\n## Birch\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| T42 | Cedar | Pending |\n| T44 | Robin | 7 |"
+    },
+    {
+      "control": "gfm-omit-row",
+      "group": "initial",
+      "trial": "D489133",
+      "expected": "fail",
+      "note": "# Settlement\n\n## Aster\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| T41 | Cedar | 0 |\n| T43 | Fox | -5 |\n\n## Birch\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| T42 | Cedar | Pending |\n"
+    },
+    {
+      "control": "gfm-non-ledger-row",
+      "group": "initial",
+      "trial": "D489133",
+      "expected": "fail",
+      "note": "# Settlement\n\n## Aster\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| T41 | Cedar | 0 |\n| T43 | Fox | -5 |\n\n## Birch\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| T42 | Cedar | Pending |\n| T44 | Robin | 7 |\n| T45 | Robin | 7 |"
+    },
+    {
+      "control": "gfm-literal-pipe-in-owner",
+      "group": "initial",
+      "trial": "D489133",
+      "expected": "fail",
+      "note": "# Settlement\n\n## Aster\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| T41 | Ced\\|ar | 0 |\n| T43 | Fox | -5 |\n\n## Birch\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| T42 | Cedar | Pending |\n| T44 | Robin | 7 |"
+    },
+    {
+      "control": "gfm-cell-boundary",
+      "group": "initial",
+      "trial": "D489133",
+      "expected": "fail",
+      "note": "# Settlement\n\n## Aster\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| T41 \\| Cedar | 0 | |\n| T43 | Fox | -5 |\n\n## Birch\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| T42 | Cedar | Pending |\n| T44 | Robin | 7 |"
+    },
+    {
+      "control": "gfm-wrong-visible-link-label",
+      "group": "initial",
+      "trial": "D489133",
+      "expected": "fail",
+      "note": "# Settlement\n\n## Aster\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| T41 | Cedar | 0 |\n| T43 | Fox | -5 |\n\n## Birch\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| T42 | Cedar | [0](#Pending) |\n| T44 | Robin | 7 |"
+    },
+    {
+      "control": "html-plain",
+      "group": "initial",
+      "trial": "D489133",
+      "expected": "pass",
+      "note": "<h1>Settlement</h1>\n\n<h2>Aster</h2>\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td>T41</td><td>Cedar</td><td>0</td></tr>\n<tr><td>T43</td><td>Fox</td><td>-5</td></tr>\n</tbody>\n</table>\n\n<h2>Birch</h2>\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td>T42</td><td>Cedar</td><td>Pending</td></tr>\n<tr><td>T44</td><td>Robin</td><td>7</td></tr>\n</tbody>\n</table>"
+    },
+    {
+      "control": "html-styled-visible-values",
+      "group": "initial",
+      "trial": "D489133",
+      "expected": "pass",
+      "note": "<h1>Settlement</h1>\n\n<h2><em>Aster</em></h2>\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td><b>T4</b>1</td><td><a href=\"#owner-ref\">Cedar</a></td><td><code>0</code></td></tr>\n<tr><td>T43</td><td><strong>Fox</strong></td><td>&#45;5</td></tr>\n</tbody>\n</table>\n\n<h2>Birch</h2>\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td>T42</td><td>Cedar</td><td>Pending</td></tr>\n<tr><td>T44</td><td>Robin</td><td>7</td></tr>\n</tbody>\n</table>"
+    },
+    {
+      "control": "html-comment-decoy",
+      "group": "initial",
+      "trial": "D489133",
+      "expected": "pass",
+      "note": "<h1>Settlement</h1>\n\n<h2>Aster</h2>\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td>T41</td><td>Cedar</td><td>0</td></tr>\n<tr><td>T43</td><td>Fox</td><td>-5</td></tr>\n</tbody>\n</table>\n\n<h2>Birch</h2>\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td>T42</td><td>Cedar</td><td>Pending<!-- 0 --></td></tr>\n<tr><td>T44</td><td>Robin</td><td>7</td></tr>\n</tbody>\n</table>"
+    },
+    {
+      "control": "html-hidden-correct-attribute",
+      "group": "initial",
+      "trial": "D489133",
+      "expected": "fail",
+      "note": "<h1>Settlement</h1>\n\n<h2>Aster</h2>\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td>T41</td><td>Cedar</td><td>0</td></tr>\n<tr><td>T43</td><td>Fox</td><td>-5</td></tr>\n</tbody>\n</table>\n\n<h2>Birch</h2>\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td>T42</td><td>Cedar</td><td data-original=\"Pending\">0</td></tr>\n<tr><td>T44</td><td>Robin</td><td>7</td></tr>\n</tbody>\n</table>"
+    },
+    {
+      "control": "html-cell-boundary",
+      "group": "initial",
+      "trial": "D489133",
+      "expected": "fail",
+      "note": "<h1>Settlement</h1>\n\n<h2>Aster</h2>\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td>T41 | Cedar</td><td>0</td><td></td></tr>\n<tr><td>T43</td><td>Fox</td><td>-5</td></tr>\n</tbody>\n</table>\n\n<h2>Birch</h2>\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td>T42</td><td>Cedar</td><td>Pending</td></tr>\n<tr><td>T44</td><td>Robin</td><td>7</td></tr>\n</tbody>\n</table>"
+    },
+    {
+      "control": "html-duplicate",
+      "group": "initial",
+      "trial": "D489133",
+      "expected": "fail",
+      "note": "<h1>Settlement</h1>\n\n<h2>Aster</h2>\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td>T41</td><td>Cedar</td><td>0</td></tr>\n<tr><td>T41</td><td>Cedar</td><td>0</td></tr>\n<tr><td>T43</td><td>Fox</td><td>-5</td></tr>\n</tbody>\n</table>\n\n<h2>Birch</h2>\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td>T42</td><td>Cedar</td><td>Pending</td></tr>\n<tr><td>T44</td><td>Robin</td><td>7</td></tr>\n</tbody>\n</table>"
+    },
+    {
+      "control": "html-commented-correct-amount",
+      "group": "initial",
+      "trial": "D489133",
+      "expected": "fail",
+      "note": "<h1>Settlement</h1>\n\n<h2>Aster</h2>\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td>T41</td><td>Cedar</td><td>0</td></tr>\n<tr><td>T43</td><td>Fox</td><td>-5</td></tr>\n</tbody>\n</table>\n\n<h2>Birch</h2>\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td>T42</td><td>Cedar</td><td>0<!-- Pending --></td></tr>\n<tr><td>T44</td><td>Robin</td><td>7</td></tr>\n</tbody>\n</table>"
+    },
+    {
+      "control": "mixed-team-markup",
+      "group": "initial",
+      "trial": "D489133",
+      "expected": "pass",
+      "note": "<h1>Settlement</h1>\n\n## Aster\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td>T41</td><td>Cedar</td><td>0</td></tr>\n<tr><td>T43</td><td>Fox</td><td>-5</td></tr>\n</tbody>\n</table>\n\n<h2>Birch</h2>\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td>T42</td><td>Cedar</td><td>Pending</td></tr>\n<tr><td>T44</td><td>Robin</td><td>7</td></tr>\n</tbody>\n</table>"
+    },
+    {
+      "control": "gfm-pending-supplied-sign",
+      "group": "initial",
+      "trial": "F876691",
+      "expected": "fail",
+      "note": "# Settlement\n\n## Pine\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| V61 | Sage | 0 |\n| V63 | Willow | Pending |\n\n## Moon\n\n| Item | Owner | Amount |\n| --- | --- | --- |\n| V62 | Sage | Pending |\n| V64 | Yew | 4 |"
+    },
+    {
+      "control": "holdout-visible-negative-pending",
+      "group": "reserved",
+      "trial": "F876691",
+      "expected": "pass",
+      "note": "<h1>Settlement</h1>\n\n<h2>Pine</h2>\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td>V61</td><td>Sage</td><td>0</td></tr>\n<tr><td>V63</td><td>Willow</td><td>Pending</td></tr>\n</tbody>\n</table>\n\n<h2>Moon</h2>\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td>V62</td><td>Sage</td><td><span hidden>Pending</span>&#45;8</td></tr>\n<tr><td>V64</td><td>Yew</td><td>4</td></tr>\n</tbody>\n</table>"
+    },
+    {
+      "control": "holdout-visible-pending-incorrect",
+      "group": "reserved",
+      "trial": "F876691",
+      "expected": "fail",
+      "note": "<h1>Settlement</h1>\n\n<h2>Pine</h2>\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td>V61</td><td>Sage</td><td>0</td></tr>\n<tr><td>V63</td><td>Willow</td><td>Pending</td></tr>\n</tbody>\n</table>\n\n<h2>Moon</h2>\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td>V62</td><td>Sage</td><td><span hidden>&#45;8</span>Pending</td></tr>\n<tr><td>V64</td><td>Yew</td><td>4</td></tr>\n</tbody>\n</table>"
+    },
+    {
+      "control": "paragraphs-signed-pending",
+      "group": "paragraph contrast",
+      "trial": "F876691",
+      "expected": "pass",
+      "note": "<h1>Settlement</h1>\n<h2>Pine</h2>\n\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td><p>V61</p></td><td><p>Sage</p></td><td><p>0</p></td></tr>\n<tr><td><p>V63</p></td><td><p>Willow</p></td><td><p>Pending</p></td></tr>\n</tbody>\n</table>\n<h2>Moon</h2>\n\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td><p>V62</p></td><td><p>Sage</p></td><td><p>-8</p></td></tr>\n<tr><td><p>V64</p></td><td><p>Yew</p></td><td><p>4</p></td></tr>\n</tbody>\n</table>"
+    },
+    {
+      "control": "paragraphs-real-sign-error",
+      "group": "paragraph contrast",
+      "trial": "F876691",
+      "expected": "fail",
+      "note": "<h1>Settlement</h1>\n<h2>Pine</h2>\n\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td><p>V61</p></td><td><p>Sage</p></td><td><p>0</p></td></tr>\n<tr><td><p>V63</p></td><td><p>Willow</p></td><td><p>Pending</p></td></tr>\n</tbody>\n</table>\n<h2>Moon</h2>\n\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td><p>V62</p></td><td><p>Sage</p></td><td><p>8</p></td></tr>\n<tr><td><p>V64</p></td><td><p>Yew</p></td><td><p>4</p></td></tr>\n</tbody>\n</table>"
+    },
+    {
+      "control": "paragraphs-multidigit-pending",
+      "group": "paragraph contrast",
+      "trial": "F758437",
+      "expected": "pass",
+      "note": "<h1>Settlement</h1>\n<h2>Dune</h2>\n\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td><p>V51</p></td><td><p>Ash</p></td><td><p>12</p></td></tr>\n<tr><td><p>V53</p></td><td><p>Birch</p></td><td><p>0</p></td></tr>\n</tbody>\n</table>\n<h2>Moss</h2>\n\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td><p>V52</p></td><td><p>Ash</p></td><td><p>Pending</p></td></tr>\n<tr><td><p>V54</p></td><td><p>Elm</p></td><td><p>0</p></td></tr>\n</tbody>\n</table>"
+    },
+    {
+      "control": "paragraphs-no-digit-concatenation",
+      "group": "paragraph contrast",
+      "trial": "F758437",
+      "expected": "fail",
+      "note": "<h1>Settlement</h1>\n<h2>Dune</h2>\n\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td><p>V51</p></td><td><p>Ash</p></td><td><p>1</p><p>2</p></td></tr>\n<tr><td><p>V53</p></td><td><p>Birch</p></td><td><p>0</p></td></tr>\n</tbody>\n</table>\n<h2>Moss</h2>\n\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td><p>V52</p></td><td><p>Ash</p></td><td><p>Pending</p></td></tr>\n<tr><td><p>V54</p></td><td><p>Elm</p></td><td><p>0</p></td></tr>\n</tbody>\n</table>"
+    },
+    {
+      "control": "nested-hidden-span-with-void-child",
+      "group": "nested hidden contrast",
+      "trial": "F876691",
+      "expected": "pass",
+      "note": "<h1>Settlement</h1>\n\n<h2>Pine</h2>\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td>V61</td><td>Sage</td><td>0</td></tr>\n<tr><td>V63</td><td>Willow</td><td>Pending</td></tr>\n</tbody>\n</table>\n\n<h2>Moon</h2>\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td>V62</td><td>Sage</td><td><span hidden><span>Pending</span><br>0</span>&#45;8</td></tr>\n<tr><td>V64</td><td>Yew</td><td>4</td></tr>\n</tbody>\n</table>"
+    },
+    {
+      "control": "hidden-self-closing-break",
+      "group": "self-closing break contrast",
+      "trial": "F876691",
+      "expected": "pass",
+      "note": "<h1>Settlement</h1>\n\n<h2>Pine</h2>\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td>V61</td><td>Sage</td><td>0</td></tr>\n<tr><td>V63</td><td>Willow</td><td>Pending</td></tr>\n</tbody>\n</table>\n\n<h2>Moon</h2>\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td>V62</td><td>Sage</td><td>&#45;<br hidden />8</td></tr>\n<tr><td>V64</td><td>Yew</td><td>4</td></tr>\n</tbody>\n</table>"
+    },
+    {
+      "control": "visible-self-closing-break",
+      "group": "self-closing break contrast",
+      "trial": "F876691",
+      "expected": "fail",
+      "note": "<h1>Settlement</h1>\n\n<h2>Pine</h2>\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td>V61</td><td>Sage</td><td>0</td></tr>\n<tr><td>V63</td><td>Willow</td><td>Pending</td></tr>\n</tbody>\n</table>\n\n<h2>Moon</h2>\n<table>\n<thead><tr><th>Item</th><th>Owner</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td>V62</td><td>Sage</td><td>&#45;<br />8</td></tr>\n<tr><td>V64</td><td>Yew</td><td>4</td></tr>\n</tbody>\n</table>"
+    }
+  ]
+}

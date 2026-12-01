@@ -60,12 +60,23 @@ A request to check whether an expanded guide set still reads as a coherent whole
 5. Examples
 6. Exceptions And Edge Cases
 
+The following excerpts from the example policy show how sections 3 and 6 work together.
+
+```markdown
+### Failed requests
+You must log a failed request unless it came from the readiness probe at `/ready`.
+See the [readiness probe example](#readiness-probe-example).
+
+### Readiness probe example
+A failed probe to `/ready` is exempt. A failed user request to the same path must still be logged.
+```
+
 ## Before -> After Movement Summary
 - moved: scattered logging rules -> `Required Logging Rules`
 - merged: repeated rationale paragraphs -> `Core Logging Principles`
 - elevated: hidden constraints from examples -> `Required Logging Rules`
 - separated: implementation detail from policy text
-- moved without rewriting: exception examples -> `Exceptions And Edge Cases`
+- kept each exception condition with its rule and moved its worked example verbatim to `Exceptions And Edge Cases`
 
 ## Unchanged Stable Sections
 - left `logging-reference.md`, `alerts.md`, and `glossary.md` unchanged

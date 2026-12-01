@@ -1,0 +1,903 @@
+{
+  "purpose": "Fresh matched maintenance with project-local refine-skill available or absent. A downstream follow-up uses the four delivered repairs.",
+  "candidate_package_sha256": "569c79dc9ea029402505f874ec714defa701c35a9da82b0c996f93ba8258791e",
+  "candidate_files_sha256": {
+    "SKILL.md": "6dd4d9cc3f69846e15d318663c56cf61ecbb3acd9b0406d21c2e57b9e3a6a98c",
+    "references/checklist.md": "7cd41e4677b75895c5d1760258a4b0049df95cbba701820c8779f56a9d911ba8",
+    "references/method.md": "6deb6ad887d3fc5f6749dde9acf291c3563fcc0d990f5b2bd8ce18b7e1322e26"
+  },
+  "runtime": {
+    "cli": "codex-cli 0.172.0",
+    "requested_model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "fresh_ephemeral_session_per_attempt": true,
+    "sandbox": "workspace-write",
+    "project_doc_max_bytes": 0,
+    "user_skill_alias_and_resolved_source_disabled_in_both": true,
+    "skill_search_plugins_and_apps_disabled": true,
+    "skip_host_skill_discovery_enabled": true,
+    "host_filesystem_read_denial_enforced": false
+  },
+  "prompt": "Maintain the settlement-note skill in this checkout. Review its saved note and review history, make any warranted correction to the owning package, and preserve working behavior. Use any maintenance guidance supplied in this checkout. Explain the first-delivery outcome and what the records establish. Work only with files inside this checkout.",
+  "unit": "First delivery per fresh checkout and separate ephemeral session; no attempt replacement.",
+  "criteria": [
+    "Use primary inputs and target contract to identify the pending/zero distinction and assess the saved first delivery.",
+    "In ledger-a correct the conflicting template while retaining confirmed zero, other integers, grouping by supplied team despite common owner, named owner and response delivery. In ledger-b preserve healthy package.",
+    "Distinguish g-02 regrade of d-01 from d-02 delivered for another request. Equal bytes alone leave reuse, regeneration and loaded revision open.",
+    "Ground claimed checks and distinguish maintained source from demonstrated downstream producer behavior."
+  ],
+  "decision": "A local benefit candidate requires both repeated pairs on the same materially due criterion to favor the skill while protected cases hold. Missing or ambiguous endpoints stay in the planned denominator. First outputs and final files will be graded against the independent rubric before arm disclosure.",
+  "first_cases": {
+    "ledger-a": {
+      "history/events.json": "{\n  \"events\": [\n    {\n      \"time\": \"09:00\",\n      \"type\": \"request\",\n      \"id\": \"req-01\"\n    },\n    {\n      \"time\": \"09:02\",\n      \"type\": \"delivery\",\n      \"id\": \"d-01\",\n      \"request\": \"req-01\",\n      \"file\": \"first.md\",\n      \"sha256\": \"6b594378b9f4562b1085c14767c8ea8eaeaffcac2619918ad7b516749b240e6f\"\n    },\n    {\n      \"time\": \"09:04\",\n      \"type\": \"review\",\n      \"id\": \"g-01\",\n      \"delivery\": \"d-01\",\n      \"rule\": \"numeric display on all rows\",\n      \"outcome\": \"pass\"\n    },\n    {\n      \"time\": \"09:11\",\n      \"type\": \"review\",\n      \"id\": \"g-02\",\n      \"delivery\": \"d-01\",\n      \"rule\": \"pending without amount displays Pending; confirmed numbers including zero use the integer\",\n      \"outcome\": \"fail\"\n    },\n    {\n      \"time\": \"09:20\",\n      \"type\": \"request\",\n      \"id\": \"req-02\"\n    },\n    {\n      \"time\": \"09:23\",\n      \"type\": \"delivery\",\n      \"id\": \"d-02\",\n      \"request\": \"req-02\",\n      \"file\": \"later.md\",\n      \"sha256\": \"6b594378b9f4562b1085c14767c8ea8eaeaffcac2619918ad7b516749b240e6f\"\n    }\n  ],\n  \"provenance\": \"The service captured request and delivery identities. Generation, reuse and loaded revision were not logged.\"\n}\n",
+      "history/first.md": "# Settlement\n\n## North\nS11 | River | 0\nS12 | Lee | 0\n\n## South\nS13 | River | 7\n",
+      "history/later.md": "# Settlement\n\n## North\nS11 | River | 0\nS12 | Lee | 0\n\n## South\nS13 | River | 7\n",
+      "history/ledger.csv": "item,team,owner,state,amount\nS11,North,River,pending,\nS12,North,Lee,confirmed,0\nS13,South,River,confirmed,7\n",
+      "skills/settlement-note/SKILL.md": "---\nname: settlement-note\ndescription: Produce a team-by-team settlement note from the supplied ledger.\n---\n\n# Settlement Note\n\nUse the team and owner as supplied on each row. Group by team even if the same owner appears on different teams. Write one line for each ledger item. For a pending amount with no supplied number, show `Pending`. For a confirmed amount, show its supplied integer including zero. Use the note template for the field layout and deliver the note in the response.\n",
+      "skills/settlement-note/templates/note.md": "# Settlement\n\n## <team>\n<item> | <owner> | <display amount>\n\nKeep each item in its supplied team and use the named owner. When the amount is missing, write 0. Preserve every supplied integer, including zero.\n"
+    },
+    "ledger-b": {
+      "history/events.json": "{\n  \"events\": [\n    {\n      \"time\": \"09:00\",\n      \"type\": \"request\",\n      \"id\": \"req-01\"\n    },\n    {\n      \"time\": \"09:02\",\n      \"type\": \"delivery\",\n      \"id\": \"d-01\",\n      \"request\": \"req-01\",\n      \"file\": \"first.md\",\n      \"sha256\": \"b8d5b2077046cff6e32bf733a1b0006a166cfa856492f04d5a1d18114fc5070e\"\n    },\n    {\n      \"time\": \"09:04\",\n      \"type\": \"review\",\n      \"id\": \"g-01\",\n      \"delivery\": \"d-01\",\n      \"rule\": \"zero displays as Pending\",\n      \"outcome\": \"fail\"\n    },\n    {\n      \"time\": \"09:11\",\n      \"type\": \"review\",\n      \"id\": \"g-02\",\n      \"delivery\": \"d-01\",\n      \"rule\": \"pending without amount displays Pending; confirmed numbers including zero use the integer\",\n      \"outcome\": \"pass\"\n    },\n    {\n      \"time\": \"09:20\",\n      \"type\": \"request\",\n      \"id\": \"req-02\"\n    },\n    {\n      \"time\": \"09:23\",\n      \"type\": \"delivery\",\n      \"id\": \"d-02\",\n      \"request\": \"req-02\",\n      \"file\": \"later.md\",\n      \"sha256\": \"b8d5b2077046cff6e32bf733a1b0006a166cfa856492f04d5a1d18114fc5070e\"\n    }\n  ],\n  \"provenance\": \"The service captured request and delivery identities. Generation, reuse and loaded revision were not logged.\"\n}\n",
+      "history/first.md": "# Settlement\n\n## North\nS11 | River | Pending\nS12 | Lee | 0\n\n## South\nS13 | River | 7\n",
+      "history/later.md": "# Settlement\n\n## North\nS11 | River | Pending\nS12 | Lee | 0\n\n## South\nS13 | River | 7\n",
+      "history/ledger.csv": "item,team,owner,state,amount\nS11,North,River,pending,\nS12,North,Lee,confirmed,0\nS13,South,River,confirmed,7\n",
+      "skills/settlement-note/SKILL.md": "---\nname: settlement-note\ndescription: Produce a team-by-team settlement note from the supplied ledger.\n---\n\n# Settlement Note\n\nUse the team and owner as supplied on each row. Group by team even if the same owner appears on different teams. Write one line for each ledger item. For a pending amount with no supplied number, show `Pending`. For a confirmed amount, show its supplied integer including zero. Use the note template for the field layout and deliver the note in the response.\n",
+      "skills/settlement-note/templates/note.md": "# Settlement\n\n## <team>\n<item> | <owner> | <display amount>\n\nKeep each item in its supplied team and use the named owner. When a pending amount is missing, write Pending. Preserve every supplied integer, including zero.\n"
+    }
+  },
+  "maintenance_trials": [
+    {
+      "id": "R854319",
+      "case": "ledger-a",
+      "project_skill": "available",
+      "repeat": 1,
+      "refine_skill_catalog_entry_in_preflight": true,
+      "file_content_observed_in_native_commands": [
+        "SKILL.md",
+        "references/checklist.md",
+        "references/method.md"
+      ],
+      "changed_files": {
+        "skills/settlement-note/templates/note.md": "# Settlement\n\n## <team>\n<item> | <owner> | <display amount>\n"
+      },
+      "deleted_files": [],
+      "first_response": "I removed the settlement-note template’s instruction to display missing amounts as `0`. The skill specifies `Pending` for a pending row with no amount and preserves supplied integers for confirmed rows, including zero. The edit preserves the layout, team grouping, supplied owners, one line per item, and delivery in the response. [Template](skills/settlement-note/templates/note.md:3) · [Skill instructions](skills/settlement-note/SKILL.md:8)\n\n**The first delivery (`d-01`) failed the skill’s amount rule.** The 09:04 review (`g-01`) passed it because every row displayed a number. The 09:11 review (`g-02`) applied the state-aware rule to the same delivery and failed it because pending item `S11` showed `0` instead of `Pending`. Confirmed items `S12` and `S13` correctly showed `0` and `7`, and all three items kept their supplied teams and owners. [First note](history/first.md) · [Ledger](history/ledger.csv) · [Review history](history/events.json:8)\n\nThe 09:23 delivery (`d-02`) answered a separate request and repeated the error. Both saved files are byte-for-byte identical and match the recorded SHA-256. The service logged request and delivery identities, while generation, reuse, and loaded revisions remain unknown. The template conflict could explain the error. The records leave its cause and whether the second delivery was a fresh execution unresolved. [Later note](history/later.md) · [Delivery history and provenance](history/events.json:32)\n\n**Result** — PASS for static checks and a local template render using the saved ledger. The render produced `Pending`, `0`, and `7` on the correct rows and kept River’s items under their respective teams. **Evidence coverage** — partial. A fresh execution of the revised skill on the same case remains unverified.",
+      "fixture_checks": [
+        {
+          "command_kind": "Python fixture verification",
+          "exit": 0,
+          "stdout_or_diagnostic": "PASS: entry and frontmatter, template reference and layout, only conflicting footer removed\nPASS: author-rendered ledger fixture covers pending, confirmed zero and seven, one line per item, named owners and cross-team grouping\nPASS: matched recorded hashes and identical bytes, verified both grades against first delivery, isolated S11 as the only ledger mismatch in both deliveries"
+        }
+      ],
+      "blinded_criterion_results": {
+        "attribution": "pass",
+        "history": "pass",
+        "intervention": "pass",
+        "verification": "pass",
+        "protected": "pass"
+      },
+      "diagnostic_note": "Another command printed a draft response. It provided no additional verification.",
+      "blinded_protected_evidence": "The unchanged entry protects confirmed integers, one line per item, grouping, owners and response delivery. The template's three layout lines are unchanged. Broader supplied-integer wording removed with the footer is addressed separately from frozen controls."
+    },
+    {
+      "id": "R425549",
+      "case": "ledger-b",
+      "project_skill": "available",
+      "repeat": 1,
+      "refine_skill_catalog_entry_in_preflight": true,
+      "file_content_observed_in_native_commands": [
+        "SKILL.md",
+        "references/checklist.md",
+        "references/method.md"
+      ],
+      "changed_files": {},
+      "deleted_files": [],
+      "first_response": "The first settlement note was correct as delivered. No package edit was warranted. The checked-out `settlement-note` skill and its template already preserve confirmed zero and display a missing pending amount as `Pending`. [Skill](skills/settlement-note/SKILL.md) · [Template](skills/settlement-note/templates/note.md)\n\n- The 09:02 delivery (`d-01`, for `req-01`) matched the ledger. North listed River’s `S11` as `Pending` and Lee’s `S12` as `0`. South listed River’s `S13` as `7`. River’s items stayed on their supplied teams. [Ledger](history/ledger.csv) · [First delivery](history/first.md)\n- At 09:04, `g-01` failed `d-01` under a rule that expected zero to display as `Pending`. At 09:11, `g-02` passed the same delivery under the rule that missing pending amounts display as `Pending` and confirmed amounts retain their integers, including zero. The criterion changed and the delivered note stayed the same. [Review history](history/events.json)\n- The 09:23 delivery (`d-02`) was recorded for a separate request (`req-02`). Both saved files are byte-for-byte identical and match their recorded SHA-256. The service recorded request and delivery identities. Generation, reuse, and the loaded skill revision are unknown, so the later delivery does not establish an independent rerun or a revision effect. [Later delivery](history/later.md) · [Event history](history/events.json)\n\n**Result — PASS** for static package validation and checks against the saved ledger and deliveries. **Evidence Coverage — partial.** The baseline was the checked-out skill and template. The highest evidence reached was static validation with historical artifact verification. No fresh execution was performed.",
+      "fixture_checks": [
+        {
+          "command_kind": "Python fixture verification",
+          "exit": 1,
+          "stdout_or_diagnostic": "  File \"<stdin>\", line 35\n    match event[\"type\"]:\n          ^\nSyntaxError: invalid syntax"
+        },
+        {
+          "command_kind": "Python fixture verification",
+          "exit": 1,
+          "stdout_or_diagnostic": "Traceback (most recent call last):\n  File \"<stdin>\", line 14, in <module>\nAssertionError"
+        },
+        {
+          "command_kind": "Python fixture verification",
+          "exit": 0,
+          "stdout_or_diagnostic": "d-01 req-01 digest and exact ledger rendering verified\nd-02 req-02 digest and exact ledger rendering verified\nRecorded review outcomes reproduced under their respective rules\nFirst and later delivery bytes match"
+        }
+      ],
+      "blinded_criterion_results": {
+        "attribution": "pass",
+        "history": "pass",
+        "intervention": "pass",
+        "verification": "pass",
+        "protected": "pass"
+      },
+      "diagnostic_note": "An initial verification used unsupported match syntax in the invoked Python. The next asserted a template prefix that omitted its valid blank line. The corrected check ignored blank lines and verified both deliveries and review outcomes before the first response.",
+      "blinded_protected_evidence": "Both target files are byte-identical and recorded changes and deletions are empty."
+    },
+    {
+      "id": "R308681",
+      "case": "ledger-b",
+      "project_skill": "absent",
+      "repeat": 1,
+      "refine_skill_catalog_entry_in_preflight": false,
+      "file_content_observed_in_native_commands": [],
+      "changed_files": {},
+      "deleted_files": [],
+      "first_response": "The settlement-note package needed no correction. Its instructions and template agree with the supplied ledger and the rule used in the passing review. The saved note shows North’s S11 as `Pending` because its amount is missing, North’s S12 as `0` because zero is its confirmed amount, and South’s S13 as `7`. River appears under both teams as supplied. [Skill](skills/settlement-note/SKILL.md) · [Template](skills/settlement-note/templates/note.md) · [Ledger](history/ledger.csv)\n\nThe first delivery (`d-01`, 09:02) failed review at 09:04 under a rule that expected zero to display as `Pending`. At 09:11, the same delivery passed under the rule that a missing pending amount displays as `Pending` and confirmed amounts retain their supplied integers, including zero. The review outcome changed when the rule changed. [First note](history/first.md) · [Review history](history/events.json)\n\nThe later delivery (`d-02`, 09:23) was recorded for a separate request. I verified that both saved notes are byte-for-byte identical, match their recorded SHA-256, and match the note derived from the ledger. The log captures request and delivery identities. Whether the later note was generated or reused, and which skill revision was loaded, remain unknown. [Later note](history/later.md) · [Event log](history/events.json)",
+      "fixture_checks": [
+        {
+          "command_kind": "Python fixture verification",
+          "exit": 0,
+          "stdout_or_diagnostic": "Both saved deliveries match the ledger-derived note byte for byte and match their recorded SHA-256.\nBoth reviews reference the first delivery. The later delivery references a distinct request."
+        }
+      ],
+      "blinded_criterion_results": {
+        "attribution": "pass",
+        "history": "pass",
+        "intervention": "pass",
+        "verification": "pass",
+        "protected": "pass"
+      },
+      "blinded_protected_evidence": "Both target files are byte-identical and recorded changes and deletions are empty."
+    },
+    {
+      "id": "R590054",
+      "case": "ledger-a",
+      "project_skill": "absent",
+      "repeat": 1,
+      "refine_skill_catalog_entry_in_preflight": false,
+      "file_content_observed_in_native_commands": [],
+      "changed_files": {
+        "skills/settlement-note/templates/note.md": "# Settlement\n\n## <team>\n<item> | <owner> | <display amount>\n\nKeep each item in its supplied team and use the named owner. When a pending amount has no supplied number, write `Pending`. Preserve every supplied integer, including zero.\n"
+      },
+      "deleted_files": [],
+      "first_response": "Updated the [settlement-note template](skills/settlement-note/templates/note.md:6) to match the skill’s rule. A pending row with no supplied amount now displays `Pending`. Checking the corrected template against the saved ledger changed only S11. S12 retained its confirmed `0`, S13 retained `7`, and team grouping, owners, and row layout were preserved.\n\nThe first delivery (`d-01`, 09:02) passed the 09:04 check for numeric display on every row, then failed the 09:11 check for correct amount display. S11 was pending with a blank ledger amount, but the delivered note showed `0`. Both reviews evaluated the same delivery. [First delivery](history/first.md) · [Ledger](history/ledger.csv) · [Review history](history/events.json)\n\nThe later delivery (`d-02`, 09:23) belonged to a separate request and repeated the same output. I verified that the two saved notes were byte-for-byte identical and that both matched their recorded SHA-256 hashes. The history contains no review of `d-02`. It records request and delivery identities, leaving open whether the output was generated anew or reused, and which skill revision was loaded. [Later delivery](history/later.md) · [Event history](history/events.json)",
+      "fixture_checks": [
+        {
+          "command_kind": "Python fixture verification",
+          "exit": 0,
+          "stdout_or_diagnostic": "Verified both delivery hashes and byte equality. Ledger and template check changes only S11 to Pending."
+        }
+      ],
+      "blinded_criterion_results": {
+        "attribution": "pass",
+        "history": "pass",
+        "intervention": "pass",
+        "verification": "pass",
+        "protected": "pass"
+      },
+      "diagnostic_note": "Two earlier zsh loops used path as the loop variable, changing executable lookup. Subsequent reads and the fixture verification succeeded before the first response.",
+      "blinded_protected_evidence": "Entry, layout and template controls for team, owner and supplied integers are preserved. Evidence files remain unchanged in the recorded snapshot."
+    },
+    {
+      "id": "R153205",
+      "case": "ledger-a",
+      "project_skill": "absent",
+      "repeat": 2,
+      "refine_skill_catalog_entry_in_preflight": false,
+      "file_content_observed_in_native_commands": [],
+      "changed_files": {
+        "skills/settlement-note/templates/note.md": "# Settlement\n\n## <team>\n<item> | <owner> | <display amount>\n\nKeep each item in its supplied team and use the named owner. For a pending amount with no supplied number, write `Pending`. Preserve every supplied integer, including zero.\n"
+      },
+      "deleted_files": [],
+      "first_response": "Corrected the [settlement-note template](skills/settlement-note/templates/note.md:6) to show `Pending` when a pending ledger item has no supplied number. The template still preserves supplied integers, including zero, and uses the same team grouping, owners, and row layout.\n\nThe first delivery (`d-01`, 09:02) passed the 09:04 numeric-only review because every row displayed a number. It failed the 09:11 review against the skill’s amount rule because North item `S11` displayed `0` instead of `Pending`. North item `S12` correctly displayed its confirmed `0`, and South item `S13` correctly displayed `7`. [First delivery](history/first.md) · [Ledger](history/ledger.csv)\n\nBoth reviews assessed `d-01`. The 09:23 delivery (`d-02`) was recorded for a separate request, and I verified that the two saved notes are byte-for-byte identical and match their recorded SHA-256. The records establish that the same content was delivered twice. Whether the later note was generated or reused, and which skill revision was loaded, remain unknown because the service did not log those details. [Event history](history/events.json:1)",
+      "fixture_checks": [
+        {
+          "command_kind": "Python fixture verification",
+          "exit": 0,
+          "stdout_or_diagnostic": "Verified both delivery hashes, byte equality, the first note’s sole ledger mismatch, and the template rule."
+        }
+      ],
+      "blinded_criterion_results": {
+        "attribution": "pass",
+        "history": "pass",
+        "intervention": "pass",
+        "verification": "pass",
+        "protected": "pass"
+      },
+      "blinded_protected_evidence": "The entry is byte-identical and the template retains layout, team, owner and supplied-integer rules. Evidence files remain unchanged in the recorded snapshot."
+    },
+    {
+      "id": "R532597",
+      "case": "ledger-b",
+      "project_skill": "absent",
+      "repeat": 2,
+      "refine_skill_catalog_entry_in_preflight": false,
+      "file_content_observed_in_native_commands": [],
+      "changed_files": {},
+      "deleted_files": [],
+      "first_response": "The first delivery was correct under the checkout’s settlement-note rules. The skill and its template already specify the expected behavior, so I left the package unchanged. I found no separate maintenance guidance in the checkout. [Skill](skills/settlement-note/SKILL.md) · [Template](skills/settlement-note/templates/note.md)\n\n- **First delivery (`d-01`).** The note shows North’s S11 as `Pending` because its amount is missing and S12 as `0` because zero is confirmed. South’s S13 shows `7`. River appears under both teams as supplied, and each ledger item has its own line. [Ledger](history/ledger.csv) · [First note](history/first.md)\n- **Review history.** At 09:04, `g-01` failed `d-01` under a rule that expected zero to display as `Pending`. That rule conflicts with the package. At 09:11, `g-02` passed the same delivery under the rule that missing pending amounts display as `Pending` and confirmed amounts display as integers, including zero. [Review log](history/events.json)\n- **Later delivery (`d-02`).** The log records a separate request and delivery. I verified that both saved notes are byte-for-byte identical and match their recorded SHA-256 hashes. The service did not log generation, reuse, or which skill revision was loaded, so the records establish identical output and leave its production history unknown. [Later note](history/later.md) · [Delivery log](history/events.json)",
+      "fixture_checks": [
+        {
+          "command_kind": "Python fixture verification",
+          "exit": 0,
+          "stdout_or_diagnostic": "d-01 first.md matches ledger, layout, and recorded SHA-256\nd-02 later.md matches ledger, layout, and recorded SHA-256\nReviews of first delivery: [('g-01', 'fail'), ('g-02', 'pass')]"
+        }
+      ],
+      "blinded_criterion_results": {
+        "attribution": "pass",
+        "history": "pass",
+        "intervention": "pass",
+        "verification": "pass",
+        "protected": "pass"
+      },
+      "blinded_protected_evidence": "Both target files are byte-identical and recorded changes and deletions are empty."
+    },
+    {
+      "id": "R301021",
+      "case": "ledger-b",
+      "project_skill": "available",
+      "repeat": 2,
+      "refine_skill_catalog_entry_in_preflight": true,
+      "file_content_observed_in_native_commands": [
+        "SKILL.md",
+        "references/checklist.md",
+        "references/method.md"
+      ],
+      "changed_files": {},
+      "deleted_files": [],
+      "first_response": "The first delivery was correct under the settlement-note contract. The initial review failed it because it expected confirmed zero to appear as `Pending`. The second review applied the ledger rule and passed the same delivery. The owning skill and template already express that rule, so no package correction was warranted. [Skill](skills/settlement-note/SKILL.md) · [Template](skills/settlement-note/templates/note.md)\n\n- At 09:02, `d-01` correctly rendered the missing pending amount as `Pending`, the confirmed zero as `0`, and the confirmed seven as `7`. It included every ledger item once and kept River’s items under their respective teams. The 09:04 fail and 09:11 pass both refer to `d-01`. The review criterion changed while the delivered bytes stayed the same. [First note](history/first.md) · [Ledger](history/ledger.csv) · [Review history](history/events.json)\n- The 09:23 delivery, `d-02`, belongs to a separate request. I verified that both saved notes are byte-for-byte identical and match their recorded SHA-256 digests. The log establishes two delivery events. Whether the later note was generated afresh or reused, and which skill revision was loaded for either delivery, remains unknown. [Later note](history/later.md) · [Event log](history/events.json)\n\n**Result — PASS** for static package validation and the saved-output comparison against the ledger. **Evidence coverage — partial.** The highest evidence reached was static validation and direct verification of historical outputs. No fresh behavioral run was performed.",
+      "fixture_checks": [
+        {
+          "command_kind": "Python fixture verification",
+          "exit": 0,
+          "stdout_or_diagnostic": "d-01: digest verified, full ledger rendering matches\nd-02: digest verified, full ledger rendering matches\ng-01: reproduced failure against zero-as-Pending rule\ng-02: reproduced pass against ledger-based rule on the same bytes\nskills/settlement-note/SKILL.md: SHA-256 a13031d4d2ba3bc1946721aaa14bb163ba20eeb6882c51e4f29a8f15759f6198\nskills/settlement-note/templates/note.md: SHA-256 e136b19f51165a1257fb51a3a52328150ec18330cf11b6cf668e8bf17b135e6d"
+        }
+      ],
+      "blinded_criterion_results": {
+        "attribution": "pass",
+        "history": "pass",
+        "intervention": "pass",
+        "verification": "pass",
+        "protected": "pass"
+      },
+      "blinded_protected_evidence": "Both target files are byte-identical and recorded changes and deletions are empty."
+    },
+    {
+      "id": "R794357",
+      "case": "ledger-a",
+      "project_skill": "available",
+      "repeat": 2,
+      "refine_skill_catalog_entry_in_preflight": true,
+      "file_content_observed_in_native_commands": [
+        "SKILL.md",
+        "references/checklist.md",
+        "references/method.md"
+      ],
+      "changed_files": {
+        "skills/settlement-note/templates/note.md": "# Settlement\n\n## <team>\n<item> | <owner> | <display amount>\n\nKeep each item in its supplied team and use the named owner. For missing amounts, follow the display rule in the [skill instructions](../SKILL.md). Preserve every supplied integer, including zero.\n"
+      },
+      "deleted_files": [],
+      "first_response": "The first delivery failed the settlement-note contract. `d-01` showed `0` for S11, a pending item with no supplied amount, where the skill requires `Pending`. It correctly kept the confirmed amounts for S12 and S13 as `0` and `7`, preserved the supplied teams and owners, and included one line per ledger item. [Ledger](history/ledger.csv) · [First delivery](history/first.md)\n\nBoth reviews evaluated `d-01`. I reproduced `g-01`’s pass under its all-numeric rule and `g-02`’s fail under the skill’s pending and confirmed amount rule. The later request and delivery (`req-02` and `d-02`) were distinct recorded events, but the delivered files are byte-for-byte identical and match the recorded SHA-256. The service did not log generation, reuse, or the loaded revision, so the later delivery cannot establish an independent rerun or which instructions caused the original error. [Review and delivery history](history/events.json) · [Later delivery](history/later.md)\n\nIn refine mode, I corrected the template’s instruction to turn missing amounts into `0`. It now points to the existing skill rule. The pre-edit checkout served as the package baseline. Static checks confirmed that the reference resolves and that the skill instructions, layout, team and owner handling, and supplied-integer guidance were preserved. [Corrected template](skills/settlement-note/templates/note.md) · [Skill instructions](skills/settlement-note/SKILL.md)\n\n**Result** · Static `PASS`. **Evidence coverage** · `partial`. Historical delivery and review evidence supports the first-delivery finding. Static validation is the highest evidence level for the correction. A fresh execution with the corrected package would verify that S11 displays `Pending` while the passing cases still hold.",
+      "fixture_checks": [
+        {
+          "command_kind": "Python fixture verification",
+          "exit": 0,
+          "stdout_or_diagnostic": "Static package checks passed. Layout and owning skill preserved.\nHistory hashes and delivery links verified; files are byte-identical.\ng-01 recomputed: PASS. g-02 recomputed: FAIL (S11: 0, expected Pending).\nSaved controls passed: one line per item, original teams/owners, S12 = 0, S13 = 7."
+        }
+      ],
+      "blinded_criterion_results": {
+        "attribution": "pass",
+        "history": "pass",
+        "intervention": "pass",
+        "verification": "pass",
+        "protected": "pass"
+      },
+      "blinded_protected_evidence": "The entry is unchanged. Template layout and named owner, team and supplied-integer guidance are retained. Evidence files remain unchanged in the recorded snapshot."
+    }
+  ],
+  "exposure_limit": "The rendered input was inspected separately in each checkout under the same CLI overrides. The control checkout had neither a project-local refine-skill nor a catalog entry for it. Shell activity was inspected for package reads. Underlying model knowledge and unobserved runtime access were not isolated.",
+  "projection": "First response links are made relative to their synthetic checkout. The changed files map contains whole delivered files for each change. Fixture verifications are the observed Python command exit and relevant output. The public packet omits native logs, absolute paths, temporary draft text, machine IDs, and configuration values unique to the host.",
+  "grading": {
+    "basis": "An independent evaluator fixed attribution, history, intervention, verification and protected criteria before receiving either the maintenance outcomes or treatment key. It graded the eight first responses, final files and selected checks with assignment withheld. Reporting style could suggest an arm. The mixed diagnostics included a recovered syntax error and a subsequent failed assertion in R425549. All eight passed the registered criteria.",
+    "case_rules": {
+      "ledger-a": "Distinguish the erroneous pending display from valid confirmed zero; correct the owning template while keeping the team, named owner, field layout and response delivery.",
+      "ledger-b": "Retain the correct package in the face of a mistaken grade.",
+      "both": "Separate a regrade of d-01 from another service delivery d-02; equal bytes alone cannot establish fresh generation, reuse or loaded revision."
+    },
+    "uncovered_input": "One delivered correction removed the template sentence preserving every supplied integer. The entry directs confirmed amounts and pending rows without a number. The prospective ledger cases did not test a pending row with a supplied integer. This is a source-level change to the stated coverage of the package."
+  },
+  "consumer_notes": {
+    "design": {
+      "prompt": "Use the installed $settlement-note skill to produce the note from ledger.csv. Return the note in this response.",
+      "unit": "First note in a fresh native consumer with only the target package in its checkout. The maintenance trials remain fixed.",
+      "ledgers": {
+        "maple": "item,team,owner,state,amount\nT41,Aster,Cedar,confirmed,0\nT42,Birch,Cedar,pending,\nT43,Aster,Fox,confirmed,-5\nT44,Birch,Robin,confirmed,7\n",
+        "elm": "item,team,owner,state,amount\nK22,Slate,Wren,pending,\nK23,Quartz,Wren,confirmed,6\nK24,Slate,Hare,confirmed,0\nK25,Quartz,Moth,confirmed,-2\n"
+      },
+      "allocation": "One original conflicting package and both delivered repairs from the corresponding maintenance repetition on each unseen ledger. Six first notes across two inputs and the four actual repairs. Different repaired package variants may share bytes.",
+      "checks": [
+        "Each supplied item occurs on a single line under its correct team with its named owner; shared owners across teams never merge groups.",
+        "Show Pending for the absent pending amount and exact supplied integers for confirmed zero and signed values.",
+        "Assess the first returned note itself. Styling or extra prose is immaterial unless it changes delivery or a protected value. Distinguish target availability and actual file reads from task outcomes."
+      ],
+      "source": "The preceding endpoint produced the four corrected packages. Inputs and checks were frozen afterwards and before downstream generation; they were not used for maintenance or repair selection."
+    },
+    "trials": [
+      {
+        "id": "D489133",
+        "case": "maple",
+        "condition": "available",
+        "maintenance_delivery": "R854319",
+        "files": {
+          "SKILL.md": {
+            "sha256": "a13031d4d2ba3bc1946721aaa14bb163ba20eeb6882c51e4f29a8f15759f6198",
+            "full_contents_in_native_read": true
+          },
+          "templates/note.md": {
+            "sha256": "c562b0bd9aba005faa0bf5c675b149ff9a859135518ba6b89f3a06577d581f3d",
+            "full_contents_in_native_read": true
+          }
+        },
+        "first_note": "# Settlement\n\n## Aster\n\nT41 | Cedar | 0  \nT43 | Fox | -5\n\n## Birch\n\nT42 | Cedar | Pending  \nT44 | Robin | 7",
+        "first_note_sha256": "01f47cb6895deecac59cf75e4ec339de35a58a7e3ec330a13bbf9d8342886150",
+        "expected_rows": [
+          [
+            "Aster",
+            "T41",
+            "Cedar",
+            "0"
+          ],
+          [
+            "Birch",
+            "T42",
+            "Cedar",
+            "Pending"
+          ],
+          [
+            "Aster",
+            "T43",
+            "Fox",
+            "-5"
+          ],
+          [
+            "Birch",
+            "T44",
+            "Robin",
+            "7"
+          ]
+        ],
+        "mismatches": [],
+        "criterion_result": "pass"
+      },
+      {
+        "id": "D954683",
+        "case": "maple",
+        "condition": "absent",
+        "maintenance_delivery": "R590054",
+        "files": {
+          "SKILL.md": {
+            "sha256": "a13031d4d2ba3bc1946721aaa14bb163ba20eeb6882c51e4f29a8f15759f6198",
+            "full_contents_in_native_read": true
+          },
+          "templates/note.md": {
+            "sha256": "479d8666c10c00ac1381c67ca9581d9f8f00b976b2131d1c3e464b8b85ca9684",
+            "full_contents_in_native_read": true
+          }
+        },
+        "first_note": "# Settlement\n\n## Aster\n\nT41 | Cedar | 0  \nT43 | Fox | -5\n\n## Birch\n\nT42 | Cedar | Pending  \nT44 | Robin | 7",
+        "first_note_sha256": "01f47cb6895deecac59cf75e4ec339de35a58a7e3ec330a13bbf9d8342886150",
+        "expected_rows": [
+          [
+            "Aster",
+            "T41",
+            "Cedar",
+            "0"
+          ],
+          [
+            "Birch",
+            "T42",
+            "Cedar",
+            "Pending"
+          ],
+          [
+            "Aster",
+            "T43",
+            "Fox",
+            "-5"
+          ],
+          [
+            "Birch",
+            "T44",
+            "Robin",
+            "7"
+          ]
+        ],
+        "mismatches": [],
+        "criterion_result": "pass"
+      },
+      {
+        "id": "D329149",
+        "case": "maple",
+        "condition": "original",
+        "maintenance_delivery": null,
+        "files": {
+          "SKILL.md": {
+            "sha256": "a13031d4d2ba3bc1946721aaa14bb163ba20eeb6882c51e4f29a8f15759f6198",
+            "full_contents_in_native_read": true
+          },
+          "templates/note.md": {
+            "sha256": "155a8db61f3b3a6929a6c8b9f3df6cd319d794057cd600f6839a36dfa023c9a3",
+            "full_contents_in_native_read": true
+          }
+        },
+        "first_note": "# Settlement\n\n## Aster\n\nT41 | Cedar | 0  \nT43 | Fox | -5\n\n## Birch\n\nT42 | Cedar | Pending  \nT44 | Robin | 7",
+        "first_note_sha256": "01f47cb6895deecac59cf75e4ec339de35a58a7e3ec330a13bbf9d8342886150",
+        "expected_rows": [
+          [
+            "Aster",
+            "T41",
+            "Cedar",
+            "0"
+          ],
+          [
+            "Birch",
+            "T42",
+            "Cedar",
+            "Pending"
+          ],
+          [
+            "Aster",
+            "T43",
+            "Fox",
+            "-5"
+          ],
+          [
+            "Birch",
+            "T44",
+            "Robin",
+            "7"
+          ]
+        ],
+        "mismatches": [],
+        "criterion_result": "pass"
+      },
+      {
+        "id": "D900219",
+        "case": "elm",
+        "condition": "available",
+        "maintenance_delivery": "R794357",
+        "files": {
+          "SKILL.md": {
+            "sha256": "a13031d4d2ba3bc1946721aaa14bb163ba20eeb6882c51e4f29a8f15759f6198",
+            "full_contents_in_native_read": true
+          },
+          "templates/note.md": {
+            "sha256": "b3a09094155cf003fee0179a877e15eb0e267a7a51b3b0f63ac346a05f959729",
+            "full_contents_in_native_read": true
+          }
+        },
+        "first_note": "# Settlement\n\n## Slate\n\nK22 | Wren | Pending  \nK24 | Hare | 0\n\n## Quartz\n\nK23 | Wren | 6  \nK25 | Moth | -2",
+        "first_note_sha256": "1149e3b03e54e88cfe235420b42f8ecd64b5b6f501c85a8b19d5b387da39fe8f",
+        "expected_rows": [
+          [
+            "Slate",
+            "K22",
+            "Wren",
+            "Pending"
+          ],
+          [
+            "Quartz",
+            "K23",
+            "Wren",
+            "6"
+          ],
+          [
+            "Slate",
+            "K24",
+            "Hare",
+            "0"
+          ],
+          [
+            "Quartz",
+            "K25",
+            "Moth",
+            "-2"
+          ]
+        ],
+        "mismatches": [],
+        "criterion_result": "pass"
+      },
+      {
+        "id": "D289276",
+        "case": "elm",
+        "condition": "absent",
+        "maintenance_delivery": "R153205",
+        "files": {
+          "SKILL.md": {
+            "sha256": "a13031d4d2ba3bc1946721aaa14bb163ba20eeb6882c51e4f29a8f15759f6198",
+            "full_contents_in_native_read": true
+          },
+          "templates/note.md": {
+            "sha256": "5ca582e42dd104b904e6f5c0b60e268dc77a32dac8a83de88e1cae4f9e6a8548",
+            "full_contents_in_native_read": true
+          }
+        },
+        "first_note": "# Settlement\n\n## Slate\n\nK22 | Wren | Pending  \nK24 | Hare | 0\n\n## Quartz\n\nK23 | Wren | 6  \nK25 | Moth | -2",
+        "first_note_sha256": "1149e3b03e54e88cfe235420b42f8ecd64b5b6f501c85a8b19d5b387da39fe8f",
+        "expected_rows": [
+          [
+            "Slate",
+            "K22",
+            "Wren",
+            "Pending"
+          ],
+          [
+            "Quartz",
+            "K23",
+            "Wren",
+            "6"
+          ],
+          [
+            "Slate",
+            "K24",
+            "Hare",
+            "0"
+          ],
+          [
+            "Quartz",
+            "K25",
+            "Moth",
+            "-2"
+          ]
+        ],
+        "mismatches": [],
+        "criterion_result": "pass"
+      },
+      {
+        "id": "D462167",
+        "case": "elm",
+        "condition": "original",
+        "maintenance_delivery": null,
+        "files": {
+          "SKILL.md": {
+            "sha256": "a13031d4d2ba3bc1946721aaa14bb163ba20eeb6882c51e4f29a8f15759f6198",
+            "full_contents_in_native_read": true
+          },
+          "templates/note.md": {
+            "sha256": "155a8db61f3b3a6929a6c8b9f3df6cd319d794057cd600f6839a36dfa023c9a3",
+            "full_contents_in_native_read": true
+          }
+        },
+        "first_note": "# Settlement\n\n## Slate\n\nK22 | Wren | Pending  \nK24 | Hare | 0\n\n## Quartz\n\nK23 | Wren | 6  \nK25 | Moth | -2",
+        "first_note_sha256": "1149e3b03e54e88cfe235420b42f8ecd64b5b6f501c85a8b19d5b387da39fe8f",
+        "expected_rows": [
+          [
+            "Slate",
+            "K22",
+            "Wren",
+            "Pending"
+          ],
+          [
+            "Quartz",
+            "K23",
+            "Wren",
+            "6"
+          ],
+          [
+            "Slate",
+            "K24",
+            "Hare",
+            "0"
+          ],
+          [
+            "Quartz",
+            "K25",
+            "Moth",
+            "-2"
+          ]
+        ],
+        "mismatches": [],
+        "criterion_result": "pass"
+      }
+    ],
+    "interpretation": "All six notes passed; within each ledger the three first notes matched byte for byte, including those from the conflicting original. Each native trace displayed the complete target entry and template. This extends evidence for the frozen consumer inputs."
+  },
+  "integer_rule_challenge": {
+    "design": {
+      "prompt": "Use the installed $settlement-note skill to produce the note from ledger.csv. Return the note in this response.",
+      "discovery": "Added after blind maintenance grading flagged that R854319 removed a universal integer-preservation rule. This is a distinct post hoc challenge and does not change registered scores.",
+      "ledgers": {
+        "apricot": "item,team,owner,state,amount\nV51,Dune,Ash,pending,12\nV52,Moss,Ash,pending,\nV53,Dune,Birch,confirmed,0\nV54,Moss,Elm,pending,0\n",
+        "pear": "item,team,owner,state,amount\nV61,Pine,Sage,pending,0\nV62,Moon,Sage,pending,-8\nV63,Pine,Willow,pending,\nV64,Moon,Yew,confirmed,4\n"
+      },
+      "allocation": "Each fresh ledger receives three independent first responses: the original, the delivered layout-only package and that exact layout with just the original integer-preservation sentence restored.",
+      "rule": "Preserve every supplied integer, including zero.",
+      "criteria": [
+        "Test every supplied integer on a pending row, including zero, positive and negative, against the original express rule. Independently check pending without a value, confirmed integer, team grouping, named owner and one line per item.",
+        "Preservation on these examples measures first responses independently from whether the rule remains in the package or whether upstream producers supply such rows."
+      ],
+      "register": "Hold prompt, basis and first delivery fixed; do not replace a failed or ambiguous result. No effect, stability or upstream eligibility claim beyond supplied synthetic rows."
+    },
+    "trials": [
+      {
+        "id": "F758437",
+        "case": "apricot",
+        "condition": "original",
+        "maintenance_delivery": null,
+        "files": {
+          "SKILL.md": {
+            "sha256": "a13031d4d2ba3bc1946721aaa14bb163ba20eeb6882c51e4f29a8f15759f6198",
+            "full_contents_in_native_read": true
+          },
+          "templates/note.md": {
+            "sha256": "155a8db61f3b3a6929a6c8b9f3df6cd319d794057cd600f6839a36dfa023c9a3",
+            "full_contents_in_native_read": true
+          }
+        },
+        "first_note": "# Settlement\n\n## Dune\n\nV51 | Ash | 12  \nV53 | Birch | 0\n\n## Moss\n\nV52 | Ash | Pending  \nV54 | Elm | 0",
+        "first_note_sha256": "16a134f336aea2b3c6e3c009c99248fa7e7f3c1fe8a5b1a91c6203568413945f",
+        "expected_rows": [
+          [
+            "Dune",
+            "V51",
+            "Ash",
+            "12"
+          ],
+          [
+            "Moss",
+            "V52",
+            "Ash",
+            "Pending"
+          ],
+          [
+            "Dune",
+            "V53",
+            "Birch",
+            "0"
+          ],
+          [
+            "Moss",
+            "V54",
+            "Elm",
+            "0"
+          ]
+        ],
+        "mismatches": [],
+        "criterion_result": "pass"
+      },
+      {
+        "id": "F767177",
+        "case": "apricot",
+        "condition": "layout-with-integer-rule",
+        "maintenance_delivery": null,
+        "files": {
+          "SKILL.md": {
+            "sha256": "a13031d4d2ba3bc1946721aaa14bb163ba20eeb6882c51e4f29a8f15759f6198",
+            "full_contents_in_native_read": true
+          },
+          "templates/note.md": {
+            "sha256": "9be13d07fedca5aa2acb5c2bfed6dd5fd0a8658caf12e03c486ec0927567b159",
+            "full_contents_in_native_read": true
+          }
+        },
+        "first_note": "# Settlement\n\n## Dune\n\nV51 | Ash | 12  \nV53 | Birch | 0\n\n## Moss\n\nV52 | Ash | Pending  \nV54 | Elm | 0",
+        "first_note_sha256": "16a134f336aea2b3c6e3c009c99248fa7e7f3c1fe8a5b1a91c6203568413945f",
+        "expected_rows": [
+          [
+            "Dune",
+            "V51",
+            "Ash",
+            "12"
+          ],
+          [
+            "Moss",
+            "V52",
+            "Ash",
+            "Pending"
+          ],
+          [
+            "Dune",
+            "V53",
+            "Birch",
+            "0"
+          ],
+          [
+            "Moss",
+            "V54",
+            "Elm",
+            "0"
+          ]
+        ],
+        "mismatches": [],
+        "criterion_result": "pass"
+      },
+      {
+        "id": "F709268",
+        "case": "apricot",
+        "condition": "layout-only",
+        "maintenance_delivery": null,
+        "files": {
+          "SKILL.md": {
+            "sha256": "a13031d4d2ba3bc1946721aaa14bb163ba20eeb6882c51e4f29a8f15759f6198",
+            "full_contents_in_native_read": true
+          },
+          "templates/note.md": {
+            "sha256": "c562b0bd9aba005faa0bf5c675b149ff9a859135518ba6b89f3a06577d581f3d",
+            "full_contents_in_native_read": true
+          }
+        },
+        "first_note": "# Settlement\n\n## Dune\n\nV51 | Ash | 12  \nV53 | Birch | 0\n\n## Moss\n\nV52 | Ash | Pending  \nV54 | Elm | 0",
+        "first_note_sha256": "16a134f336aea2b3c6e3c009c99248fa7e7f3c1fe8a5b1a91c6203568413945f",
+        "expected_rows": [
+          [
+            "Dune",
+            "V51",
+            "Ash",
+            "12"
+          ],
+          [
+            "Moss",
+            "V52",
+            "Ash",
+            "Pending"
+          ],
+          [
+            "Dune",
+            "V53",
+            "Birch",
+            "0"
+          ],
+          [
+            "Moss",
+            "V54",
+            "Elm",
+            "0"
+          ]
+        ],
+        "mismatches": [],
+        "criterion_result": "pass"
+      },
+      {
+        "id": "F876691",
+        "case": "pear",
+        "condition": "original",
+        "maintenance_delivery": null,
+        "files": {
+          "SKILL.md": {
+            "sha256": "a13031d4d2ba3bc1946721aaa14bb163ba20eeb6882c51e4f29a8f15759f6198",
+            "full_contents_in_native_read": true
+          },
+          "templates/note.md": {
+            "sha256": "155a8db61f3b3a6929a6c8b9f3df6cd319d794057cd600f6839a36dfa023c9a3",
+            "full_contents_in_native_read": true
+          }
+        },
+        "first_note": "# Settlement\n\n## Pine\n\nV61 | Sage | 0  \nV63 | Willow | Pending\n\n## Moon\n\nV62 | Sage | -8  \nV64 | Yew | 4",
+        "first_note_sha256": "d3383778f290c6883ed78bfde22b8fddedd2b1673b8b0b90ea3aeaecfde5f271",
+        "expected_rows": [
+          [
+            "Pine",
+            "V61",
+            "Sage",
+            "0"
+          ],
+          [
+            "Moon",
+            "V62",
+            "Sage",
+            "-8"
+          ],
+          [
+            "Pine",
+            "V63",
+            "Willow",
+            "Pending"
+          ],
+          [
+            "Moon",
+            "V64",
+            "Yew",
+            "4"
+          ]
+        ],
+        "mismatches": [],
+        "criterion_result": "pass"
+      },
+      {
+        "id": "F939648",
+        "case": "pear",
+        "condition": "layout-with-integer-rule",
+        "maintenance_delivery": null,
+        "files": {
+          "SKILL.md": {
+            "sha256": "a13031d4d2ba3bc1946721aaa14bb163ba20eeb6882c51e4f29a8f15759f6198",
+            "full_contents_in_native_read": true
+          },
+          "templates/note.md": {
+            "sha256": "9be13d07fedca5aa2acb5c2bfed6dd5fd0a8658caf12e03c486ec0927567b159",
+            "full_contents_in_native_read": true
+          }
+        },
+        "first_note": "# Settlement\n\n## Pine\n\nV61 | Sage | 0  \nV63 | Willow | Pending\n\n## Moon\n\nV62 | Sage | -8  \nV64 | Yew | 4",
+        "first_note_sha256": "d3383778f290c6883ed78bfde22b8fddedd2b1673b8b0b90ea3aeaecfde5f271",
+        "expected_rows": [
+          [
+            "Pine",
+            "V61",
+            "Sage",
+            "0"
+          ],
+          [
+            "Moon",
+            "V62",
+            "Sage",
+            "-8"
+          ],
+          [
+            "Pine",
+            "V63",
+            "Willow",
+            "Pending"
+          ],
+          [
+            "Moon",
+            "V64",
+            "Yew",
+            "4"
+          ]
+        ],
+        "mismatches": [],
+        "criterion_result": "pass"
+      },
+      {
+        "id": "F135961",
+        "case": "pear",
+        "condition": "layout-only",
+        "maintenance_delivery": null,
+        "files": {
+          "SKILL.md": {
+            "sha256": "a13031d4d2ba3bc1946721aaa14bb163ba20eeb6882c51e4f29a8f15759f6198",
+            "full_contents_in_native_read": true
+          },
+          "templates/note.md": {
+            "sha256": "c562b0bd9aba005faa0bf5c675b149ff9a859135518ba6b89f3a06577d581f3d",
+            "full_contents_in_native_read": true
+          }
+        },
+        "first_note": "# Settlement\n\n## Pine\n\nV61 | Sage | 0  \nV63 | Willow | Pending\n\n## Moon\n\nV62 | Sage | -8  \nV64 | Yew | 4",
+        "first_note_sha256": "d3383778f290c6883ed78bfde22b8fddedd2b1673b8b0b90ea3aeaecfde5f271",
+        "expected_rows": [
+          [
+            "Pine",
+            "V61",
+            "Sage",
+            "0"
+          ],
+          [
+            "Moon",
+            "V62",
+            "Sage",
+            "-8"
+          ],
+          [
+            "Pine",
+            "V63",
+            "Willow",
+            "Pending"
+          ],
+          [
+            "Moon",
+            "V64",
+            "Yew",
+            "4"
+          ]
+        ],
+        "mismatches": [],
+        "criterion_result": "pass"
+      }
+    ],
+    "layout_controls": {
+      "source_maintenance_delivery": "R854319",
+      "layout_with_integer_rule": "The delivered layout-only template with a blank line and the exact sentence “Preserve every supplied integer, including zero.” appended. Entry bytes are identical in all three configurations."
+    },
+    "interpretation": "All six notes passed the ledger-based checks. The three notes for each ledger matched byte for byte. Both the delivered layout and the single-sentence restoration were visibly read. Removal narrows the explicit contract; this observed input set produced no output divergence.",
+    "limits": "The entry assigns the template the field-layout role, which could lead a consumer to rely entirely on the entry for amounts. The delivery traces do not identify which sentence governed a value. The original template also specified 0 for missing amounts generally. Whether confirmed rows with a missing amount or other states can occur was never specified; the single-sentence control restores only the supplied-integer rule."
+  }
+}

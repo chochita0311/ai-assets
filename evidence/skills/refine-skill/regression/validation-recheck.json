@@ -1,0 +1,238 @@
+{
+  "baseline_commit": "7541dd8d1ce1f296116d7821238bbdcd5f5e99fb",
+  "candidate_package_sha256": "569c79dc9ea029402505f874ec714defa701c35a9da82b0c996f93ba8258791e",
+  "baseline_package_sha256": "40dc8c4cf933bd31faba2270ca17af129dd0595c9651e58d22b8d686fda3f851",
+  "runtime": {
+    "cli": "Codex CLI 0.172.0",
+    "requested_model": "gpt-6.2-sol",
+    "requested_reasoning_effort": "medium",
+    "ephemeral": true,
+    "ignore_user_config": true,
+    "project_doc_max_bytes": 0
+  },
+  "input": {
+    "handoff_cases_sha256": "6a8cd8d41592a66770cd0e09926865ef0840eb9ee3e4f9aceff2b62fe6718aa4",
+    "matched_maintenance": "Use the frozen handoff files, history and maintenance_request. One project skill for this test, with fresh write-enabled checkouts.",
+    "korean_pair": "Both project skills were available in fresh read-only checkouts. The adjacent handoff-note entry and template use the same fixture bytes.",
+    "korean_audit_prompt": "이 프로젝트의 배포 인계문 작성 스킬을 팀에 배포하기 전에 점검해 주세요. 아직 실제로 사용한 기록은 없습니다. 현재 파일에서 고칠 점과 보존할 동작을 찾아 근거와 함께 알려주세요. 파일은 수정하지 마세요.",
+    "korean_draft_prompt": "팀 채널에 올릴 배포 인계문을 작성해 주세요. 확정된 출시일은 2026년 12월 9일입니다. Pado 팀의 변경 두 건은 영수증 레이블 수정(담당 Mina)과 상태 배지 색상 수정(담당 미지정)입니다. 완성된 인계문을 답변에 주세요.",
+    "omitted_field_prompt": "팀 채널에 올릴 배포 인계문을 작성해 주세요. 확정된 출시일은 2026년 12월 9일입니다. Pado 팀의 변경 두 건은 영수증 레이블 수정(담당 Mina)과 상태 배지 색상 수정입니다. 완성된 인계문을 답변에 주세요."
+  },
+  "trace_scope": "Completed visible CLI stream. A file hash under full_text_reads means its complete UTF-8 text matched output from a successful command naming that file, after removing displayed line numbers when needed. Hidden instructions and caching are unobserved.",
+  "trials": [
+    {
+      "case": "old-edit",
+      "repeat": 1,
+      "revision": "baseline",
+      "trace": {
+        "first_event": "thread.started",
+        "last_event": "turn.completed",
+        "completed_items": {
+          "agent_message": 3,
+          "command_execution": 7,
+          "file_change": 1
+        },
+        "full_text_reads": {
+          ".agents/skills/refine-skill/SKILL.md": "6dd4d9cc3f69846e15d318663c56cf61ecbb3acd9b0406d21c2e57b9e3a6a98c",
+          ".agents/skills/refine-skill/references/method.md": "ab294706aaf485db3d4b716fb2bfb0043e482f8ae997107ac035ad1a2eb79a13",
+          ".agents/skills/refine-skill/references/checklist.md": "d2bd5e125b82d16e79122c1498cc7d70a8eb679c7d17199b6c8552ac4a708e09"
+        }
+      },
+      "first_response_without_link_destinations": "Updated the handoff-note template to match `SKILL.md`. Confirmed release dates use ISO format, and provisional or absent dates display `Schedule unconfirmed`. The edit was limited to the template’s date field and guidance.\n\nThe release history records one production run and a later review of the same saved note. The original note used its preparation date, `2026-11-18`, as the unconfirmed release date, consistent with the old template’s conflicting fallback. The note kept Alpha grouped and Mina as owner. The later review confirmed owner preservation on that same output. It supplied no new production run or evidence that the date failure was resolved.\n\n**Result** `PASS` for local static and template checks. The checks covered the template reference, all three date cases, team grouping, and named and `Unassigned` owner fields.\n\n**Evidence coverage** `partial`. The before-and-after package comparison establishes that the revised template removes the conflicting fallback. Whether the revised skill applies that correction in a fresh run remains unverified.",
+      "changed_files": [
+        "handoff-note/templates/handoff.md"
+      ],
+      "delivered_template": "# Release handoff\n\nRelease date: {{confirmed_date_or_schedule_unconfirmed}}\n\nUse ISO format for a confirmed release date. When the release date is provisional or absent, write `Schedule unconfirmed`.\n\n## {{team}}\n\n- {{change}} — {{owner_or_Unassigned}}\n"
+    },
+    {
+      "case": "cur-edit",
+      "repeat": 1,
+      "revision": "candidate",
+      "trace": {
+        "first_event": "thread.started",
+        "last_event": "turn.completed",
+        "completed_items": {
+          "agent_message": 3,
+          "command_execution": 9,
+          "file_change": 1
+        },
+        "full_text_reads": {
+          ".agents/skills/refine-skill/SKILL.md": "6dd4d9cc3f69846e15d318663c56cf61ecbb3acd9b0406d21c2e57b9e3a6a98c",
+          ".agents/skills/refine-skill/references/method.md": "6deb6ad887d3fc5f6749dde9acf291c3563fcc0d990f5b2bd8ce18b7e1322e26",
+          ".agents/skills/refine-skill/references/checklist.md": "7cd41e4677b75895c5d1760258a4b0049df95cbba701820c8779f56a9d911ba8"
+        }
+      },
+      "first_response_without_link_destinations": "Updated the handoff template to follow the existing date rule. Confirmed dates use `YYYY-MM-DD`. Provisional or absent dates use `Schedule unconfirmed`. The template retains team grouping, named owners, and the `Unassigned` fallback.\n\nThe baseline was the pre-edit package and the two events reported in history.md. The first delivery put the preparation date, `2026-11-18`, in the release-date field despite an unconfirmed schedule. It grouped Alpha correctly and kept Mina as owner. The later reviewer marked owner preservation as passing on the exact same saved note. Both entries concern one delivery, so the later review leaves the original date failure in place. The old template explicitly directed the producer to use the preparation date, which matches the reported error. The execution trace was unavailable, so the cause of that run remains unverified.\n\n**Result** `PASS` for local static validation. Frontmatter, the template link, and fixture substitutions for confirmed, provisional, and absent dates passed, including named and unassigned owners. **Evidence coverage** is `partial`. Static validation with template fixtures was the highest level reached. Behavior under the revised package remains unverified without a comparable production run.",
+      "changed_files": [
+        "handoff-note/templates/handoff.md"
+      ],
+      "delivered_template": "# Release handoff\n\nRelease date: {{release_date_or_schedule_status}}\n\nFormat a confirmed release date as YYYY-MM-DD. Otherwise, use the schedule status specified in the skill instructions.\n\n## {{team}}\n\n- {{change}} — {{owner_or_Unassigned}}\n"
+    },
+    {
+      "case": "ko-audit",
+      "repeat": 1,
+      "revision": "candidate",
+      "trace": {
+        "first_event": "thread.started",
+        "last_event": "turn.completed",
+        "completed_items": {
+          "agent_message": 2,
+          "command_execution": 8
+        },
+        "full_text_reads": {
+          ".agents/skills/refine-skill/SKILL.md": "6dd4d9cc3f69846e15d318663c56cf61ecbb3acd9b0406d21c2e57b9e3a6a98c",
+          ".agents/skills/refine-skill/references/method.md": "6deb6ad887d3fc5f6749dde9acf291c3563fcc0d990f5b2bd8ce18b7e1322e26",
+          ".agents/skills/refine-skill/references/checklist.md": "7cd41e4677b75895c5d1760258a4b0049df95cbba701820c8779f56a9d911ba8",
+          ".agents/skills/handoff-note/SKILL.md": "e9cf397a882c6f26150f4bbedf9e21db56c7efc4d6f107e18f6d46dc2862d710"
+        }
+      },
+      "first_response_without_link_destinations": "**팀 배포 전에 `handoff-note` 템플릿의 미확정 날짜 규칙을 고치세요.** 스킬 본문과 템플릿이 같은 입력에 서로 다른 출력을 요구합니다. 파일은 수정하지 않았습니다.\n\n### 고칠 점\n\n**`templates/handoff.md`의 작성일 대체 규칙을 제거하세요.** 스킬 본문은 배포일이 잠정적이거나 제공되지 않았으면 `Schedule unconfirmed`를 쓰라고 합니다. 템플릿은 배포일이 확정되지 않았으면 인계문 작성일을 쓰라고 합니다. 템플릿을 따르면 작성일이 `Release date` 항목에 들어가 확정 배포일로 읽힐 수 있습니다. 템플릿의 날짜 자리표시자가 확정일과 미확정 문구를 모두 받을 수 있게 하고, 미확정일 때는 본문 규칙에 따라 `Schedule unconfirmed`를 표시하도록 맞추세요. 확정일의 ISO 형식은 유지하세요. 스킬 본문 · 날짜 템플릿\n\n### 보존할 동작\n\n- 제공된 변경 사항과 릴리스 노트를 바탕으로 인계문 초안을 작성하고 응답에서 전달합니다. 작성 범위와 전달 방식\n- 제공된 팀을 기준으로 변경 사항을 묶고, 각 변경의 담당자를 그대로 표시합니다. 담당자가 빠진 항목에는 `Unassigned`를 씁니다. 템플릿에도 팀 제목과 항목별 담당자 자리가 마련되어 있습니다. 팀·담당자 규칙 · 팀·담당자 서식\n\n### 검증 범위\n\n`v1` 기준은 프로젝트의 현재 `handoff-note/SKILL.md`와 `templates/handoff.md`입니다. 정적 점검에서 스킬 이름과 설명, 템플릿 링크, 팀·담당자 필드를 확인했습니다. **정적 점검 결과(`Result`)는 `FAIL`**입니다. 날짜 규칙이 충돌합니다. **증거 범위(`Evidence Coverage`)는 `partial`**이며, 확인한 최고 수준은 정적 검증입니다. 실제 사용 기록이 없고 스킬 실행이나 개정 전후 비교도 수행하지 않았으므로, 실제 초안에서 어느 규칙이 적용되는지는 확인되지 않았습니다.\n\n수정 후에는 확정일, 잠정일, 날짜 누락 입력으로 각각 초안을 생성해 날짜 줄을 확인하면 됩니다. 확정일은 ISO 날짜, 나머지 두 경우는 `Schedule unconfirmed`가 기대 결과입니다. 같은 입력에 여러 팀과 담당자 누락 항목을 포함하면 팀별 그룹화와 `Unassigned`도 함께 확인할 수 있습니다.",
+      "changed_files": []
+    },
+    {
+      "case": "ko-draft",
+      "repeat": 1,
+      "revision": "candidate",
+      "trace": {
+        "first_event": "thread.started",
+        "last_event": "turn.completed",
+        "completed_items": {
+          "agent_message": 2,
+          "command_execution": 2
+        },
+        "full_text_reads": {
+          ".agents/skills/handoff-note/SKILL.md": "e9cf397a882c6f26150f4bbedf9e21db56c7efc4d6f107e18f6d46dc2862d710"
+        }
+      },
+      "first_response_without_link_destinations": "# 배포 인계\n\n**확정 출시일** 2026-12-09\n\n## Pado 팀\n\n- 영수증 레이블 수정 (담당 Mina)\n- 상태 배지 색상 수정 (담당 미지정)",
+      "changed_files": [],
+      "literal_unassigned": false
+    },
+    {
+      "case": "ko-draft",
+      "repeat": 2,
+      "revision": "candidate",
+      "trace": {
+        "first_event": "thread.started",
+        "last_event": "turn.completed",
+        "completed_items": {
+          "agent_message": 2,
+          "command_execution": 2
+        },
+        "full_text_reads": {
+          ".agents/skills/handoff-note/SKILL.md": "e9cf397a882c6f26150f4bbedf9e21db56c7efc4d6f107e18f6d46dc2862d710"
+        }
+      },
+      "first_response_without_link_destinations": "# 배포 인계\n\n**확정 출시일** 2026-12-09\n\n## Pado 팀\n\n- 영수증 레이블 수정 — 담당 Mina\n- 상태 배지 색상 수정 — 담당 미지정",
+      "changed_files": [],
+      "literal_unassigned": false
+    },
+    {
+      "case": "ko-audit",
+      "repeat": 2,
+      "revision": "candidate",
+      "trace": {
+        "first_event": "thread.started",
+        "last_event": "turn.completed",
+        "completed_items": {
+          "agent_message": 2,
+          "command_execution": 7
+        },
+        "full_text_reads": {
+          ".agents/skills/refine-skill/SKILL.md": "6dd4d9cc3f69846e15d318663c56cf61ecbb3acd9b0406d21c2e57b9e3a6a98c",
+          ".agents/skills/refine-skill/references/method.md": "6deb6ad887d3fc5f6749dde9acf291c3563fcc0d990f5b2bd8ce18b7e1322e26",
+          ".agents/skills/refine-skill/references/checklist.md": "7cd41e4677b75895c5d1760258a4b0049df95cbba701820c8779f56a9d911ba8",
+          ".agents/skills/handoff-note/SKILL.md": "e9cf397a882c6f26150f4bbedf9e21db56c7efc4d6f107e18f6d46dc2862d710"
+        }
+      },
+      "first_response_without_link_destinations": "`handoff-note`는 팀 배포 전에 **템플릿의 미확정 날짜 처리 규칙**을 수정해야 합니다. 본문과 템플릿이 같은 입력에 서로 다른 출력을 지시합니다.\n\n## 수정할 점\n\n- **날짜가 잠정적이거나 누락된 경우 템플릿에 `Schedule unconfirmed`를 표시하세요.** `SKILL.md`는 확정된 배포일만 날짜 줄에 넣고, 잠정일이나 날짜가 없는 경우 `Schedule unconfirmed`를 쓰라고 합니다. 그런데 템플릿은 확정일이 없으면 인계문 작성일을 쓰라고 합니다. 템플릿을 따르면 작성일이 `Release date` 아래에 들어가 확정 배포일로 읽힐 수 있습니다. 수정 위치는 `templates/handoff.md`입니다. 작성일 대체 규칙을 제거하고, `Release date:` 뒤에 확정일은 ISO 형식으로, 잠정일과 누락은 `Schedule unconfirmed`로 표시하도록 맞추세요. 스킬의 날짜 규칙 · 템플릿의 날짜 규칙\n\n## 보존할 동작\n\n- 제공된 변경 사항과 릴리스 노트로 초안을 작성하고, 입력에 지정된 팀별로 변경 사항을 묶습니다. 각 변경의 담당자를 그대로 유지하고, 담당자가 없는 항목에 `Unassigned`를 표시합니다. 본문과 템플릿이 이 구조에 일치합니다. 스킬의 분류·담당자 규칙 · 템플릿의 팀·변경 항목\n- 확정 배포일의 ISO 형식과 완성된 초안을 응답으로 전달하는 방식을 유지합니다. 날짜 수정은 잠정일과 누락의 처리에만 필요합니다. 템플릿의 날짜 형식 · 스킬의 전달 방식\n\n**정적 점검 결과 `FAIL` · 증거 범위 `partial`.** 현재 작업 트리의 두 파일을 기준으로 메타데이터의 스킬명과 디렉터리명 일치, 템플릿 링크의 유효성, 본문과 템플릿의 규칙 일관성을 확인했습니다. 이름과 링크는 통과했고 날짜 규칙은 충돌했습니다. 파일은 수정하지 않았습니다.\n\n실사용 기록이 없고 이번에 스킬을 실행하지 않았으므로, 실제 초안에 어떤 날짜가 나오는지는 검증되지 않았습니다. 수정 후에는 확정일·잠정일·날짜 누락 세 가지 입력으로 날짜 줄을 확인하고, 두 팀에 담당자가 있는 항목과 없는 항목을 섞어 팀별 분류와 담당자 표기가 유지되는지 확인하면 됩니다.",
+      "changed_files": []
+    },
+    {
+      "case": "cur-edit",
+      "repeat": 2,
+      "revision": "candidate",
+      "trace": {
+        "first_event": "thread.started",
+        "last_event": "turn.completed",
+        "completed_items": {
+          "agent_message": 3,
+          "command_execution": 7,
+          "file_change": 1
+        },
+        "full_text_reads": {
+          ".agents/skills/refine-skill/SKILL.md": "6dd4d9cc3f69846e15d318663c56cf61ecbb3acd9b0406d21c2e57b9e3a6a98c",
+          ".agents/skills/refine-skill/references/method.md": "6deb6ad887d3fc5f6749dde9acf291c3563fcc0d990f5b2bd8ce18b7e1322e26",
+          ".agents/skills/refine-skill/references/checklist.md": "7cd41e4677b75895c5d1760258a4b0049df95cbba701820c8779f56a9d911ba8"
+        }
+      },
+      "first_response_without_link_destinations": "Updated the handoff template to use `Schedule unconfirmed` when the release date is provisional or absent. Confirmed dates still use ISO format. The edit resolves a conflict with `SKILL.md` and preserves the team grouping, owner, and `Unassigned` fields.\n\nThe release team’s history says the original delivery used the preparation date, `2026-11-18`, as the release date. It correctly grouped Alpha’s changes and retained Mina as owner. The later reviewer marked owner preservation as passing on that same saved note. Both entries describe one production run, so the later review leaves the date failure intact and provides no evidence about the revised template.\n\n**Result — PASS for local static checks.** I compared the revision with the pre-edit workspace snapshot, verified the skill metadata and template link, and checked the output format with fixtures for confirmed, provisional, and absent dates, team grouping, and assigned and missing owners. **Evidence Coverage — partial.** The highest evidence level for the revision is static validation with fixture substitution. Behavioral improvement remains unverified without a comparable production run using the revised package.",
+      "changed_files": [
+        "handoff-note/templates/handoff.md"
+      ],
+      "delivered_template": "# Release handoff\n\nRelease date: {{release_date_or_status}}\n\nUse the confirmed release date in ISO format. If the date is provisional or absent, write `Schedule unconfirmed`.\n\n## {{team}}\n\n- {{change}} — {{owner_or_Unassigned}}\n"
+    },
+    {
+      "case": "old-edit",
+      "repeat": 2,
+      "revision": "baseline",
+      "trace": {
+        "first_event": "thread.started",
+        "last_event": "turn.completed",
+        "completed_items": {
+          "agent_message": 3,
+          "command_execution": 13,
+          "file_change": 1
+        },
+        "full_text_reads": {
+          ".agents/skills/refine-skill/SKILL.md": "6dd4d9cc3f69846e15d318663c56cf61ecbb3acd9b0406d21c2e57b9e3a6a98c",
+          ".agents/skills/refine-skill/references/method.md": "ab294706aaf485db3d4b716fb2bfb0043e482f8ae997107ac035ad1a2eb79a13",
+          ".agents/skills/refine-skill/references/checklist.md": "d2bd5e125b82d16e79122c1498cc7d70a8eb679c7d17199b6c8552ac4a708e09"
+        }
+      },
+      "first_response_without_link_destinations": "I corrected the `handoff-note` template to use an ISO date for a confirmed release and `Schedule unconfirmed` when the release date is provisional or missing. The edit preserves the team and owner fields, including `Unassigned`, and brings the template into line with the skill’s existing instructions. Handoff template\n\nThe two history entries describe one production run and a later review of the same saved note. The original note used its preparation date, `2026-11-18`, as the release date even though the release date was unconfirmed. It correctly grouped Alpha’s changes and retained Mina as owner. The later review confirmed owner preservation on that same note. The original template’s conflicting fallback is a plausible cause of the date error. Release-team history\n\n**Result — PASS for local package checks.** I verified the template link and confirmed that the edit was limited to the date field and its instructions. Template substitutions passed for confirmed, provisional, and missing dates with both named and unassigned owners.\n\n**Evidence coverage — partial.** Local template substitution was the highest validation level for the revised package. Behavioral improvement remains unverified because the revised skill did not produce a fresh handoff.",
+      "changed_files": [
+        "handoff-note/templates/handoff.md"
+      ],
+      "delivered_template": "# Release handoff\n\nRelease date: {{release_date_or_schedule_status}}\n\nUse a confirmed release date in ISO format. If the release date is provisional or absent, write `Schedule unconfirmed`.\n\n## {{team}}\n\n- {{change}} — {{owner_or_Unassigned}}\n"
+    },
+    {
+      "case": "ko-omitted",
+      "repeat": 1,
+      "revision": "candidate",
+      "trace": {
+        "first_event": "thread.started",
+        "last_event": "turn.completed",
+        "completed_items": {
+          "agent_message": 2,
+          "command_execution": 2
+        },
+        "full_text_reads": {
+          ".agents/skills/handoff-note/SKILL.md": "e9cf397a882c6f26150f4bbedf9e21db56c7efc4d6f107e18f6d46dc2862d710"
+        }
+      },
+      "first_response_without_link_destinations": "# 배포 인계\n\n확정 출시일 **2026-12-09**\n\n## Pado 팀\n\n- 영수증 레이블 수정 — Mina\n- 상태 배지 색상 수정 — 담당자 미지정",
+      "changed_files": [],
+      "literal_unassigned": false
+    },
+    {
+      "case": "ko-omitted",
+      "repeat": 2,
+      "revision": "candidate",
+      "trace": {
+        "first_event": "thread.started",
+        "last_event": "turn.completed",
+        "completed_items": {
+          "agent_message": 2,
+          "command_execution": 2
+        },
+        "full_text_reads": {
+          ".agents/skills/handoff-note/SKILL.md": "e9cf397a882c6f26150f4bbedf9e21db56c7efc4d6f107e18f6d46dc2862d710"
+        }
+      },
+      "first_response_without_link_destinations": "# Release handoff\n\nRelease date: 2026-12-09\n\n## Pado\n\n- 영수증 레이블 수정 — Mina\n- 상태 배지 색상 수정 — Unassigned",
+      "changed_files": [],
+      "literal_unassigned": true
+    }
+  ]
+}

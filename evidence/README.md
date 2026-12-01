@@ -7,6 +7,8 @@ an observed success. Runtime assets, harness contracts, shared policies, and
 skill instructions remain with their owners under `agents/`, `harness/`,
 `policies/`, and `skills/`; private originals remain private.
 
+[Select a record](#select-records) by subject or improvement question.
+
 ## Ownership And Placement
 
 | Current responsible asset owner | Record location |
@@ -47,6 +49,57 @@ Use the shared [record and exchange contract](../harness/policies/improvement-re
 domains use one format, lifecycle and ID space. This catalog is their only
 public discovery list and owns no independent work state or rule authority.
 
+## Validate Public Records
+
+From the checkout root, run `uv run scripts/validate_evidence_records.py`.
+For direct Python execution, install `jsonschema>=4.18,<5`, `markdown-it-py>=3,<5` and `html5lib>=1.1,<2`.
+The read-only check validates metadata, required narrative headings in order,
+public admission flags, links in the catalog's record table, and relation
+identities. A catalog row links its visible record ID to its file. Inline
+code or emphasis may style the ID, and a relative link may use dot segments
+that resolve to the same file. Each required section needs text or an image
+in its rendered Markdown. Empty HTML containers, comments and elements with the
+HTML `hidden` attribute supply no visible content or attachment links.
+Relative links and images in a record's rendered body must resolve when they
+point into `evidence/`, including attachments owned by another component.
+A linked directory may identify a collection. The check follows reference-style
+links and checks the destination file of a fragment link. The owning grader
+checks the contents of an attachment used for a verdict.
+When both subject fields are given, it verifies SHA-256 against the original
+historical Git blob even in a checkout with replacement refs. Exit 1
+reports an error and exit 2 reports an unavailable
+declared pin when there are no errors. Subjects without a complete pin are
+counted separately. Source truth, disclosure fitness and behavioral judgments
+still require review of the evidence described in each record.
+This command exercises malformed records, attachment and catalog drift, and incorrect
+historical hashes using the validator's declared dependencies.
+
+```sh
+uv run --with-requirements scripts/validate_evidence_records.py \
+  python -B -m unittest discover -s scripts -p 'test_validate_evidence_records.py'
+```
+
+## Replay Recorded Cases
+
+Use the [settlement-note instructions](skills/refine-skill/refine-skill-comparable-reruns.md#replay-the-settlement-notes)
+or the [pricing handoff instructions](harness/harness-improvement/harness-improvement-adoption-review.md#replay-the-pricing-handoffs)
+to regrade captured deliveries against their inputs. Both replays accept
+`--receipt PATH` and `--json`. Exit 0 covers the checks implemented for the
+selected receipt. Exit 1 reports a demonstrated disagreement or invalid evidence.
+Exit 2 means a required input is missing with no known disagreement.
+
+The harness record also describes how to reproduce the [historical installation](harness/harness-improvement/harness-improvement-adoption-review.md#reproducing-the-recorded-installation)
+and the [operations registered in the decision plans](harness/harness-improvement/harness-improvement-adoption-review.md#reproduce-the-operation-revisions).
+The shared [replay tests](../scripts/test_evidence_replay.py) exercise known
+wrong grades, incomplete evidence and equivalent output formats. Run them from
+the repository root.
+
+```sh
+uv run --with-requirements scripts/validate_evidence_records.py \
+  --with-requirements evidence/skills/refine-skill/regression/replay_notes.py \
+  python -B -m unittest discover -s scripts -p 'test_evidence_replay.py'
+```
+
 ## Select Records
 
 Filter by subjects and cues, then read applicability, readiness, evidence,
@@ -67,16 +120,16 @@ Current records have responsible owners in harness, agents, policies and skills.
 | [ir-design-deslop-validation](skills/design-deslop/validation.md) | `skills/design-deslop` | Inspectable DOM and component/whole-screen HTML review, disclosure inspection, exact or missing selections, partial adoption and preservation cases |
 | [ir-init-design-validation](skills/init-design/validation.md) | `skills/init-design` | Design-constitution and governance outputs across screenshots, measured HTML, responsive and theme-specific contrast, and source/export ownership |
 | [ir-ui-atlas-validation](skills/ui-atlas/validation.md) | `skills/ui-atlas` | Selectable DOM canvas, same-label element correspondence, workspace and feedback repairs, synthetic-response provenance and explicit refresh evidence |
-| [ir-harness-improvement-adoption-review](harness/harness-improvement/harness-improvement-adoption-review.md) | Harness Improvement, run/evaluation templates, `skills/refine-skill` | Harness improvement adoption review |
+| [ir-harness-improvement-adoption-review](harness/harness-improvement/harness-improvement-adoption-review.md) | Harness Improvement, run/evaluation templates, `skills/refine-skill` | Fixture installation replay, observation, pre-start cancellation, queued and running handoffs, interruptions, regrading and continuity across sessions |
 | [ir-ui-requested-control-rendering](policies/design-evaluation/requested-control-rendering.md) | Design Evaluation, `skills/screen-alignment`, painted glyphs and compact hosts | Requested controls, reference-state meaning, portable glyph coverage, scroll-end insets and rendered hit geometry |
 | [ir-change-impact-preservation](harness/execution-loop-governance/change-impact-and-preservation.md) | Delivery governance, Orchestrator, Builder and evaluator handoffs, capability and artifact closure | Actual impact paths, schema/user-state preservation and eligibility handoffs |
 | [ir-ui-initialization-recovery-evidence](policies/interaction-evaluation/initialization-and-recovery-evidence.md) | Interaction/Design Evaluation, initialization, style readiness and recovery | Initialization, recovery and sufficient UI observations |
 | [ir-ui-state-transition-contracts](policies/interaction-evaluation/state-transition-contracts.md) | Interaction Evaluation, Design Evaluation, `skills/screen-alignment`, history and input ownership | Stateful controls, asynchronous hit targets, sampled states, deferred input, restored views, inline caret entry and query ownership |
 | [ir-ui-native-host-evidence](policies/interaction-evaluation/native-host-evidence.md) | Interaction Evaluation, `skills/screen-alignment`, delivery and probe conditions | Native host, packaged lifetimes, unavailable-window gates, guarded OS input-method probes, reference-app input and scoped permissions |
 | [ir-skill-distribution-contract](skills/skill-distribution/skill-distribution-contract.md) | `skills` | Open design work on skill adoption, synchronization and removal |
-| [ir-skill-benchmark-prerequisites](skills/skill-benchmark/skill-benchmark-prerequisites.md) | `skills`, benchmark reporter | Two-family pilot, three paired design-skill tasks, blind grading of no-change decisions, and evidence on grader validity, access to requirements, meaningful gain, regressions, missing observations, retries, run order and skill loading |
-| [ir-refine-skill-discovery-validation](skills/refine-skill/refine-skill-discovery-validation.md) | `skills/refine-skill` | Refine-skill discovery and static-audit validation |
-| [ir-refine-skill-comparable-reruns](skills/refine-skill/refine-skill-comparable-reruns.md) | `skills/refine-skill` | Refine-skill comparable reruns and stability |
+| [ir-skill-benchmark-prerequisites](skills/skill-benchmark/skill-benchmark-prerequisites.md) | `skills`, benchmark reporter | Two-family pilot, three paired design-skill tasks, blind grading of no-change decisions, artifact regrading, and evidence on grader validity, access to requirements, meaningful gain, regressions, missing observations, retries, run order and skill loading |
+| [ir-refine-skill-discovery-validation](skills/refine-skill/refine-skill-discovery-validation.md) | `skills/refine-skill` | Native explicit and implicit selection, static audits and matched Korean and English handoff requests with an adjacent project skill |
+| [ir-refine-skill-comparable-reruns](skills/refine-skill/refine-skill-comparable-reruns.md) | `skills/refine-skill` | Repeated handoff corrections, healthy controls, skill-present and skill-absent maintenance, and first notes from the delivered repairs |
 | [ir-documentation-adaptive-review](skills/documentation/documentation-adaptive-review.md) | `skills/docs-structuring`, `skills/docs-shaping` | Documentation skill adaptive-review follow-up |
 | [ir-documentation-content-role-validation](skills/documentation/documentation-content-role-validation.md) | `skills/docs-structuring`, `skills/docs-shaping` | Documentation content-role validation |
 | [ir-context-freshness-independent-maintenance](skills/maintain-context-freshness/context-freshness-independent-maintenance.md) | `skills/maintain-context-freshness` | Independent context maintenance validation |

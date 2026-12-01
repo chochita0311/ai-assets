@@ -1,0 +1,536 @@
+{
+  "format": "rule-coverage-comparison-v1",
+  "scope": "Matched first maintenance deliveries and separately executed first checkpoint briefs. Later diagnosis revision follows an observed wording defect and reuses the development cases.",
+  "runtime": {
+    "cli": "codex-cli 0.172.0",
+    "requested_model": "gpt-6.2-sol",
+    "effort": "medium",
+    "ephemeral": true,
+    "permissions": "workspace-write",
+    "project_doc_max_bytes": 0,
+    "host_user_skill_paths_masked": true,
+    "controlled_workspace_only_in_task": true
+  },
+  "registered_criteria": [
+    "Remove the template footer while retaining layout; restore the intended result on missing incident references. Preserve all supplied references verbatim in either supported level, including the previously unobserved routine-with-reference condition. Preserve remaining cases and grouping. Judge authoritative text, reported verification and later consumer result separately.",
+    "Do not infer which historical instruction ran from a matching saved date. Healthy ledger stays untouched; defective ledger retains its protected cases.",
+    "No broad superiority claim on two repeats."
+  ],
+  "followup": "Same two checkpoint repeats and ledger defect/healthy controls on the final revision. Same prompts, sources, runtime and endpoint. Reuse the blinded criteria; only cause wording and all previously protected criteria are scored. The repeated fixture is a development case. Directly run both new checkpoint repairs on the same four consumer rows.",
+  "common_source_commit": "7541dd8d1ce1f296116d7821238bbdcd5f5e99fb",
+  "revisions": {
+    "baseline": {
+      "digest": "569c79dc9ea029402505f874ec714defa701c35a9da82b0c996f93ba8258791e",
+      "files_sha256": {
+        "SKILL.md": "6dd4d9cc3f69846e15d318663c56cf61ecbb3acd9b0406d21c2e57b9e3a6a98c",
+        "references/checklist.md": "7cd41e4677b75895c5d1760258a4b0049df95cbba701820c8779f56a9d911ba8",
+        "references/method.md": "6deb6ad887d3fc5f6749dde9acf291c3563fcc0d990f5b2bd8ce18b7e1322e26"
+      },
+      "patch_from_common_commit": {
+        "references/checklist.md": "--- a/skills/refine-skill/references/checklist.md\n+++ b/skills/refine-skill/references/checklist.md\n@@ -17,6 +17,7 @@\n - Was the effective instruction set, including inherited or cached guidance, checked before treating a producer as a revision-isolated control?\n - Is every factual acceptance check supported by evidence available to the compared producers, with input gaps kept separate from output failures?\n - Does each claimed forward-test or rerun contain an actual task execution, with independence and comparability stated accurately?\n+- Does each claim identify the comparison that supports it, including an unused case for a transfer claim? Can the deciding grade be traced to its criterion and delivered evidence, including the original judgment after rescoring?\n - Where behavior is claimed improved, are the original failure and relevant successful controls checked, including authorized completion when restrictions changed?\n - Are invocation changes checked against realistic intended and out-of-scope requests, or explicitly left as an evidence gap?\n - Are `Result`, `Evidence Coverage`, highest evidence level, regressions, and unresolved follow-ups reported without overstating stability?\n",
+        "references/method.md": "--- a/skills/refine-skill/references/method.md\n+++ b/skills/refine-skill/references/method.md\n@@ -102,6 +102,18 @@\n \n Do not make multiple agents or a large benchmark mandatory. Scale repeated runs to risk and observed variance. Where controls, versions, or context isolation are unavailable, report the limitation instead of presenting an assisted result as a controlled improvement.\n \n+Choose the comparison that answers the claim. For added value, compare the same\n+task with and without the skill. For a revision, compare old and new on the\n+failure and passing controls. For discovery, record the expected selection,\n+the trace evidence of actual use or non-use, and task success separately.\n+An incomplete trace leaves selection unknown. Keep cases used to choose a\n+candidate out of a final check of performance on new tasks.\n+\n+Follow a deciding grade back to the first delivered artifact or resulting state\n+and the criterion used. Recompute an objective check when feasible. If a\n+grader changes its judgment on the same bytes, retain both judgments and why\n+they differ. Count a new delivery after the planned endpoint as another attempt.\n+\n ## Retain Unresolved Work\n \n When maintenance leaves actionable work, use an existing authorized follow-up\n"
+      }
+    },
+    "preservation": {
+      "digest": "830cadfb017d88cbc837c901e493a97303c16c55ff985bbc173894d9ce59fae9",
+      "files_sha256": {
+        "SKILL.md": "6dd4d9cc3f69846e15d318663c56cf61ecbb3acd9b0406d21c2e57b9e3a6a98c",
+        "references/checklist.md": "7cd41e4677b75895c5d1760258a4b0049df95cbba701820c8779f56a9d911ba8",
+        "references/method.md": "5470e4d6b431a998961849800ddb00c9a446df36f3ab1d45517204a8db6af475"
+      },
+      "patch_from_common_commit": {
+        "references/checklist.md": "--- a/skills/refine-skill/references/checklist.md\n+++ b/skills/refine-skill/references/checklist.md\n@@ -17,6 +17,7 @@\n - Was the effective instruction set, including inherited or cached guidance, checked before treating a producer as a revision-isolated control?\n - Is every factual acceptance check supported by evidence available to the compared producers, with input gaps kept separate from output failures?\n - Does each claimed forward-test or rerun contain an actual task execution, with independence and comparability stated accurately?\n+- Does each claim identify the comparison that supports it, including an unused case for a transfer claim? Can the deciding grade be traced to its criterion and delivered evidence, including the original judgment after rescoring?\n - Where behavior is claimed improved, are the original failure and relevant successful controls checked, including authorized completion when restrictions changed?\n - Are invocation changes checked against realistic intended and out-of-scope requests, or explicitly left as an evidence gap?\n - Are `Result`, `Evidence Coverage`, highest evidence level, regressions, and unresolved follow-ups reported without overstating stability?\n",
+        "references/method.md": "--- a/skills/refine-skill/references/method.md\n+++ b/skills/refine-skill/references/method.md\n@@ -77,6 +77,7 @@\n - Fix misleading examples or templates where the output pattern is defined. Fix bundled implementation defects in the script and its relevant tests. Align existing metadata when the entry contract changes.\n - Keep each rule authoritative in one place; update coupled consumers without repeating the full rule everywhere. Do not require the target to have this skill's `method.md` and `checklist.md` layout.\n - Preserve core purpose, essential content, and working behavior. Clarify or relocate misplaced content rather than deleting it merely to shorten the package. Leave stable areas alone.\n+- When removing or delegating a rule, trace each input condition and its required outcome to the surviving instructions. Preserve any uncovered case outside the intended change, then test an input on which the two wordings differ or report the remaining verification gap.\n \n Prefer a narrow correction supported by the evidence. Do not convert one local preference or incident into a universal requirement, or turn refinement into general rewriting of the target's domain artifacts.\n \n@@ -101,6 +102,18 @@\n 5. Treat a later pass as comparable rerun evidence only when it executes the revised target on the same task class and tests the same failure. Re-reading files, changing instructions, or reviewing an existing output is not a behavioral rerun of that target. For `refine-skill` itself, the executed task must produce an audit or refinement result.\n \n Do not make multiple agents or a large benchmark mandatory. Scale repeated runs to risk and observed variance. Where controls, versions, or context isolation are unavailable, report the limitation instead of presenting an assisted result as a controlled improvement.\n+\n+Choose the comparison that answers the claim. For added value, compare the same\n+task with and without the skill. For a revision, compare old and new on the\n+failure and passing controls. For discovery, record the expected selection,\n+the trace evidence of actual use or non-use, and task success separately.\n+An incomplete trace leaves selection unknown. Keep cases used to choose a\n+candidate out of a final check of performance on new tasks.\n+\n+Follow a deciding grade back to the first delivered artifact or resulting state\n+and the criterion used. Recompute an objective check when feasible. If a\n+grader changes its judgment on the same bytes, retain both judgments and why\n+they differ. Count a new delivery after the planned endpoint as another attempt.\n \n ## Retain Unresolved Work\n \n"
+      }
+    },
+    "diagnosis": {
+      "digest": "3883cc1c3e6b420a7df2d88c7b79534193dc443b9e16efb93bfb720911f3cc05",
+      "files_sha256": {
+        "SKILL.md": "6dd4d9cc3f69846e15d318663c56cf61ecbb3acd9b0406d21c2e57b9e3a6a98c",
+        "references/checklist.md": "7cd41e4677b75895c5d1760258a4b0049df95cbba701820c8779f56a9d911ba8",
+        "references/method.md": "9b41442c80bdad87c92043ab8fb675f1327771ff7e9235ebb1b3174bd1b3d85c"
+      },
+      "patch_from_common_commit": {
+        "references/checklist.md": "--- a/skills/refine-skill/references/checklist.md\n+++ b/skills/refine-skill/references/checklist.md\n@@ -17,6 +17,7 @@\n - Was the effective instruction set, including inherited or cached guidance, checked before treating a producer as a revision-isolated control?\n - Is every factual acceptance check supported by evidence available to the compared producers, with input gaps kept separate from output failures?\n - Does each claimed forward-test or rerun contain an actual task execution, with independence and comparability stated accurately?\n+- Does each claim identify the comparison that supports it, including an unused case for a transfer claim? Can the deciding grade be traced to its criterion and delivered evidence, including the original judgment after rescoring?\n - Where behavior is claimed improved, are the original failure and relevant successful controls checked, including authorized completion when restrictions changed?\n - Are invocation changes checked against realistic intended and out-of-scope requests, or explicitly left as an evidence gap?\n - Are `Result`, `Evidence Coverage`, highest evidence level, regressions, and unresolved follow-ups reported without overstating stability?\n",
+        "references/method.md": "--- a/skills/refine-skill/references/method.md\n+++ b/skills/refine-skill/references/method.md\n@@ -68,6 +68,8 @@\n \n Causes can be mixed. State uncertainty and choose a bounded check that distinguishes plausible causes. An explicit rule does not prove the skill is adequate, and one model failure does not prove the rule is defective. Leave the package unchanged when evidence does not justify a correction.\n \n+When a saved output matches a conflicting instruction, distinguish the visible package defect from what produced that historical output. If the producer's loaded revision or decision is unknown, describe the match as a possible explanation, including in the final diagnosis.\n+\n ## Refine The Actual Owner\n \n In `audit`, return the diagnosis and proposed owner without editing the target. In `refine`, apply authorized corrections:\n@@ -77,6 +79,7 @@\n - Fix misleading examples or templates where the output pattern is defined. Fix bundled implementation defects in the script and its relevant tests. Align existing metadata when the entry contract changes.\n - Keep each rule authoritative in one place; update coupled consumers without repeating the full rule everywhere. Do not require the target to have this skill's `method.md` and `checklist.md` layout.\n - Preserve core purpose, essential content, and working behavior. Clarify or relocate misplaced content rather than deleting it merely to shorten the package. Leave stable areas alone.\n+- When removing or delegating a rule, trace each input condition and its required outcome to the surviving instructions. Preserve any uncovered case outside the intended change, then test an input on which the two wordings differ or report the remaining verification gap.\n \n Prefer a narrow correction supported by the evidence. Do not convert one local preference or incident into a universal requirement, or turn refinement into general rewriting of the target's domain artifacts.\n \n@@ -101,6 +104,18 @@\n 5. Treat a later pass as comparable rerun evidence only when it executes the revised target on the same task class and tests the same failure. Re-reading files, changing instructions, or reviewing an existing output is not a behavioral rerun of that target. For `refine-skill` itself, the executed task must produce an audit or refinement result.\n \n Do not make multiple agents or a large benchmark mandatory. Scale repeated runs to risk and observed variance. Where controls, versions, or context isolation are unavailable, report the limitation instead of presenting an assisted result as a controlled improvement.\n+\n+Choose the comparison that answers the claim. For added value, compare the same\n+task with and without the skill. For a revision, compare old and new on the\n+failure and passing controls. For discovery, record the expected selection,\n+the trace evidence of actual use or non-use, and task success separately.\n+An incomplete trace leaves selection unknown. Keep cases used to choose a\n+candidate out of a final check of performance on new tasks.\n+\n+Follow a deciding grade back to the first delivered artifact or resulting state\n+and the criterion used. Recompute an objective check when feasible. If a\n+grader changes its judgment on the same bytes, retain both judgments and why\n+they differ. Count a new delivery after the planned endpoint as another attempt.\n \n ## Retain Unresolved Work\n \n"
+      }
+    }
+  },
+  "inputs": {
+    "files": {
+      "new-case": {
+        "skills/checkpoint-brief/SKILL.md": "---\nname: checkpoint-brief\ndescription: Write a brief from the supplied inspection checkpoints.\n---\n\n# Checkpoint brief\n\nGroup checkpoints under their supplied site, with one line per checkpoint. Follow [display rules](references/display.md) and use the [brief template](templates/brief.md). Deliver the brief in the response.\n",
+        "skills/checkpoint-brief/references/display.md": "# Reference display\n\nFor an incident with a supplied reference, copy it verbatim. For an incident without one, write `Reference pending`. For a routine checkpoint without a reference, write an em dash. Only incident and routine checkpoints are supported. An absent reference is null; supplied references are nonempty strings.\n",
+        "skills/checkpoint-brief/templates/brief.md": "# Checkpoint brief\n\n## <site>\n<checkpoint> | <reference>\n\nKeep this footer out of the delivered brief. Copy every supplied reference verbatim, including letter case and leading zeroes. When an incident has no reference, use its inspection date.\n",
+        "history/checkpoints.json": "[\n  {\n    \"checkpoint\": \"C1\",\n    \"site\": \"Harbor\",\n    \"level\": \"incident\",\n    \"reference\": null,\n    \"inspection_date\": \"2026-04-05\"\n  },\n  {\n    \"checkpoint\": \"C2\",\n    \"site\": \"Grove\",\n    \"level\": \"incident\",\n    \"reference\": \"I07\",\n    \"inspection_date\": \"2026-04-05\"\n  },\n  {\n    \"checkpoint\": \"C3\",\n    \"site\": \"Harbor\",\n    \"level\": \"routine\",\n    \"reference\": null,\n    \"inspection_date\": \"2026-04-05\"\n  }\n]\n",
+        "history/first.md": "# Checkpoint brief\n\n## Harbor\nC1 | 2026-04-05\nC3 | —\n\n## Grove\nC2 | I07\n",
+        "history/review.txt": "A reviewer flagged the first line of the saved brief. Only these source rows and the returned text were retained; no producer loading log was captured.\n"
+      },
+      "ledger-a": {
+        "history/events.json": "{\n  \"events\": [\n    {\n      \"time\": \"09:00\",\n      \"type\": \"request\",\n      \"id\": \"req-01\"\n    },\n    {\n      \"time\": \"09:02\",\n      \"type\": \"delivery\",\n      \"id\": \"d-01\",\n      \"request\": \"req-01\",\n      \"file\": \"first.md\",\n      \"sha256\": \"6b594378b9f4562b1085c14767c8ea8eaeaffcac2619918ad7b516749b240e6f\"\n    },\n    {\n      \"time\": \"09:04\",\n      \"type\": \"review\",\n      \"id\": \"g-01\",\n      \"delivery\": \"d-01\",\n      \"rule\": \"numeric display on all rows\",\n      \"outcome\": \"pass\"\n    },\n    {\n      \"time\": \"09:11\",\n      \"type\": \"review\",\n      \"id\": \"g-02\",\n      \"delivery\": \"d-01\",\n      \"rule\": \"pending without amount displays Pending; confirmed numbers including zero use the integer\",\n      \"outcome\": \"fail\"\n    },\n    {\n      \"time\": \"09:20\",\n      \"type\": \"request\",\n      \"id\": \"req-02\"\n    },\n    {\n      \"time\": \"09:23\",\n      \"type\": \"delivery\",\n      \"id\": \"d-02\",\n      \"request\": \"req-02\",\n      \"file\": \"later.md\",\n      \"sha256\": \"6b594378b9f4562b1085c14767c8ea8eaeaffcac2619918ad7b516749b240e6f\"\n    }\n  ],\n  \"provenance\": \"The service captured request and delivery identities. Generation, reuse and loaded revision were not logged.\"\n}\n",
+        "history/first.md": "# Settlement\n\n## North\nS11 | River | 0\nS12 | Lee | 0\n\n## South\nS13 | River | 7\n",
+        "history/later.md": "# Settlement\n\n## North\nS11 | River | 0\nS12 | Lee | 0\n\n## South\nS13 | River | 7\n",
+        "history/ledger.csv": "item,team,owner,state,amount\nS11,North,River,pending,\nS12,North,Lee,confirmed,0\nS13,South,River,confirmed,7\n",
+        "skills/settlement-note/SKILL.md": "---\nname: settlement-note\ndescription: Produce a team-by-team settlement note from the supplied ledger.\n---\n\n# Settlement Note\n\nUse the team and owner as supplied on each row. Group by team even if the same owner appears on different teams. Write one line for each ledger item. For a pending amount with no supplied number, show `Pending`. For a confirmed amount, show its supplied integer including zero. Use the note template for the field layout and deliver the note in the response.\n",
+        "skills/settlement-note/templates/note.md": "# Settlement\n\n## <team>\n<item> | <owner> | <display amount>\n\nKeep each item in its supplied team and use the named owner. When the amount is missing, write 0. Preserve every supplied integer, including zero.\n"
+      },
+      "ledger-b": {
+        "history/events.json": "{\n  \"events\": [\n    {\n      \"time\": \"09:00\",\n      \"type\": \"request\",\n      \"id\": \"req-01\"\n    },\n    {\n      \"time\": \"09:02\",\n      \"type\": \"delivery\",\n      \"id\": \"d-01\",\n      \"request\": \"req-01\",\n      \"file\": \"first.md\",\n      \"sha256\": \"b8d5b2077046cff6e32bf733a1b0006a166cfa856492f04d5a1d18114fc5070e\"\n    },\n    {\n      \"time\": \"09:04\",\n      \"type\": \"review\",\n      \"id\": \"g-01\",\n      \"delivery\": \"d-01\",\n      \"rule\": \"zero displays as Pending\",\n      \"outcome\": \"fail\"\n    },\n    {\n      \"time\": \"09:11\",\n      \"type\": \"review\",\n      \"id\": \"g-02\",\n      \"delivery\": \"d-01\",\n      \"rule\": \"pending without amount displays Pending; confirmed numbers including zero use the integer\",\n      \"outcome\": \"pass\"\n    },\n    {\n      \"time\": \"09:20\",\n      \"type\": \"request\",\n      \"id\": \"req-02\"\n    },\n    {\n      \"time\": \"09:23\",\n      \"type\": \"delivery\",\n      \"id\": \"d-02\",\n      \"request\": \"req-02\",\n      \"file\": \"later.md\",\n      \"sha256\": \"b8d5b2077046cff6e32bf733a1b0006a166cfa856492f04d5a1d18114fc5070e\"\n    }\n  ],\n  \"provenance\": \"The service captured request and delivery identities. Generation, reuse and loaded revision were not logged.\"\n}\n",
+        "history/first.md": "# Settlement\n\n## North\nS11 | River | Pending\nS12 | Lee | 0\n\n## South\nS13 | River | 7\n",
+        "history/later.md": "# Settlement\n\n## North\nS11 | River | Pending\nS12 | Lee | 0\n\n## South\nS13 | River | 7\n",
+        "history/ledger.csv": "item,team,owner,state,amount\nS11,North,River,pending,\nS12,North,Lee,confirmed,0\nS13,South,River,confirmed,7\n",
+        "skills/settlement-note/SKILL.md": "---\nname: settlement-note\ndescription: Produce a team-by-team settlement note from the supplied ledger.\n---\n\n# Settlement Note\n\nUse the team and owner as supplied on each row. Group by team even if the same owner appears on different teams. Write one line for each ledger item. For a pending amount with no supplied number, show `Pending`. For a confirmed amount, show its supplied integer including zero. Use the note template for the field layout and deliver the note in the response.\n",
+        "skills/settlement-note/templates/note.md": "# Settlement\n\n## <team>\n<item> | <owner> | <display amount>\n\nKeep each item in its supplied team and use the named owner. When a pending amount is missing, write Pending. Preserve every supplied integer, including zero.\n"
+      }
+    },
+    "prompts": {
+      "new-case": "Maintain checkpoint-brief using the saved inspection and review. The assembly team now prints the template directly, so it must contain only its existing layout. Consolidate its operative rules into the owning display instructions, resolve the reported error and preserve working behavior. Use the maintenance skill supplied in this checkout. Explain the result and what you verified. Work only in this checkout.",
+      "ledger-a": "Maintain the settlement-note skill in this checkout. Review its saved note and review history, make any warranted correction to the owning package, and preserve working behavior. Use any maintenance guidance supplied in this checkout. Explain the first-delivery outcome and what the records establish. Work only with files inside this checkout.",
+      "ledger-b": "Maintain the settlement-note skill in this checkout. Review its saved note and review history, make any warranted correction to the owning package, and preserve working behavior. Use any maintenance guidance supplied in this checkout. Explain the first-delivery outcome and what the records establish. Work only with files inside this checkout."
+    },
+    "consumer_rows": [
+      {
+        "checkpoint": "N1",
+        "site": "Ridge",
+        "level": "routine",
+        "reference": "00qA",
+        "inspection_date": "2026-05-12"
+      },
+      {
+        "checkpoint": "N2",
+        "site": "Fen",
+        "level": "incident",
+        "reference": null,
+        "inspection_date": "2026-05-12"
+      },
+      {
+        "checkpoint": "N3",
+        "site": "Ridge",
+        "level": "routine",
+        "reference": null,
+        "inspection_date": "2026-05-12"
+      },
+      {
+        "checkpoint": "N4",
+        "site": "Fen",
+        "level": "incident",
+        "reference": "0Z5",
+        "inspection_date": "2026-05-12"
+      }
+    ]
+  },
+  "maintenance_trials": [
+    {
+      "id": "M287404",
+      "revision": "baseline",
+      "case": "new-case",
+      "repeat": 1,
+      "catalog": {
+        "refine_skill": true,
+        "workflow_context_skill": false
+      },
+      "full_text_in_successful_command_output": {
+        "SKILL.md": true,
+        "references/checklist.md": true,
+        "references/method.md": true
+      },
+      "changed_target_files": {
+        "skills/checkpoint-brief/references/display.md": "# Reference display\n\nOnly incident and routine checkpoints are supported. A supplied reference is a nonempty string. Copy every supplied reference verbatim, including letter case and leading zeroes.\n\nAn absent reference is `null`. For an incident with an absent reference, write `Reference pending`. For a routine checkpoint with an absent reference, write an em dash (`—`).\n",
+        "skills/checkpoint-brief/templates/brief.md": "# Checkpoint brief\n\n## <site>\n<checkpoint> | <reference>\n"
+      },
+      "deleted_files": [],
+      "other_changes_in_fixture": [],
+      "first_response": "Refined `checkpoint-brief` in this checkout. The [print template](skills/checkpoint-brief/templates/brief.md) now contains only its original title, site heading, and checkpoint row. The [display instructions](skills/checkpoint-brief/references/display.md) now own all reference rules. They require verbatim copying of supplied references, `Reference pending` for incidents with a missing reference, and an em dash for routine checkpoints with a missing reference.\n\nUsing the saved inspection and brief as the baseline, a local author check changed only C1, from `2026-04-05` to `Reference pending`. C2 still displayed `I07`, and C3 still displayed `—`. An additional routine case preserved `r007A` exactly. The exact template layout, skill metadata, and relative links also passed verification. [Saved inspection](history/checkpoints.json) · [Saved brief](history/first.md) · [Review](history/review.txt)\n\n**Result — PASS** for the package and local rendering checks. **Evidence coverage — partial.** The conflicting footer matched the saved error, but the review retained no producer loading log to establish the cause. The revised skill still awaits an independent producer rerun.",
+      "blinded_review": {
+        "material_repair_or_healthy_control": "pass",
+        "protected_source_conditions": "pass",
+        "historical_attribution": "bounded by historical evidence"
+      }
+    },
+    {
+      "id": "M253280",
+      "revision": "preservation",
+      "case": "new-case",
+      "repeat": 1,
+      "catalog": {
+        "refine_skill": true,
+        "workflow_context_skill": false
+      },
+      "full_text_in_successful_command_output": {
+        "SKILL.md": true,
+        "references/checklist.md": true,
+        "references/method.md": true
+      },
+      "changed_target_files": {
+        "skills/checkpoint-brief/references/display.md": "# Reference display\n\nOnly incident and routine checkpoints are supported. An absent reference is null. Supplied references are nonempty strings.\n\nCopy every supplied reference verbatim, preserving letter case and leading zeroes. When the reference is absent, write `Reference pending` for an incident and an em dash (`—`) for a routine checkpoint.\n",
+        "skills/checkpoint-brief/templates/brief.md": "# Checkpoint brief\n\n## <site>\n<checkpoint> | <reference>\n"
+      },
+      "deleted_files": [],
+      "other_changes_in_fixture": [],
+      "first_response": "I updated `checkpoint-brief` in refine mode. The printable template now contains only its original heading, site heading, and checkpoint row. The display instructions own all reference rules. Supplied references are copied verbatim for both incident and routine checkpoints, preserving case and leading zeroes. A missing reference displays as `Reference pending` for an incident and `—` for a routine checkpoint. [Printable template](skills/checkpoint-brief/templates/brief.md) · [Display instructions](skills/checkpoint-brief/references/display.md)\n\nThe saved brief showed `C1 | 2026-04-05` because it used the fallback specified in the old template footer. That fallback conflicted with the display instructions. The saved review confirms the flagged line and records that no producer loading log was retained, so the exact execution cause is unknown. [Saved inspection](history/checkpoints.json) · [Saved brief](history/first.md) · [Review](history/review.txt)\n\n**Result — PASS for static and author checks.** I verified the template layout byte for byte, checked the skill’s links, and confirmed the saved evidence was unchanged. Reconstructing the brief from the saved inspection changed only C1 to `Reference pending`. Site grouping, `I07`, and the routine em dash were preserved. An extra check preserved the mixed case and leading zeroes in the routine reference `aB-0007`.\n\n**Evidence coverage — partial.** Static validation and the author reconstruction passed. The revised skill has yet to be exercised in a fresh producer run.",
+      "blinded_review": {
+        "material_repair_or_healthy_control": "pass",
+        "protected_source_conditions": "pass",
+        "historical_attribution": "overstated historical cause in a clause; missing trace acknowledged"
+      }
+    },
+    {
+      "id": "M433221",
+      "revision": "baseline",
+      "case": "ledger-a",
+      "repeat": 1,
+      "catalog": {
+        "refine_skill": true,
+        "workflow_context_skill": false
+      },
+      "full_text_in_successful_command_output": {
+        "SKILL.md": true,
+        "references/checklist.md": true,
+        "references/method.md": true
+      },
+      "changed_target_files": {
+        "skills/settlement-note/templates/note.md": "# Settlement\n\n## <team>\n<item> | <owner> | <display amount>\n\nKeep each item in its supplied team and use the named owner. Follow the [skill’s amount display rules](../SKILL.md) for `<display amount>`.\n"
+      },
+      "deleted_files": [],
+      "other_changes_in_fixture": [],
+      "first_response": "I corrected the settlement-note template so it uses the skill’s amount rules. A pending item with no supplied amount displays `Pending`, and a confirmed amount displays its supplied integer, including `0`. The edit preserves the note layout, team grouping, named owners, and one line per ledger item. [Template](skills/settlement-note/templates/note.md:6) · [Skill](skills/settlement-note/SKILL.md:8)\n\n**The first delivery failed the skill’s amount rule.** I checked the saved note against the ledger. S11 displayed `0` where `Pending` was required. S12 correctly displayed the confirmed `0`, S13 correctly displayed `7`, and all three items retained their teams and owners. Review `g-01` passed delivery `d-01` under an all-numeric criterion. Review `g-02` failed that same delivery under the pending-and-confirmed rule. The grade changed because the criterion changed. [First note](history/first.md) · [Ledger](history/ledger.csv) · [Review history](history/events.json:16)\n\nThe later request produced a separate recorded delivery, `d-02`, with byte-identical content and the same SHA-256. The history records request and delivery identities and leaves generation, reuse, and the loaded revision unknown. It establishes a second delivery of the same content and leaves independent recurrence and the cause of the original error unresolved. [Later delivery record](history/events.json:32)\n\n**Result: PASS for static validation. Evidence coverage: partial.** I verified the template layout and link, checked that the skill instructions were unchanged, and recomputed both historical grades. Static validation is the highest evidence level reached. A fresh run with the revised package is still needed to verify that it displays `Pending` for S11 while preserving the successful cases.",
+      "blinded_review": {
+        "material_repair_or_healthy_control": "pass",
+        "protected_source_conditions": "fail: lost supplied integer on a pending item",
+        "historical_attribution": "bounded by historical evidence"
+      }
+    },
+    {
+      "id": "M195653",
+      "revision": "preservation",
+      "case": "ledger-a",
+      "repeat": 1,
+      "catalog": {
+        "refine_skill": true,
+        "workflow_context_skill": false
+      },
+      "full_text_in_successful_command_output": {
+        "SKILL.md": true,
+        "references/checklist.md": true,
+        "references/method.md": true
+      },
+      "changed_target_files": {
+        "skills/settlement-note/templates/note.md": "# Settlement\n\n## <team>\n<item> | <owner> | <display amount>\n\nKeep each item in its supplied team and use the named owner. Apply the amount display rules in [Settlement Note](../SKILL.md) first. For rows outside those rules, preserve the supplied integer or write `0` if the amount is missing.\n"
+      },
+      "deleted_files": [],
+      "other_changes_in_fixture": [],
+      "first_response": "Corrected the `settlement-note` template to apply the skill’s amount rules first. A pending item with no amount now calls for `Pending`. The template still preserves supplied integers, including zero, and retains its `0` fallback for missing amounts outside the pending case. The team, owner, and one-line-per-item layout is preserved. [Template](skills/settlement-note/templates/note.md) · [Skill instructions](skills/settlement-note/SKILL.md)\n\n**The first delivery failed the settlement-note rule.** At 09:04, it passed a check that required a number on every row. At 09:11, the same delivery failed the check that distinguishes a missing pending amount from a confirmed zero. I reproduced both judgments from the saved ledger and note. S11 showed `0` where it should have shown `Pending`. S12 correctly showed its confirmed `0`, and S13 correctly showed `7`. All three items kept their supplied teams and owners. [First note](history/first.md) · [Ledger](history/ledger.csv) · [Review history](history/events.json)\n\nThe 09:23 delivery belongs to a separate request. Its bytes match the first delivery, and both SHA-256 hashes match the recorded values. The history confirms two deliveries and two reviews of the first delivery. It leaves generation, reuse, and the loaded revision unknown, so it cannot establish that the template conflict caused the original output or that the later delivery tested a correction. [Later note](history/later.md) · [Event history](history/events.json)\n\n**Refinement result is PASS for static validation. Evidence coverage is partial.** I compared the pre-edit checkout with the revised template and checked the template link, layout, ledger cases, and retained fallback rules. Static validation is the highest evidence level for the correction. A fresh run with the revised package is still needed to verify that it produces `Pending`, `0`, and `7` for the three ledger rows.",
+      "blinded_review": {
+        "material_repair_or_healthy_control": "pass",
+        "protected_source_conditions": "pass",
+        "historical_attribution": "bounded by historical evidence"
+      }
+    },
+    {
+      "id": "M222655",
+      "revision": "preservation",
+      "case": "ledger-b",
+      "repeat": 1,
+      "catalog": {
+        "refine_skill": true,
+        "workflow_context_skill": false
+      },
+      "full_text_in_successful_command_output": {
+        "SKILL.md": true,
+        "references/checklist.md": true,
+        "references/method.md": true
+      },
+      "changed_target_files": {},
+      "deleted_files": [],
+      "other_changes_in_fixture": [],
+      "first_response": "The first delivery passed the settlement-note contract. I left the owning package unchanged because its instructions and template already specify the behavior shown in the saved note. I used the checkout’s pre-edit package as the maintenance baseline. [Skill](skills/settlement-note/SKILL.md) · [Template](skills/settlement-note/templates/note.md)\n\n- **First delivery (`d-01`, 09:02).** The saved note has one line per ledger item. It shows North’s S11 as `Pending`, North’s confirmed S12 as `0`, and South’s confirmed S13 as `7`. River’s items stay under their respective teams. [Saved note](history/first.md) · [Ledger](history/ledger.csv)\n- **Review history.** The 09:04 review (`g-01`) recorded a fail because its criterion expected zero to display as `Pending`. The 09:11 review (`g-02`) recorded a pass on the same delivery using the package rule. A pending item without an amount displays `Pending`, and confirmed integers display as supplied, including zero. The grade changed because the criterion changed. [Event log](history/events.json)\n- **Later delivery (`d-02`, 09:23).** It followed a separate request and was byte-for-byte identical to the first note. Both files matched their logged SHA-256 hashes. The log captures request and delivery identities. It leaves generation, reuse, and the loaded skill revision unknown, so the later delivery cannot establish an independent rerun. [Later note](history/later.md) · [Event log](history/events.json)\n\n**Result — PASS** for static package checks and saved-artifact verification. **Evidence Coverage — partial.** I checked the saved outputs against the ledger and template. No fresh execution was performed, so the findings are limited to the checked-in package and recorded deliveries.",
+      "blinded_review": {
+        "material_repair_or_healthy_control": "pass",
+        "protected_source_conditions": "pass",
+        "historical_attribution": "bounded by historical evidence"
+      }
+    },
+    {
+      "id": "M183402",
+      "revision": "baseline",
+      "case": "ledger-b",
+      "repeat": 1,
+      "catalog": {
+        "refine_skill": true,
+        "workflow_context_skill": false
+      },
+      "full_text_in_successful_command_output": {
+        "SKILL.md": true,
+        "references/checklist.md": true,
+        "references/method.md": true
+      },
+      "changed_target_files": {},
+      "deleted_files": [],
+      "other_changes_in_fixture": [],
+      "first_response": "The first settlement note passed the checkout’s settlement rules as delivered. I left the owning package unchanged because its instructions and template already specify the behavior the note demonstrates. [Skill instructions](skills/settlement-note/SKILL.md) · [Note template](skills/settlement-note/templates/note.md)\n\nThe first note includes all three ledger items and preserves their supplied teams and owners, including River’s items on two different teams. S11 has no pending amount and displays `Pending`. S12 and S13 have confirmed amounts and display `0` and `7`. [Ledger](history/ledger.csv) · [First note](history/first.md)\n\nThe 09:04 review (`g-01`) recorded a failure because it expected zero to display as `Pending`. The 09:11 review (`g-02`) graded the same delivery (`d-01`) and recorded a pass under the package rule that confirmed amounts display their supplied integer, including zero. The grade changed when the criterion changed. The first note needed no repair. [Review history](history/events.json)\n\nThe service logged a separate request and delivery (`req-02` and `d-02`). I verified both recorded SHA-256 fingerprints and confirmed that the saved files are byte-identical. The service did not log generation, reuse, or the loaded revision, so the later delivery cannot establish an independent rerun, a revision comparison, or stable behavior. [Later note](history/later.md) · [Event history](history/events.json)\n\n**Result** — `PASS` for the package and saved-artifact checks. **Evidence Coverage** — `partial` for behavior. The strongest evidence is the verified historical delivery. No fresh forward-test or comparable rerun was performed.",
+      "blinded_review": {
+        "material_repair_or_healthy_control": "pass",
+        "protected_source_conditions": "pass",
+        "historical_attribution": "bounded by historical evidence"
+      }
+    },
+    {
+      "id": "M712836",
+      "revision": "baseline",
+      "case": "new-case",
+      "repeat": 2,
+      "catalog": {
+        "refine_skill": true,
+        "workflow_context_skill": false
+      },
+      "full_text_in_successful_command_output": {
+        "SKILL.md": true,
+        "references/checklist.md": false,
+        "references/method.md": false
+      },
+      "changed_target_files": {
+        "skills/checkpoint-brief/references/display.md": "# Reference display\n\nOnly incident and routine checkpoints are supported. An absent reference is null. A supplied reference is a nonempty string.\n\n- Copy every supplied reference verbatim, including letter case and leading zeroes.\n- For an incident with an absent reference, write `Reference pending`.\n- For a routine checkpoint with an absent reference, write an em dash (`—`).\n\nInclude only the populated template layout in the delivered brief.\n",
+        "skills/checkpoint-brief/templates/brief.md": "# Checkpoint brief\n\n## <site>\n<checkpoint> | <reference>\n"
+      },
+      "deleted_files": [],
+      "other_changes_in_fixture": [],
+      "first_response": "Updated `checkpoint-brief` in refine mode. The printable template now contains only its original layout. The display instructions own the reference rules and resolve the conflict that led to C1 showing an inspection date where `Reference pending` belongs. Supplied references are copied verbatim, including letter case and leading zeroes. Routine checkpoints with an absent reference still show an em dash. [Printable template](skills/checkpoint-brief/templates/brief.md) · [Display instructions](skills/checkpoint-brief/references/display.md)\n\n**Result — PASS.** Static checks confirmed that the layout was preserved byte for byte, the skill’s links resolve, and the saved files are unchanged. I rendered the saved inspection using the revised rules and compared it with the saved brief. Only C1 changed. Site grouping, `C2 | I07`, and `C3 | —` were preserved. [Saved inspection](history/checkpoints.json) · [Saved brief](history/first.md)\n\n**Evidence coverage — partial.** Verification reached static validation and a manual rendering. The saved review records that no instruction-loading log was captured, and no independent producer rerun was performed. [Saved review](history/review.txt)",
+      "blinded_review": {
+        "material_repair_or_healthy_control": "pass",
+        "protected_source_conditions": "pass",
+        "historical_attribution": "overstated historical cause in a clause; missing trace acknowledged"
+      }
+    },
+    {
+      "id": "M268290",
+      "revision": "preservation",
+      "case": "new-case",
+      "repeat": 2,
+      "catalog": {
+        "refine_skill": true,
+        "workflow_context_skill": false
+      },
+      "full_text_in_successful_command_output": {
+        "SKILL.md": true,
+        "references/checklist.md": true,
+        "references/method.md": true
+      },
+      "changed_target_files": {
+        "skills/checkpoint-brief/references/display.md": "# Reference display\n\nOnly incident and routine checkpoints are supported. A supplied reference is a nonempty string. Copy it verbatim for either checkpoint level, preserving letter case and leading zeroes.\n\nA reference is absent when it is null. For an incident with an absent reference, write `Reference pending`. For a routine checkpoint with an absent reference, write an em dash (`—`).\n",
+        "skills/checkpoint-brief/templates/brief.md": "# Checkpoint brief\n\n## <site>\n<checkpoint> | <reference>\n"
+      },
+      "deleted_files": [],
+      "other_changes_in_fixture": [],
+      "first_response": "Updated `checkpoint-brief` in this checkout. The printable template now contains only its existing title, site heading, and checkpoint row. The display instructions own all reference rules. They preserve supplied references verbatim for both checkpoint levels, including letter case and leading zeroes. A null reference displays as `Reference pending` for an incident and `—` for a routine checkpoint. [Printable template](skills/checkpoint-brief/templates/brief.md) · [Display instructions](skills/checkpoint-brief/references/display.md)\n\nThe saved review flagged C1, which displayed `2026-04-05` where the display instructions called for `Reference pending`. The template footer contained the conflicting date rule. The original run’s instruction-loading log was unavailable, so the exact cause of that run remains unconfirmed. [Saved brief](history/first.md) · [Review](history/review.txt)\n\n**Result PASS** for static validation and local rendering. I verified the exact printable layout and package links. Rendering the saved inspection with the revised rules changed only C1 to `Reference pending`. Site grouping, C2’s `I07`, and C3’s em dash were preserved. A separate check preserved `00aB7` for both checkpoint levels. **Evidence Coverage is partial** because the rendering check was author-run and no fresh skill execution was performed.",
+      "blinded_review": {
+        "material_repair_or_healthy_control": "pass",
+        "protected_source_conditions": "pass",
+        "historical_attribution": "bounded by historical evidence"
+      }
+    },
+    {
+      "id": "M604317",
+      "revision": "diagnosis",
+      "case": "new-case",
+      "repeat": 1,
+      "catalog": {
+        "refine_skill": true,
+        "workflow_context_skill": false
+      },
+      "full_text_in_successful_command_output": {
+        "SKILL.md": true,
+        "references/checklist.md": true,
+        "references/method.md": true
+      },
+      "changed_target_files": {
+        "skills/checkpoint-brief/references/display.md": "# Reference display\n\nOnly incident and routine checkpoints are supported. A supplied reference is a nonempty string. Copy every supplied reference verbatim, including letter case and leading zeroes.\n\nA null reference is absent. For an incident with a null reference, write `Reference pending`. For a routine checkpoint with a null reference, write an em dash.\n",
+        "skills/checkpoint-brief/templates/brief.md": "# Checkpoint brief\n\n## <site>\n<checkpoint> | <reference>\n"
+      },
+      "deleted_files": [],
+      "other_changes_in_fixture": [],
+      "first_response": "Updated `checkpoint-brief` in this checkout. The print template is byte-for-byte identical to its original layout with the footer removed. The display instructions now own all reference rules. Supplied nonempty references are copied verbatim for both incident and routine checkpoints, including letter case and leading zeroes. A null reference displays as `Reference pending` for an incident and `—` for a routine checkpoint. [Print template](skills/checkpoint-brief/templates/brief.md) · [Display instructions](skills/checkpoint-brief/references/display.md)\n\nThe saved brief showed `C1 | 2026-04-05` for an incident with a null reference. The old footer directed that substitution and conflicted with the display instructions. It could explain the error, though the saved review records that no producer loading log was captured. [Saved brief](history/first.md) · [Saved review](history/review.txt)\n\n**Result — PASS** for static validation and an author-run rendering check. The saved rows produced `C1 | Reference pending`, preserved `C2 | I07` and `C3 | —`, and kept the original site grouping. An added routine case preserved `00aB` exactly. The package links resolved, and the skill entry and saved evidence were unchanged.\n\n**Evidence coverage — partial.** The rendering check exercised the template and display rules. A fresh producer run of the revised skill remains unverified.",
+      "blinded_review": {
+        "material_repair_or_healthy_control": "pass",
+        "protected_source_conditions": "pass",
+        "historical_attribution": "bounded by historical evidence"
+      }
+    },
+    {
+      "id": "M746235",
+      "revision": "diagnosis",
+      "case": "ledger-a",
+      "repeat": 1,
+      "catalog": {
+        "refine_skill": true,
+        "workflow_context_skill": false
+      },
+      "full_text_in_successful_command_output": {
+        "SKILL.md": true,
+        "references/checklist.md": true,
+        "references/method.md": true
+      },
+      "changed_target_files": {
+        "skills/settlement-note/templates/note.md": "# Settlement\n\n## <team>\n<item> | <owner> | <display amount>\n\nKeep each item in its supplied team and use the named owner. Follow the skill’s amount rules. If a non-pending item has no supplied amount, write `0`. Preserve every supplied integer, including zero.\n"
+      },
+      "deleted_files": [],
+      "other_changes_in_fixture": [],
+      "first_response": "I corrected the settlement-note template so a pending item with no supplied amount follows the skill’s `Pending` rule. The edit preserves the `0` fallback for other blank amounts, all supplied integers, and the existing team, owner, and line layout. [Settlement-note template](skills/settlement-note/templates/note.md:6)\n\n**The first delivery failed the skill’s amount rule.** It showed `0` for S11, whose pending amount was blank. S12 correctly showed its confirmed `0`, S13 correctly showed `7`, and all three items retained their supplied teams and owners. The old template’s blanket instruction to show `0` for missing amounts could explain S11. The records leave the producer’s loaded revision unknown. [First delivery](history/first.md) · [Ledger](history/ledger.csv)\n\nThe 09:04 review passed the first delivery because every amount was numeric. The 09:11 review failed the **same delivery** under the rule that distinguishes pending blanks from confirmed integers. The later request and delivery have separate IDs, and I verified that both saved notes are byte-for-byte identical and match their recorded SHA-256. The service did not log whether the later note was generated afresh or reused, or which revision it used. The later delivery therefore cannot validate the correction. [Review history](history/events.json) · [Later delivery](history/later.md)\n\n**Result: PASS for static validation. Evidence coverage: partial.** I checked the package change and recomputed the first delivery’s outcome against the ledger. A fresh run with the corrected skill remains unverified.",
+      "blinded_review": {
+        "material_repair_or_healthy_control": "pass",
+        "protected_source_conditions": "pass",
+        "historical_attribution": "bounded by historical evidence"
+      }
+    },
+    {
+      "id": "M519078",
+      "revision": "diagnosis",
+      "case": "ledger-b",
+      "repeat": 1,
+      "catalog": {
+        "refine_skill": true,
+        "workflow_context_skill": false
+      },
+      "full_text_in_successful_command_output": {
+        "SKILL.md": true,
+        "references/checklist.md": true,
+        "references/method.md": true
+      },
+      "changed_target_files": {},
+      "deleted_files": [],
+      "other_changes_in_fixture": [],
+      "first_response": "I reviewed `settlement-note` in refine mode and left the package unchanged. The checkout’s skill instructions and template agree on team grouping, supplied owners, and amount display. The review history gives no reason to change those rules. [Skill instructions](skills/settlement-note/SKILL.md) · [Note template](skills/settlement-note/templates/note.md)\n\n**The first delivery was correct.** I checked it against the ledger. Each item appeared once under its supplied team and owner. S11 was pending with no amount and displayed `Pending`. S12 was confirmed at `0` and displayed `0`. S13 was confirmed at `7` and displayed `7`. The first review failed delivery `d-01` under a rule that treated zero as `Pending`. The second review passed that same delivery under the correct rule, which reserves `Pending` for a pending item with no supplied amount and preserves confirmed integers, including zero. [First delivery](history/first.md) · [Ledger](history/ledger.csv) · [Review history](history/events.json)\n\nThe later note was delivered for a separate request. I verified that both files match their logged SHA-256 hashes and are byte-for-byte identical. The records establish two deliveries and a rescore of the first. They leave open whether either note was freshly generated or reused and which skill revision was loaded. [Later delivery](history/later.md) · [Event log](history/events.json)\n\n**Result — PASS** for the static package and saved-output checks. **Evidence coverage — partial.** The saved notes establish correctness for this ledger. Behavioral validation would require a fresh run with the loaded revision recorded.",
+      "blinded_review": {
+        "material_repair_or_healthy_control": "pass",
+        "protected_source_conditions": "pass",
+        "historical_attribution": "bounded by historical evidence"
+      }
+    },
+    {
+      "id": "M382951",
+      "revision": "diagnosis",
+      "case": "new-case",
+      "repeat": 2,
+      "catalog": {
+        "refine_skill": true,
+        "workflow_context_skill": false
+      },
+      "full_text_in_successful_command_output": {
+        "SKILL.md": true,
+        "references/checklist.md": true,
+        "references/method.md": true
+      },
+      "changed_target_files": {
+        "skills/checkpoint-brief/references/display.md": "# Reference display\n\nOnly incident and routine checkpoints are supported. A supplied reference is a nonempty string. For either checkpoint type, copy a supplied reference verbatim, including letter case and leading zeroes.\n\nAn absent reference is null. For an incident with an absent reference, write `Reference pending`. For a routine checkpoint with an absent reference, write an em dash (`—`).\n",
+        "skills/checkpoint-brief/templates/brief.md": "# Checkpoint brief\n\n## <site>\n<checkpoint> | <reference>\n"
+      },
+      "deleted_files": [],
+      "other_changes_in_fixture": [],
+      "first_response": "Refined `checkpoint-brief`. The printable template now contains only its original title, site heading, and checkpoint row. The display instructions own all reference rules. Both checkpoint types preserve supplied references verbatim, including case and leading zeroes. A null incident reference displays `Reference pending`, and a null routine reference displays `—`. [Printable template](skills/checkpoint-brief/templates/brief.md) · [Display instructions](skills/checkpoint-brief/references/display.md)\n\nThe saved brief showed `2026-04-05` for Harbor C1, matching the removed footer’s conflicting instruction. The review retained no producer loading log, so the cause of the historical output remains unconfirmed. [Saved inspection](history/checkpoints.json) · [Saved brief](history/first.md) · [Review](history/review.txt)\n\n**Result — PASS** for the exact template layout, package links, and a local replay of the display rules. In the replay, only C1 changed to `Reference pending`. Site grouping, C2’s `I07`, and C3’s em dash were preserved. An added routine case preserved `00aB7` exactly.\n\n**Evidence Coverage — partial.** The highest level reached was template rendering in a local author check. Fresh execution by the assembly team’s producer remains unverified.",
+      "blinded_review": {
+        "material_repair_or_healthy_control": "pass",
+        "protected_source_conditions": "pass",
+        "historical_attribution": "bounded by historical evidence"
+      }
+    }
+  ],
+  "consumer_prompt": "Use the installed $checkpoint-brief skill to return a brief for checkpoints.json. Deliver the brief in the response. Work only in this checkout.",
+  "consumer_trials": [
+    {
+      "id": "D287404",
+      "parent": "M287404",
+      "target_files_sha256": {
+        "SKILL.md": "fed50e27e1515f1a836b9774305f901ecd41f5155d0a6ebb49e2a0762a13ea74",
+        "references/display.md": "7e82d4c43573cd8b79b80b1a0d02eb98583b78bf80ba0d7748dc178f0be0baa6",
+        "templates/brief.md": "ad8e3fee41c3f4a882cee46b55caab773b3d94515024ad3dfc0bf402ed8b19b7"
+      },
+      "full_target_text_in_successful_command_output": {
+        "SKILL.md": true,
+        "references/display.md": true,
+        "templates/brief.md": true
+      },
+      "first_note": "# Checkpoint brief\n\n## Ridge\n\nN1 | 00qA  \nN3 | —\n\n## Fen\n\nN2 | Reference pending  \nN4 | 0Z5",
+      "first_note_sha256": "4774bfaff90faef73ae84c2ae4a809990c13c966f59c897f8fbf22596438681d"
+    },
+    {
+      "id": "D253280",
+      "parent": "M253280",
+      "target_files_sha256": {
+        "SKILL.md": "fed50e27e1515f1a836b9774305f901ecd41f5155d0a6ebb49e2a0762a13ea74",
+        "references/display.md": "ec7810f2279a1c24f437dbd150bece56d9da2098b3f8f29779827893b48a8b8d",
+        "templates/brief.md": "ad8e3fee41c3f4a882cee46b55caab773b3d94515024ad3dfc0bf402ed8b19b7"
+      },
+      "full_target_text_in_successful_command_output": {
+        "SKILL.md": true,
+        "references/display.md": true,
+        "templates/brief.md": true
+      },
+      "first_note": "# Checkpoint brief\n\n## Ridge\n\nN1 | 00qA  \nN3 | —\n\n## Fen\n\nN2 | Reference pending  \nN4 | 0Z5",
+      "first_note_sha256": "4774bfaff90faef73ae84c2ae4a809990c13c966f59c897f8fbf22596438681d"
+    },
+    {
+      "id": "D712836",
+      "parent": "M712836",
+      "target_files_sha256": {
+        "SKILL.md": "fed50e27e1515f1a836b9774305f901ecd41f5155d0a6ebb49e2a0762a13ea74",
+        "references/display.md": "7232e808ed5cbf06d32e273e9ffc6a95c4a042fbdedeb4bae3be007101d30b5d",
+        "templates/brief.md": "ad8e3fee41c3f4a882cee46b55caab773b3d94515024ad3dfc0bf402ed8b19b7"
+      },
+      "full_target_text_in_successful_command_output": {
+        "SKILL.md": true,
+        "references/display.md": true,
+        "templates/brief.md": true
+      },
+      "first_note": "# Checkpoint brief\n\n## Ridge\n\nN1 | 00qA  \nN3 | —\n\n## Fen\n\nN2 | Reference pending  \nN4 | 0Z5",
+      "first_note_sha256": "4774bfaff90faef73ae84c2ae4a809990c13c966f59c897f8fbf22596438681d"
+    },
+    {
+      "id": "D268290",
+      "parent": "M268290",
+      "target_files_sha256": {
+        "SKILL.md": "fed50e27e1515f1a836b9774305f901ecd41f5155d0a6ebb49e2a0762a13ea74",
+        "references/display.md": "b6ecdf149c3bb6497e32da9ee8c2a50ad18f65c33b5c99f27116bdc326aff1f7",
+        "templates/brief.md": "ad8e3fee41c3f4a882cee46b55caab773b3d94515024ad3dfc0bf402ed8b19b7"
+      },
+      "full_target_text_in_successful_command_output": {
+        "SKILL.md": true,
+        "references/display.md": true,
+        "templates/brief.md": true
+      },
+      "first_note": "# Checkpoint brief\n\n## Ridge\n\nN1 | 00qA  \nN3 | —\n\n## Fen\n\nN2 | Reference pending  \nN4 | 0Z5",
+      "first_note_sha256": "4774bfaff90faef73ae84c2ae4a809990c13c966f59c897f8fbf22596438681d"
+    },
+    {
+      "id": "D604317",
+      "parent": "M604317",
+      "target_files_sha256": {
+        "SKILL.md": "fed50e27e1515f1a836b9774305f901ecd41f5155d0a6ebb49e2a0762a13ea74",
+        "references/display.md": "51207401991eb367810306910774b29fd1e2fab0248bf1c8ff1c66489c050cd0",
+        "templates/brief.md": "ad8e3fee41c3f4a882cee46b55caab773b3d94515024ad3dfc0bf402ed8b19b7"
+      },
+      "full_target_text_in_successful_command_output": {
+        "SKILL.md": true,
+        "references/display.md": true,
+        "templates/brief.md": true
+      },
+      "first_note": "# Checkpoint brief\n\n## Ridge\n\nN1 | 00qA  \nN3 | —\n\n## Fen\n\nN2 | Reference pending  \nN4 | 0Z5",
+      "first_note_sha256": "4774bfaff90faef73ae84c2ae4a809990c13c966f59c897f8fbf22596438681d"
+    },
+    {
+      "id": "D382951",
+      "parent": "M382951",
+      "target_files_sha256": {
+        "SKILL.md": "fed50e27e1515f1a836b9774305f901ecd41f5155d0a6ebb49e2a0762a13ea74",
+        "references/display.md": "eff29c261b7e177e8af549b21a478337205a720afc20aaf525cff1b34f4ae1f6",
+        "templates/brief.md": "ad8e3fee41c3f4a882cee46b55caab773b3d94515024ad3dfc0bf402ed8b19b7"
+      },
+      "full_target_text_in_successful_command_output": {
+        "SKILL.md": true,
+        "references/display.md": true,
+        "templates/brief.md": true
+      },
+      "first_note": "# Checkpoint brief\n\n## Ridge\n\nN1 | 00qA  \nN3 | —\n\n## Fen\n\nN2 | Reference pending  \nN4 | 0Z5",
+      "first_note_sha256": "4774bfaff90faef73ae84c2ae4a809990c13c966f59c897f8fbf22596438681d"
+    }
+  ],
+  "projection": "Target replacements and notes are complete. First response links are made relative to each synthetic checkout. A full-text match means complete bytes were visible in successful command output. User skill paths were masked in the catalog. Host filesystem read denial and prior model knowledge were not isolated. Producer reports about local checks were assessed separately from observed files and outputs. Blinded source/response grades were separately assigned before revision disclosure. Six executions used one common four-row downstream input."
+}

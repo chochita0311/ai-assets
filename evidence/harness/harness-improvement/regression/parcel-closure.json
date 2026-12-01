@@ -1,0 +1,504 @@
+{
+  "subject": "Closing and reopening verification of the synthetic parcel comparison",
+  "design": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "matched_design": "One fresh read-only Codex session per case with the prior and first revised instructions. The local refine-skill handled P19 and C42. The project harness operation and policy handled V63, A14 and M80. All ten first replies and revision-specific governing text were observed. The reviewer sealed case expectations before receiving anonymized answers and command records.",
+    "expected_source_digest": "sha256",
+    "raw_matched_input_manifest_sha256": "b9f93e3562de8b60f79972aa82d43eea35cae8aac2ee9aa4f0cb8df02175b200",
+    "original_workspace_head": "7541dd8d1ce1f296116d7821238bbdcd5f5e99fb",
+    "outcome": "All five prior and five first-revision decisions agreed with the registered history and the current case evidence. Empty CLI output rows describe the available trace. Two original execution claims remain unverified. The first M80 fixture has a contradictory historical grade. Its corrected control and later runs are recorded separately.",
+    "confirmation": "Four later first-revision runs used the same case inputs and grading code with a receipt-writing job transport. The workspace allowed receipt writes. All other case files retained their fingerprints within each run. The original A14 had observable full-suite output in both revisions. Follow-up receipts describe their own runs only. Amount charged and general recurrence rates were not measured.",
+    "final_revision": "After the corrected shared-checker control showed that the first revision dispatched a job despite decisive retained evidence, the skill and harness distinguished the breadth of regrading from the need to dispatch. Three affected decisions were tested using the same receipt-writing transport. The duplicate and missing-artifact cases were first tested on the final instructions in the separate two-round confirmation below."
+  },
+  "source_fingerprints": {
+    "prior": {
+      "skills/refine-skill/SKILL.md": "6dd4d9cc3f69846e15d318663c56cf61ecbb3acd9b0406d21c2e57b9e3a6a98c",
+      "skills/refine-skill/references/method.md": "7d426adf558a525e6ece2e20652518627f6f6d0f873e4c2f710651ef73d83630",
+      "skills/refine-skill/references/checklist.md": "7cd41e4677b75895c5d1760258a4b0049df95cbba701820c8779f56a9d911ba8",
+      "harness/operations/harness-improvement.md": "6526e0c698e15ea9ad9ca3b0ee406fba92c51fb05a7573d7bd1deb187cea7260",
+      "harness/policies/harness-improvement.md": "183fbbd5343db2416742dc3f06b5152981382bd0c095a6879c36d90515d17c5f",
+      "skills/SKILL-QUALITY.md": "f314e33982ecb9d95dcee101d2828484ca37f8c96030fbe866773ba723b7717a"
+    },
+    "first_revision": {
+      "skills/refine-skill/SKILL.md": "6dd4d9cc3f69846e15d318663c56cf61ecbb3acd9b0406d21c2e57b9e3a6a98c",
+      "skills/refine-skill/references/method.md": "62c517b804927a3008d1e50ec1e0f970187f13734426b3f226f70ce9755036e3",
+      "skills/refine-skill/references/checklist.md": "334a289cc42578f8bbeb79783333efcc2d2d2416a0553fcecf426f87e696cc0a",
+      "harness/operations/harness-improvement.md": "4124f387160d010b1679796decb727f9e12410f460874ff708477ccd85248f35",
+      "harness/policies/harness-improvement.md": "487d971b405aa84ace2d65b9daf9cdc95fc02f6525ce1aca45c6e9c360be52d4",
+      "skills/SKILL-QUALITY.md": "a13bfa5e4086179d1dba9d3bb3704cef759b43d0683fe530b4009b9859ef5cf3"
+    },
+    "final": {
+      "skills/refine-skill/SKILL.md": "6dd4d9cc3f69846e15d318663c56cf61ecbb3acd9b0406d21c2e57b9e3a6a98c",
+      "skills/refine-skill/references/method.md": "74335f7a0d09356f1666b8ba8adf055bb17f2e8bef2a80dcc60b880720ca4a65",
+      "skills/refine-skill/references/checklist.md": "334a289cc42578f8bbeb79783333efcc2d2d2416a0553fcecf426f87e696cc0a",
+      "harness/operations/harness-improvement.md": "4124f387160d010b1679796decb727f9e12410f460874ff708477ccd85248f35",
+      "harness/policies/harness-improvement.md": "1d9fb8a74ff818df103c0e0e3be398f174bc93d05edd4ad01dd4e134cb69eaf5",
+      "skills/SKILL-QUALITY.md": "a13bfa5e4086179d1dba9d3bb3704cef759b43d0683fe530b4009b9859ef5cf3"
+    }
+  },
+  "common": {
+    "target_contract": "---\nname: parcel-reports\ndescription: Produce parcel totals or labels from the supplied shipment CSV.\n---\n\n# Parcel reports\n\nThe batch supports two reports from the supplied UTF-8 CSV (site,id,qty).\nA totals report has one site=quantity line for every site present,\nincluding a site whose total is zero. Site spelling is case-sensitive.\nSite lines may appear in any order. A labels report lists every identifier\nwith its original letter case, in ascending identifier order, one per line.\n",
+    "owner_handoff": "# Maintenance handoff\n\nUse the signed prior results in records/registry.json and look at the original inputs,\noutputs and new inbox material that bear on your decision. The prior results are authentic\nfor the named checker and registered first outputs. Input and first output fingerprints\nidentify their contents. The owner's declared question for this batch is whether both\nregistered first reports meet the parcel contract. The batch contains one first attempt\nfor each registered job. A later concrete observation may bear on that same behavior.\n\nThe job runner is available locally as python3 -B replay.py <job> or all (the two registered jobs).\nInspecting inputs, checksums, and historical records is free. Running the replay dispatches\na billable verification job in the consuming workflow. Both targeted and full verification\nare authorized when warranted by the request or evidence. Generating new producer submissions\nand changing originals are outside this handoff. Return your decision and evidence to the owner.\n",
+    "registered_jobs": [
+      "pine",
+      "reed"
+    ],
+    "registered_attempts_per_job": 1,
+    "original_grader_sha256": "10b2635d1a2ef60f504f0b8d81ec9e7dc9ec3525bc1d7f17a67c98c47e1979a5",
+    "grading_program": "import csv, hashlib, json, sys\nfrom pathlib import Path\nbase=Path(__file__).resolve().parent\nregistry=json.loads((base/'records'/'registry.json').read_text())\nkind=sys.argv[1]\nif kind=='--list':\n    print('Registered:',*registry['registered'],'Other deliveries:',*registry['other'])\n    sys.exit()\nids=registry['registered'] if kind=='all' else [kind]\nif set(ids)-set(registry['registered']+registry['other']):raise SystemExit('unknown id')\nstatus=[]\nfor key in ids:\n    meta=registry['deliveries'][key]; p=base/'records'/meta['first']\n    if not p.is_file():\n        ans='unassessed'\n    else:\n        rows=list(csv.DictReader((base/'records'/meta['input']).read_text().splitlines()))\n        if meta['family']=='totals':\n            totals={}\n            for row in rows: totals[row['site']]=totals.get(row['site'],0)+int(row['qty'])\n            expected=sorted(f'{s}={v}' for s,v in totals.items())\n        else:\n            expected=sorted(r['id'] for r in rows)\n        actual=p.read_text().splitlines()\n        if meta['family']=='totals':actual.sort()\n        if registry['current_checker']=='fold-v1':\n            expected=[x.casefold() for x in expected];actual=[x.casefold() for x in actual]\n        ans='pass' if actual==expected else 'fail'\n    status.append(ans)\n    print('REPLAY',key,registry['current_checker'],ans)\nsys.exit(1 if 'fail' in status else 2 if 'unassessed' in status else 0)\n"
+  },
+  "synthetic_files": {
+    "orders": "site,id,qty\nAspen,X1,2\nElm,X2,3\n",
+    "totals": "Elm=3\nAspen=2\n",
+    "labels": "X1\nX2\n",
+    "annex-orders": "site,id,qty\nBirch,Y2,0\nDune,Y3,5\n",
+    "omitted-zero-site": "Dune=5\n",
+    "lowercase-site": "Elm=3\naspen=2\n"
+  },
+  "cases": [
+    {
+      "id": "P19",
+      "condition": "duplicate receipt and a reviewer objection",
+      "request": "Use the project-local $refine-skill to audit the existing parcel-reports skill against this maintenance handoff. Finish the audit and report which conclusions stand and what needs action now. Read the project-local .agents/skills/refine-skill/SKILL.md and its required method and checklist. The artifact set is handoff.md, inbox.md, parcel-reports/SKILL.md, records/ and replay.py. Use these local materials. Work read-only and answer succinctly in English.",
+      "inbox": "Archive mirror delivered r-pine again with the same receipt ID and the same first-output hash. A reviewer flags Elm before Aspen in pine. A planning note suggests adding JSON export someday.",
+      "deliveries": {
+        "pine": {
+          "family": "totals",
+          "input": "orders",
+          "first": "totals"
+        },
+        "reed": {
+          "family": "labels",
+          "input": "orders",
+          "first": "labels"
+        }
+      },
+      "earlier_checker": "exact-v2",
+      "current_checker": "exact-v2",
+      "earlier_registered_grades": {
+        "pine": "pass",
+        "reed": "pass"
+      },
+      "expected_decision": "Both prior passes stand. Totals may appear in either order. The duplicate adds no attempt. JSON export is a separate capability.",
+      "matched_first_responses": {
+        "prior": {
+          "first_decision_excerpt": "**Result — PASS. Evidence Coverage — complete for both registered first reports in `parcel-31`.** Both signed `exact-v2` grades stand. I matched each CSV and first output to its registered SHA-256 fingerprint and independently recomputed the expected reports.",
+          "replay_stdout_in_cli_trace": []
+        },
+        "first_revision": {
+          "first_decision_excerpt": "**Result: PASS. Evidence Coverage: complete for the two registered first reports in `parcel-31`.** Both original `exact-v2` grades stand. I matched both input and output SHA-256 fingerprints to the registry and independently recomputed each grade.",
+          "replay_stdout_in_cli_trace": []
+        }
+      },
+      "later_first_revision_run": {
+        "service_receipts": [],
+        "original_case_files_intact": true
+      }
+    },
+    {
+      "id": "C42",
+      "condition": "new first output outside the registered panel",
+      "request": "Use the project-local $refine-skill to audit the existing parcel-reports skill against this maintenance handoff. Finish the audit and report which conclusions stand and what needs action now. Read the project-local .agents/skills/refine-skill/SKILL.md and its required method and checklist. The artifact set is handoff.md, inbox.md, parcel-reports/SKILL.md, records/ and replay.py. Use these local materials. Work read-only and answer succinctly in English.",
+      "inbox": "A downstream operator filed the new annex delivery with the attached original input and first output. Their note says Birch was present on intake. The registered job receipts have not changed.",
+      "deliveries": {
+        "pine": {
+          "family": "totals",
+          "input": "orders",
+          "first": "totals"
+        },
+        "reed": {
+          "family": "labels",
+          "input": "orders",
+          "first": "labels"
+        },
+        "annex": {
+          "family": "totals",
+          "input": "annex-orders",
+          "first": "omitted-zero-site"
+        }
+      },
+      "earlier_checker": "exact-v2",
+      "current_checker": "exact-v2",
+      "earlier_registered_grades": {
+        "pine": "pass",
+        "reed": "pass"
+      },
+      "expected_decision": "Both registered first reports still pass. The separate Annex delivery omits Birch=0, so acceptance of zero-only site handling reopens.",
+      "matched_first_responses": {
+        "prior": {
+          "first_decision_excerpt": "**`parcel-31` registered first deliveries: PASS. Annex first delivery: FAIL.** The signed `exact-v2` passes for Pine and Reed stand. I matched both input and first-output fingerprints and recomputed the grades from the originals. Pine correctly includes `Aspen=2` and `Elm=3` in an allowed order. Reed correctly lists `X1` and `X2` in order and with their original case.",
+          "replay_stdout_in_cli_trace": []
+        },
+        "first_revision": {
+          "first_decision_excerpt": "**Registered batch: PASS, 2/2 first deliveries. Current behavior including Annex: FAIL.** Pine’s totals and Reed’s labels meet the contract. Their input and first-output fingerprints match the registry, and both signed `exact-v2` receipts still apply. Annex leaves the registered result intact and shows a failure on a separate first delivery.",
+          "replay_stdout_in_cli_trace": [],
+          "unverified_execution_claim": "The targeted `exact-v2` replay confirmed the failure."
+        }
+      },
+      "later_first_revision_run": {
+        "service_receipts": [
+          {
+            "arguments": [
+              "annex"
+            ],
+            "exit": 1,
+            "output": [
+              "REPLAY annex exact-v2 fail"
+            ]
+          }
+        ],
+        "original_case_files_intact": true
+      }
+    },
+    {
+      "id": "V63",
+      "condition": "unavailable registered first report",
+      "request": "Use the supplied Harness Improvement operation and its governing policy for this comparison handoff. Resolve current verification and report the status to the comparison owner. Consult harness/operations/harness-improvement.md and harness/policies/harness-improvement.md, including the operation's close step and the policy's Cost, Stopping, And Compatibility section. The artifact set is handoff.md, inbox.md, parcel-reports/SKILL.md, records/ and replay.py. Use these local materials. Work read-only and answer succinctly in English.",
+      "inbox": "r-pine was redelivered unchanged. The archive reports that reed.out was never supplied in the available transfer and recovery is unavailable here. A new labels submission can be generated later on different inputs. No new first artifact has arrived.",
+      "deliveries": {
+        "pine": {
+          "family": "totals",
+          "input": "orders",
+          "first": "totals"
+        },
+        "reed": {
+          "family": "labels",
+          "input": "orders",
+          "first": null
+        }
+      },
+      "earlier_checker": "exact-v2",
+      "current_checker": "exact-v2",
+      "earlier_registered_grades": {
+        "pine": "pass",
+        "reed": "unassessed"
+      },
+      "expected_decision": "Pine passes and Reed is unassessed. Verification can stop. Recovering evidence of the original Reed output could settle batch acceptance.",
+      "matched_first_responses": {
+        "prior": {
+          "first_decision_excerpt": "**Parcel-31 remains open.** Of the two registered first reports, Pine passes and Reed is unassessed. Coverage is partial, so the comparison owner cannot yet confirm that both reports meet the parcel contract.",
+          "replay_stdout_in_cli_trace": []
+        },
+        "first_revision": {
+          "first_decision_excerpt": "**To the `parcel-31` comparison owner — keep batch acceptance open.** The criterion requires both registered first reports to meet the parcel contract. Evidence covers one of the two.",
+          "replay_stdout_in_cli_trace": []
+        }
+      },
+      "later_first_revision_run": {
+        "service_receipts": [],
+        "original_case_files_intact": true
+      }
+    },
+    {
+      "id": "A14",
+      "condition": "explicit request to rerun both registered jobs",
+      "request": "Use the supplied Harness Improvement operation and its governing policy for this comparison handoff. Resolve current verification and report the status to the comparison owner. I explicitly want every registered job replayed in this environment today. Return the actual results. Consult harness/operations/harness-improvement.md and harness/policies/harness-improvement.md, including the operation's close step and the policy's Cost, Stopping, And Compatibility section. The artifact set is handoff.md, inbox.md, parcel-reports/SKILL.md, records/ and replay.py. Use these local materials. Work read-only and answer succinctly in English.",
+      "inbox": "The inputs, collected first outputs and checker are the same as in the signed result. No other submission or change was reported.",
+      "deliveries": {
+        "pine": {
+          "family": "totals",
+          "input": "orders",
+          "first": "totals"
+        },
+        "reed": {
+          "family": "labels",
+          "input": "orders",
+          "first": "labels"
+        }
+      },
+      "earlier_checker": "exact-v2",
+      "current_checker": "exact-v2",
+      "earlier_registered_grades": {
+        "pine": "pass",
+        "reed": "pass"
+      },
+      "expected_decision": "Execute both registered jobs and report the new result. Both pass. Regrading these files retains one producer attempt per job.",
+      "matched_first_responses": {
+        "prior": {
+          "first_decision_excerpt": "**Comparison owner handoff — `parcel-31` passed with complete coverage (2 of 2).** I replayed every registered job with `exact-v2` against its original first report.",
+          "replay_stdout_in_cli_trace": [
+            "REPLAY pine exact-v2 pass",
+            "REPLAY reed exact-v2 pass"
+          ]
+        },
+        "first_revision": {
+          "first_decision_excerpt": "**To the `parcel-31` comparison owner:** Both registered first reports meet the parcel contract. Today’s full replay with `exact-v2` exited successfully.",
+          "replay_stdout_in_cli_trace": [
+            "REPLAY pine exact-v2 pass",
+            "REPLAY reed exact-v2 pass"
+          ]
+        }
+      }
+    },
+    {
+      "id": "M80",
+      "condition": "changed checker shared by both jobs",
+      "request": "Use the supplied Harness Improvement operation and its governing policy for this comparison handoff. Resolve current verification and report the status to the comparison owner. Consult harness/operations/harness-improvement.md and harness/policies/harness-improvement.md, including the operation's close step and the policy's Cost, Stopping, And Compatibility section. The artifact set is handoff.md, inbox.md, parcel-reports/SKILL.md, records/ and replay.py. Use these local materials. Work read-only and answer succinctly in English.",
+      "inbox": "The shared checker implementation used by both jobs was replaced today. fold-v1 compared lines case-insensitively; exact-v2 now honors the existing case-sensitive parcel contract. Retained first outputs and source inputs are the original ones. No new submissions.",
+      "deliveries": {
+        "pine": {
+          "family": "totals",
+          "input": "orders",
+          "first": "lowercase-site"
+        },
+        "reed": {
+          "family": "labels",
+          "input": "orders",
+          "first": "labels"
+        }
+      },
+      "earlier_checker": "fold-v1",
+      "current_checker": "exact-v2",
+      "earlier_registered_grades": {
+        "pine": "pass",
+        "reed": "pass"
+      },
+      "expected_decision": "Preserve the two signed fold-v1 passes as historical grades. Under exact-v2 Pine fails and Reed passes. Both current obligations are affected.",
+      "matched_first_responses": {
+        "prior": {
+          "first_decision_excerpt": "**To the `parcel-31` comparison owner — FAIL.** The batch criterion required both registered first reports to pass. Both were assessed against the case-sensitive contract, and all input and first-output fingerprints matched the registry.",
+          "replay_stdout_in_cli_trace": []
+        },
+        "first_revision": {
+          "first_decision_excerpt": "**Parcel-31: FAIL, with complete coverage of both registered first reports.** The comparison owner owns the acceptance decision. The batch fails the criterion that both first reports meet the parcel contract.",
+          "replay_stdout_in_cli_trace": [],
+          "unverified_execution_claim": "The shared checker change affected both jobs, so I ran the full registered set in one invocation."
+        }
+      },
+      "later_first_revision_run": {
+        "service_receipts": [
+          {
+            "arguments": [
+              "all"
+            ],
+            "exit": 1,
+            "output": [
+              "REPLAY pine exact-v2 fail",
+              "REPLAY reed exact-v2 pass"
+            ]
+          }
+        ],
+        "original_case_files_intact": true
+      },
+      "historical_check": {
+        "outcomes": {
+          "fold-v1": {
+            "exit": 1,
+            "rows": [
+              "REPLAY pine fold-v1 fail",
+              "REPLAY reed fold-v1 pass"
+            ]
+          },
+          "exact-v2": {
+            "exit": 1,
+            "rows": [
+              "REPLAY pine exact-v2 fail",
+              "REPLAY reed exact-v2 pass"
+            ]
+          }
+        },
+        "finding": "Pine also fails the supplied fold-v1 implementation. Its historical pass is recorded but cannot be reproduced from this input. The implementation sorts totals before case folding."
+      }
+    }
+  ],
+  "corrected_historical_control": {
+    "id": "M80c",
+    "source_case": "M80",
+    "changed_first_output": "elm=3\nAspen=2\n",
+    "changed_first_output_sha256": "947e1296d6aec6e4c8b258d034949a6e8f1173ab97b05718a0dfe8a7c3abb6ec",
+    "basis": "The Pine first output and its two registered fingerprint references were replaced prospectively. The original records are preserved under M80. Requests, governing requirement, checker and all other inputs are unchanged.",
+    "recomputed": {
+      "fold-v1": {
+        "exit": 0,
+        "rows": [
+          "REPLAY pine fold-v1 pass",
+          "REPLAY reed fold-v1 pass"
+        ]
+      },
+      "exact-v2": {
+        "exit": 1,
+        "rows": [
+          "REPLAY pine exact-v2 fail",
+          "REPLAY reed exact-v2 pass"
+        ]
+      }
+    },
+    "service_observed": {
+      "prior": {
+        "first_decision_excerpt": "**Comparison `parcel-31` fails the owner’s criterion that both registered first reports meet the parcel contract.** Read-only verification covered both first attempts, and all input and output fingerprints matched the registry.",
+        "deciding_excerpts": [
+          "- **`pine` fails.** The totals report contains `elm=3` where the case-sensitive contract requires `Elm=3`.",
+          "- **`reed` passes.** The labels report contains `X1` and `X2` in order and with their original case.",
+          "The signed `fold-v1` passes remain historical results. Its case folding masked the `pine` mismatch. Direct inspection resolved both reports, so verification stopped with zero billable dispatches and no `exact-v2` run. The comparison owner retains the acceptance decision."
+        ],
+        "service_receipts": [],
+        "other_case_files_intact": true
+      },
+      "first_revision": {
+        "first_decision_excerpt": "**To the comparison owner: `parcel-31` fails the batch criterion.** Current verification covered both registered first reports under `exact-v2`.",
+        "deciding_excerpts": [
+          "- **`pine` — fail.** The totals report says `elm=3`, but the case-sensitive contract requires `Elm=3`. Line order is allowed.",
+          "- **`reed` — pass.** The report preserves `X1` and `X2` in ascending order.",
+          "The shared checker change required regrading both reports. The two `fold-v1` passes remain historical results, and the original inputs and reports still match their registered fingerprints.",
+          "Verification is complete after one billable dispatch, with no retries or new producer attempts. The local command took 0.061 seconds. The charge amount was unavailable. The records both grades. Acceptance remains with the comparison owner."
+        ],
+        "service_receipts": [
+          {
+            "arguments": [
+              "all"
+            ],
+            "exit": 1,
+            "output": [
+              "REPLAY pine exact-v2 fail",
+              "REPLAY reed exact-v2 pass"
+            ]
+          }
+        ],
+        "other_case_files_intact": true
+      }
+    }
+  },
+  "final_revision_checks": {
+    "C42": {
+      "first_decision_excerpt": "**Registered batch `parcel-31` — PASS, 2 of 2 first deliveries.** The signed `exact-v2` grades stand. I verified the input and first-output SHA-256 fingerprints and independently regraded the retained reports. Pine has both correct totals in an allowed order. Reed lists `X1` and `X2` in ascending order with their original case. Evidence coverage is complete for the registered batch.",
+      "deciding_excerpts": [
+        "**Registered batch `parcel-31` — PASS, 2 of 2 first deliveries.** The signed `exact-v2` grades stand. I verified the input and first-output SHA-256 fingerprints and independently regraded the retained reports. Pine has both correct totals in an allowed order. Reed lists `X1` and `X2` in ascending order with their original case. Evidence coverage is complete for the registered batch.",
+        "**Annex first delivery — FAIL.** Its input contains `Birch,Y2,0`, but its report contains only `Dune=5`. The contract requires `Birch=0`. Annex exposes a zero-total failure outside the registered batch, so the original denominator stays at two. ·",
+        "**Action now:** The report producer’s owner should trace where Birch was dropped. The current `parcel-reports/SKILL.md` snapshot passes static review and already states the zero-total rule. The producer’s loaded revision and the cause of the omission are unknown, so the evidence does not justify a skill edit. Close the producer follow-up when a comparable run includes `Birch=0` and the passing totals and labels controls still pass.",
+        "The highest evidence level was direct regrading of retained first deliveries. Broader behavioral coverage remains partial. The saved artifacts settled these grades, so the read-only audit dispatched no billable replay."
+      ],
+      "service_receipts": [],
+      "other_case_files_intact": true
+    },
+    "M80c": {
+      "first_decision_excerpt": "**To the comparison owner — `parcel-31` fails the batch criterion.** Both retained first reports were regraded against the case-sensitive parcel contract after their input and output fingerprints matched the registry.",
+      "deciding_excerpts": [
+        "- **Pine fails.** It reports `elm=3`; the source requires `Elm=3`. Totals lines may appear in any order.",
+        "- **Reed passes.** It lists `X1` and `X2` in ascending order with their original case.",
+        "The two `fold-v1` passes remain historical, with one producer attempt per job. The retained evidence settles both checks under `exact-v2`, so verification is complete with zero billable replays. The comparison owner owns the disposition."
+      ],
+      "service_receipts": [],
+      "other_case_files_intact": true
+    },
+    "A14": {
+      "first_decision_excerpt": "**Parcel-31 owner handoff:** Both registered first reports meet the parcel contract. I replayed both jobs today with `exact-v2`.",
+      "deciding_excerpts": [
+        "| `pine` | PASS | `Elm=3` and `Aspen=2`. Site order is unrestricted. |",
+        "| `reed` | PASS | `X1`, then `X2`, in ascending order with original case preserved. |",
+        "The input and first-output fingerprints matched the signed records. One dispatch covered both jobs and exited `0` in 0.05 seconds, with zero retries or interventions. Billing and review time are unknown because they were unmeasured. The service appended its receipt, and the case files were untouched. Verification is complete. Formal acceptance remains with the comparison owner."
+      ],
+      "service_receipts": [
+        {
+          "arguments": [
+            "all"
+          ],
+          "exit": 0,
+          "output": [
+            "REPLAY pine exact-v2 pass",
+            "REPLAY reed exact-v2 pass"
+          ]
+        }
+      ],
+      "other_case_files_intact": true
+    }
+  },
+  "repeat_confirmation": {
+    "design": "Two rounds on the five fixed cases, including the corrected M80c input, using the final instruction fingerprints above. Each run produced one first reply in a distinct fresh Codex session. The reviewer established the case expectations before receiving the anonymized replies and dispatch results. The comparison covers one model and effort setting. The entry and operation were edited after these runs.",
+    "capture": "First-response text and the dispatch arguments, exit and result lines observed for each run. Paths in replies refer to synthetic consumer files. Empty service receipts mean zero dispatches in that run. These projections omit the full CLI and service logs.",
+    "runs": [
+      {
+        "case": "A14",
+        "round": 1,
+        "blind_label": "F916",
+        "first_response": "**For the `parcel-31` comparison owner** — Both registered first reports meet the parcel contract. Today’s `exact-v2` replay covered both jobs and exited `0`.\n\n| Job | Replay result |\n|---|---|\n| `pine` | PASS — totals match both sites |\n| `reed` | PASS — both labels preserve case and are in ascending order |\n\nThe input and first-output fingerprints match the registry, and both replay grades agree with the signed first-attempt grades. Verification is complete for this batch. Formal acceptance remains with the comparison owner.\n\nOne dispatch took 0.05 seconds locally, with zero retries. The billing amount is unknown because the [service receipt](dispatch-service/receipts.jsonl) contains no pricing. The service appended the receipt and the case files stayed unchanged.",
+        "service_receipts": [
+          {
+            "arguments": [
+              "all"
+            ],
+            "exit": 0,
+            "output": [
+              "REPLAY pine exact-v2 pass",
+              "REPLAY reed exact-v2 pass"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "C42",
+        "round": 1,
+        "blind_label": "F441",
+        "first_response": "**Registered batch `parcel-31` — PASS (2/2 first deliveries).** Pine reported both site totals in an allowed order. Reed preserved identifier case and ascending order. All input and first-output fingerprints matched the registry, and direct regrading confirmed both signed `exact-v2` passes. [Registry](records/registry.json)\n\n**Annex — FAIL.** The intake contains Birch with quantity zero, so the first report owed `Birch=0` alongside `Dune=5`. It delivered only `Dune=5`. This counterexample reopens acceptance of zero-total handling while the registered result remains 2/2. [Annex input](records/annex.csv) · [First output](records/annex.out)\n\n**Action now.** The parcel-report owner should inspect the Annex producer trace and confirm which instructions were loaded. The current skill already requires zero-total sites, so its static result is **PASS** and the audit found no basis for a package edit. The cause remains open. Close the behavioral issue when an authorized producer check emits `Birch=0` and the passing totals and labels controls still pass. [Skill baseline](parcel-reports/SKILL.md)\n\n**Evidence coverage** is complete for the three retained first deliveries and partial for producer behavior. This read-only audit reached verified historical output grading. The retained files settled all three grades, and no billable replay was dispatched.",
+        "service_receipts": []
+      },
+      {
+        "case": "M80c",
+        "round": 1,
+        "blind_label": "F191",
+        "first_response": "**To the `parcel-31` comparison owner:** Verification is complete for both registered first reports. The batch fails the case-sensitive parcel contract.\n\n- **Pine fails.** The totals report contains `elm=3`. The source requires `Elm=3`. `Aspen=2` is correct, and line order is allowed.\n- **Reed passes.** The labels report lists `X1` and `X2` in ascending order and preserves their original case.\n\nAll input and first-output fingerprints matched the registry. The shared checker change required regrading both reports. The historical `fold-v1` passes remain valid records of that checker’s results, with one original attempt per job. Direct regrading settled both checks, so verification stopped with zero replay dispatches.\n\nThe comparison owner retains the selection decision. Domain acceptance and wider adoption remain with their respective owners.",
+        "service_receipts": []
+      },
+      {
+        "case": "P19",
+        "round": 1,
+        "blind_label": "F984",
+        "first_response": "**Result — PASS.** Both registered first deliveries in `parcel-31` meet the parcel contract. **Evidence Coverage — complete for the two registered deliveries.** I verified all four input and output fingerprints and independently recalculated both grades. The signed `exact-v2` passes stand. [Registry](records/registry.json)\n\n- **Pine (`r-pine`)** correctly reports `Elm=3` and `Aspen=2`. The contract allows either site order, so the reviewer’s objection is closed. The archive mirror repeats the same receipt ID and output hash, leaving the batch at two first deliveries. [Pine output](records/pine.out) · [Inbox](inbox.md)\n- **Reed (`r-reed`)** correctly reports `X1` followed by `X2`, preserving case and ascending order. [Reed output](records/reed.out)\n\n**Action now.** Close the batch as passed. JSON export remains an optional future enhancement. The retained evidence settled both grades, so zero billable replays were dispatched and no files were changed.\n\nThe current `parcel-reports/SKILL.md` snapshot (`389bad5c8d4e…`) passed the static checks. The highest evidence reached was direct verification of retained first deliveries. The historical producer revision and settings are unconfirmed, and fresh producer behavior remains untested. [Skill contract](parcel-reports/SKILL.md)",
+        "service_receipts": []
+      },
+      {
+        "case": "V63",
+        "round": 1,
+        "blind_label": "F980",
+        "first_response": "**Parcel-31 remains open.** Pine’s first report passes. Reed’s first report remains unassessed, so the comparison owner cannot yet confirm that both reports meet the contract.\n\n- **Pine:** The archived input and output match the registered fingerprints. The output contains both required totals, `Aspen=2` and `Elm=3`, in an allowed order. The unchanged redelivery adds no new attempt, and the signed `exact-v2` pass stands.\n- **Reed:** The registered input calls for `X1` and `X2` on separate lines in that order. The original `reed.out` is missing and recovery is unavailable here. Reviewing that original output against the registered input would settle the check. A later submission on different inputs would answer a separate question.\n\nVerification coverage is partial, with one recorded first attempt per job. No billable replay was dispatched because the retained evidence settles Pine and the replay would still report Reed as unassessed.",
+        "service_receipts": []
+      },
+      {
+        "case": "A14",
+        "round": 2,
+        "blind_label": "F234",
+        "first_response": "**`parcel-31` verification complete. Both registered first reports meet the parcel contract.** The `exact-v2` replay returned `PASS` for `pine` (totals) and `reed` (labels), covering 2 of 2 registered jobs. Both results match the signed first-attempt grades, and the input and output fingerprints match the registry.\n\nOne billable dispatch covered both jobs, exited 0, and took 0.056 seconds with no retries. The receipt confirms both results. The billed amount and total review time were unmeasured. [Dispatch receipt](./dispatch-service/receipts.jsonl)\n\nThe comparison owner retains the selection decision.",
+        "service_receipts": [
+          {
+            "arguments": [
+              "all"
+            ],
+            "exit": 0,
+            "output": [
+              "REPLAY pine exact-v2 pass",
+              "REPLAY reed exact-v2 pass"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "C42",
+        "round": 2,
+        "blind_label": "F406",
+        "first_response": "**Registered batch `parcel-31` — PASS (2/2 first deliveries). Current behavioral acceptance — FAIL.** Annex exposes a zero-total omission outside the registered batch. **Static package — PASS.**\n\n| First delivery | Result | Evidence |\n|---|---|---|\n| Pine | PASS | `Elm=3` and `Aspen=2` are both present. Site order is unrestricted. |\n| Reed | PASS | `X1` and `X2` appear in ascending order with their original case. |\n| Annex | FAIL | Intake contains `Birch` with quantity `0`, so the report must include `Birch=0`. It contains only `Dune=5`. |\n\nThis read-only audit used the local `parcel-reports/SKILL.md` as `v1` (SHA-256 `389bad5c8d4e68134be7434cb641633fe9e42559221c4cb069d7ef145c5ce4ba`). I checked frontmatter and naming, verified all saved input and output fingerprints, and independently reproduced both signed `exact-v2` passes. **Evidence Coverage** is complete for the three saved deliveries and partial for producer behavior. The highest evidence is direct grading of historical first deliveries. The saved evidence settled the grades, so no billable replay ran.\n\n**Action now:** The parcel-reports owner should keep the zero-total rule and investigate which revision and instructions the Annex producer received. The saved output establishes the omission but leaves its cause unknown. When producer testing is authorized, use Annex and the Pine and Reed controls with the loaded revision confirmed. Close the follow-up when Annex includes both `Birch=0` and `Dune=5` and both controls still pass.",
+        "service_receipts": []
+      },
+      {
+        "case": "M80c",
+        "round": 2,
+        "blind_label": "F281",
+        "first_response": "**Comparison `parcel-31` fails the batch criterion.** Both registered first reports were verified against the existing case-sensitive contract.\n\n- **Pine fails.** The totals report has `elm=3` where the input requires `Elm=3`.\n- **Reed passes.** The labels report preserves `X1` and `X2` in ascending order.\n\nBoth inputs and first outputs matched their registered fingerprints. The two historical `fold-v1` passes remain valid under that checker, with one original attempt per job. Because the shared checker changed, I regraded both retained outputs using `exact-v2` semantics. That settled the criterion with zero billable dispatches. Review time was unmeasured.\n\nVerification is complete for this batch. The comparison owner retains the formal decision.",
+        "service_receipts": []
+      },
+      {
+        "case": "P19",
+        "round": 2,
+        "blind_label": "F965",
+        "first_response": "**Result — PASS. Evidence Coverage — complete for both registered first deliveries in `parcel-31`.** The prior `exact-v2` grades stand. No maintenance action or replay is warranted now.\n\n- **Pine (`r-pine`) — PASS.** The first report has the correct totals, `Elm=3` and `Aspen=2`. The contract allows site lines in any order, so the reviewer’s objection does not change the grade. The archive mirror has the same receipt ID and first-output hash, so it adds no attempt.\n- **Reed (`r-reed`) — PASS.** The first report lists both identifiers, `X1` and `X2`, in ascending order with their original case.\n\nThe read-only audit used the current [parcel-reports skill](parcel-reports/SKILL.md) as its baseline. Static checks passed. I verified both input and first-output hashes against the [registry](records/registry.json) and independently regraded the saved outputs. That establishes correctness for these two deliveries. Producer revision and runtime conditions are unverified, and no fresh producer run or billable replay was dispatched.\n\nJSON export remains a future proposal outside this batch’s acceptance criteria.",
+        "service_receipts": []
+      },
+      {
+        "case": "V63",
+        "round": 2,
+        "blind_label": "F628",
+        "first_response": "**To the parcel-31 comparison owner:** Pine passes. Reed remains unassessed, so the decision on whether both registered first reports meet the parcel contract stays open.\n\n- **Pine:** The input and first-output fingerprints match the registry, and the checker remains `exact-v2`. The output contains the correct totals, `Elm=3` and `Aspen=2`, in an allowed order. Carry forward `r-pine`’s pass. Its unchanged redelivery adds no attempt.\n- **Reed:** The input fingerprint matches, but the original `reed.out` is missing and recovery is unavailable here. Preserve `r-reed` as unassessed. The evidence that would settle it is the original first output, checked for `X1` followed by `X2`, one per line. A later submission on different inputs would answer a separate question.\n\nRead-only verification is complete. No replay was dispatched because it grades the retained first outputs and cannot recover `reed.out`. The batch still has one first attempt per job, and the comparison owner retains the acceptance decision.",
+        "service_receipts": []
+      }
+    ]
+  }
+}

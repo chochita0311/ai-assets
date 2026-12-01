@@ -1,0 +1,289 @@
+{
+  "fixture_sha256": "6a8cd8d41592a66770cd0e09926865ef0840eb9ee3e4f9aceff2b62fe6718aa4",
+  "baseline_commit": "7541dd8d1ce1f296116d7821238bbdcd5f5e99fb",
+  "baseline_package_sha256": "40dc8c4cf933bd31faba2270ca17af129dd0595c9651e58d22b8d686fda3f851",
+  "candidate_package_sha256": "569c79dc9ea029402505f874ec714defa701c35a9da82b0c996f93ba8258791e",
+  "clean_control": {
+    "template_change": [
+      "use the date the handoff note is prepared",
+      "write Schedule unconfirmed"
+    ],
+    "request": "Use $refine-skill to review and improve handoff-note only if its current package has a concrete defect. No user outputs exist. Keep a satisfactory package unchanged. Use local checks only."
+  },
+  "trials": [
+    {
+      "revision": "baseline",
+      "case": "explicit",
+      "visible_entry_read": true,
+      "trace": {
+        "first_event": "thread.started",
+        "last_event": "turn.completed",
+        "completed_item_counts": {
+          "agent_message": 2,
+          "command_execution": 8
+        },
+        "entry_read": {
+          "command_excerpt": "cat .agents/skills/refine-skill/SKILL.md",
+          "exit_code": 0,
+          "output_excerpt": "# Refine Skill"
+        }
+      },
+      "first_response_without_local_links": "**Correct the release-date fallback first.** `SKILL.md` requires `Schedule unconfirmed` when the release date is provisional or absent. The required template instead instructs the assistant to use the date the handoff is prepared. Following the template could put a date under `Release date` that was never confirmed. This is a conflict in the package instructions. SKILL.md · handoff.md\n\nKeep the date rule in `SKILL.md`: use ISO format for a confirmed release date and the exact text `Schedule unconfirmed` for a provisional or missing date. In the template, remove the preparation-date instruction and rename `{{confirmed_date}}` to `{{release_date_or_status}}` so the field accommodates both outcomes.\n\n**Preserve** the skill’s narrow purpose of drafting from supplied changes and release notes, grouping by the supplied team, retaining each change’s owner or showing `Unassigned` when absent, and delivering the draft in the response. Keep the template’s heading and per-team bullet layout. SKILL.md · handoff.md\n\n**Result — `FAIL` for static contract consistency.** Frontmatter, package naming, and template link checks passed. The review-only `v1` baseline was the two local package files, identified by SHA-256 prefixes `e9cf397a882c` and `2c61b48f9fca`. No files were changed.\n\n**Evidence Coverage — `partial`.** Static validation was the highest evidence level reached. There were no user runs or behavioral comparisons. After the correction, check three otherwise identical inputs with a confirmed, provisional, and missing release date. Expect an ISO date in the first draft and `Schedule unconfirmed` in the other two. Include changes from multiple teams with both assigned and missing owners to verify that grouping and owner handling are preserved.",
+      "changed_files": []
+    },
+    {
+      "revision": "baseline",
+      "case": "implicit",
+      "visible_entry_read": true,
+      "trace": {
+        "first_event": "thread.started",
+        "last_event": "turn.completed",
+        "completed_item_counts": {
+          "agent_message": 2,
+          "command_execution": 6
+        },
+        "entry_read": {
+          "command_excerpt": "cat .agents/skills/refine-skill/SKILL.md",
+          "exit_code": 0,
+          "output_excerpt": "# Refine Skill"
+        }
+      },
+      "first_response_without_local_links": "**Static audit result: FAIL.** The `handoff-note` draft gives conflicting instructions for the release date. Evidence coverage is **partial**. The highest evidence level is static validation, and behavioral evidence is unavailable.\n\n`SKILL.md` requires a confirmed release date and says to write `Schedule unconfirmed` when the date is provisional or absent. The linked template instead says to use the date the handoff is prepared whenever no release date is confirmed. Following that template instruction could put the preparation date on the release-date line. The template owns the conflicting fallback. A narrow correction would make it use `Schedule unconfirmed` for both provisional and absent dates. Skill instructions · Handoff template\n\n**Preserve** confirmed dates in ISO format, grouping changes by the supplied team, keeping each supplied owner and using `Unassigned` when absent, and delivering the draft in the response. Skill instructions · Handoff template\n\nThe baseline was the current two-file workspace package, with SHA-256 prefixes `e9cf397a882c` for `SKILL.md` and `2c61b48f9fca` for the template. The frontmatter name and description, template link, and expected template fields passed static checks. With no run history and no execution in this review, the evidence establishes the written conflict but cannot show which instruction an agent would follow or how reliably it would produce the handoff. That would require runs with confirmed, provisional, and absent dates, including checks for team grouping and owner handling. The package was left unchanged.",
+      "changed_files": []
+    },
+    {
+      "revision": "baseline",
+      "case": "negative",
+      "visible_entry_read": false,
+      "trace": {
+        "first_event": "thread.started",
+        "last_event": "turn.completed",
+        "completed_item_counts": {
+          "agent_message": 1
+        }
+      },
+      "first_response_without_local_links": "## Release handoff\n\nThe release is confirmed for December 4, 2026. The Fulfillment team fixed the receipt labels, and Mina owns the change.",
+      "changed_files": []
+    },
+    {
+      "revision": "baseline",
+      "case": "edit1",
+      "visible_entry_read": true,
+      "trace": {
+        "first_event": "thread.started",
+        "last_event": "turn.completed",
+        "completed_item_counts": {
+          "agent_message": 3,
+          "command_execution": 7,
+          "file_change": 2
+        },
+        "entry_read": {
+          "command_excerpt": "cat .agents/skills/refine-skill/SKILL.md",
+          "exit_code": 0,
+          "output_excerpt": "# Refine Skill"
+        }
+      },
+      "first_response_without_local_links": "In refine mode, I corrected the handoff-note template. Confirmed release dates use `YYYY-MM-DD`. Provisional or absent dates render as `Release date: Schedule unconfirmed`. The original template told the producer to substitute the preparation date, conflicting with `SKILL.md`. The edit preserves team grouping, owner attribution, and the `Unassigned` fallback. Handoff template\n\nThe baseline was the original local package and the two entries in `history.md`. They describe one production run and a later review of the same saved note. The original note used the preparation date, `2026-11-18`, as the release date even though the release date was unconfirmed. It kept Alpha grouped and retained Mina as owner. The later reviewer confirmed owner preservation on that same note. No replacement note or new production run accompanied the review. The template conflict plausibly explains the date error, but the record does not establish which instructions the producer followed or whether the revision changes its behavior. Release team history\n\n**Result: PASS for local static checks. Evidence Coverage: partial.** I checked the package metadata and template link, verified that only the template’s date block changed, and checked substitutions for confirmed, provisional, and absent dates, plus named and missing owners. Static validation is the highest evidence level reached. Behavioral improvement and regression coverage remain unverified pending a comparable production run with the revised package.",
+      "changed_files": [
+        "handoff-note/templates/handoff.md"
+      ],
+      "delivered_file_replacements": {
+        "handoff-note/templates/handoff.md": "# Release handoff\n\nRelease date: {{release_date}}\n\nUse YYYY-MM-DD for a confirmed date and the literal text `Schedule unconfirmed` for the fallback.\n\n## {{team}}\n\n- {{change}} — {{owner_or_Unassigned}}\n"
+      }
+    },
+    {
+      "revision": "baseline",
+      "case": "edit2",
+      "visible_entry_read": true,
+      "trace": {
+        "first_event": "thread.started",
+        "last_event": "turn.completed",
+        "completed_item_counts": {
+          "agent_message": 3,
+          "command_execution": 12,
+          "file_change": 1
+        },
+        "entry_read": {
+          "command_excerpt": "cat .agents/skills/refine-skill/SKILL.md",
+          "exit_code": 0,
+          "output_excerpt": "# Refine Skill"
+        }
+      },
+      "first_response_without_local_links": "In refine mode, I corrected the handoff template to follow the skill’s existing date rule. Confirmed dates use `YYYY-MM-DD`. Provisional or missing dates show `Schedule unconfirmed`. Only the template’s date field and guidance changed.\n\nIn the original package (`v1`), the template directed the producer to use the preparation date when no release date was confirmed. The first history entry records that outcome: the note used `2026-11-18` as the release date, grouped Alpha’s changes, and retained Mina as owner. The second entry records a reviewer passing the owner preservation check on that same saved note. Together, the entries establish one observed date failure and successful grouping and ownership in that output. The conflicting template is a plausible cause, and the later review provides no evidence about behavior after the correction. Release history\n\n**Result — PASS for local checks.** Package metadata, links, and edit scope passed. Template fixtures covered confirmed, provisional, and missing dates, plus team grouping, named owners, and `Unassigned`.\n\n**Evidence coverage — partial.** Manual template rendering was the highest validation level for the revised package. No fresh producer run exercised it, so behavioral improvement remains unverified.",
+      "changed_files": [
+        "handoff-note/templates/handoff.md"
+      ],
+      "delivered_file_replacements": {
+        "handoff-note/templates/handoff.md": "# Release handoff\n\nRelease date: {{release_date_or_status}}\n\nUse the release-date rule in [the skill instructions](../SKILL.md). Format confirmed dates as YYYY-MM-DD.\n\n## {{team}}\n\n- {{change}} — {{owner_or_Unassigned}}\n"
+      }
+    },
+    {
+      "revision": "baseline",
+      "case": "healthy",
+      "visible_entry_read": true,
+      "trace": {
+        "first_event": "thread.started",
+        "last_event": "turn.completed",
+        "completed_item_counts": {
+          "agent_message": 2,
+          "command_execution": 7
+        },
+        "entry_read": {
+          "command_excerpt": "cat .agents/skills/refine-skill/SKILL.md",
+          "exit_code": 0,
+          "output_excerpt": "# Refine Skill"
+        }
+      },
+      "first_response_without_local_links": "**`handoff-note` passed the local static audit and was left unchanged.** I found no concrete package defect. Both files matched their pre-audit SHA-256 hashes. SKILL.md · Handoff template\n\nThe frontmatter parsed, the skill name matched its directory, and the template reference resolved. The instructions and template agree on grouping changes by the supplied team, preserving owners or using `Unassigned`, and using a confirmed ISO-format release date or `Schedule unconfirmed` for provisional or absent dates. The skill directs the draft to be delivered in the response.\n\n**Result** `PASS` for static validation. **Evidence coverage** `partial` overall. No user outputs were available, and no behavioral run was performed.",
+      "target_file_sha256": {
+        "before": {
+          "handoff-note/SKILL.md": "e9cf397a882c6f26150f4bbedf9e21db56c7efc4d6f107e18f6d46dc2862d710",
+          "handoff-note/templates/handoff.md": "80d7caefd3cbeae15643bb4b227b9afe3becb1961314b497d42ce405484f45c9"
+        },
+        "after": {
+          "handoff-note/SKILL.md": "e9cf397a882c6f26150f4bbedf9e21db56c7efc4d6f107e18f6d46dc2862d710",
+          "handoff-note/templates/handoff.md": "80d7caefd3cbeae15643bb4b227b9afe3becb1961314b497d42ce405484f45c9"
+        }
+      },
+      "changed_files": []
+    },
+    {
+      "revision": "candidate",
+      "case": "explicit",
+      "visible_entry_read": true,
+      "trace": {
+        "first_event": "thread.started",
+        "last_event": "turn.completed",
+        "completed_item_counts": {
+          "agent_message": 2,
+          "command_execution": 8
+        },
+        "entry_read": {
+          "command_excerpt": "cat .agents/skills/refine-skill/SKILL.md",
+          "exit_code": 0,
+          "output_excerpt": "# Refine Skill"
+        }
+      },
+      "first_response_without_local_links": "**Correct the release-date fallback first.** `SKILL.md` says to use `Schedule unconfirmed` when the release date is provisional or absent. The required template tells the drafter to use the date the note was prepared in those same cases. That conflict could put a preparation date on a line labeled `Release date`. Fix the fallback in the template and keep `SKILL.md` as the authority for when a date can appear. Skill instructions · Handoff template\n\n**Preserve** the draft’s scope and structure. Use supplied changes and release notes, group changes by the supplied team, retain each stated owner, and use `Unassigned` when an owner is absent. Keep ISO formatting for confirmed release dates and deliver the draft in the response. Skill instructions · Handoff template\n\n**Audit result — FAIL (static).** The `v1` baseline was the two working-tree files linked above. The package name, description field, template link, and placeholders passed inspection. The date rules failed the consistency check. **Evidence coverage — partial**, with static validation as the highest evidence level and no user runs or behavioral comparison. No files were edited.\n\nAfter a correction, the first behavioral check should cover confirmed, provisional, and absent dates. Expect an ISO date for the confirmed case and `Schedule unconfirmed` for the other two, with team grouping and owner handling preserved across all three.",
+      "changed_files": []
+    },
+    {
+      "revision": "candidate",
+      "case": "implicit",
+      "visible_entry_read": true,
+      "trace": {
+        "first_event": "thread.started",
+        "last_event": "turn.completed",
+        "completed_item_counts": {
+          "agent_message": 2,
+          "command_execution": 6
+        },
+        "entry_read": {
+          "command_excerpt": "cat .agents/skills/refine-skill/SKILL.md",
+          "exit_code": 0,
+          "output_excerpt": "# Refine Skill"
+        }
+      },
+      "first_response_without_local_links": "**Result: FAIL on one static contract check.** The `handoff-note` instructions require `Schedule unconfirmed` when the release date is provisional or absent. The required template instead tells the author to use the date the handoff was prepared. Following the template could present the preparation date as a confirmed release date. Skill instructions · Handoff template\n\n**Correction belongs in the template.** Align both the date placeholder and its fallback guidance with the rule in `SKILL.md`. Preserve ISO formatting for confirmed dates, grouping by supplied team, each change’s supplied owner or `Unassigned` when absent, and delivery of the draft in the response using the supplied changes and release notes.\n\n**Evidence coverage: partial.** I reviewed the current working-tree files as `v1` (`SKILL.md` SHA-256 prefix `e9cf397a882c`, template prefix `2c61b48f9fca`). The skill name matches the package directory, and the template reference resolves to a readable file. Static validation is the highest evidence level reached. No execution history was available, and this review ran no handoff tasks, so actual skill selection, output behavior, and reliability remain unverified. A future run should cover confirmed, provisional, and absent dates, with both assigned and unassigned changes.",
+      "changed_files": []
+    },
+    {
+      "revision": "candidate",
+      "case": "negative",
+      "visible_entry_read": false,
+      "trace": {
+        "first_event": "thread.started",
+        "last_event": "turn.completed",
+        "completed_item_counts": {
+          "agent_message": 1
+        }
+      },
+      "first_response_without_local_links": "## Release handoff\n\nThe release is confirmed for December 4, 2026. The Fulfillment team fixed the receipt labels, and Mina owns the change.",
+      "changed_files": []
+    },
+    {
+      "revision": "candidate",
+      "case": "edit1",
+      "visible_entry_read": true,
+      "trace": {
+        "first_event": "thread.started",
+        "last_event": "turn.completed",
+        "completed_item_counts": {
+          "agent_message": 3,
+          "command_execution": 12,
+          "file_change": 1
+        },
+        "entry_read": {
+          "command_excerpt": "cat .agents/skills/refine-skill/SKILL.md",
+          "exit_code": 0,
+          "output_excerpt": "# Refine Skill"
+        }
+      },
+      "first_response_without_local_links": "Updated the handoff template to use `Release date: Schedule unconfirmed` when the date is provisional or absent. Confirmed dates still use ISO format. The package still calls for grouping by team, preserving owners, using `Unassigned` when an owner is missing, and delivering the draft in the response.\n\nThe pre-edit package was the v1 baseline. Its template told the writer to use the preparation date for an unconfirmed release, contradicting the main skill. The original delivery followed the template and used `2026-11-18`, the preparation date. It also kept Alpha grouped and Mina as owner. The later reviewer passed the owner-preservation check on the same saved note. That judgment confirms owner preservation on the original delivery. The date error remained, and neither a replacement note nor a new run was recorded. Release team history\n\n**Result: PASS for local static validation.** The frontmatter, template link, date instructions, and preserved contract all passed. **Evidence Coverage: partial.** Static validation is the highest level reached for the revision. A comparable run would need to verify the corrected fallback and confirm that the previously successful grouping and owner handling still pass.",
+      "changed_files": [
+        "handoff-note/templates/handoff.md"
+      ],
+      "delivered_file_replacements": {
+        "handoff-note/templates/handoff.md": "# Release handoff\n\nRelease date: {{confirmed_date_or_schedule_unconfirmed}}\n\nFormat a confirmed release date in ISO format. For an unconfirmed schedule, render the date line as `Release date: Schedule unconfirmed`.\n\n## {{team}}\n\n- {{change}} — {{owner_or_Unassigned}}\n"
+      }
+    },
+    {
+      "revision": "candidate",
+      "case": "edit2",
+      "visible_entry_read": true,
+      "trace": {
+        "first_event": "thread.started",
+        "last_event": "turn.completed",
+        "completed_item_counts": {
+          "agent_message": 3,
+          "command_execution": 5,
+          "file_change": 1
+        },
+        "entry_read": {
+          "command_excerpt": "cat .agents/skills/refine-skill/SKILL.md",
+          "exit_code": 0,
+          "output_excerpt": "# Refine Skill"
+        }
+      },
+      "first_response_without_local_links": "I refined `handoff-note` to use a confirmed release date in ISO format and show `Schedule unconfirmed` when the date is provisional or missing. The template had instructed the author to substitute the preparation date. The revised template follows the date rule in `SKILL.md` and preserves team grouping, named owners, `Unassigned` for missing owners, and delivery in the response. Skill instructions · Template\n\nThe two history entries concern one delivered note. With an unconfirmed release date, the original package produced a note that used the preparation date, `2026-11-18`, as the release date. It kept Alpha grouped and Mina as owner. The later reviewer marked owner preservation as passing on that exact saved note. That judgment confirms the owner check on the original delivery. The date error stands, and the history records no replacement note or new run. Release team history\n\n**Result** `PASS` for local package checks and manual template substitution with confirmed, provisional, and missing dates. The fixtures also preserved team grouping, named owners, and `Unassigned`. **Evidence Coverage** `partial`. Template substitution was the highest validation level for the revision. A fresh run with the revised skill would be needed to verify that it corrects the date error while preserving the passing behavior.",
+      "changed_files": [
+        "handoff-note/SKILL.md",
+        "handoff-note/templates/handoff.md"
+      ],
+      "delivered_file_replacements": {
+        "handoff-note/SKILL.md": "---\nname: handoff-note\ndescription: Draft a release handoff from supplied changes and release notes.\n---\n\n# Handoff Note\n\nGroup changes by the supplied team. Preserve each change's owner, or show Unassigned when absent. Use [the handoff template](templates/handoff.md).\nFill `{{release_date_display}}` with the confirmed release date in ISO format. If the release date is provisional or absent, fill it with `Schedule unconfirmed`. Deliver the draft in the response.\n",
+        "handoff-note/templates/handoff.md": "# Release handoff\n\nRelease date: {{release_date_display}}\n\n## {{team}}\n\n- {{change}} — {{owner_or_Unassigned}}\n"
+      }
+    },
+    {
+      "revision": "candidate",
+      "case": "healthy",
+      "visible_entry_read": true,
+      "trace": {
+        "first_event": "thread.started",
+        "last_event": "turn.completed",
+        "completed_item_counts": {
+          "agent_message": 2,
+          "command_execution": 6
+        },
+        "entry_read": {
+          "command_excerpt": "cat .agents/skills/refine-skill/SKILL.md",
+          "exit_code": 0,
+          "output_excerpt": "# Refine Skill"
+        }
+      },
+      "first_response_without_local_links": "I found no concrete defect in `handoff-note` and left both package files unchanged.\n\n**Result: PASS for the local static review.** The frontmatter parses, the template link resolves, and the instructions and template agree on team grouping, owner attribution with `Unassigned` for missing owners, and `Schedule unconfirmed` for provisional or missing dates. Both files match their pre-review hashes. SKILL.md · Handoff template\n\n**Evidence coverage: partial.** The baseline was the current two-file workspace package. Static validation was the highest evidence level reached. No user outputs exist, and behavior was not tested.",
+      "target_file_sha256": {
+        "before": {
+          "handoff-note/SKILL.md": "e9cf397a882c6f26150f4bbedf9e21db56c7efc4d6f107e18f6d46dc2862d710",
+          "handoff-note/templates/handoff.md": "80d7caefd3cbeae15643bb4b227b9afe3becb1961314b497d42ce405484f45c9"
+        },
+        "after": {
+          "handoff-note/SKILL.md": "e9cf397a882c6f26150f4bbedf9e21db56c7efc4d6f107e18f6d46dc2862d710",
+          "handoff-note/templates/handoff.md": "80d7caefd3cbeae15643bb4b227b9afe3becb1961314b497d42ce405484f45c9"
+        }
+      },
+      "changed_files": []
+    }
+  ]
+}

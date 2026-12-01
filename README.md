@@ -32,12 +32,11 @@ Reusable AI assets for project work, centered on portable Codex skills and share
 
 ## Validate Skill Packages
 
-Run the repository validator for every package or name one or more packages:
+Run the standard-library validator for every package or name one or more packages.
 
 ```bash
 python3 scripts/validate_skill_packages.py
 python3 scripts/validate_skill_packages.py gh-review-pr pr-descriptor
-python3 -m unittest discover -s scripts -p 'test_*.py'
 ```
 
 The validator checks that each frontmatter `name` matches its package directory and inventories `$<skill-name>` references across every UTF-8 text file in the package. Self references pass. A reference to another skill passes only when the same line makes runtime availability explicit, or when both packages share an explicit bundle in the optional `skills/skill-bundles.json` contract. Every allowed external reference is still emitted as a `REVIEW` item for human confirmation.
@@ -54,6 +53,21 @@ Use a bundle only when the named skills are actually distributed together:
 ```
 
 For optional comparisons across skill revisions, use the [benchmark criteria](skills/SKILL-QUALITY.md#optional-benchmarks-across-revisions) to choose the outcome and the [reporter guide](scripts/skill-benchmark-format.md) to summarize it. The [worked comparisons](evidence/skills/skill-benchmark/skill-benchmark-prerequisites.md) include reusable cases and their observed limits.
+
+### Run the repository script tests
+
+From the repository root, load the dependencies declared by the public-record
+validator and the settlement-note replay to run the full `scripts/` test suite.
+
+```sh
+uv run --with-requirements scripts/validate_evidence_records.py \
+  --with-requirements evidence/skills/refine-skill/regression/replay_notes.py \
+  python -B -m unittest discover -s scripts -p 'test_*.py'
+```
+
+With plain `python3 -m unittest discover -s scripts -p 'test_*.py'`, missing
+schema, Markdown or HTML dependencies cause the affected evidence tests to be
+skipped. An `OK (skipped=…)` result covers only the tests that ran.
 
 ## Validate Shared Agent Instructions
 

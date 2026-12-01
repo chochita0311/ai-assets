@@ -22,7 +22,7 @@ Choose the mode from the user's request and existing authorization:
 
 ## Workflow
 
-1. Read [references/method.md](references/method.md) for either mode. It owns success criteria, diagnosis, file assignment, and validation decisions.
+1. Read [references/method.md](references/method.md) for either mode. It owns success criteria, diagnosis, file assignment, and validation decisions. On a repeat review, start with the last decision and apply the [stopping and reopening conditions](references/method.md#stop-and-report) before scheduling any runs.
 2. Resolve the canonical package and applicable instructions. State the `v1` baseline, evidence limits, and intended success conditions before changing anything.
 3. Compare task outcomes and execution evidence. Distinguish skill defects from model, tool, input, and surrounding workflow problems before selecting a fix.
 4. In `audit`, report the findings. In `refine`, edit the actual owning files and align affected resources; follow the target package's anatomy rather than imposing this package's filenames.

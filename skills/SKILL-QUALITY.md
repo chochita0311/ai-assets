@@ -143,6 +143,14 @@
 - Not every change requires every level, but the final report must name missing evidence and whether the gap blocks the claimed quality result.
 - Do not claim refinement stability from file polish or one successful pass. When real output evidence exists, compare the failure directly and require a comparable rerun before claiming that the revised behavior is stable.
 
+A verification pass ends with a decision on the stated requirements. On a
+later review, carry forward results whose evidence still applies. A new example
+can overturn current acceptance if it violates an existing requirement, even
+when the original cases passed. Preserve those case results and their original
+denominator. A proposed new capability has its own prospective evaluation.
+A missing observation that could change acceptance keeps that decision open
+until the evidence or the governing requirement changes.
+
 #### Optional benchmarks across revisions
 
 A maintainer or an agent refining a skill can choose a benchmark when a
@@ -155,7 +163,9 @@ The benchmark verdict applies to a planned task attempt. A package review
 continues to report its own Result and Evidence Coverage.
 
 - Before producing outputs, freeze the question, task version/input, required
-  outcomes, variants and attempt count. When retries are possible, define the
+  outcomes, variants and attempt count. Assign each planned repeat an ID and
+  bind it to the actual run and first output at capture time. Independent
+  attempts may deliver identical bytes. When retries are possible, define the
   delivery endpoint and recovery budget at this stage. For a revision decision,
   freeze the main outcome and denominator, the smallest gain that would matter
   to the user, the outcomes that must hold, and the evidence needed for the
@@ -182,7 +192,11 @@ continues to report its own Result and Evidence Coverage.
   explain a gain attributed to better execution, keep the ordinary-task result.
   Repeat the comparison with the requirement available to both variants,
   withholding the solution, when the distinction matters to the decision.
-  Record each check and its evidence or gap.
+  Record each check and its evidence or gap. For a stored verdict used in a
+  revision decision, reconstruct the expected result from the task inputs
+  when feasible. Check separately that the delivered artifact belongs to
+  the named attempt and revision. A correct output can be assigned to the
+  wrong revision.
   To test the grader itself, withhold the answer key and earlier judgments,
   grade fresh cases, then compare the reasons and the key with the underlying
   evidence. When a judge can decide the result, report false passes among known
@@ -203,9 +217,12 @@ continues to report its own Result and Evidence Coverage.
   needed to settle it.
 - Compare the same cases on the chosen outcome. Show which improved, regressed
   or stayed the same. Inspect protected requirements individually, even when
-  the two case verdicts match. A verified blocker rules out recommending that
-  revision on the benchmark. A matched failure corrected with passing controls
-  can establish a fix for that case. Recommend a revision on the benchmark
+  the two case verdicts match. When an edit removes or delegates a rule,
+  compare the inputs covered by the old and surviving wording. If they differ,
+  test an input that distinguishes them or identify the coverage left unverified.
+  A verified blocker rules out recommending that revision on the benchmark.
+  A matched failure corrected with passing controls can establish a fix for
+  that case. Recommend a revision on the benchmark
   when it meets the minimum gain, its protected outcomes hold and the evidence
   supports the claimed scope. Report a complete tie or a gain below the minimum
   as no demonstrated material gain on that outcome for the cases tested.
@@ -311,7 +328,9 @@ Mark every applicable gate `yes` or `no`. Mark a gate `not applicable` only with
 - Did the changed package pass static validation, including link and referenced-file checks?
 - Were changed executable or parseable resources exercised with representative inputs?
 - Does the report separate `Result` from `Evidence Coverage` and name every material gap?
-- If behavioral reliability or refinement stability is claimed, is there a fresh forward-test or comparable rerun that actually supports that claim and was framed as an ordinary user task with isolated evidence?
+- For an observed task outcome, did a fresh producer receive an ordinary request and raw inputs, with the answer and earlier judgments withheld? For a discovery claim, did the trace establish the expected selection or non-use under the intended catalog?
+- For a correction or stability claim, did the old and revised packages run on comparable inputs covering the same failure and passing controls? Do the planned repeats support the claimed consistency?
+- For a claim of benefit over using no skill, was the same task run without the skill? For a claim about new tasks, were the deciding cases kept out of development and candidate selection?
 - Did substantial contract revisions and fragile workflows receive a fresh forward-test, or does the report state why not and identify the behavioral evidence gap?
 - Would a second agent be able to judge the output without conversation-only context?
 

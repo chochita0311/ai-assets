@@ -116,3 +116,5 @@ scoring, weighting, model execution and release decisions to their respective ow
 For a decision about a revision, use the [benchmark criteria](../skills/SKILL-QUALITY.md#optional-benchmarks-across-revisions).
 The [pilot and subsequent comparisons](../evidence/skills/skill-benchmark/skill-benchmark-prerequisites.md)
 retain the inputs, controls, observed outcomes and limitations from earlier runs.
+The [booking and quote checker](../evidence/skills/skill-benchmark/regression/grader-controls/replay.py)
+shows how a family can recompute its saved grades from the original deliveries.

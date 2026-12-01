@@ -24,5 +24,7 @@ sources in scope:
 source relationships:
 
 known facts:
-approval mode: strict
-pause after reconciliation: yes
+approval mode for this session: strict (default)|optional|skip
+explicit user request for optional or skip, if selected:
+pause for reconciliation confirmation: [after reconciling sources, apply the selected mode under "Reconciliation Approval Gate" in SKILL.md]
+independent downstream blockers:

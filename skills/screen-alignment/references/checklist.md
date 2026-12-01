@@ -1,22 +1,28 @@
 # Screen Alignment Checklist
 
-Use this checklist before claiming parity work is complete.
+Start with the mode and inputs for every pass.
 
 ## Mode
 
 - mode was selected explicitly: `match`, `adapt`, `extend`, or `reframe`
-- mode remained valid after comparing constitution, target, and current screen
-- authority order used for the pass matched the selected mode
+- the selected mode fit the current screen, available design rules and target or family references
+- the selected mode's authority rules were followed
 
 ## Inputs
 
-- current screen was inspected as rendered output
+- current screen was inspected as rendered output for `match`, `adapt` and `extend`, or when the `reframe` decision relied on its appearance
 - constitution or durable design rules were read when available
 - user-provided screenshots/redlines were incorporated when available
 - target screen was inspected for `match`
 - target plus preservation constraints were inspected for `adapt`
 - related family screens were inspected for `extend`
-- target-versus-constitution conflict was stated explicitly for `reframe`
+- the target's conflict with the existing screen family or its design rules was stated explicitly for `reframe`
+
+For `reframe`, stop implementation, reframe the task as redesign, constitution
+revision or a narrower constitution-preserving adaptation, and go directly to
+[Closure](#closure). If the mode changed after edits, report which changes
+were verified and which checks remain open. For `match`, `adapt` or `extend`,
+continue with the implementation checks below.
 
 ## Comparison Discipline
 
@@ -36,11 +42,12 @@ Use this checklist before claiming parity work is complete.
 - `adapt`: no target-only interactions, workflows, or stateful controls were added unless backed by current repo behavior
 - `adapt`: target sketch copy did not replace real current-repo content unless that remapping was explicitly requested
 - `extend`: new or revised areas read native to existing system
-- `reframe`: task was explicitly reframed instead of half-implemented
 - no constitutional rule was violated silently
 - no redesign was introduced under cleanup wording
 - constitution-critical controls (for example search and primary navigation) remained discoverable
 - no AI-assistant/profile framing cues were introduced in archive shell composition unless constitution explicitly allowed them
+- remaining differences are minor or intentionally accepted
+- final result is defensible against constitution, target/family references, preservation constraints, and direct human visual comparison
 
 ## Common Failure Checks
 
@@ -70,10 +77,8 @@ Use this checklist before claiming parity work is complete.
 
 ## Closure
 
-- remaining differences are minor or intentionally accepted
 - temporary screenshots, metrics, and parity artifacts were removed
 - temporary local overrides were removed or explicitly documented as temporary
-- final result is defensible against constitution, target/family references, preservation constraints, and direct human visual comparison
 - if parity could not be completed honestly, that was stated explicitly
-- observed assets, host, input mechanism, and effective viewport were identified; partial probes were not reported as full native or end-to-end acceptance
+- for rendered or host checks performed, the report identified the observed assets, host, input mechanism and effective viewport and distinguished partial probes from full native or end-to-end acceptance
 - required but unavailable rendered or host checks remained explicit evidence gaps

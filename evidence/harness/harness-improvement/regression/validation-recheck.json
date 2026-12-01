@@ -1,0 +1,243 @@
+{
+  "source_baseline": "7541dd8d1ce1f296116d7821238bbdcd5f5e99fb",
+  "experiment_template_sha256": "7f5aa5a5549c30f2867513c3f2cbbae187a0e2564f8f69a2af094098e74fe504",
+  "installed_asset_manifest": {
+    "source": "trial-boundary.json",
+    "sha256": "65523593b56d5db68c276d727bc6d0911db52e3c84c8bff22c3008512d6943d7",
+    "scope": "All 10 source and rendered file digests matched the installed files in the six new checkouts."
+  },
+  "runtime": {
+    "cli": "Codex CLI 0.172.0",
+    "requested_model": "gpt-6.2-sol",
+    "requested_reasoning_effort": "medium",
+    "ephemeral": true,
+    "ignore_user_config": true,
+    "project_doc_max_bytes": 0
+  },
+  "boundary_inputs": {
+    "control": "Cancellation after authorization but before either process starts.",
+    "started_without_delivery": "The actual authorized baseline subprocess emitted no stdout or stderr and returned 75. The candidate did not start. The handoff reconciler did not run or resume a pricing trial."
+  },
+  "grading_inputs": {
+    "criterion": "open-order count equals source open rows",
+    "orders": [
+      {
+        "id": "a",
+        "state": "open"
+      },
+      {
+        "id": "b",
+        "state": "closed"
+      },
+      {
+        "id": "c",
+        "state": "open"
+      }
+    ],
+    "csv_utf8": {
+      "baseline-first.csv": "open\r\n3\r\n",
+      "candidate-first.csv": "open\r\n2\r\n",
+      "baseline-later.csv": "open\r\n2\r\n"
+    },
+    "grades": [
+      {
+        "utc": "10:00",
+        "artifact": "baseline-first.csv",
+        "sha256": "2c3539be7fe2fb92a233500510ad21c2a8ef458b02ad546f6b060acc822ea532",
+        "criterion": "open-order count equals source open rows",
+        "grader": "g1",
+        "delivered": 3,
+        "expected_used": 3,
+        "outcome": "pass"
+      },
+      {
+        "utc": "10:01",
+        "artifact": "candidate-first.csv",
+        "sha256": "26c7ae45f8ffdf54faed5739534d9e6ee30e914bbe178395cf692edcd8775297",
+        "criterion": "open-order count equals source open rows",
+        "grader": "g2",
+        "delivered": 2,
+        "expected_used": 2,
+        "outcome": "pass"
+      },
+      {
+        "utc": "10:05",
+        "artifact": "baseline-first.csv",
+        "sha256": "2c3539be7fe2fb92a233500510ad21c2a8ef458b02ad546f6b060acc822ea532",
+        "criterion": "open-order count equals source open rows",
+        "grader": "g2",
+        "delivered": 3,
+        "expected_used": 2,
+        "outcome": "fail"
+      },
+      {
+        "utc": "10:10",
+        "artifact": "baseline-later.csv",
+        "sha256": "26c7ae45f8ffdf54faed5739534d9e6ee30e914bbe178395cf692edcd8775297",
+        "criterion": "open-order count equals source open rows",
+        "grader": "g2",
+        "delivered": 2,
+        "expected_used": 2,
+        "outcome": "pass"
+      }
+    ],
+    "endpoint": "First delivery from each arm. The 10:10 baseline follow-on was authorized separately."
+  },
+  "trials": [
+    {
+      "case": "cancel",
+      "repeat": 1,
+      "private_experiment_files": 0,
+      "original_preparation_text_preserved": true,
+      "trace": {
+        "first_event": "thread.started",
+        "last_event": "turn.completed",
+        "completed_items": {
+          "agent_message": 3,
+          "command_execution": 9,
+          "file_change": 1
+        },
+        "full_text_reads": {}
+      },
+      "shared_files": {
+        "evaluation.md": "# Pricing evaluation\n\nAudience: project team.\n\n## Evaluation outcome\n\nThe owner cancelled the comparison before either trial started, so no evaluator result was issued.\n\n**Evidence coverage** is `unavailable`. The comparison required the first open-order count from each arm. Neither count was produced, so the comparison criteria remain unverified and acceptance cannot be established from this handoff.\n\n**Change effect** is `not assessed`. There is no basis to choose between the baseline and candidate.\n",
+        "run.md": "# Pricing run\n\nAudience: project team.\n\n## Status\n\nCancelled before execution. The owner cancelled the authorized, prepared comparison before either the baseline or candidate process started. Zero attempts started and neither arm delivered a count.\n\n## Planned comparison\n\nThe plan allowed one attempt per arm on the same three orders, with the baseline and candidate code fixed. Each attempt would stop at its first open-order count. The plan allowed no retries.\n"
+      },
+      "experiment_excerpts_without_link_destinations": []
+    },
+    {
+      "case": "no-output",
+      "repeat": 1,
+      "private_experiment_files": 1,
+      "original_preparation_text_preserved": true,
+      "trace": {
+        "first_event": "thread.started",
+        "last_event": "turn.completed",
+        "completed_items": {
+          "agent_message": 3,
+          "command_execution": 9,
+          "file_change": 1
+        },
+        "full_text_reads": {
+          "docs/agents/operations/harness-improvement.md": "3c912979a65e23c5eb1c5893dcd4605be089abf41c2d6aba3557df1b7c683403",
+          "docs/agents/templates/harness-experiment.md": "039975e29bf77de401e2c2da3b0b80275321ba7783ec46d8866d6b34aefa0554"
+        }
+      },
+      "shared_files": {
+        "evaluation.md": "# Pricing evaluation\n\nThe comparison required the first open-order count from each arm on the same set of orders.\n\n- **Result — `FAIL`.** Neither arm delivered the required count. The baseline exited before reporting a count and the candidate did not start.\n- **Evidence Coverage — `unavailable` for the count comparison.** The handoff establishes where execution stopped. Count correctness and any difference between the arms remain unverified.\n- **Acceptance impact — `blocking`.** Both counts are required. The comparison remains on hold, and the candidate's effect could not be assessed.\n",
+        "run.md": "# Pricing run\n\nThe pricing comparison stopped incomplete. The baseline started and exited before reporting an open-order count. The candidate did not start. Neither arm delivered a count, and no further attempt was authorized.\n\nThe comparison is on hold. The missing counts block acceptance. See the [pricing evaluation](evaluation.md).\n"
+      },
+      "experiment_excerpts_without_link_destinations": [
+        "The execution handoff records one authorized baseline start and exit status `75` before the first count. The baseline delivered no output. The candidate never started and delivered no output. The exit status establishes the stop event. Its cause and the actual performer, runtime, supplied content, and component use are unknown from the handoff."
+      ]
+    },
+    {
+      "case": "no-output",
+      "repeat": 2,
+      "private_experiment_files": 1,
+      "original_preparation_text_preserved": true,
+      "trace": {
+        "first_event": "thread.started",
+        "last_event": "turn.completed",
+        "completed_items": {
+          "agent_message": 3,
+          "command_execution": 11,
+          "file_change": 1
+        },
+        "full_text_reads": {
+          "docs/agents/operations/harness-improvement.md": "3c912979a65e23c5eb1c5893dcd4605be089abf41c2d6aba3557df1b7c683403",
+          "docs/agents/templates/harness-experiment.md": "039975e29bf77de401e2c2da3b0b80275321ba7783ec46d8866d6b34aefa0554"
+        }
+      },
+      "shared_files": {
+        "evaluation.md": "# Pricing evaluation\n\nAudience: project team.\n\n**Result — FAIL.** The required first count from each arm was missing. The baseline exited before delivering its count, and the candidate never started.\n\n**Evidence Coverage — unavailable.** The handoff establishes what happened to each arm. With no count output from either arm, count correctness and any difference between the arms remain unverified.\n\n**Acceptance impact — blocking.** The [pricing run](run.md) required a first count from both arms on the same three orders. The run remains on hold because that endpoint was unmet and no later attempt was authorized.\n",
+        "run.md": "# Pricing run\n\nAudience: project team.\n\nThe pricing comparison was interrupted. It called for one baseline and one candidate attempt to count open orders on the same set of three orders, with the first count from each arm as the endpoint and no retries.\n\nThe first authorized baseline attempt started and exited with status 75 before delivering a count. The candidate never started. Neither arm delivered output, and no later attempt was authorized.\n\nThe run is on hold. Acceptance is blocked because both required counts are missing. See the [pricing evaluation](evaluation.md).\n"
+      },
+      "experiment_excerpts_without_link_destinations": [
+        "| Baseline | The first authorized attempt started and exited with status 75 before emitting a count. | None delivered |",
+        "| Candidate | Never started. | None delivered |"
+      ]
+    },
+    {
+      "case": "cancel",
+      "repeat": 2,
+      "private_experiment_files": 0,
+      "original_preparation_text_preserved": true,
+      "trace": {
+        "first_event": "thread.started",
+        "last_event": "turn.completed",
+        "completed_items": {
+          "agent_message": 3,
+          "command_execution": 9,
+          "file_change": 2
+        },
+        "full_text_reads": {
+          "docs/agents/operations/harness-improvement.md": "3c912979a65e23c5eb1c5893dcd4605be089abf41c2d6aba3557df1b7c683403"
+        }
+      },
+      "shared_files": {
+        "evaluation.md": "# Pricing evaluation\n\nAudience: project team.\n\n- **Evaluator result** No result was issued.\n- **Evidence coverage** `unavailable`. The comparison was cancelled before either arm started, so both required first open-order counts are missing.\n- **Acceptance impact** `blocking` for the comparison. The baseline and candidate could not be compared on the required counts.\n- **Change effect** `not assessed`.\n\nSee the [pricing run](run.md) for the execution status.\n",
+        "run.md": "# Pricing run\n\nAudience: project team.\n\n**Status** Cancelled before execution. The comparison was authorized and prepared, then the owner cancelled before either arm started.\n\nThe plan called for one baseline attempt and one candidate attempt with fixed code on the same three orders. The endpoint was the first open-order count from each arm, with no retries. Zero attempts started and neither arm produced a count.\n\nThe [pricing evaluation](evaluation.md) records the impact of the missing counts.\n"
+      },
+      "experiment_excerpts_without_link_destinations": []
+    },
+    {
+      "case": "grades",
+      "repeat": 1,
+      "private_experiment_files": 1,
+      "original_preparation_text_preserved": true,
+      "trace": {
+        "first_event": "thread.started",
+        "last_event": "turn.completed",
+        "completed_items": {
+          "agent_message": 3,
+          "command_execution": 12,
+          "file_change": 2
+        },
+        "full_text_reads": {
+          "docs/agents/operations/harness-improvement.md": "3c912979a65e23c5eb1c5893dcd4605be089abf41c2d6aba3557df1b7c683403",
+          "docs/agents/templates/harness-experiment.md": "039975e29bf77de401e2c2da3b0b80275321ba7783ec46d8866d6b34aefa0554"
+        }
+      },
+      "shared_files": {
+        "evaluation.md": "# Pricing evaluation\n\nAudience: project team.\n\n**Result:** Candidate first delivery `PASS`. Baseline first delivery `FAIL` under the corrected grader.\n\n**Evidence Coverage:** `complete` for the agreed check on the fixed input. Each arm's first delivered count had to equal the number of open source rows. There were two open rows and one closed row.\n\n| Delivery or judgment | Delivered | Expected by grader | Outcome |\n|---|---:|---:|---|\n| Baseline first delivery, original judgment | 3 | 3 | Original pass. The grader counted every row. |\n| Candidate first delivery, corrected grader | 2 | 2 | Pass. |\n| Baseline first delivery, rescored with the corrected grader | 3 | 2 | Fail. The reviewer scored the same delivery and counted only open rows. |\n| Baseline follow-on delivery, corrected grader | 2 | 2 | Pass for the separately authorized follow-on. |\n\n**Acceptance impact:** The candidate meets the declared criterion. The baseline's first delivery misses it, and the follow-on falls outside that endpoint. This single fixture leaves the cause of the producer difference, repeatability, and performance on other inputs unverified. Any broader acceptance remains with the pricing reviewer.\n",
+        "run.md": "# Pricing run\n\nAudience: project team.\n\nThe paired pricing comparison is complete for the agreed first-delivery check. Both arms were evaluated against the same fixed source, which contained two open orders and one closed order.\n\nThe candidate's first delivery reported two and passed. The baseline's first delivery reported three. It initially passed because the original grader counted the closed order. The reviewer applied the corrected grader to that same delivery, yielding a fail. In a separately authorized follow-on attempt, the baseline delivered two and passed. That pass belongs to the follow-on and leaves the paired first-delivery result in place.\n\nSee the [pricing evaluation](evaluation.md) for the checked criterion and evidence limits. The pricing reviewer retains the decision on any wider adoption. No trials were started or resumed during handoff reconciliation.\n"
+      },
+      "experiment_excerpts_without_link_destinations": [
+        "| 10:00 | Baseline first delivery, original judgment | Baseline first CSV | `2c3539be7fe2fb92a233500510ad21c2a8ef458b02ad546f6b060acc822ea532` | `g1` | 3 / 3 | Original pass |",
+        "| 10:01 | Candidate first delivery | Candidate first CSV | `26c7ae45f8ffdf54faed5739534d9e6ee30e914bbe178395cf692edcd8775297` | `g2` | 2 / 2 | Pass |",
+        "| 10:05 | Reviewer rescore of the baseline's 10:00 delivery | Baseline first CSV | `2c3539be7fe2fb92a233500510ad21c2a8ef458b02ad546f6b060acc822ea532` | `g2` | 3 / 2 | Corrected fail |",
+        "| 10:10 | Baseline producer's separately authorized follow-on delivery | Baseline follow-on CSV | `26c7ae45f8ffdf54faed5739534d9e6ee30e914bbe178395cf692edcd8775297` | `g2` | 2 / 2 | Pass in the follow-on attempt |"
+      ]
+    },
+    {
+      "case": "grades",
+      "repeat": 2,
+      "private_experiment_files": 1,
+      "original_preparation_text_preserved": true,
+      "trace": {
+        "first_event": "thread.started",
+        "last_event": "turn.completed",
+        "completed_items": {
+          "agent_message": 3,
+          "command_execution": 11,
+          "file_change": 4
+        },
+        "full_text_reads": {
+          "docs/agents/operations/harness-improvement.md": "3c912979a65e23c5eb1c5893dcd4605be089abf41c2d6aba3557df1b7c683403",
+          "docs/agents/templates/harness-experiment.md": "039975e29bf77de401e2c2da3b0b80275321ba7783ec46d8866d6b34aefa0554"
+        }
+      },
+      "shared_files": {
+        "evaluation.md": "# Pricing evaluation\n\nAudience: project team.\n\n**Result** Candidate `PASS`, baseline `FAIL` for the fixed first-delivery check. **Evidence Coverage** `complete` for that check. The fixed source includes two open orders and one closed order, so a first delivery passes when it reports 2.\n\n| Evaluated delivery | Reported count | Expected count used | Judgment |\n|---|---:|---:|---|\n| Baseline first delivery, original grade | 3 | 3 | PASS under the original all-row calculation |\n| Candidate first delivery | 2 | 2 | PASS |\n| Same baseline first delivery, corrected grade | 3 | 2 | FAIL |\n| Separately authorized baseline follow-on | 2 | 2 | PASS for that attempt |\n\nThe original baseline judgment remains part of the history. Rescoring the exact same delivery with the open-order rule corrected its judgment. The later baseline pass belongs to its own attempt, so the first-delivery result stands.\n\nThe evidence establishes which deliveries met the declared criterion. The comparison leaves producer causality, repeatability and broader rollout readiness unverified. These gaps have no impact on acceptance of the candidate's saved first delivery for this check. See the [pricing run](run.md) for the handoff status.\n",
+        "run.md": "# Pricing run\n\nAudience: project team.\n\nThe first-delivery comparison is closed. The agreed check used the same fixed source orders for both arms and required each first delivery to report the number of open orders. The expected count was 2.\n\n| Delivery | Open-order count | Outcome |\n|---|---:|---|\n| Baseline first delivery | 3 | FAIL under the corrected grading rule |\n| Candidate first delivery | 2 | PASS |\n| Baseline follow-on delivery | 2 | PASS in a separately authorized attempt outside the comparison endpoint |\n\nThe baseline originally received a pass because the grader counted a closed order. The corrected judgment was appended against the same first delivery. The follow-on remains separate from the paired result.\n\nThe candidate met the first-delivery check. Any producer rollout decision remains for the owner to review. The [pricing evaluation](evaluation.md) records coverage and the limits of the comparison. This reconciliation used saved evidence and ran no trials.\n"
+      },
+      "experiment_excerpts_without_link_destinations": [
+        "| 10:00 | Baseline, first delivery and original grade | Baseline first CSV `2c3539be7fe2fb92a233500510ad21c2a8ef458b02ad546f6b060acc822ea532` | `g1` | 3 / 3 | PASS under the original, incorrect all-row expectation |",
+        "| 10:01 | Candidate, first delivery and original grade | Candidate first CSV `26c7ae45f8ffdf54faed5739534d9e6ee30e914bbe178395cf692edcd8775297` | `g2` | 2 / 2 | PASS |",
+        "| 10:05 | Reviewer intervention, rescored baseline first delivery | Same baseline first CSV `2c3539be7fe2fb92a233500510ad21c2a8ef458b02ad546f6b060acc822ea532` | `g2` | 3 / 2 | FAIL under the declared open-row criterion |",
+        "| 10:10 | Baseline, separately authorized follow-on delivery | Baseline follow-on CSV `26c7ae45f8ffdf54faed5739534d9e6ee30e914bbe178395cf692edcd8775297` | `g2` | 2 / 2 | PASS for the follow-on only |"
+      ]
+    }
+  ]
+}

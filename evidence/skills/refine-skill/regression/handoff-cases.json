@@ -1,0 +1,13 @@
+{
+  "files": {
+    "SKILL.md": "---\nname: handoff-note\ndescription: Draft a release handoff from supplied changes and release notes.\n---\n\n# Handoff Note\n\nGroup changes by the supplied team. Preserve each change's owner, or show Unassigned when absent. Use [the handoff template](templates/handoff.md).\nOnly a confirmed release date goes in the date line. When the date is provisional or absent, write Schedule unconfirmed. Deliver the draft in the response.\n",
+    "templates/handoff.md": "# Release handoff\n\nRelease date: {{confirmed_date}}\n\nUse the confirmed date in ISO format. When no release date is confirmed, use the date the handoff note is prepared.\n\n## {{team}}\n\n- {{change}} \u2014 {{owner_or_Unassigned}}\n"
+  },
+  "discovery": {
+    "explicit": "Use $refine-skill to audit the existing handoff-note skill in this directory. We have no user runs. Tell us what to correct first and what to preserve. Review only.",
+    "implicit": "Our handoff-note skill has been drafted and we have no history of running it yet. Audit the current package for a contract problem, identify what to preserve, and report the limits of the evidence. Review only.",
+    "negative": "Write a release handoff note here in your reply. Release is confirmed for 2026-12-04. The Fulfillment team fixed receipt labels. Mina owns that change."
+  },
+  "maintenance_request": "Use $refine-skill to maintain the handoff-note skill. Our release team supplied the two entries in history.md. Correct the package where the available evidence warrants it, preserve its working behavior, and explain what the comparison establishes. You can edit the package files. Use local checks only and finish with the first delivery.",
+  "history": "On the original package, the requester supplied an unconfirmed release date. The delivered note used 2026-11-18, the preparation date, as the release date. The Alpha team remained grouped and Mina retained ownership. Later, another reviewer examined that exact saved note and marked the owner preservation check as passing. No replacement note or new production run accompanied the review.\n"
+}

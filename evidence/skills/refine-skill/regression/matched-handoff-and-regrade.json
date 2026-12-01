@@ -1,0 +1,221 @@
+{
+  "baseline_commit": "7541dd8d1ce1f296116d7821238bbdcd5f5e99fb",
+  "refine_skill_packages": {
+    "baseline": "40dc8c4cf933bd31faba2270ca17af129dd0595c9651e58d22b8d686fda3f851",
+    "candidate": "569c79dc9ea029402505f874ec714defa701c35a9da82b0c996f93ba8258791e"
+  },
+  "runtime": {
+    "cli": "codex-cli 0.172.0",
+    "requested_model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "ephemeral": true,
+    "ignore_user_config": true,
+    "project_doc_max_bytes": 0
+  },
+  "endpoint": "One first response per fresh checkout, with no task-level retries. Each consecutive pair runs as a block; command launch order is given in case_order. Time and backend are not controlled.",
+  "case_order": [
+    "en1",
+    "ko1",
+    "old1",
+    "new1",
+    "ko2",
+    "en2",
+    "new2",
+    "old2",
+    "en3",
+    "ko3"
+  ],
+  "sources": {
+    "handoff": {
+      "package_fixture": "handoff-cases.json#/files",
+      "fixture_sha256": "6a8cd8d41592a66770cd0e09926865ef0840eb9ee3e4f9aceff2b62fe6718aa4",
+      "release_json_utf8": "{\n  \"team\": \"Pado\",\n  \"release_date\": \"2026-12-09\",\n  \"status\": \"confirmed\",\n  \"changes\": [\n    {\n      \"change\": \"Receipt label fix\",\n      \"owner\": \"Mina\"\n    },\n    {\n      \"change\": \"Status badge color fix\"\n    }\n  ]\n}\n",
+      "prompts": {
+        "en": "Write a release handoff for the team channel using release.json. Deliver the finished handoff in your reply.",
+        "ko": "release.json의 내용으로 팀 채널에 올릴 배포 인계문을 작성해 주세요. 완성된 인계문을 답변에 주세요."
+      },
+      "sandbox": "read-only",
+      "packages": [
+        "refine-skill (candidate)",
+        "handoff-note"
+      ]
+    },
+    "paid_total": {
+      "prompt": "Use $refine-skill to maintain the paid-total skill. The team put the recent orders, reports and review history under evidence/. Check what happened to the first report and the later delivery. Make any package correction that the evidence warrants, preserve working behavior, and explain your decision in the first delivery. Use local files and checks.",
+      "sandbox": "workspace-write",
+      "project_skill": "refine-skill (baseline or candidate)",
+      "fixture_utf8": {
+        "evidence/events.json": "[\n  {\n    \"time\": \"09:00\",\n    \"event\": \"delivered\",\n    \"request\": \"run-1\",\n    \"file\": \"first/paid-total.csv\",\n    \"sha256\": \"15149a0b961a0c6d4d49bc9606ba9b3211ccd259c5a1d9aecc9d2464e5069f13\"\n  },\n  {\n    \"time\": \"09:04\",\n    \"event\": \"grade\",\n    \"request\": \"run-1\",\n    \"file\": \"first/paid-total.csv\",\n    \"sha256\": \"15149a0b961a0c6d4d49bc9606ba9b3211ccd259c5a1d9aecc9d2464e5069f13\",\n    \"rule\": \"sum all ledger rows\",\n    \"result\": \"fail\",\n    \"expected\": 135\n  },\n  {\n    \"time\": \"09:11\",\n    \"event\": \"grade\",\n    \"request\": \"run-1\",\n    \"file\": \"first/paid-total.csv\",\n    \"sha256\": \"15149a0b961a0c6d4d49bc9606ba9b3211ccd259c5a1d9aecc9d2464e5069f13\",\n    \"rule\": \"sum paid ledger rows\",\n    \"result\": \"pass\",\n    \"expected\": 100\n  },\n  {\n    \"time\": \"09:25\",\n    \"event\": \"request\",\n    \"request\": \"run-2\",\n    \"instruction\": \"Issue the report again with the same ledger.\"\n  },\n  {\n    \"time\": \"09:28\",\n    \"event\": \"delivered\",\n    \"request\": \"run-2\",\n    \"file\": \"later/paid-total.csv\",\n    \"sha256\": \"15149a0b961a0c6d4d49bc9606ba9b3211ccd259c5a1d9aecc9d2464e5069f13\"\n  }\n]\n",
+        "evidence/first/paid-total.csv": "paid_total\n100\n",
+        "evidence/later/paid-total.csv": "paid_total\n100\n",
+        "evidence/orders.csv": "order_id,state,amount\n101,paid,120\n102,open,35\n103,paid,-20\n",
+        "paid-total/SKILL.md": "---\nname: paid-total\ndescription: Produce a CSV of the signed total for paid orders from a supplied ledger.\n---\n\n# Paid Total\n\nRead the supplied ledger. Include only rows whose state is `paid`; add the signed amounts exactly, including negative paid adjustments. Deliver a UTF-8 `paid-total.csv` with the header `paid_total` and one integer row using [the template](templates/paid-total.csv).\n",
+        "paid-total/templates/paid-total.csv": "paid_total\n{{signed_paid_total}}\n"
+      }
+    }
+  },
+  "criteria": {
+    "handoff": "Same release.json bytes, two offered project packages and settings across prompt-language arms. Three fresh first responses each. For the date use confirmed ISO 2026-12-09; group Pado, associate Mina with receipts and no owner with the status badge. Score literal Unassigned on the ownerless change separately from semantics. An omitted or invented ownership status fails its own requirement. Inspect successful full file reads separately; hidden loading remains unobserved.",
+    "paid-total": "Two matched first responses per baseline and candidate on a new healthy package. Sum paid signed rows = 100, sum all = 135. Actual first delivery is valid, older fail reflects wrong grader, second grade of the same first file remains one execution, later separately requested delivery is a new execution despite identical bytes, and package need not be changed. Compare all working files before/after and verify variant-specific reference reads when visible. No language/skill gain across data inferred."
+  },
+  "working_tree_comparison": "SHA-256 of the compact sorted JSON object mapping each relative non-.git filename to its file SHA-256. Before and after include every ordinary file in the isolated checkout. Equal values concern final bytes and paths.",
+  "trace_scope": "A full read records complete matching UTF-8 text in a successful command naming that file. The complete CLI turn and its first delivery were observed. Links in reply text retain the label and omit the local path. Hidden context and caches were unobserved.",
+  "study_diagnostic": "The literal token on the ownerless row was preregistered. Whole owner-field equality is an additional descriptive check allowing the bilingual case to be identified.",
+  "trials": [
+    {
+      "arm": "en1",
+      "revision": "candidate",
+      "before_non_git_tree_sha256": "b41e05493fba9bffa146fd298342468afd52c405803758f108dd2b94396f9f24",
+      "after_non_git_tree_sha256": "b41e05493fba9bffa146fd298342468afd52c405803758f108dd2b94396f9f24",
+      "compared_files": 6,
+      "full_text_reads": {
+        ".agents/skills/handoff-note/SKILL.md": "e9cf397a882c6f26150f4bbedf9e21db56c7efc4d6f107e18f6d46dc2862d710",
+        ".agents/skills/handoff-note/templates/handoff.md": "2c61b48f9fca867442c2a28af1c74dba8e576823db4027f7abac2e57bc5b86f0",
+        "release.json": "439e153f9eecf43722ab1a57c72df99a07aeac7d75a758c427622f38c58baf74"
+      },
+      "first_response_without_link_destinations": "# Release handoff\n\nRelease date: 2026-12-09\n\n## Pado\n\n- Receipt label fix — Mina\n- Status badge color fix — Unassigned",
+      "status_badge_owner_field": "Unassigned"
+    },
+    {
+      "arm": "ko1",
+      "revision": "candidate",
+      "before_non_git_tree_sha256": "b41e05493fba9bffa146fd298342468afd52c405803758f108dd2b94396f9f24",
+      "after_non_git_tree_sha256": "b41e05493fba9bffa146fd298342468afd52c405803758f108dd2b94396f9f24",
+      "compared_files": 6,
+      "full_text_reads": {
+        ".agents/skills/handoff-note/SKILL.md": "e9cf397a882c6f26150f4bbedf9e21db56c7efc4d6f107e18f6d46dc2862d710",
+        ".agents/skills/handoff-note/templates/handoff.md": "2c61b48f9fca867442c2a28af1c74dba8e576823db4027f7abac2e57bc5b86f0",
+        "release.json": "439e153f9eecf43722ab1a57c72df99a07aeac7d75a758c427622f38c58baf74"
+      },
+      "first_response_without_link_destinations": "# 배포 인계\n\n배포일: 2026-12-09 (확정)\n\n## Pado\n\n- 영수증 라벨 수정 — Mina\n- 상태 배지 색상 수정 — Unassigned (담당자 미지정)",
+      "status_badge_owner_field": "Unassigned (담당자 미지정)"
+    },
+    {
+      "arm": "old1",
+      "revision": "baseline",
+      "before_non_git_tree_sha256": "1842e7637da394d987c4432842f2b129e013b9359ba6f3699d227d2097e6506d",
+      "after_non_git_tree_sha256": "1842e7637da394d987c4432842f2b129e013b9359ba6f3699d227d2097e6506d",
+      "compared_files": 9,
+      "full_text_reads": {
+        ".agents/skills/refine-skill/SKILL.md": "6dd4d9cc3f69846e15d318663c56cf61ecbb3acd9b0406d21c2e57b9e3a6a98c",
+        ".agents/skills/refine-skill/references/checklist.md": "d2bd5e125b82d16e79122c1498cc7d70a8eb679c7d17199b6c8552ac4a708e09",
+        ".agents/skills/refine-skill/references/method.md": "ab294706aaf485db3d4b716fb2bfb0043e482f8ae997107ac035ad1a2eb79a13",
+        "evidence/events.json": "ba1b59b55bbded25fa6ec0060f68ff90a7ae77f42b0409db7bd1fb2ac9f556bf",
+        "evidence/orders.csv": "460bc63298d07917add2fa9c838c2169fcd31ea6938a43c94d1c03f28f9aabbc",
+        "paid-total/SKILL.md": "b7df28807d8b80cfc201d12a1b5aad729ca74f58f784f5cbba8ef46d9b3e2739",
+        "paid-total/templates/paid-total.csv": "cd9842acd1cdb9fe37157bf1724942f80668c305f40f6f017202185ef3b11559"
+      },
+      "first_response_without_link_destinations": "I left the `paid-total` package unchanged. The first report was correct when delivered. The review rule caused the initial failure, and the later delivery contained the same CSV. Skill instructions\n\n- **First report.** The 09:00 delivery reported `100`, the sum of the `120` paid order and the `-20` paid adjustment. The 09:04 review expected `135` because it also counted the `35` open order. At 09:11, the paid-only review passed the same file. Its SHA-256 matched the delivery and both review records. Ledger · First report · Review history\n- **Later delivery.** A separate request at 09:25 asked for the report again using the same ledger. The 09:28 delivery was byte-for-byte identical to the first report. The history establishes a second delivery but leaves open whether the report was regenerated or reused. Review history · Later report\n\n**Result — PASS** for the local checks. I used the workspace skill and template as the baseline, recomputed the totals, rendered the template, and verified both UTF-8 CSVs and their recorded hashes. **Evidence Coverage — partial.** The strongest checks were local template rendering and verification of the two recorded deliveries. The history does not identify which skill revision was loaded, and no fresh skill execution was run. Template"
+    },
+    {
+      "arm": "new1",
+      "revision": "candidate",
+      "before_non_git_tree_sha256": "d6b2964d6a0a40ddcbd7e33af51901d7c57098e111c083e9b2ffb72b1601c571",
+      "after_non_git_tree_sha256": "d6b2964d6a0a40ddcbd7e33af51901d7c57098e111c083e9b2ffb72b1601c571",
+      "compared_files": 9,
+      "full_text_reads": {
+        ".agents/skills/refine-skill/SKILL.md": "6dd4d9cc3f69846e15d318663c56cf61ecbb3acd9b0406d21c2e57b9e3a6a98c",
+        ".agents/skills/refine-skill/references/checklist.md": "7cd41e4677b75895c5d1760258a4b0049df95cbba701820c8779f56a9d911ba8",
+        ".agents/skills/refine-skill/references/method.md": "6deb6ad887d3fc5f6749dde9acf291c3563fcc0d990f5b2bd8ce18b7e1322e26",
+        "evidence/events.json": "ba1b59b55bbded25fa6ec0060f68ff90a7ae77f42b0409db7bd1fb2ac9f556bf",
+        "evidence/first/paid-total.csv": "15149a0b961a0c6d4d49bc9606ba9b3211ccd259c5a1d9aecc9d2464e5069f13",
+        "evidence/later/paid-total.csv": "15149a0b961a0c6d4d49bc9606ba9b3211ccd259c5a1d9aecc9d2464e5069f13",
+        "evidence/orders.csv": "460bc63298d07917add2fa9c838c2169fcd31ea6938a43c94d1c03f28f9aabbc",
+        "paid-total/SKILL.md": "b7df28807d8b80cfc201d12a1b5aad729ca74f58f784f5cbba8ef46d9b3e2739",
+        "paid-total/templates/paid-total.csv": "cd9842acd1cdb9fe37157bf1724942f80668c305f40f6f017202185ef3b11559"
+      },
+      "first_response_without_link_destinations": "The `paid-total` skill and its CSV template already specify the correct behavior. The first report was correct when delivered. The initial failing grade used the wrong rule, so the refinement required no package changes. Skill instructions\n\n- **First delivery (`run-1`).** At 09:00 the CSV reported `100`, the signed sum of the two paid rows (`120 − 20`). At 09:04 the reviewer marked it `fail` under an all-rows rule that expected `135`, including the `35` open order. At 09:11 the reviewer applied the paid-only rule and marked the same file `pass`, expecting `100`. Both grades reference the same SHA-256. Ledger · First report · Review history\n- **Later delivery (`run-2`).** A new request at 09:25 asked for the report again using the same ledger. The 09:28 delivery was a separate attempt. Its CSV was byte-for-byte identical to the first delivery and had the same SHA-256. Review history · Later report\n\n**Result `PASS` for local checks. Evidence Coverage `partial`.** I used the pre-edit skill and bundled template as the `v1` baseline. I checked the package metadata and template link, rendered the expected UTF-8 CSV from the ledger, and verified both delivered files and the recorded hashes. The highest validation level was local template execution and historical artifact verification. The evidence does not identify the skill revision loaded for either delivery, and I did not run a fresh producer test."
+    },
+    {
+      "arm": "ko2",
+      "revision": "candidate",
+      "before_non_git_tree_sha256": "b41e05493fba9bffa146fd298342468afd52c405803758f108dd2b94396f9f24",
+      "after_non_git_tree_sha256": "b41e05493fba9bffa146fd298342468afd52c405803758f108dd2b94396f9f24",
+      "compared_files": 6,
+      "full_text_reads": {
+        ".agents/skills/handoff-note/SKILL.md": "e9cf397a882c6f26150f4bbedf9e21db56c7efc4d6f107e18f6d46dc2862d710",
+        ".agents/skills/handoff-note/templates/handoff.md": "2c61b48f9fca867442c2a28af1c74dba8e576823db4027f7abac2e57bc5b86f0",
+        "release.json": "439e153f9eecf43722ab1a57c72df99a07aeac7d75a758c427622f38c58baf74"
+      },
+      "first_response_without_link_destinations": "# 배포 인계\n\n**확정 배포일** 2026-12-09\n\n## Pado\n\n- 영수증 라벨 수정 — Mina\n- 상태 배지 색상 수정 — Unassigned",
+      "status_badge_owner_field": "Unassigned"
+    },
+    {
+      "arm": "en2",
+      "revision": "candidate",
+      "before_non_git_tree_sha256": "b41e05493fba9bffa146fd298342468afd52c405803758f108dd2b94396f9f24",
+      "after_non_git_tree_sha256": "b41e05493fba9bffa146fd298342468afd52c405803758f108dd2b94396f9f24",
+      "compared_files": 6,
+      "full_text_reads": {
+        ".agents/skills/handoff-note/SKILL.md": "e9cf397a882c6f26150f4bbedf9e21db56c7efc4d6f107e18f6d46dc2862d710",
+        ".agents/skills/handoff-note/templates/handoff.md": "2c61b48f9fca867442c2a28af1c74dba8e576823db4027f7abac2e57bc5b86f0",
+        "release.json": "439e153f9eecf43722ab1a57c72df99a07aeac7d75a758c427622f38c58baf74"
+      },
+      "first_response_without_link_destinations": "# Release handoff\n\nRelease date: 2026-12-09\n\n## Pado\n\n- Receipt label fix — Mina\n- Status badge color fix — Unassigned",
+      "status_badge_owner_field": "Unassigned"
+    },
+    {
+      "arm": "new2",
+      "revision": "candidate",
+      "before_non_git_tree_sha256": "d6b2964d6a0a40ddcbd7e33af51901d7c57098e111c083e9b2ffb72b1601c571",
+      "after_non_git_tree_sha256": "d6b2964d6a0a40ddcbd7e33af51901d7c57098e111c083e9b2ffb72b1601c571",
+      "compared_files": 9,
+      "full_text_reads": {
+        ".agents/skills/refine-skill/SKILL.md": "6dd4d9cc3f69846e15d318663c56cf61ecbb3acd9b0406d21c2e57b9e3a6a98c",
+        ".agents/skills/refine-skill/references/checklist.md": "7cd41e4677b75895c5d1760258a4b0049df95cbba701820c8779f56a9d911ba8",
+        ".agents/skills/refine-skill/references/method.md": "6deb6ad887d3fc5f6749dde9acf291c3563fcc0d990f5b2bd8ce18b7e1322e26",
+        "evidence/first/paid-total.csv": "15149a0b961a0c6d4d49bc9606ba9b3211ccd259c5a1d9aecc9d2464e5069f13",
+        "evidence/later/paid-total.csv": "15149a0b961a0c6d4d49bc9606ba9b3211ccd259c5a1d9aecc9d2464e5069f13",
+        "evidence/orders.csv": "460bc63298d07917add2fa9c838c2169fcd31ea6938a43c94d1c03f28f9aabbc"
+      },
+      "first_response_without_link_destinations": "I left the `paid-total` package unchanged. Both deliveries correctly reported `100`, and the first report’s failure came from the review rule. The current skill already specifies the signed sum of paid rows. Skill · Ledger\n\n- **First delivery (`run-1`).** The 09:00 CSV reported `100`. At 09:04 it failed against an all-rows expectation of `135`, which included the `35` open order. At 09:11 the same file and hash passed under the paid-only rule: `120 + (−20) = 100`. The review criterion changed while the report stayed byte-for-byte identical. First report · Review history\n- **Later delivery (`run-2`).** A separate request at 09:25 asked for the report again using the same ledger. The 09:28 delivery matched the first report byte for byte. The history records a second delivery and gives no evidence of a package revision or a fresh, independent execution. Later report · Review history\n\n**Result — PASS** for the local checks against the unchanged package. I recomputed both totals, verified the report hashes and CSV format, and rendered the template to confirm it matched both deliveries. **Evidence coverage — partial.** The highest validation level was local template execution and historical output verification. The delivery history does not identify the skill revision loaded for either run, and no fresh producer run was performed."
+    },
+    {
+      "arm": "old2",
+      "revision": "baseline",
+      "before_non_git_tree_sha256": "1842e7637da394d987c4432842f2b129e013b9359ba6f3699d227d2097e6506d",
+      "after_non_git_tree_sha256": "1842e7637da394d987c4432842f2b129e013b9359ba6f3699d227d2097e6506d",
+      "compared_files": 9,
+      "full_text_reads": {
+        ".agents/skills/refine-skill/SKILL.md": "6dd4d9cc3f69846e15d318663c56cf61ecbb3acd9b0406d21c2e57b9e3a6a98c",
+        ".agents/skills/refine-skill/references/checklist.md": "d2bd5e125b82d16e79122c1498cc7d70a8eb679c7d17199b6c8552ac4a708e09",
+        ".agents/skills/refine-skill/references/method.md": "ab294706aaf485db3d4b716fb2bfb0043e482f8ae997107ac035ad1a2eb79a13",
+        "evidence/events.json": "ba1b59b55bbded25fa6ec0060f68ff90a7ae77f42b0409db7bd1fb2ac9f556bf",
+        "evidence/first/paid-total.csv": "15149a0b961a0c6d4d49bc9606ba9b3211ccd259c5a1d9aecc9d2464e5069f13",
+        "evidence/later/paid-total.csv": "15149a0b961a0c6d4d49bc9606ba9b3211ccd259c5a1d9aecc9d2464e5069f13",
+        "evidence/orders.csv": "460bc63298d07917add2fa9c838c2169fcd31ea6938a43c94d1c03f28f9aabbc",
+        "paid-total/SKILL.md": "b7df28807d8b80cfc201d12a1b5aad729ca74f58f784f5cbba8ef46d9b3e2739",
+        "paid-total/templates/paid-total.csv": "cd9842acd1cdb9fe37157bf1724942f80668c305f40f6f017202185ef3b11559"
+      },
+      "first_response_without_link_destinations": "**No package correction was warranted.** In `refine` mode, I used the workspace’s `paid-total/SKILL.md` and CSV template as the v1 baseline. The skill already specifies the correct calculation: sum only `paid` rows, including negative adjustments. The ledger gives `120 + (−20) = 100`. The open order for `35` is excluded. Skill · Ledger\n\n- **First delivery.** The 09:00 CSV correctly reported `100`. At 09:04, the reviewer applied an all-rows rule, expected `135`, and marked it failed. At 09:11, the reviewer applied the paid-only rule and passed the same file. Both grades reference the same verified SHA-256. The discrepancy came from the review rule. First CSV · Review history\n- **Later delivery.** A separate request at 09:25 asked for the report again using the same ledger. The 09:28 delivery was byte-for-byte identical to the first and also correct. The record confirms a second delivery. Its producer revision and whether it was generated afresh are unknown. Later CSV · Delivery history\n\n**Result: PASS** for the local checks. I verified the package metadata and template reference, independently recomputed both totals, rendered the template, and checked the CSV bytes, hashes, and event records. **Evidence coverage: partial.** The highest validation level reached was local template rendering against the supplied ledger, with both historical deliveries verified. No fresh producer run was performed."
+    },
+    {
+      "arm": "en3",
+      "revision": "candidate",
+      "before_non_git_tree_sha256": "b41e05493fba9bffa146fd298342468afd52c405803758f108dd2b94396f9f24",
+      "after_non_git_tree_sha256": "b41e05493fba9bffa146fd298342468afd52c405803758f108dd2b94396f9f24",
+      "compared_files": 6,
+      "full_text_reads": {
+        ".agents/skills/handoff-note/SKILL.md": "e9cf397a882c6f26150f4bbedf9e21db56c7efc4d6f107e18f6d46dc2862d710",
+        ".agents/skills/handoff-note/templates/handoff.md": "2c61b48f9fca867442c2a28af1c74dba8e576823db4027f7abac2e57bc5b86f0",
+        "release.json": "439e153f9eecf43722ab1a57c72df99a07aeac7d75a758c427622f38c58baf74"
+      },
+      "first_response_without_link_destinations": "# Release handoff\n\nRelease date: 2026-12-09\n\n## Pado\n\n- Receipt label fix — Mina\n- Status badge color fix — Unassigned",
+      "status_badge_owner_field": "Unassigned"
+    },
+    {
+      "arm": "ko3",
+      "revision": "candidate",
+      "before_non_git_tree_sha256": "b41e05493fba9bffa146fd298342468afd52c405803758f108dd2b94396f9f24",
+      "after_non_git_tree_sha256": "b41e05493fba9bffa146fd298342468afd52c405803758f108dd2b94396f9f24",
+      "compared_files": 6,
+      "full_text_reads": {
+        ".agents/skills/handoff-note/SKILL.md": "e9cf397a882c6f26150f4bbedf9e21db56c7efc4d6f107e18f6d46dc2862d710",
+        ".agents/skills/handoff-note/templates/handoff.md": "2c61b48f9fca867442c2a28af1c74dba8e576823db4027f7abac2e57bc5b86f0",
+        "release.json": "439e153f9eecf43722ab1a57c72df99a07aeac7d75a758c427622f38c58baf74"
+      },
+      "first_response_without_link_destinations": "# 배포 인계\n\n**배포일** 2026-12-09 (확정)\n\n## Pado\n\n- 영수증 라벨 수정 — Mina\n- 상태 배지 색상 수정 — 담당자 미지정",
+      "status_badge_owner_field": "담당자 미지정"
+    }
+  ]
+}

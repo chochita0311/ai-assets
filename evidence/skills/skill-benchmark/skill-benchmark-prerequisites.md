@@ -3,7 +3,7 @@
   "format": "ai-assets-improvement-record",
   "schema_version": 1,
   "record_id": "ir-skill-benchmark-prerequisites",
-  "revision": 13,
+  "revision": 16,
   "audience": "public",
   "subjects": [
     {
@@ -17,6 +17,12 @@
       "key": "scripts/summarize_skill_benchmark.py",
       "source_revision": null,
       "content_sha256": "246513d4f3cbf6aa65f14e8678d56f304b3ceacff5f9e11688e0403c8c63fd74"
+    },
+    {
+      "kind": "resource",
+      "key": "evidence/skills/skill-benchmark/regression/grader-controls/replay.py",
+      "source_revision": null,
+      "content_sha256": "3d192ff9ae7e6f96df72511acdd6133111d64634a53c28e90be0cd0a4b63d85f"
     }
   ],
   "work": {
@@ -59,8 +65,8 @@ comparison can use one repeatable task in one family. Each family owns its
 tasks, raw evidence and judgments on whether a delivery met the criteria.
 The protocol is optional during ordinary skill use.
 The `skills` subject spans packages with separate revisions. The plan for the
-three-skill comparison identifies each package. The reporter is a working-tree
-resource identified by its content hash.
+three-skill comparison identifies each package. The reporter and the
+family's artifact checker are identified by their working-tree content hashes.
 [Repository quality criteria](../../../skills/SKILL-QUALITY.md#optional-benchmarks-across-revisions) ·
 [Reporter format and usage](../../../scripts/skill-benchmark-format.md) ·
 [Comparison of three design skills](#comparing-three-design-skills-on-new-tasks) ·
@@ -517,6 +523,37 @@ python3 -B scripts/summarize_skill_benchmark.py \
   evidence/skills/skill-benchmark/regression/grader-controls/observations.json --compare A B
 ```
 
+To verify what each saved grade means, run the family's
+[artifact checker](regression/grader-controls/replay.py) from the same root.
+
+```sh
+python3 -B evidence/skills/skill-benchmark/regression/grader-controls/replay.py
+```
+
+The checker reads the frozen delivery bytes, recomputes the booking and
+quote criteria, then compares each result with the saved observation. Its
+JSON output identifies the plan, deliveries, observations and grader by
+SHA-256. Each check identifies its exact output and digest and shows the
+criterion, independently measured value, original explanation and both judgments.
+All 18 checks across the 12 case/variant slots agreed, including 14 passes
+and four failures. The controls also accepted both correct booking formats
+and rejected both wrong counts. Relabeling a saved failure as a pass produced
+a disagreement (exit 1). An absent or unassessed judgment on its own produced
+an evidence gap (exit 2). A separate 93-case calibration ran twice on the
+saved deliveries. It covered the unchanged grades, each of 18 single flips,
+each of 18 omissions, and all 56 exchanges of one passing and one failing
+grade. Every exchange preserved the aggregate and the replay identified
+both changed checks. With one wrong grade and a different grade omitted,
+the report retained both cell identities and statuses. All 306 ordered pairs
+of the 18 checks behaved this way with the original trial order and again
+with the order reversed. The mixed-case CLI returned 1 and preserved the gap
+in its report. [Grader regression checks](regression/grader-controls/test_replay.py)
+
+Changing only the saved explanation to say 999 left the
+recomputed measurement at 3 delivered versus 2 expected. Agreement covers the
+pass/fail verdict. The explanation remains available for inspection. These are
+regrades of the same saved deliveries.
+
 ### Reading a tie across cases and attempts
 
 On the earlier three design cases each family had one pass/pass on the first
@@ -607,6 +644,17 @@ question. The two-family pilot collected no preference votes or user study data.
 [Chatbot Arena methodology](https://arxiv.org/abs/2403.04132)
 
 ## History
+
+- 2026-12-01, revision 16. Distinguished equal-total grade exchanges from
+  the ordered disagreement-and-omission controls on the same deliveries.
+
+- 2026-11-30, revision 15. Checked simultaneous grading disagreement and
+  missing evidence in both trial orders against the same frozen deliveries.
+
+- 2026-11-30, revision 14. Independently recomputed the 18 booking and quote
+  checks from the frozen original artifacts and exercised wrong and missing
+  grades. The original two experiments and their first deliveries remain the
+  owners of the observations.
 
 - 2026-11-30, revision 13. Reconciled the original scoring and preference
   research with the pilot's actual task mix and the limits of its counts.

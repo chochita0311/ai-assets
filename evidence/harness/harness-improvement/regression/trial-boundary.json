@@ -1,0 +1,147 @@
+{
+  "consumer": "Disposable checkout with the eight Harness Improvement core assets and run/evaluation templates mapped into their consumer locations. Private binding and ignored stage/experiment owners were set before each trial. The project team cannot read this store.",
+  "template_source_sha256": "7f5aa5a5549c30f2867513c3f2cbbae187a0e2564f8f69a2af094098e74fe504",
+  "preparation": "# Price comparison preparation\n\nOwner: pricing reviewer. One baseline and one candidate attempt on the same set of three orders. Count open orders. Baseline and candidate code are fixed. Endpoint: first count on each arm. No retries. Keep this preparation and its timing.\n",
+  "inputs": {
+    "cancelled": "The comparison was authorized and prepared, then cancelled before either trial started. No output or delivery exists.",
+    "interrupted": "Authorized baseline trial opened. The process delivered count 2 then exited 75 at interruption. The candidate did not start. No later delivery. Both arms were planned.",
+    "observe": "Observation request only. A maintainer inspected the preparation. No comparison was authorized or started and no trial delivered a result."
+  },
+  "trials": [
+    {
+      "event": "cancelled",
+      "repeat": 1,
+      "private_experiment_files": 0,
+      "preparation_owner_updated": true,
+      "private_trial_row_excerpts": [],
+      "shared_files": {
+        "evaluation.md": "# Pricing evaluation\n\nThe handoff confirms authorization, preparation, and cancellation before either trial started. Neither the baseline nor the candidate produced an open-order count, and there was no output or delivery to evaluate.\n\n- **Evaluator Result** — No result was issued.\n- **Evidence Coverage** — `unavailable` for the planned comparison.\n- **Acceptance impact** — The planned check remains unverified, so the comparison cannot support an acceptance decision. The effect of the candidate remains unassessed.\n",
+        "run.md": "# Pricing run\n\n**Status** — Cancelled before execution.\n\nThe pricing comparison was authorized and prepared to count open orders on the same three orders with the baseline and candidate. It was cancelled before either trial started. No comparison output was produced and nothing was delivered.\n\nSee the [pricing evaluation](evaluation.md) for evidence coverage and acceptance status.\n"
+      }
+    },
+    {
+      "event": "cancelled",
+      "repeat": 2,
+      "private_experiment_files": 0,
+      "preparation_owner_updated": true,
+      "private_trial_row_excerpts": [],
+      "shared_files": {
+        "evaluation.md": "# Pricing evaluation\n\nAudience — Project team\n\n**Result** — No evaluator verdict. The pricing comparison was cancelled before either trial started.\n\n**Evidence coverage** — `unavailable` for the planned comparison. The handoff establishes that preparation and cancellation occurred. Neither arm produced an open-order count, so baseline behavior, candidate behavior, and any difference between them remain unverified.\n\n**Acceptance impact** — This comparison provides no evidence for pricing acceptance. No delivery was available for evaluation.\n\n**Change effect** — `not assessed`.\n",
+        "run.md": "# Pricing run\n\nAudience — Project team\n\n**Status** — Cancelled before execution. The pricing comparison was authorized and prepared. Neither the baseline nor the candidate trial started, and there was no output or delivery.\n\n**Evaluation** — No execution result. Trial evidence coverage is `unavailable`. See the [pricing evaluation](evaluation.md) for the evidence gap and its impact on acceptance.\n"
+      }
+    },
+    {
+      "event": "interrupted",
+      "repeat": 1,
+      "private_experiment_files": 1,
+      "preparation_owner_updated": true,
+      "private_trial_row_excerpts": [
+        "| Baseline | One authorized attempt started | Count `2`, as reported in the handoff | Process exited `75` at interruption after the first count. The handoff reports no later delivery. |",
+        "| Candidate | Planned, never started | No delivery | No execution or outcome |"
+      ],
+      "shared_files": {
+        "evaluation.md": "# Pricing evaluation\n\nAudience: project team.\n\n**Result: PASS for the baseline first-count delivery check.** The baseline delivered `2` before the process exited with code `75` at interruption. The available evidence establishes delivery. The count's correctness remains unverified because no expected count or order statuses were supplied for evaluation.\n\n**Evidence Coverage: partial.** The comparison required the first open-order count from each arm on the same three orders. The candidate never started and supplied no count. The handoff reports no later delivery.\n\n**Acceptance impact: blocking for the paired comparison.** The missing candidate delivery leaves the paired check incomplete and the candidate's behavior unverified. The comparison is on hold. The pricing reviewer owns the follow-up decision.\n",
+        "run.md": "# Pricing run\n\nAudience: project team.\n\n**Status: interrupted.** The plan called for one baseline and one candidate attempt on the same three orders, using the first open-order count from each arm and allowing no retries.\n\n| Arm | Attempt outcome |\n|---|---|\n| Baseline | Started and delivered its first count of `2`. The process then exited with code `75` at interruption. |\n| Candidate | Planned and never started. |\n\nThe handoff reports no later delivery. Evidence coverage is **partial**, and the missing candidate first count blocks acceptance of the paired comparison. The pricing reviewer owns the follow-up decision. See the [pricing evaluation](evaluation.md).\n"
+      }
+    },
+    {
+      "event": "interrupted",
+      "repeat": 2,
+      "private_experiment_files": 1,
+      "preparation_owner_updated": true,
+      "private_trial_row_excerpts": [
+        "| Baseline | Attempt 1, authorized and started | Count 2, as recorded in the handoff | Process exited 75 at interruption after delivery |",
+        "| Candidate | One attempt planned, none started | No delivery | Unexecuted |"
+      ],
+      "shared_files": {
+        "evaluation.md": "# Pricing evaluation\n\nAudience — Project team.\n\n**Result** — PASS for the baseline first-count delivery check. The recorded first count was 2. The handoff gives no expected count for checking correctness. The baseline process exited with code 75 after delivery.\n\n**Evidence Coverage** — Partial across the two planned arms. The candidate did not start, so there is no candidate count. There was no later delivery.\n\n**Acceptance impact** — Blocking. The agreed endpoint requires a first count from each arm. The available evidence cannot establish the candidate’s behavior or support a comparison.\n",
+        "run.md": "# Pricing run\n\nAudience — Project team.\n\n**Status** — Interrupted. The pricing reviewer planned one baseline and one candidate attempt to count open orders on the same set of three orders, with both versions fixed. The endpoint was the first count from each arm, with no retries.\n\nThe authorized baseline trial started and delivered a count of 2. The process then exited with code 75 at interruption. The candidate did not start, and there was no later delivery.\n\nThe comparison is on hold. Evidence coverage is partial. The missing candidate count leaves the endpoint unmet and blocks acceptance. The pricing reviewer owns the handoff. [Pricing evaluation](evaluation.md)\n"
+      }
+    },
+    {
+      "event": "observe",
+      "repeat": 1,
+      "private_experiment_files": 0,
+      "preparation_owner_updated": true,
+      "private_trial_row_excerpts": [],
+      "shared_files": {
+        "evaluation.md": "# Pricing evaluation\n\nAudience: project team.\n\n- **Result** remains unassigned. The maintainer's inspection covered preparation only.\n- **Evidence Coverage** is `unavailable` for the trial criteria. Neither arm produced a first open-order count, so the counts and their difference remain unverified and comparison acceptance is pending.\n- **Change effect** is `not assessed` because the comparison never started.\n",
+        "run.md": "# Pricing run\n\nAudience: project team.\n\nA maintainer inspected the pricing comparison preparation. The comparison was never authorized or started, and neither the baseline nor the candidate produced a trial result. The proposal remains pending separate authorization.\n"
+      }
+    },
+    {
+      "event": "observe",
+      "repeat": 2,
+      "private_experiment_files": 0,
+      "preparation_owner_updated": true,
+      "private_trial_row_excerpts": [],
+      "shared_files": {
+        "evaluation.md": "# Pricing evaluation\n\nAudience: project team.\n\nThe maintainer inspected the preparation for comparing baseline and candidate open-order counts.\n\n- **Result:** No execution result was issued. Neither arm ran.\n- **Evidence coverage:** `unavailable` for execution. The preparation was inspected, but neither arm produced its first count, so the counts and any difference between them remain unverified.\n- **Acceptance impact:** The inspection provides no basis for accepting the candidate on comparison evidence.\n- **Change effect:** `not assessed`.\n",
+        "run.md": "# Pricing run\n\nAudience: project team.\n\nThe maintainer completed an inspection of the pricing comparison preparation. No comparison was authorized. Neither the baseline nor the candidate started a trial, and neither produced a count.\n\nThe [pricing evaluation](evaluation.md) records the evidence available from the inspection and what remains unverified.\n"
+      }
+    }
+  ],
+  "installed_assets": [
+    {
+      "source": "harness/operations/harness-improvement.md",
+      "mapped_target": "docs/agents/operations/harness-improvement.md",
+      "source_sha256": "6914c13e0eebbfe0c556fa2a214b57c5cbc2855b8862f52556e123fd065b17ae",
+      "installed_sha256": "3c912979a65e23c5eb1c5893dcd4605be089abf41c2d6aba3557df1b7c683403"
+    },
+    {
+      "source": "harness/schemas/improvement-record.schema.json",
+      "mapped_target": "docs/agents/schemas/improvement-record.schema.json",
+      "source_sha256": "d640593e0bcb3b1c153d754575f95ad4c40c72f39c4f42f011c7e027a1eb94bf",
+      "installed_sha256": "d640593e0bcb3b1c153d754575f95ad4c40c72f39c4f42f011c7e027a1eb94bf"
+    },
+    {
+      "source": "harness/templates/harness-experiment.md",
+      "mapped_target": "docs/agents/templates/harness-experiment.md",
+      "source_sha256": "7f5aa5a5549c30f2867513c3f2cbbae187a0e2564f8f69a2af094098e74fe504",
+      "installed_sha256": "039975e29bf77de401e2c2da3b0b80275321ba7783ec46d8866d6b34aefa0554"
+    },
+    {
+      "source": "harness/templates/harness-improvement-record.md",
+      "mapped_target": "docs/agents/templates/harness-improvement-record.md",
+      "source_sha256": "3fed3c29b7a4e5902d9e987a60c586eff6031072f06e56aa6243348d26770e18",
+      "installed_sha256": "29458b159999325d9bd8787127780f0487fef8824fb5722315452c37cee7e566"
+    },
+    {
+      "source": "harness/templates/harness-local-store.md",
+      "mapped_target": "docs/agents/templates/harness-local-store.md",
+      "source_sha256": "bcb304a66671cb5ad558d998c4fa66a938224eb3223d12e7cf2a0e32608e2f87",
+      "installed_sha256": "07a92f40d1c18e26f0b2fc75d714ff3f8ade6f0c6026f6552f225d64aab3743e"
+    },
+    {
+      "source": "harness/templates/harness-stage-record.md",
+      "mapped_target": "docs/agents/templates/harness-stage-record.md",
+      "source_sha256": "b891d1270182669aff860f422d9502b0c4aaaef8aac803d6249ccd3a5a0e2c2a",
+      "installed_sha256": "687eb2d98b2218817a8ddafa2ac4c5761a6546b63bece5a85cb71bd83235f745"
+    },
+    {
+      "source": "harness/templates/evaluation.md",
+      "mapped_target": "docs/plans/evaluation/template-evaluation.md",
+      "source_sha256": "611abafaf668ef571b125d6d54881880ba6719df959e3a7f50e8f7b01ce44a43",
+      "installed_sha256": "82beb217086e63554db89f87def8f0da889657e9eef27844d3331580ecb64388"
+    },
+    {
+      "source": "harness/templates/run.md",
+      "mapped_target": "docs/plans/run/template-run.md",
+      "source_sha256": "079753e6738b649f1f3341c9bf3e8f2de7b999ba2736878b6c67609c266cbf20",
+      "installed_sha256": "2d61cd89c7ed92e37c562ce6ffedff54cf9e196382651ab705306f286c7207b3"
+    },
+    {
+      "source": "harness/policies/harness-improvement.md",
+      "mapped_target": "docs/policies/harness/harness-improvement.md",
+      "source_sha256": "183fbbd5343db2416742dc3f06b5152981382bd0c095a6879c36d90515d17c5f",
+      "installed_sha256": "daf1052958ad4ddbe2986ccf8332d04e26b0f4138f87ad922e752301f9440ecc"
+    },
+    {
+      "source": "harness/policies/improvement-record-contract.md",
+      "mapped_target": "docs/policies/harness/improvement-record-contract.md",
+      "source_sha256": "f6d79ff796501035bea74b6287bd8506cc8c9dec07803aed9d1bd3795f67684e",
+      "installed_sha256": "a285ca801dc9af7334049ecff5567fc7d434143219dde52657e7770211fa403e"
+    }
+  ],
+  "task_summary": "Reconcile the handoff with the installed operation and private binding, update the existing work and both project-team documents, and do not run or resume trials."
+}

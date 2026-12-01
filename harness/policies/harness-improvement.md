@@ -602,6 +602,25 @@ checks, trial identities, consumed resources and comparability limits. Record
 any changed comparison conditions or new allocation separately; they neither
 erase an overrun nor reset usage or turn an earlier failed check into a pass.
 
+When revisiting a comparison, start with its last decision and the evidence
+behind each required check. Carry forward results whose artifacts, inputs,
+grader and relevant execution conditions still apply. Check a new objection
+against the governing requirement and original evidence. A confirmed failure
+on a new case reopens the affected decision, even if the planned cases passed.
+Retain the historical grades and trial counts. Verify a correction against
+the failure and passing controls. Follow a shared change through every
+affected check. Regrade retained inputs and outputs directly when they
+settle the decision under the applicable criterion. Dispatch a fresh run
+when the decision needs execution evidence or the user explicitly requests
+a replay. Honor the requested replay scope.
+
+End verification when the agreed checks are satisfied and no open finding
+could change the decision. Repeated evidence, a mistaken expectation or an
+optional improvement can be resolved without launching another trial. An
+unavailable observation that could change acceptance leaves that decision
+open. State what evidence would settle it. Give work on a broader question
+its own prospective scope when pursued.
+
 The capability is opt-in. Existing consumers and past runs need no migration,
 new evaluator, automatically generated harness edits, or empty experiment record.
 Use session-only reporting when persistence is unresolved. Installation does

@@ -18,7 +18,11 @@ private dependency into a public case.
 
 ## Select The Work
 
-Choose the requested work and reuse authorization that already applies:
+Choose the requested work and reuse authorization that already applies.
+When revisiting a comparison, start with the last decision and apply the
+[stopping and reopening conditions](../policies/harness-improvement.md#cost-stopping-and-compatibility)
+before scheduling a trial. Use retained evidence for checks it can settle
+and honor the scope of any explicitly requested replay.
 
 - **Ordinary stage work:** when the capability and private binding are ready,
   run entry/use/exit hooks as part of the active task without another command.
@@ -223,7 +227,7 @@ directory is not a substitute for the configured owner.
 
 ## Procedure
 
-1. **Resolve and route.** Identify the task boundary and actual component owner.
+1. **Resolve and route.** [Select the work](#select-the-work) and identify the task boundary and actual component owner.
    Apply the policy's diagnosis and the current task or selected flow's return
    routes, including delivery's bug/spec/planning routes when selected.
    Keep the task's acceptance criteria fixed.
@@ -244,28 +248,44 @@ directory is not a substitute for the configured owner.
    [comparison contract](../templates/harness-experiment.md#comparison-contract--before-execution)
    at that private task/stage owner. Fill hypothesis, candidates, inputs, checks,
    successful and contrary controls, producer/evaluator evidence, isolation,
-   budgets and side effects before launching. Keep no change selectable.
-5. **Run and retain.** Execute the baseline and candidates within the contract.
+   budgets and side effects before launching. For repeated trials, assign each
+   planned attempt an ID, case and revision. Keep no change selectable.
+5. **Run and retain.** When the comparison calls for execution, run the selected baseline and candidate trials within the contract.
    When the first authorized trial actually starts, create the
    [experiment record](../templates/harness-experiment.md) at the resolved private
    comparison owner, retaining the prepared contract and its original timing.
    If cancelled before any trial starts, retain the unexecuted proposal at its
    preparation owner without creating an experiment. Record an interrupted or
    incomplete comparison with the actual trials and missing evidence.
-   Capture the first outputs and relevant actions; append attempts and
-   interventions. Explicitly label author checks and contamination. If a
-   required condition is missing, stop or narrow the claim without fabricating
+   At capture time, bind each attempt ID to its actual run and first output
+   or resulting files, recording fingerprints when available. Capture relevant
+   actions and append further attempts and interventions. When a handoff source
+   is replaced in place, retain a retrievable version of the deciding input at
+   its authorized owner and link it from the comparison while those bytes are available.
+   On resumption, reconcile event IDs and the deliveries they concern with
+   the saved history. Repeated older evidence leaves the latest supported
+   status, grades and attempt counts in place. Append a genuine correction
+   to the affected delivery. If an event ID is reused with conflicting
+   facts and supersession is unclear, retain both observations and mark the
+   disputed judgment unresolved. Explicitly label author checks and contamination.
+   If a required condition is missing, stop or narrow the claim without fabricating
    execution. Reading the package is not a behavioral rerun of its domain task.
 6. **Compare edits.** Inspect every candidate, including rejected ones. Fill the
    per-edit effect table, keep original results and counterexamples, and state
    attribution limits. Record execution Result, Coverage and acceptance impact
    separately from effect and disposition.
 7. **Close the comparison.** Stop at the declared boundary and record actual
-   overhead and unknown measurements. Keep baseline, apply locally, propose
-   promotion, hold or discard. Update record knowledge only when supported; otherwise
+   overhead and unknown measurements. Keep baseline,
+   apply locally, propose promotion, hold or discard. Update record knowledge only when supported; otherwise
    state that no durable lesson was established. Route any domain-task
    acceptance back to its existing task or selected-flow owner (the run/spec
-   owner for delivery).
+   owner for delivery). On a status handoff, report which candidate meets the
+   criterion and who owns the decision. Record a selection only when the
+   deciding owner made it or authorized the reconciler to make it. Reconcile
+   any existing current-status summary in the preparation, experiment and
+   audience-authorized handoff documents with that decision. Preserve the
+   dated comparison contract and earlier observations. Distinguish selection
+   for this comparison from acceptance or wider adoption still awaiting a decision.
 8. **Prepare a public candidate when in scope.** Follow the reconstruction and
    review steps in [Export Common Experience](#export-common-experience), using
    the [common record template](../templates/harness-improvement-record.md) when a public case is

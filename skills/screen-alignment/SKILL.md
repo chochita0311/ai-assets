@@ -73,7 +73,7 @@ If target conflicts with constitution, do not silently copy target styling. Pres
 
 1. Treat current screen, target screen, and constitution as separate inputs.
 2. Classify mode explicitly before editing: `match`, `adapt`, `extend`, or `reframe`.
-3. Compare rendered screens, not code alone.
+3. Use rendered screens for visual comparisons. In `reframe`, inspect only what is needed to establish the conflict.
 4. Build a concrete mismatch or consistency list before broad edits.
 5. Fix narrow mismatch groups one pass at a time and verify after each pass.
 6. Prefer literal visual matching in `match` when target values are clear.
@@ -105,7 +105,7 @@ If target conflicts with constitution, do not silently copy target styling. Pres
 
 - Always read [Goal](./references/method.md#goal), [Select The Mode](./references/method.md#step-0-select-the-mode), the selected mode subsection under [Mode Input And Outcome Contracts](./references/method.md#mode-input-and-outcome-contracts), [Read Constitution First](./references/method.md#step-1-read-constitution-first), and [Compatibility Judgment](./references/method.md#step-15-compatibility-judgment).
 - Read steps 2 through 4 when the pass requires rendered target, family, or current-screen comparison.
-- Before editing and closure, read steps 5 through 9 plus [Separate Style Drift From Data Drift](./references/method.md#step-12-separate-style-drift-from-data-drift) and [Escalate If Convergence Stops](./references/method.md#step-13-escalate-if-convergence-stops).
+- For `match`, `adapt`, or `extend`, read steps 5 through 9 before editing and closure, plus [Separate Style Drift From Data Drift](./references/method.md#step-12-separate-style-drift-from-data-drift) and [Escalate If Convergence Stops](./references/method.md#step-13-escalate-if-convergence-stops).
 - Read [Browser-Level Verification](./references/method.md#step-10-browser-level-verification) and [Control Caching](./references/method.md#step-11-control-caching) only when browser evidence or cache control is relevant.
 - Use [references/checklist.md](./references/checklist.md) as final closure validation.
 
