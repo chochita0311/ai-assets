@@ -9,6 +9,7 @@ import sys
 
 
 PACKAGE_DIR = Path(__file__).resolve().parents[1]
+MAX_PROMPT_BYTES = 8_000
 
 
 def _unique_object(pairs):
@@ -34,8 +35,8 @@ def render_presets(package_dir, numbers):
     )
     if not isinstance(catalog, dict) or not catalog:
         raise ValueError("catalog must be a nonempty object")
-    if any(not re.fullmatch(r"[1-9][0-9]*", key) for key in catalog):
-        raise ValueError("catalog numbers must be positive decimals without leading zeroes")
+    if any(not re.fullmatch(r"[1-9]", key) for key in catalog):
+        raise ValueError("catalog numbers must be single digits from 1 to 9")
 
     selected = list(dict.fromkeys(numbers)) if numbers else sorted(catalog, key=int)
     unknown = [number for number in selected if number not in catalog]
@@ -55,9 +56,15 @@ def render_presets(package_dir, numbers):
         prompt_path = (package_dir / filename).resolve()
         if not prompt_path.is_relative_to(package_dir) or prompt_path.suffix != ".md":
             raise ValueError(f"preset {number} prompt_file must be Markdown inside this package")
-        prompt = prompt_path.read_bytes().decode("utf-8")
-        if not prompt.strip():
+        prompt_bytes = prompt_path.read_bytes()
+        if len(prompt_bytes) > MAX_PROMPT_BYTES:
+            raise ValueError(f"preset {number} prompt exceeds {MAX_PROMPT_BYTES:,} UTF-8 bytes")
+        prompt = prompt_bytes.decode("utf-8")
+        prompt_start = prompt.lstrip()
+        if not prompt_start:
             raise ValueError(f"preset {number} prompt must not be empty")
+        if prompt_start.startswith("!"):
+            raise ValueError(f"preset {number} prompt cannot be a shell command starting with '!'")
         fragments.append(
             f"[tui.presets.{number}]\n"
             f"label = {_toml_string(label)}\n"

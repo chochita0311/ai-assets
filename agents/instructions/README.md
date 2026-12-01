@@ -22,6 +22,11 @@ cache rules remain selectable operating guidance. Reconcile the destination's
 temporary-artifact policy before importing those rules, and select Go-cache
 guidance for environments that use Go.
 
+When importing Go-cache guidance, make its cleanup link point to the applicable
+temporary-artifact rules in the destination. Use existing rules or import the
+companion guidance within the authorized scope. Report an unresolved reference
+if the destination still lacks applicable rules.
+
 ## Generated Shared Instructions
 
 The policy documents own the editable rules. The generated bundle packages
@@ -51,8 +56,8 @@ remain in their policy owners.
 Generation updates only this repository's bundle. Runtime installation is a
 separate, authorized merge that preserves existing local instructions and
 values. Installed copies do not synchronize automatically. Use the
-[Codex adapter](../adapters/codex/README.md#baseline-installation) for Codex; a
-different runtime needs its own verified discovery and installation procedure.
+[Codex adapter installation procedure](../adapters/codex/README.md#installation-boundary).
+A different runtime needs its own verified discovery and installation procedure.
 Sharing `AGENTS.md` content does not imply that runtimes discover the same
 global file or use the same model, tool, or permission settings.
 
@@ -67,7 +72,7 @@ when a harness is exported.
 
 The `response-clarity` block applies the [shared response policy](../../policies/baseline/response-clarity.md) without a skill command or repository-local dependency. Its first priority is preserving substantive meaning; readability changes must not remove conditions, evidence, alternatives, uncertainty, or necessary explanations. Sources and review examples remain in the shared policy rather than expanding every runtime's instruction load.
 
-For substantive source synthesis, the installed block keeps the [source-first preservation pass](../../policies/baseline/response-clarity.md#claim-review-and-clarification) self-contained: inventory complete claims, resolve scope, preserve each subject and condition, draft and reread, then compare actual final passages with their sources. The block also requires a readability check after preservation and another preservation check after editing. Working records stay in task-owned private scratch with local file tools; simple answers do not require them. Keep records through verification and any active evaluation or recovery, then remove them.
+For substantive source synthesis or repair after meaning was lost, the installed block keeps the [source-first preservation pass](../../policies/baseline/response-clarity.md#claim-review-and-clarification) self-contained: inventory complete claims, resolve scope, preserve each subject and condition, draft and reread, then compare actual final passages with their sources. The block also requires a readability check after preservation and another preservation check after editing. Working records stay in task-owned private scratch with local file tools; simple answers do not require them. Keep records through verification and any active evaluation or recovery, then remove them.
 
 The shared policy owns the detailed method and [evaluation criteria](../../policies/baseline/response-clarity.md#validation-and-evidence-limits); runtime adapters own installation. The review is executed by the agent. It is not an enforced runtime interception or a guarantee that every omission is detected.
 

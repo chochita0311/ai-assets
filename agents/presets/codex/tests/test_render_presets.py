@@ -58,6 +58,35 @@ class RenderPresetsTests(unittest.TestCase):
         self.assertEqual(result.stdout, b"")
         self.assertIn(b"unknown preset numbers: 999999", result.stderr)
 
+    def test_catalog_numbers_must_be_single_digits_from_1_to_9(self):
+        (self.package / "prompt.md").write_text("Synthetic input", encoding="utf-8")
+        for number in ("0", "01", "10"):
+            with self.subTest(number=number):
+                self.write_catalog({number: {"label": "Preset", "prompt_file": "prompt.md"}})
+                with self.assertRaisesRegex(ValueError, "single digits from 1 to 9"):
+                    RENDERER.render_presets(self.package, [])
+
+    def test_input_limit_counts_utf8_bytes_including_the_final_newline(self):
+        prompt_path = self.package / "prompt.md"
+        self.write_catalog({"9": {"label": "At the limit", "prompt_file": "prompt.md"}})
+        text = "한" * 2666 + "!\n"
+        prompt_path.write_bytes(text.encode("utf-8"))
+        parsed = tomllib.loads(RENDERER.render_presets(self.package, []))["tui"]["presets"]
+        self.assertEqual(parsed["9"]["input"], text)
+
+        prompt_path.write_bytes((text + "\n").encode("utf-8"))
+        with self.assertRaisesRegex(ValueError, "preset 9 prompt exceeds 8,000 UTF-8 bytes"):
+            RENDERER.render_presets(self.package, [])
+
+    def test_shell_command_prefix_is_rejected_after_leading_whitespace(self):
+        prompt_path = self.package / "prompt.md"
+        self.write_catalog({"1": {"label": "Shell command", "prompt_file": "prompt.md"}})
+        for text in ("!pwd\n", " \t!pwd\n"):
+            with self.subTest(text=text):
+                prompt_path.write_bytes(text.encode("utf-8"))
+                with self.assertRaisesRegex(ValueError, "preset 1.*shell command"):
+                    RENDERER.render_presets(self.package, [])
+
     def test_literal_input_round_trips_quotes_newlines_unicode_and_table_text(self):
         text = 'Keep $skill and $(literal) \\path """\r\n[tui.presets.9]\n한글 🐾\x7f\n'
         (self.package / "prompt.md").write_bytes(text.encode("utf-8"))

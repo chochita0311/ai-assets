@@ -7,9 +7,9 @@ and import procedure independently of the runtime adapters.
 ## Catalog And Source Files
 
 [catalog.json](catalog.json) owns each preset's number, display `label`, and
-`prompt_file`. Each linked Markdown file contains only the complete prompt input;
-its line breaks and final newline are part of that input. Package Git attributes
-keep Markdown line endings as LF across checkouts.
+`prompt_file`. Each linked Markdown file contains only the complete prompt input.
+Preserve its line endings and whether it ends with a newline. Package Git
+attributes keep Markdown line endings as LF across checkouts.
 
 | Number | Purpose | Prompt source |
 | --- | --- | --- |
@@ -58,7 +58,8 @@ a partial subset or guessing replacements. Repeated numbers select an entry once
 5. Keep a private, task-owned backup of the original destination. Parse the
    candidate and compare it with the original: the only semantic differences may
    be the selected `label` and `input` fields and tables needed to contain them.
-   Each input must equal the complete source file, including its final newline.
+   Each input must match the complete source file, preserving the presence or
+   absence of a final newline.
    Serialize TOML strings correctly; never shell-expand `$skill` references or
    other prompt text.
 6. Recheck the catalog, selected sources, destination content, and resolved
@@ -132,11 +133,16 @@ support before import and report the scope of runtime checks separately.
 
 ## Maintain And Validate
 
-Add a prompt file and an unused positive decimal key to the catalog. Keep existing
-numbers stable; do not renumber or reuse a retired number for a different task.
-`label` and `prompt_file` are the catalog fields. Keep prompt files inside this
-package, as UTF-8 Markdown without wrapper headings or frontmatter. Update this
-guide's catalog overview and dependency notes when they change.
+Add a prompt file and an unused catalog number from `1` to `9`. Keep existing
+numbers stable. Do not renumber presets or reuse a retired number for a different
+task. `label` and `prompt_file` are the catalog fields. Keep prompt files inside
+this package, as UTF-8 Markdown without wrapper headings or frontmatter. Update
+this guide's catalog overview and dependency notes when they change.
+
+Each prompt must contain non-whitespace text and fit within 8,000 UTF-8 bytes.
+Count any final newline toward that limit. The renderer rejects a prompt whose first
+non-whitespace character is `!`, the shell command prefix.
+See the [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference).
 
 Run the renderer tests with Python 3.11 or later for standard-library TOML parsing:
 
