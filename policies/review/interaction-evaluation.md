@@ -66,6 +66,7 @@ approved change; a settled screenshot alone does not cover earlier phases.
   Compare applicable initial, pending, ready, failed and recovered states on a
   first visit and revisit. Keep normal-speed observations distinct from injected
   delay or failure, and identify the surface and state owner being compared.
+- For a delayed loading indicator, confirm that the slow-path probe actually starts the request. Observe whether quick entries remain quiet, the indicator is perceptible during a genuine wait, and it clears when the surface is usable. Exercise reduced motion during the wait so that suppressing animation still leaves meaningful feedback.
 - Keep confirmed empty, unreadable or unavailable data, and not-yet-known action
   readiness distinct. Exercise relevant category or scope changes, retry and
   refresh: a navigation or transient message clear must not silently erase an
@@ -161,6 +162,7 @@ screen/state cross-product or infer guidance effectiveness from a passing run.
 
 #### Scope Transition State Contract
 
+- For a scope link with shareable filters or view settings, exercise ordinary activation, return navigation and focus. Inspect the rendered href and follow it in a fresh tab. If saved preferences could supply a value the URL omits, also use a context with absent or different defaults. Compare the fields the action should carry or clear on each path.
 - When a scope change redefines the result set, define preservation or reset per state owner instead of treating the whole page as one state. Query, filter, selection, disclosure, pane geometry, outer page scroll, and nested result or tree scroll may need different outcomes.
 - If global filtering and scoped search would conflict, the interaction should clear one state before entering the other instead of leaving both implicitly active.
 - A destination scope should normally start its own result-local, tree-local, or preview-local state at an intentional anchor. Carrying hidden local scroll depth, disclosure, selection, or layout state from an unrelated scope is usually a continuity failure.

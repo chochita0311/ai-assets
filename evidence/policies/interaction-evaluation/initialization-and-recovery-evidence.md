@@ -3,7 +3,7 @@
   "format": "ai-assets-improvement-record",
   "schema_version": 1,
   "record_id": "ir-ui-initialization-recovery-evidence",
-  "revision": 5,
+  "revision": 7,
   "audience": "public",
   "subjects": [
     {
@@ -186,6 +186,22 @@ identity. A stale summary within those conditions can appear while updating.
 The cold-navigation probe checks first visibility by sampling styled frames
 from entry after the delayed response.
 
+### Fast deep-link reload and a genuinely pending request
+
+A filtered collection briefly showed a placeholder on reload. With the revised
+route, three normal-speed visits or reloads yielded no sampled frame with a
+visible pending indicator. A controlled slow request made the indicator visible
+and it cleared when the results became usable. A separate delayed run showed
+pending feedback with both ordinary and reduced motion. The final breadcrumb
+identified the requested scope.
+
+An early slow-load probe navigated to the same fragment in an already running
+page. The intended request never started, so that run supplied no slow-load
+evidence. A full reload and a request counter established the missing condition.
+The comparison distinguishes a quiet fast path, visible feedback during a real
+wait, and the motion preference for presenting it. Frame sampling covers the observed browser and route. A display-wide paint
+claim or a timing recommendation for other products would need further evidence.
+
 ## Work And Acceptance
 
 This reference starts no product run or experiment. The authorized common-source
@@ -206,6 +222,8 @@ claims. Further execution or guidance-effect comparisons need separate task auth
 The supported lesson is to verify both truthful state meaning and the existence
 of observations from the phases being claimed. Disposition: promote the bounded
 sequence under existing review assets, retaining their already-required checks.
+The later fast and slow reloads extend the [initialization and recovery check](../../../policies/review/interaction-evaluation.md#initialization-and-recovery-check-sequence)
+to witnessing both the request and the interval when feedback can be observed.
 No new skeleton framework, global delay threshold, mandatory viewport cross-product
 or replacement workflow is implied.
 
@@ -241,3 +259,6 @@ refresh, runtime replay, commit or push is performed by this export.
   separate cold first-frame witness.
 
 - 2026-11-20 — Revision 5. Clarified that styled sampling began at entry.
+
+- 2026-12-06 — Revision 6. Added normal-speed and deliberately slow deep-link observations, including the invalid first probe, request witness and reduced-motion coverage.
+- 2026-12-06 — Revision 7. Linked the reload observations to the existing check that uses them. The execution and its evidence limits are unchanged.

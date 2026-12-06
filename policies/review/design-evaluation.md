@@ -23,6 +23,7 @@
 
 - [Layout Containment And Readability](#layout-containment-and-readability)
 - [Information Hierarchy And Metric Meaning](#information-hierarchy-and-metric-meaning)
+  - [Choosing Records in List and Grid Views](#choosing-records-in-list-and-grid-views)
 - [Boundary And Scope Discipline](#boundary-and-scope-discipline)
 - [Typography, Alignment, And Accent Consistency](#typography-alignment-and-accent-consistency)
 - [Card Metadata And Footer Structure](#card-metadata-and-footer-structure)
@@ -246,6 +247,10 @@
 - Evaluators should compare single- and multi-group states, single- and multi-item groups, intentional empty orientation groups, retained overflow, and narrow layouts. Confirm that pagination or disclosure does not duplicate headings, split boundaries ambiguously, or reorder items against the approved per-level contract.
 - Derive ordinary headings from meaningful eligible grouping values. Sentinel, reference-only, or unknown values should not create a ghost category outside their declared presentation role. Compare all-known, all-unknown, and mixed states so retained ungrouped items are not mistaken for an empty collection. Keep intentionally empty orientation groups only under their approved role; source-specific value recognition follows [Presentation Eligibility Is A Separate Contract](#presentation-eligibility-is-a-separate-contract), while ordering and layout remain governed by the per-level contract.
 
+#### Choosing Records in List and Grid Views
+
+- When list and grid present the same results for the same decision, switch between them both on results spanning collections and within an explicitly selected collection. Compare the outer content and pagination edges and ask what each secondary field tells the reader on representative records. A scope heading can carry a value shared by every result in that scope. Independently configured views or different reading tasks can justify different fields.
+
 #### Display Aggregation And Original Records
 
 - When records are aggregated only to reduce display density, preserve their original members, identifiers, true count, and approved individual inspection and action paths. Visual proximity, including a shared day, must not imply a business relationship or ancestry that the source does not establish.
@@ -405,6 +410,7 @@
 
 #### Rendered State And Viewport Evidence
 
+- When a surface reads as raised in one theme and inset in another, compare the same content at the same size in both themes. Inspect the face, its upper and lower edges, and the shadow on the surrounding canvas at rest. Compare a single card with the full grid, where the fill repeats across every result. For an interactive card, also check that hover and keyboard or reduced-motion states preserve its hit area and readable content.
 - Claims about geometry, overflow, contrast, selection visibility, focus, or responsive composition should use rendered evidence when those properties cannot be established from source inspection alone.
 - Before classifying or correcting a rendered mismatch, confirm the exact route, region, and scroll owner named by the report. A visually similar peer is useful comparison evidence, but it is not a substitute for observing the affected surface.
 - Broad screen-family work should sample the consuming product's supported viewport boundaries and representative long-content, empty, unavailable, error, and active-interaction states. Exact widths and required states belong to the consuming product's contract.

@@ -3,7 +3,7 @@
   "format": "ai-assets-improvement-record",
   "schema_version": 1,
   "record_id": "ir-ui-state-transition-contracts",
-  "revision": 10,
+  "revision": 12,
   "audience": "public",
   "subjects": [
     {
@@ -79,7 +79,9 @@ checks on state transitions, not a shared requirement for one control design or
 storage schema.
 
 Use the lesson for repeated controls, reorderable collections, or remembered
-preferences when the affected product promises those behaviors. Keep explicit-save
+preferences when the affected product promises those behaviors. It also applies
+to links that carry state into another scope or browsing context and to utility
+actions that acknowledge completion asynchronously. Keep explicit-save
 forms, manual versus derived ordering, and transient canvas manipulation under
 their separate contracts. This record does not prescribe autosave, animation,
 numeric identifiers, source labels, or configuration formats.
@@ -262,6 +264,47 @@ role rule is added. The current shared comparison used common-source commit
 fingerprints. No controlled comparison of guidance revisions ran; effect remains
 **not assessed**.
 
+### Following the same search link in an existing and a fresh tab
+
+A scoped search heading linked back to the collection. There the same heading
+position offered a link to its parent. Leaving the search cleared the query,
+and each link was meant to carry the active tag and view.
+Following it in the open application lost the tag. The renderer still displayed
+the grid, which concealed a second omission. Following the rendered href in a
+fresh tab dropped both the active tag and grid view. The collection link on an
+individual result had a different purpose: it narrowed the search and preserved
+its query, tag and view. The correction encoded the heading link's intended
+destination state.
+The check followed the link in the running view, visited its href in a fresh
+tab, and checked the return path and focus. This case concerns state belonging
+to a shareable destination. A transient disclosure or local scroll position may
+have a different owner.
+
+The same review distinguished in-progress composition and input too short for
+the search contract from a committed query with no matches. An exact indexed
+tag supplied an eligible one-character exception. A real miss offered recovery
+within the current scope and omitted unusable pagination. Query eligibility and
+the unit of text are language- and product-specific.
+
+### Copy feedback with and without an idle hint
+
+Two copy controls and a working reference were exercised with the same sequence
+of interaction checkpoints. Success followed a completed write. Repeating a successful
+copy restarted its lifetime. Pointer exit or Escape could dismiss the bubble
+while the confirmation icon still ran to its deadline. Denied writes exposed a
+manual recovery path, and a late write after navigation left the new screen
+alone. The owner subsequently removed the *idle hint* from one control. Its
+accessible name, clipboard action and completion feedback remained available.
+The neighboring control retained its hint. These are repeated observations of
+two controls in one browser exercise. The timing trace describes the working
+reference used in the comparison.
+
+In a disclosure review, the collection menu had a destination link, a separate
+toggle and a branch preview. Pointer travel across the open panel, keyboard
+dismissal and touch-emulated toggling exercised different ways to enter or
+leave the menu. The same distinction mattered on an inline group of references.
+A preferred hover delay on this route supplies a local tuning value.
+
 ## Work And Acceptance
 
 This reference record assigns no separate task or runtime budget. The maintainer
@@ -286,6 +329,9 @@ The standalone alignment method and checklist also check repeated-control sequen
 and pointer-to-keyboard handoff. The supported lesson is to check transitions and
 confirmed state rather than infer
 usable or persisted behavior from a handle, a selected screenshot, or a queued write.
+The later browse observation extends the [scope transition check](../../../policies/review/interaction-evaluation.md#scope-transition-state-contract)
+to direct visits and ordinary activation. The copy comparison supplies evidence
+for the existing [utility action check](../../../policies/review/interaction-evaluation.md#in-place-utility-action-continuity).
 
 Disposition: promote these bounded checks, retaining the separate product contracts.
 The primary agent reviewed this generalized account for meaning, necessary
@@ -355,3 +401,6 @@ consumer installation or claim of continuous state visibility.
 - 2026-11-17 — Revision 9. Added the badge-removal pointer race, recurrence after node-only preservation, final geometry correction and missed-poll witness. Extended existing interaction checks; retained cadence, native-input and guidance-effect limits.
 
 - 2026-11-17 — Revision 10. Clarified the sampled-state witness as an observation rather than a product defect and identified the inactive subject as the tab. Retained the unchanged cadence, assertion, freshness and evidence limits; no new execution or guidance-effect claim.
+
+- 2026-12-06 — Revision 11. Added scope-link behavior across browsing contexts, query eligibility boundaries and copy-feedback lifetime evidence. Kept the distinct actions, reference source and observation limits explicit.
+- 2026-12-06 — Revision 12. Clarified which state the fresh tab lost and which fields the separate result link preserved in the same observation. Linked both applicability checks and generalized the private checkpoint count.

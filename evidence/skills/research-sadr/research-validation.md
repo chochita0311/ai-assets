@@ -3,7 +3,7 @@
   "format": "ai-assets-improvement-record",
   "schema_version": 1,
   "record_id": "ir-research-sadr-validation",
-  "revision": 4,
+  "revision": 6,
   "audience": "public",
   "subjects": [
     {"kind": "skill", "key": "skills/research-sadr", "source_revision": null, "content_sha256": null},
@@ -96,9 +96,10 @@ the same evidence and method do not justify endless repetition.
 
 ### Evidence basis and identity
 
-The following are generalized reports of actual private executions using
-synthetic research inputs, plus inspection of the public source contracts.
-They are not public replay fixtures or unrun illustrative examples. For the
+This record draws on private executions and inspection of the public source
+contracts. Early trials used synthetic research inputs. The later application
+audit used frozen product evidence, and the visual reviewer examined four
+rendered images. For the
 earlier synthetic trials, retained conversation and handoff reports describe the
 observations; original task-owned trial logs and fixtures were removed after
 their prior audit and recovery purposes ended. The later application audit below
@@ -295,6 +296,37 @@ case. Connector access and general research acceptance remain open. The
 shared adapter record owns the execution evidence and its limitations.
 [Late named-worker verification](../../agents/codex/review-challenger-validation.md#late-named-worker-verification)
 
+### An independent reading of matched surface samples
+
+One named visual reviewer received four images covering a reference appearance,
+a reported problem and two candidate corrections. The initial packet omitted
+the exact method, role and input fingerprints required by the assignment. The
+reviewer reported the missing information before examining the images. This
+attempt produced no visual judgment.
+
+The primary supplied the pinned method and role, the four image digests, the
+permitted read scope and the review allowance. The same reviewer inspected the
+four matched images without being told the primary's preference. The reviewer
+then compared the two candidate corrections again in reverse order. One gave
+the clearer outline and the other a stronger impression of a raised face. The
+primary verified that the first implementation matched the latter candidate.
+A later full-grid review by the owner changed the surface treatment. The
+[design evidence](../../policies/design-evaluation/requested-control-rendering.md#perceived-depth-in-a-crop-and-in-the-full-grid)
+records that decision and its separate browser comparison. The two readings
+belong to the same completed handoff with one reviewer, method and worker
+binding. The broader comparison remains open.
+
+For this reading the reviewer verified the public Research SADR and Screen
+Alignment inputs and the configured role at common-source revision
+`b0d42dc12496ddba38a035daebe624b3b476f979`. Other inquiries in the same
+session compared record metadata and the phases of a loading route. Corpus
+counts established which fields distinguished records. Source tracing
+identified waits that would need a browser witness. Neither method measured
+reader success or the effect of the instructions. A separate code scout's
+prediction about a link was only partly reproduced in a running tab. Following
+the literal destination in a fresh tab exposed the rest of the state loss.
+The historical unknowns elsewhere in this record retain their original scope.
+
 ## Work And Acceptance
 
 The source implementation is complete within its reported scope; broader
@@ -392,3 +424,7 @@ source integration alone establishes no public reproduction or guidance effect.
 - 2026-11-20 — Revision 4. Clarified when the original worker binding was
   configured and linked the shared record of the 6.2 Sol migration and late
   named checks. Preserved the separate scope of earlier checks and named runs.
+
+- 2026-12-06 — Revision 5. Added a bounded visual-reading handoff with an unassessed first attempt and a completed retry. The open method comparison and historical provenance limits remain.
+
+- 2026-12-06 — Revision 6. Clarified the scope of the reader's result after the owner reviewed the repeated surface in context. The method comparison stays open.

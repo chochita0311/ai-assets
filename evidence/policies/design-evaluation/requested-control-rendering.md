@@ -3,7 +3,7 @@
   "format": "ai-assets-improvement-record",
   "schema_version": 1,
   "record_id": "ir-ui-requested-control-rendering",
-  "revision": 6,
+  "revision": 8,
   "audience": "public",
   "subjects": [
     {
@@ -71,7 +71,10 @@ alignment procedure. This account retains the evidence behind the source changes
 it is not a second rule authority.
 
 Apply the lesson to placement, size, overlap, icon alignment, or unexpected scroll
-extent within an approved interaction. Explicitly requested control replacement
+extent within an approved interaction. It also applies when a switch between list
+and grid changes which details readers can use to choose a record, or when a
+repeated surface appears raised in one theme and inset in another.
+Explicitly requested control replacement
 or broader redesign remains valid under its own acceptance target. Exact control
 sizes, icon angles, colors, shadow styles, and menu choices remain product decisions.
 
@@ -209,6 +212,45 @@ comparison used the current shared owner at common-source commit
 remain unchanged. Passing product tests did not validate the assumed user meaning
 or measure the revised guidance's effect. That effect remains **not assessed**.
 
+### Choosing a record in list and grid views
+
+A reader choosing what to open encountered section counts, repeated classification
+labels and an occasional recency marker in the same secondary position. The
+reader rejected the counts. Most records also shared a date, although one
+collection had different dates throughout. Two archive inspections found that
+the summaries distinguished records that shared tags, dates and location.
+The inspections covered the same collection of records. A trial grouping
+the grid by classification left gaps after small groups. The adopted views kept
+the title and summary. Global and category results also named each record’s
+collection, even when every match came from one collection. In an explicitly
+selected collection, the heading named it once. A separate navigation link
+reopened the last successfully opened record.
+Switching layouts on the same desktop results then preserved the content and
+pagination edges. With additional branches expanded, the navigation tree
+scrolled while the neighboring tag region stayed in place. These choices depend
+on the distribution of values and the reader's task. A view sorted by recent
+activity can make the date decisive.
+
+### Perceived depth in a crop and in the full grid
+
+The light cards already read as raised to the reader. At matched dimensions the
+dark cards looked inset. Increasing the rim and the shadow below a flat face
+made the boundary clearer. In a second alternative a softly lit upper edge and
+face, darker lower face and short shadow also suggested a direction of light.
+One independent reader favored the second alternative, including on a second
+pass in reverse order. The first implementation matched the preferred candidate
+capture. The light grid remained pixel-identical to its reference.
+
+On the full grid, the owner found the repeated lighter faces too prominent.
+Two subsequent treatments kept the dark faces the same color as the page.
+The accepted treatment used a slightly brighter upper rim and a short shadow
+below. A browser comparison found the light grid pixel-identical to its original
+and the dark grid to the chosen same-canvas candidate. The outer hit area stayed
+in place on hover, and reduced motion kept the face stationary. These checks
+covered one browser. The independent reader evaluated the earlier crops. The
+owner judged the grid in context. Specific fills and shadows remain product
+decisions.
+
 ## Work And Acceptance
 
 This is a reference record, with no separately assigned execution task or budget.
@@ -232,6 +274,12 @@ and adds applicable verification steps to the standalone skill. The supported
 lesson is that a similar control or equal CSS box is insufficient evidence for a
 specific requested interaction or painted relationship. Improvement in future
 agent performance remains **not assessed**.
+
+The later archive study added a [list and grid comparison](../../../policies/review/design-evaluation.md#choosing-records-in-list-and-grid-views)
+and a [rendered depth check](../../../policies/review/design-evaluation.md#rendered-state-and-viewport-evidence)
+to the design review policy. The owner’s full-grid decision superseded the earlier
+crop preference for this product. Both observations remain evidence about the
+conditions under which each judgment was made.
 
 Disposition: promote the bounded checks to their existing source owners. The
 primary agent reviewed this public projection for standalone meaning,
@@ -287,3 +335,7 @@ from it. Private originals and the exchange association remain with their owner.
 - 2026-11-12 — Revision 5. Added actual glyph-versus-decoding, portable font loading, measured readiness and delivered-license evidence. Preserved character, geometry, host and historical limits; no standalone skill, font asset or installation change.
 
 - 2026-11-17 — Revision 6. Added independent reference-signal meaning, corrected-interpretation and stroke-inclusive size evidence. Extended the existing state-axis review owner without prescribing a product legend or attributing guidance effect.
+
+- 2026-12-06 — Revision 7. Added a same-results layout comparison and a paired light/dark card study. Recorded the rejected metadata and flat-face alternative alongside the selected treatments.
+
+- 2026-12-06 — Revision 8. Distinguished the independent crop preference from the owner's later full-grid decision and recorded the subsequent rendering checks.
