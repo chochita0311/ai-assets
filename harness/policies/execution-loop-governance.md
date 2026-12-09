@@ -53,7 +53,7 @@ classification, return paths and termination.
 - Before a high-risk code completion or parity judgment, apply [Independent Code Challenge](#independent-code-challenge) and record its evidence and acceptance gaps in the existing run/evaluation artifacts.
 
 #### Retry Escalation
-- If the same failure class repeats twice without meaningful progress, escalate instead of continuing the same loop shape blindly.
+- Escalate when two attempts fail in the same failure class without meaningful progress. Count the initial failure and its first repeat. Apply the [execution return model](#execution-return-model) to choose the route and preserve human review timing.
 
 #### Capability-Aware Routing
 - Apply the execution-loop governance policy's optional-capability rule when selecting available tools or skills; conditional accelerators must not become undeclared prerequisites.
@@ -130,6 +130,7 @@ This policy owns risk routing inside the approved-feature implementation loop. A
 - A `docs-content` run may use a compact writing contract in place of a separate spec document. This is an alternate form of the active spec, not permission to build or evaluate without an execution contract.
 - The contract must identify the approved feature, source set and authority, affected document owners, permitted changes and preservation constraints, and acceptance checks with evaluator ownership. Reuse an existing approved feature section or another owned document when it already supplies these details; do not create a new file merely to satisfy the shape.
 - Before build or evaluation, the Orchestrator records the chosen contract's stable ID and relative path or section anchor in the run's `Active Spec` field. Use that same real ID and locator in spec fields throughout role handoffs, reports, and fix logs; do not invent a missing spec file. Retain run, attempt, and profile provenance.
+- Keep run IDs and attempt history in their execution artifacts. If a reusable writing contract needs a reverse link to the run, put it in the feature's existing harness trace. Keep the reused contract focused on its own guidance.
 - This designated writing contract satisfies downstream roles' active-spec input. Skip a separate Spec Agent pass only when the contract is already sufficient; otherwise prepare or clarify it before execution. Return scope changes to planning and contract gaps to spec review under the normal rules.
 
 ## Execution Return Model

@@ -26,12 +26,12 @@ For `docs-content`, replace both spec-file examples with the designated writing 
 - Current phase:
 
 ## Surface Lanes
-- Use only when the feature spans multiple surfaces.
+- Record the lanes selected for this run under the [surface lane rules](../policies/execution-profiles.md#surface-lane-rules).
 - Lane:
-  - path roots:
-  - dependencies:
+  - path or artifact roots:
+  - dependency order:
   - owning role:
-  - validation evidence:
+  - required evidence or validation command:
   - evaluator ownership:
 
 ## Contract Surfaces

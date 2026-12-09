@@ -34,13 +34,13 @@
 - Files, modules, routes, screens, services, or contracts likely to change.
 
 ## Surface Lanes
-- Use only when the feature spans multiple surfaces.
+- Use the approved feature's lanes when required by the [surface lane rules](../policies/execution-profiles.md#surface-lane-rules).
 - Lane:
-  - path roots:
+  - path or artifact roots:
   - dependency order:
   - owning role:
   - implementation responsibility:
-  - validation evidence:
+  - required evidence or validation command:
   - evaluator ownership:
 
 ## State And Interaction Contract

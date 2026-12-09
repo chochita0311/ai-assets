@@ -588,9 +588,9 @@ is complete, a budget is reached, evidence cannot be obtained, or remaining work
 is optional polish. For a selected harness flow, apply Workflow Governance's
 resource rules: a planning checkpoint calls for reassessment, an actual cap
 stops only affected work, and unrelated feasible authorized work continues.
-For delivery, escalate the same failure class after two attempts without
-meaningful progress under its existing orchestrator rule. Other tasks retain
-their governing escalation and return rules without requiring an orchestrator.
+For delivery, follow the [Orchestrator's retry escalation rule](execution-loop-governance.md#retry-escalation).
+Other tasks retain their governing escalation and return rules without requiring
+an orchestrator.
 Report limits and the next discriminating check; do not invent improvement to
 close the loop.
 

@@ -41,9 +41,10 @@ Produce findings grouped by:
 4. questions that actually indicate planning ambiguity instead of UX defects
 5. evidence coverage and any interaction or comprehension claims that were not directly observed
 
-## Baton To Fix Agent
-- Send only in-scope UX findings that can be corrected without redefining the feature.
-- Return scope-expanding observations to planning instead of burying them in fix work.
+## Findings Handoff
+- Send confirmed implementation defects to the Fix Agent when the [heuristic severity rules](../policies/execution-loop-governance.md#heuristic-severity-guidance) support in-loop correction and the approved feature and active execution contract remain valid.
+- Preserve suggestions for future planning in the heuristic backlog, including observations that would expand scope.
+- Report spec and planning gaps to the Orchestrator with a post-run recommendation for human review. [Execution return model](../policies/execution-loop-governance.md#execution-return-model)
 
 ## Non-Goals
 - expanding scope

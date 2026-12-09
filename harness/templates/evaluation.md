@@ -83,11 +83,8 @@ For `docs-content`, replace the Spec example with the designated writing contrac
 - For temporal UI claims, name the observed phases and sampling limits. Missing or insufficient observations remain an evidence gap; a successful assertion alone does not establish phase coverage.
 
 ## Route
-- Next action:
-  - `fix`
-  - `spec-review`
-  - `planning-review`
-  - `pass`
+- In-loop route for a confirmed implementation bug under a valid feature and spec: `fix`.
+- When this report supports a post-run recommendation, record `pass`, `spec-review` or `planning-review` for the Orchestrator to consolidate for human review. Scope a `pass` recommendation to the requirements evaluated in this report. Leave the recommendation unset if pending fixes or missing required evidence prevent a supported recommendation. Record the evidence gap and its acceptance impact above. [Execution return model](../policies/execution-loop-governance.md#execution-return-model)
 
 ## Continuity Notes
 - Add dated notes when this report is revised.

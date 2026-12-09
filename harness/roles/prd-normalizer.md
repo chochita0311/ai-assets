@@ -77,6 +77,9 @@ uncertain:
   - password reset flow
   - remember-me behavior
 
+supported_user_flows:
+  - screenshot_01 shows the login form with email and password inputs
+
 constraints:
   - preserve existing visual language from the golden source
   - keep scope limited to the requested screen flow
@@ -96,8 +99,8 @@ source_map:
 ```
 
 ## Baton To Feature Planner
-- Output should already separate `confirmed`, `excluded`, and `uncertain`.
-- The next role should be able to decompose only the confirmed scope.
+- Hand the draft PRD to the human owner for review. Keep `confirmed`, `excluded`, and `uncertain` separate.
+- After the owner approves the parent PRD, the Feature Planner decomposes only the confirmed scope into proposed feature boundaries. [PRD and feature rules](../policies/prd-feature-management.md#feature-rules)
 - If a likely interaction is missing but only inferable from heuristics, leave it uncertain and do not upgrade it into scope.
 
 ## Optional Experience

@@ -30,11 +30,13 @@ and honor the scope of any explicitly requested replay.
 - **Maintain improvements:** select eligible unresolved work from its
   common record and use the procedure below. A request to review the queue
   remains a review; discovery alone does not start every listed task.
-- **Observe:** resolve components and evidence, diagnose, and propose the next
-  check. Do not start reruns merely to fill a template.
-- **Compare:** execute the authorized comparison contract and decide among the
-  baseline and candidates. Resolve missing inputs or side-effect authority
-  before dependent execution.
+- **Observe:** start with the [investigation inputs](#investigation-inputs),
+  diagnose from available evidence, and return a proposed check and its limits.
+  Do not start reruns merely to fill a template.
+- **Compare:** start with the [investigation inputs](#investigation-inputs).
+  Resolve missing inputs and side-effect authority before dependent execution.
+  Execute the authorized comparison contract and decide among the baseline and
+  candidates.
 - **Prepare a public case:** construct and review a standalone candidate from
   supported experience. Saving a candidate locally does not publish it.
 - **Export common experience:** use the procedure below to reconcile a reviewed
@@ -66,8 +68,7 @@ defaults. If export means a product/data operation in the active task, follow
 that meaning. If the target or consequential edit scope remains ambiguous,
 resolve it before writing rather than assuming every export means ai-assets.
 
-Then use [Export Common Experience](#export-common-experience); the following
-investigation prompt is optional, not a form the user must fill to export.
+Then use [Export Common Experience](#export-common-experience). The [investigation prompt frame](#prompt-frame) is optional.
 
 ## Configure Local Experience
 
@@ -224,6 +225,10 @@ Use the configured local owner or the default established by
 owner is unavailable, complete the supported session analysis and name the
 missing condition. Do not invent an experiment result; an arbitrary ignored
 directory is not a substitute for the configured owner.
+
+Continue to the [procedure](#procedure). For observation, follow steps 1–3
+and use the observe-only return in step 4. For comparison, complete the
+applicable steps, including the contract in step 4 before execution.
 
 ## Procedure
 

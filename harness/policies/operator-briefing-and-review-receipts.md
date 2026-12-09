@@ -77,12 +77,14 @@ If durable work changed no direction, review obligation, or open point, prefer o
 
 ## Trigger Rules
 
+Apply the output conditions and work-episode repetition rules to each row.
+
 | Situation | Output |
 | --- | --- |
 | User asks what is next, current, remaining, or blocked | Orientation Brief |
 | User activates a PRD, feature, run, evaluation, or named objective | Work Briefing when prior context is material |
 | User names only an area and the agent must resolve the canonical target | Resolve the target first, then Work Briefing |
-| New chat resumes a named target | Work Briefing with enough resume context |
+| New chat resumes a named target | Work Briefing when prior context is material and the episode still needs its briefing |
 | User says continue without a target | Resolve the active target or handoff, then brief |
 | User supplies a handoff | Reconcile it with canonical state, then brief the material differences |
 | Same target receives a small follow-up | No repeated briefing |

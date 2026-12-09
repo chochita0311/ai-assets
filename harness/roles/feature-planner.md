@@ -56,7 +56,7 @@ For each proposed feature, define:
 - type
 - surface
 - likely execution profile
-- surface lanes when the feature spans multiple surfaces
+- proposed surface lanes when one loop must coordinate multiple surfaces under the [surface lane rules](../policies/execution-profiles.md#surface-lane-rules)
 - entry point
 - main user-visible outcome for `product` features, or main contract outcome for `foundation` features
 - contract surfaces when relevant
@@ -79,7 +79,7 @@ Produce:
    - goal
    - user-visible outcome or system-level outcome
    - scope boundary
-   - surface lanes when relevant
+   - proposed surface lanes when needed
    - contract surfaces when relevant
    - likely affected surfaces
    - dependencies
@@ -92,7 +92,7 @@ Produce:
 
 - Do not hand a product feature to spec work if a required foundation feature is still unresolved.
 - If a proposed product feature still contains contract ambiguity, split out a foundation feature instead of letting the product feature absorb that ambiguity.
-- If a proposed feature spans multiple surfaces, declare lane dependencies or split it until each feature has a clear execution shape.
+- When a proposed feature needs lanes, make their dependencies explicit or split the feature into units with clear execution boundaries.
 
 ## Suggested Output Shape
 ```yaml

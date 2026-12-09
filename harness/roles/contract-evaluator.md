@@ -52,12 +52,12 @@ Produce:
 3. schema, fixture, generated-output, or artifact evidence
 4. stale-assumption risks found or ruled out
 5. defects classified as `implementation bug`, `spec gap`, or `planning gap`
-6. recommended next route: `fix`, `spec-review`, `planning-review`, or `pass`
+6. a supported route or recommendation under the [evaluation template's route rules](../templates/evaluation.md#route), when the report supports one
 7. evidence environments, coverage, and any unverified contract claims
 
-## Baton To Fix Agent
-- Hand off only concrete contract defects tied to the approved feature and active spec.
-- If the feature boundary or spec does not define the contract well enough to evaluate, route upward instead of asking the fix agent to choose the missing contract.
+## Findings Handoff
+- Hand off only confirmed implementation defects to the Fix Agent while the approved feature and active execution contract remain valid.
+- Report spec gaps, planning gaps, and blocking evidence gaps to the Orchestrator. Recommend a post-run route only when supported by the report. Apply the [execution return model](../policies/execution-loop-governance.md#execution-return-model).
 
 ## Non-Goals
 - validating general runtime behavior unrelated to contract boundaries

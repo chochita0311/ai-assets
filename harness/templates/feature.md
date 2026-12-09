@@ -38,22 +38,19 @@
 - Out:
 
 ## Surface Lanes
-- Use only when the feature spans multiple surfaces.
+- Propose lanes when the feature must coordinate multiple surfaces under the [surface lane rules](../policies/execution-profiles.md#surface-lane-rules).
 - Lane:
-  - path roots:
-  - dependencies:
+  - path or artifact roots:
+  - dependency order:
   - owning role:
-  - expected evidence:
+  - required evidence or validation command:
   - evaluator ownership:
 
 ## Contract Surfaces
 - APIs, schemas, messages, generated outputs, routes, commands, config, source-of-truth ownership, or integration boundaries that must remain stable.
 
 ## Required Evaluators
-- `contract` when contract surfaces, generated outputs, source-of-truth ownership, or integration boundaries matter.
-- `design` when visible presentation changes.
-- `functional` when runtime behavior changes.
-- `ux-heuristic` when interaction clarity or friction should be inspected.
+- Use the selected profile's [default evaluator matrix](../policies/execution-profiles.md#default-evaluator-matrix) to list the roles needed to verify this feature's acceptance contract.
 
 ## User-Visible Outcome
 - Required for `product` features.

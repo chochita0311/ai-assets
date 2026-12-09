@@ -58,20 +58,23 @@
 - If the same run loops or is corrected materially, record attempts inside the run document rather than implying one uninterrupted straight-line pass.
 - Put that run identifier into:
   - the run document
-  - the active spec document or designated docs-content writing contract
+  - the dedicated active spec document, when used
   - evaluator reports
   - fix logs
   - heuristic backlog entries
+- For a designated `docs-content` writing contract, use its stable ID and file or section locator in `Active Spec`. Keep any needed reverse link with the feature's existing harness trace under the [writing-contract rule](../policies/execution-loop-governance.md#docs-content-writing-contract).
 
 ## Default Invocation Order
+Apply this order to the evaluators selected by the Orchestrator under the [default evaluator matrix](../policies/execution-profiles.md#default-evaluator-matrix).
+
 1. Orchestrator
 2. Spec Agent
 3. Builder
-4. Contract Evaluator when contract surfaces matter
-5. Design Evaluator when the feature is visually sensitive
+4. Contract Evaluator
+5. Design Evaluator
 6. Functional Evaluator
-7. UX Heuristic Evaluator when the feature is user-facing
-8. Fix Agent
+7. UX Heuristic Evaluator
+8. Fix Agent when the route calls for an in-loop fix
 9. Re-run the needed evaluators
 
 For `docs-content`, apply the [writing-contract route](../policies/execution-loop-governance.md#docs-content-writing-contract): omit a separate Spec Agent pass only when the Orchestrator has designated a sufficient contract. Use that contract's ID and locator in the `Active spec` prompt field and all downstream reports.
@@ -89,7 +92,8 @@ For `docs-content`, apply the [writing-contract route](../policies/execution-loo
 - Keep the role prompt anchored to approved docs.
 - Do not restate the original request as the primary source once the feature is approved.
 - Evaluator outputs must record `Result` and `Evidence Coverage` separately, name unverified claims, and state whether each gap blocks acceptance under the owning feature, spec, or profile.
-- If a role reports `spec gap` or `planning gap`, record it as a result for the run report unless a governed technical or [resource block](../policies/execution-loop-governance.md#resource-block-exception) prevents required continuation. A resource block does not create either gap or change evaluator `Result`; report the resource reason, coverage and unmet acceptance separately.
+- Record reported `spec gap` and `planning gap` findings, their evidence, and the recommended post-run route in the run report. Retain established findings when a [technical block](../policies/execution-loop-governance.md#technical-block-exception) or [resource block](../policies/execution-loop-governance.md#resource-block-exception) prevents required continuation.
+- Record the block reason, evidence coverage, and unmet acceptance separately. Preserve existing evaluator `Result` values and classify defects on their own evidence.
 - After post-run human review sends work upward and that layer is corrected, start a new run from the corrected layer rather than continuing as if the earlier attempt remained valid. After a resource block, follow the same new-run model from a verified permissible unblock point: recheck feature/spec validity, link the blocked run, and carry cumulative task usage and commitments without resetting them.
 - After the run exists, prefer continuing from the run document plus active spec and latest reports instead of re-invoking only from the feature path.
 - Direct role invocation without `Orchestrator` is an exception path for tightly controlled continuation work, not the default operating pattern.

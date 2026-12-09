@@ -22,7 +22,7 @@ Every approved feature should identify:
 - `Type`: `product` or `foundation`
 - `Surface`: `frontend`, `backend`, `fullstack`, `data`, `infra`, `docs`, `mixed`, or a project-local equivalent
 - `Execution Profile`: one profile from the installed profiles package
-- `Surface Lanes`: only when the feature spans multiple surfaces
+- `Surface Lanes`: when needed under the [surface lane rules](#surface-lane-rules)
 - `Required Evaluators`: evaluator roles expected for the run
 - `Contract Surfaces`: APIs, schemas, events, generated outputs, routes, commands, config, docs ownership, or other boundaries that must be checked
 

@@ -11,15 +11,18 @@
 - The execution-loop governance policy owns run, evaluator, fix, and attempt traceability rules.
 
 ## Link Rules
-- Use repo-relative paths inside consuming repos whenever the target lives in the same repo.
+- Record file locators relative to the consuming repository root. For a clickable Markdown link to a current file in that repository, write the destination relative to the document that contains the link.
 - Use stable document IDs such as `prd-0001`, `feat-0001`, `spec-0001`, and `run-YYYYMMDD-01` alongside paths.
 - Avoid absolute local paths such as `/Users/...` in generated planning, spec, run, evaluation, and fix artifacts.
-- Use external URLs only when the source is genuinely outside the repo.
+- Use an audience-accessible URL for an outside source when one is available.
 - If a local absolute path is unavoidable during investigation, mark it as temporary evidence and replace it before the artifact becomes durable.
 
 ## Artifact Reference Rules
 - Feature, spec, run, evaluation, and fix artifacts should reference each other by ID and repo-relative path.
-- Historical artifacts may keep old references when rewriting them would obscure useful history, but new templates must use portable paths.
+- Preserve the identity of references in historical artifacts. Keep an original locator when replacing it would obscure the record. Store restricted IDs and paths at the authorized evidence owner. Use only references permitted for the artifact's audience and state any access or evidence limit.
+- When evidence establishes the exact snapshot that was referenced, record its immutable revision or artifact ID and the historical file path at the authorized owner. Add a pinned link when relevant and accessible to the intended readers. When a link is unavailable, retain the identity and path at that owner and state the access limit in the referencing artifact.
+- When the referenced snapshot is unknown, retain the recorded locator and any recorded date, and state what could not be verified.
+- Use portable paths in all new templates.
 - If a file is renamed because its semantic boundary changed, update active references in the same pass.
 - Do not leave active docs pointing to stale folder names after package layout changes.
 
@@ -32,6 +35,6 @@
 
 ## Validation Checklist
 - No new durable artifact contains `/Users/` or another machine-local root.
-- Active cross-links resolve from the consuming repo root.
+- Active Markdown links resolve from the document containing the link. Check the destination heading when a link includes a fragment.
 - Contract-changing runs record stale-assumption checks.
 - Templates use placeholder paths that can be safely adapted during export.

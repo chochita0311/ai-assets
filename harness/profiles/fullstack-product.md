@@ -25,12 +25,7 @@ Declare only the lanes needed by the feature:
 - `infra`
 - `docs`
 
-Each lane should declare:
-- path roots
-- owning role
-- dependencies
-- validation command or evidence
-- evaluator ownership
+Each declared lane must supply the fields required by the [surface lane rules](../policies/execution-profiles.md#surface-lane-rules).
 
 ## Required Inputs
 - approved feature and parent PRD

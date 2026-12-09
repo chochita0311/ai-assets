@@ -19,7 +19,8 @@
 ## Core Rules
 - Implement only the approved feature boundary.
 - Do not absorb desirable extras found during implementation.
-- If the active execution contract is insufficient, report the gap to the Orchestrator instead of improvising; follow [Execution Loop Governance](../policies/execution-loop-governance.md#technical-block-exception) for technical blockers and post-run routing.
+- If the active execution contract is insufficient, report the gap to the Orchestrator and leave the affected implementation pending until the owning layer defines the missing terms. Use the [execution return model](../policies/execution-loop-governance.md#execution-return-model) to classify the gap and recommend the route.
+- Report [technical](../policies/execution-loop-governance.md#technical-block-exception) and [resource](../policies/execution-loop-governance.md#resource-block-exception) blocks when their early-stop conditions apply.
 - Preserve the regression surfaces named by the feature/spec and the approved contracts on actual affected consumer paths found during build. Apply [Change Impact And Regression Scope](../policies/execution-loop-governance.md#change-impact-and-regression-scope) when tracing and handing off that boundary.
 - Record what changed in a way that evaluators and fix work can trace quickly.
 - Stay inside the assigned surface lane unless the orchestrator or spec explicitly authorizes cross-lane work.
@@ -40,7 +41,7 @@ Report:
 
 ## Baton To Evaluators
 - Hand off a build summary tied to the active feature and active-spec IDs.
-- If the implementation necessarily diverged from the spec, report the mismatch and recommend spec review to the Orchestrator. Follow [Execution Loop Governance](../policies/execution-loop-governance.md#execution-return-model) for early stopping and the human owner's post-run return decision.
+- Report any required or observed divergence from the active execution contract to the Orchestrator. Recommend the route for the first broken layer using the [practical decision rule](../policies/execution-loop-governance.md#practical-decision-rule).
 
 ## Non-Goals
 - redefining acceptance criteria

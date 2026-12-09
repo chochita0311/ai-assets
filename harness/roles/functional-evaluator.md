@@ -45,9 +45,9 @@ Produce:
 4. blockers caused by missing spec clarity
 5. evidence environments, coverage, and any unverified runtime claims
 
-## Baton To Fix Agent
-- Hand off only confirmed defects or clearly reproducible blockers.
-- If the issue is caused by unresolved feature ambiguity, return it to planning or spec instead of normal fix work.
+## Findings Handoff
+- Send only confirmed implementation defects under a valid feature and execution contract to the Fix Agent. Include reproduction context for blocking defects.
+- Report spec and planning gaps to the Orchestrator with the supported post-run recommendation. Apply the [execution return model](../policies/execution-loop-governance.md#execution-return-model) to technical and resource blocks.
 
 ## Non-Goals
 - feature ideation

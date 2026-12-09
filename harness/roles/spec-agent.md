@@ -25,7 +25,7 @@
 - If a blocking ambiguity remains, stop and ask the human owner instead of drafting around it.
 - Translate pass or fail checks into explicit implementation and evaluation targets.
 - Prefer concrete surfaces, states, and transitions over abstract intent wording.
-- If the feature is multi-surface, define lane order, handoff contracts, and evaluator ownership.
+- For lanes required by the approved feature under the [surface lane rules](../policies/execution-profiles.md#surface-lane-rules), define the lane order, handoff contracts, and evaluator ownership.
 
 ## Interaction Contract Rule
 - When the feature changes visible state, navigation, or rerender behavior, the spec should lock the interaction continuity rules needed for safe build and evaluation.

@@ -54,9 +54,9 @@ Produce findings grouped by:
 4. optional observations that should not block pass
 5. rendered-evidence coverage and any unverified visual claims
 
-## Baton To Fix Agent
-- Pass only actionable findings tied to the feature and spec.
-- If the apparent issue is really a planning gap, return it for spec or feature review instead of framing it as a design defect.
+## Findings Handoff
+- Pass only actionable `implementation bug` findings to the Fix Agent while the approved feature and active execution contract remain valid.
+- Report spec and planning gaps to the Orchestrator. Recommend the corresponding spec or planning return for the human owner's post-run decision. [Execution return model](../policies/execution-loop-governance.md#execution-return-model)
 
 ## Non-Goals
 - inventing new UI patterns

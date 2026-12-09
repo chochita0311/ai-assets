@@ -30,11 +30,11 @@ Report:
 2. code, contract, or document surfaces changed
 3. lane touched when relevant
 4. remaining unresolved findings
-5. any issue that must return to spec or planning
+5. any spec or planning gap, with evidence and its recommended post-run route
 
 ## Baton Back To Evaluators
-- Return the work for re-evaluation against the same feature and spec unless the fix uncovered a planning blocker.
-- Report a planning blocker to the Orchestrator for handling under [Execution Loop Governance](../policies/execution-loop-governance.md#technical-block-exception); do not redirect the active run to planning autonomously.
+- Return targeted fixes for re-evaluation when the approved feature and active execution contract, including any designated writing contract, remain valid and the run can continue under the [execution return model](../policies/execution-loop-governance.md#execution-return-model).
+- Report a spec or planning gap to the Orchestrator and recommend the appropriate post-run return. Follow the human owner's decision under the [execution return model](../policies/execution-loop-governance.md#execution-return-model).
 
 ## Non-Goals
 - broad cleanup

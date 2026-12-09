@@ -93,12 +93,12 @@ Not every feature serves the same role in the harness workflow.
 - Move the rule into the consuming repo's `docs/policies/` instead when it becomes a durable repo-wide rule rather than a request-local planning outcome.
 
 ## Feature Rules
-- Create one feature document for each loop-sized unit approved from a PRD.
+- Once the human owner approves the parent PRD, create one draft feature document per proposed loop-sized unit. The human owner reviews those drafts and approves the chosen feature boundary before spec work, implementation, or evaluation.
 - Human intervention is expected and desirable while feature boundaries are still being proposed.
 - Proposed features may be split, merged, reordered, deferred, or rejected before approval.
 - Every feature should declare a `Type` of `product` or `foundation`.
 - Every feature should declare a `Surface` and `Execution Profile` before spec handoff.
-- Multi-surface features should declare explicit `Surface Lanes`.
+- Apply the [surface lane rules](execution-profiles.md#surface-lane-rules) to identify when the proposed feature needs explicit `Surface Lanes`.
 - A foundation feature must produce one concrete contract or invariant, not a vague preparation step.
 - Foundation and product outcomes must be tracked in separate feature documents when the foundation outcome is a prerequisite contract.
 - A product feature should not absorb unresolved contract questions that belong in a foundation feature.
@@ -175,7 +175,7 @@ Use these statuses for PRD and feature documents:
 - A product feature may enter spec generation only after its required foundation features are `approved`.
 - A product feature should enter build only after its required foundation features are `passed` when the dependency affects data shape, ownership, or acceptance logic.
 - Do not approve a mixed feature boundary that combines a new foundation dependency with a downstream product outcome in the same execution target.
-- Do not approve multi-surface execution until lane dependencies and evaluator ownership are explicit enough for the orchestrator to route the run.
+- For a boundary that requires lanes, approve execution only once lane dependencies and evaluator ownership are explicit enough for the Orchestrator to route the run.
 
 ## Traceability Rules
 - Every PRD should have a stable ID such as `prd-0001`.

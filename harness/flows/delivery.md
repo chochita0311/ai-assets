@@ -128,7 +128,7 @@ gap; absence of the capability preserves the existing workflow.
   - defaults to side-channel suggestions unless the issue is severely blocking
 - Fix Agent:
   - applies targeted corrections from evaluator findings
-  - returns to planning or spec review when findings expose boundary or contract problems
+  - reports feature-boundary or contract gaps to the Orchestrator with a recommendation for the human owner's post-run review
 
 ## Approval Rule
 - Stop at human PRD and feature reviews before handing an approved feature to execution; the step-by-step flow above owns that timing.
