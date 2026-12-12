@@ -153,12 +153,12 @@ they own, treat the request as authorization to persist that text.
   directory. If repeated isolated runs benefit from cache reuse, use one stable,
   task-owned, purpose-scoped cache path and keep the cache between those runs.
   Repetition alone does not justify a temporary cache for ordinary commands.
-- Arrange for automatic cleanup at task end under
-  [Task-Owned Temporary Artifacts](#task-owned-temporary-artifacts). The cleanup
-  may remove the isolated cache only after its verification purpose ends and the
-  ownership and active-use conditions are met. After a failure, retain the cache
-  only while needed for diagnosis and remove it when the investigation finishes
-  and the same conditions are met.
-- Remove a custom Go cache or temporary build output only when its ownership
-  is known and no active or concurrent process may still use it. If ownership
-  or active use is uncertain, preserve the path and report it.
+- Follow [Task-Owned Temporary Artifacts](#task-owned-temporary-artifacts)
+  for all task-owned Go caches and temporary build outputs. Remove a custom
+  Go cache or temporary build output only when its ownership is known and no
+  active or concurrent process may still use it. If ownership, active use,
+  or the need to keep it for later is uncertain, preserve the path and report it.
+- Arrange for automatic cleanup of the isolated cache at task end. Remove it
+  only after its verification purpose ends and the cleanup conditions above
+  are met. After a failure, retain the cache only while needed for diagnosis
+  and remove it when the investigation finishes and the same conditions are met.
