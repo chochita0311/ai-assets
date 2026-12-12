@@ -41,8 +41,9 @@ instructions only in the following cases.
 - The staging area contains files outside the requested scope, or the push
   would include commits or changes outside that scope.
 - You find credentials, tokens, financial account information, or personal
-  information, or the push would disclose other sensitive information without
-  the user's authorization to disclose it.
+  information.
+- The push would disclose other sensitive information without the user's
+  authorization to disclose it.
 - The operation requires a force push, a history rewrite, or branch deletion.
 - The actual remote or branch differs from the corresponding target the user
   specified.
