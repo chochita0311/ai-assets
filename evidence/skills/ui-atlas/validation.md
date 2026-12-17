@@ -3,14 +3,14 @@
   "format": "ai-assets-improvement-record",
   "schema_version": 1,
   "record_id": "ir-ui-atlas-validation",
-  "revision": 18,
+  "revision": 20,
   "audience": "public",
   "subjects": [
     {
       "kind": "skill",
       "key": "skills/ui-atlas",
       "source_revision": null,
-      "content_sha256": "5c7c08a3064928dbcaa9f4a7714cd97c4ef3ca614ad1e45a50ec89b94860943f"
+      "content_sha256": "dc987bb319e97711b3c2f3ba50f96108d0aec155b7485e505097138d4adf9dd6"
     }
   ],
   "work": {
@@ -89,13 +89,42 @@ output size from the reusable skill itself.
 
 ## Evidence And Evaluation
 
+### Same address with different scopes and return focus
+
+Two links in a synthetic periodical shared a visible name and address. One
+opened the articles in the current issue and the other opened its recordings.
+Fresh model readers received identical screenshots and a partial log, one
+with the [revision 18 package](regression/package-manifest-r18.json) and one
+with the revised package identified by the subject hash before commit.
+Each reader linked the observed article return
+to its original trigger and stopped the recording journey at the list.
+Neither treated the presence of a return button, a disconnected narrow
+capture or an unapplied sketch as proof of the missing action.
+
+A subsequent operator run independently traversed both links at 900 and
+410 CSS pixels. Each journey began by changing issues. All four returns
+restored the selected issue and focus to the originating control. Capture
+produced 12 rendered frames, eight explicit transitions and one declared
+unverified state for reopening elsewhere. The largest recorded geometry
+delta was 0.031 CSS pixels against the runner's 3-pixel tolerance. The
+declared inputs matched. All four return frames replayed. A separate browser
+assertion checked focus. These later observations were withheld from the readers.
+
+The paired judgment covered a short recording decision using two contexts
+of one model family. Both met the same three checks. The operator performed
+capture, replay and source checks. Independent end-to-end authoring remains
+unassessed. On this revision, 20 regression, 17 topic and nine note checks
+passed, along with the browser suite on the separate portable fixture.
+
+### Earlier viewer and capture checks
+
 The [revision 18 package manifest](regression/package-manifest-r18.json)
 identifies the 26 files after the final documentation review. Three references
 now describe saved topic and raw-run routing, width filters, managed catalog
 recovery, and the distinction between copying a request and exporting portable
 feedback. The viewer and capture resources match the
 [package used in the recorded-order and feedback runs](regression/package-manifest.json).
-On the final package, the 20 regression tests, 17 topic tests and nine note
+On the revision 18 package, the 20 regression tests, 17 topic tests and nine note
 tests passed. The Chromium viewer also exercised the capture, navigation,
 projection, feedback and workspace recovery paths on the synthetic fixture.
 
@@ -901,6 +930,11 @@ or test-completeness claim is made.
 
 ## Work And Acceptance
 
+The new entry guidance and [action-link example](../../../skills/ui-atlas/references/menu-topics.md#action-links)
+give return evidence a specific role where otherwise similar paths diverge.
+The record keeps later captures separate from the evidence available for
+the first decision.
+
 Revision 12 reconciles the consumer-facing instructions and offline rebuild boundaries.
 Revision 11 addresses the reproduced visibility and raw-route failures in the
 tested package and generated artifacts. Its comparative browser evidence and
@@ -941,6 +975,12 @@ closing the reusable-package repair.
 
 ## Outcome And Reuse
 
+For the periodical, the original trigger and resulting list distinguished
+the two journeys. Both readers kept the unobserved return open. The later
+operator run supports those four returns on the tested fixture. It does
+not establish an improvement in independent recording or that a matching
+address is enough to reconstruct a missing step.
+
 The revision 9 pan/workspace changes passed their bounded checks, including the
 regressions for retained feedback. Reuse the metadata-driven selector and keep
 transient inspection state distinct from saved opinions. The authorization to
@@ -953,6 +993,16 @@ phase changed no private app or retained consumer artifact and did not commit
 or publish the work.
 
 ## History
+
+- 2026-12-17, revision 20. Clarified which package the readers used and
+  what the later return checks establish. Revision 19 record SHA-256
+  `a994dc6615bcbf41052d40176507532573499e9cd4bb113451c886f8cf48f706`.
+
+- 2026-12-17, revision 19. Recorded the paired scope decision and four
+  exercised journeys. The prior package was
+  `5c7c08a3064928dbcaa9f4a7714cd97c4ef3ca614ad1e45a50ec89b94860943f`.
+  Previous record SHA-256
+  `410f4fd3eb6f789542cfeedccc55ff260d1fa3723d50b2a92812319937863e68`.
 
 - 2026-11-30, revision 18. Linked the final documentation revision to its
   own manifest and preserved the original identities of the browser runs.

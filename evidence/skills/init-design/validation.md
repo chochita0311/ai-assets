@@ -3,14 +3,14 @@
   "format": "ai-assets-improvement-record",
   "schema_version": 1,
   "record_id": "ir-init-design-validation",
-  "revision": 7,
+  "revision": 9,
   "audience": "public",
   "subjects": [
     {
       "kind": "skill",
       "key": "skills/init-design",
       "source_revision": null,
-      "content_sha256": "1976f1462673aa486c4f1a2765f6a82c16a851cc3c314eb7cfb966c338d5f211"
+      "content_sha256": "badc7aea27ece841d6e39cd0992c8d32e2b5eb70194255802169e6f704404613"
     }
   ],
   "work": {
@@ -55,6 +55,42 @@ producer material and evaluator checks separate.
 
 ## Evidence And Evaluation
 
+### Distinguishing repeatable material from a one-off commission
+
+A synthetic periodical had a commissioned cover, a later issue with a supplied
+illustration and an issue with no art. A fresh model reader on each package
+received the same three covers, an intermediate width and the raw illustration.
+Each had to recommend which decisions belonged in a constitution and which
+needed editorial review. Both readers distinguished the commission from the
+repeatable title, imprint and reading order. Both supported a text-only issue
+and identified a requested detail that was present in the supplied art but
+clipped on screen. Neither assumed a new production team.
+
+A separate browser comparison changed how the supplied illustration fit
+its frame. At 380, 667, 668 and 900 CSS pixels the full image then fit,
+including the mark that had disappeared at 668. The other two covers kept
+identical pixels at those sizes. Body text and article geometry did not change.
+The comparison also left more space around the picture at some sizes.
+It establishes a feasible alternative. Editorial preference remains open.
+
+The matched task used the revision 7 package
+`1976f1462673aa486c4f1a2765f6a82c16a851cc3c314eb7cfb966c338d5f211`
+and the revision 8 package
+`769e7114b20754908976ada2e2744eca95c02075d80b56e3054007dee0513c8a`.
+The readers worked in separate contexts on the same model family. The
+brief revealed the production constraints.
+Both met the three checks for scope, supply and authority. This was a short
+advisory response with no full handbook production or measured advantage.
+As a separate check, the six generated [input packets](regression/README.md)
+reproduced their prior fingerprints under Chromium 156.
+
+The subject hash covers the subsequent source snapshot before commit. The
+entry now links recurring treatments directly to [Test Product Fit](../../../skills/init-design/references/source-evidence.md#test-product-fit)
+even when only a layout rule is changing. The routing check was static.
+The two responses above used the earlier packages.
+
+### Earlier document-generation checks
+
 Two earlier batches of five document-generation cases each recorded four passes
 and one pass with a recommendation. In the OpenStreetMap case, the captured
 search field showed a focus ring. The generated document said the capture
@@ -87,7 +123,7 @@ The final folder review clarified how to update existing handbook names in
 place, distinguish independently owned exports from implementation outputs,
 and keep open decisions separate from adopted rules. Its eight-file package
 was `27032e7592aa5cba3088bd5d261e29546249d585b3233f1cbd051078c2d901ae`.
-The package in the record metadata also aligns the final checklist with that
+The revision 7 package also aligns the final checklist with that
 export ownership rule. The Room Board candidate and Tool Desk producer used
 the earlier eight-file package
 `8e459aa74ebb117d11f0aeeef0c853ca29fa0f5656c60c413dda199d47a17513`.
@@ -297,6 +333,10 @@ enabled styles remain outside this run. [Input project](regression/inputs/tool-d
 
 ## Work And Acceptance
 
+The issue study supports asking what arrives routinely when making a visual
+treatment a durable rule. Its two readers agreed. Treat the result as a
+preservation check, with no new evidence on full handbook quality.
+
 The evidence gap is resolved for the bounded handbook tasks. Review the two
 delivered documents against the supplied visual evidence, the product's
 constraints, the authorized document owners and the limits of any rendered
@@ -317,6 +357,15 @@ preference, or live product accessibility. No consumer adoption or publication
 was assessed.
 
 ## History
+
+- 2026-12-17, revision 9. Distinguished the tested packages from the later
+  entry link and separated earlier handbook checks from the cover exercise.
+  Revision 8 record SHA-256
+  `be2bab0e62d5c14f53ef3c09dda66a4b202e1da30f4798ddca9aaf0f34ed1a8a`.
+
+- 2026-12-17, revision 8. Added the commission and clipping comparison.
+  Previous record SHA-256
+  `2114409c4c60b966eb230cf295d9c1000ba00027147b2c9df64cd00d1eff2a0e`.
 
 - 2026-11-30, revision 7. Restored the common record sections, retained the
   two historical qualifications, and distinguished the final documentation

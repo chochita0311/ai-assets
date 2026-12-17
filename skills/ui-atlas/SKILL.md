@@ -49,6 +49,9 @@ recipes remain the source, and the HTML is a generated view.
    For each consequential control, account for the relevant closed/open,
    input/selection, pending/result, cancel and recovery states. Record an explicit
    observation or a qualified gap; a visible trigger alone does not cover its menu.
+   Where several entrances share a label or URL, keep the originating region
+   and resulting scope in the journey. Include the return state if it can
+   distinguish the paths. See [Action links](references/menu-topics.md#action-links).
 4. Enumerate meaningful reachable states: pending/skeleton, empty data, empty
    search results, populated content, unavailable/error, hover/focus/disclosure,
    and relevant action outcomes. Include initial entry, retained/reopened state,

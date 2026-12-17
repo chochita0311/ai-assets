@@ -156,6 +156,13 @@ only for a frame-level reference; do not make it a positional substitute for a
 specific control. Author cross-capture links only when source/context evidence
 supports the relationship, and exercise the corresponding actual replay.
 
+For example, “Open” in a saved search and “Open” in a recent-items list
+can reach the same record. Keep the starting filter, actual trigger and
+result together. A return that restores the filtered search is a separate
+observation from one that restores the recent list. If only the outward
+trip was captured, leave the return unverified. A matching title or URL
+cannot supply that missing step.
+
 Element inspection remains the default. The inspector lists related recorded
 states. In "follow states" mode, a uniquely linked trigger jumps to its recorded
 result; multiple branches require a choice, and absent links are reported.

@@ -96,6 +96,10 @@ definition and a new visual identity need their own scope.
    related surfaces. Name affected areas outside the requested change, preserve
    their constraints, and either contain the change or make the additional reach
    an explicit scope decision. Do not silently rewrite durable design law.
+   For similar entrances, follow each from its starting context through the
+   destination and back. Two “See all” links can share a page yet open
+   different filters and restore different work. Keep shared styling separable
+   from a change to those paths. Mark an unseen return as a check to run.
 
 ## Build Or Update The Plan
 
@@ -121,6 +125,11 @@ definition and a new visual identity need their own scope.
   **Targets**, **Validation**, and **Exit gate**. Connect batches to the design
   decisions, identify material prerequisites and shared impact, and explain
   priority through user impact, risk, or dependency rather than chronology alone.
+- If a batch depends on material that appears missing, locate the gap first.
+  A supplied portrait cropped out of view calls for a rendering check. A
+  source without portraits may need an approved fallback or a production
+  decision. Identify the dependency and who can resolve it. Let independent
+  approved work proceed when its checks still stand.
 - Keep intended changes separate from preserved requirements. Include only
   findings and decisions that affect the scoped outcome, preservation, acceptance,
   or sequencing; avoid unbounded redesign ideas and unrelated summaries.

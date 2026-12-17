@@ -63,7 +63,7 @@ Use this skill to turn an initial source set into a stable design starting point
    - roles
    - states
    - device priority
-6. Reconcile conflicting evidence, derive reusable tokens and rules, and write or update the constitution with [templates/design-constitution.md](templates/design-constitution.md). Preserve the intended visual character while checking supported screen families and required states.
+6. Reconcile conflicting evidence, derive reusable tokens and rules, and write or update the constitution with [templates/design-constitution.md](templates/design-constitution.md). Preserve the intended visual character while checking supported screen families and required states. If a treatment depends on fresh material, [check what the product can keep supplying](references/source-evidence.md#test-product-fit) before making it a rule.
 7. Write or update design document governance with [templates/design-document-governance.md](templates/design-document-governance.md).
 8. Complete the routed final validation pass.
 

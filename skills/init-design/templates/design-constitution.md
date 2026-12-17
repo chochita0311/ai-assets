@@ -122,7 +122,7 @@ pairs may share a row. Keep static checks distinct from rendered validation.
 - Layout rule:
 - Document governing future rule changes and export synchronization:
 - Readability, contrast, keyboard focus, and reduced-motion requirements:
-- Font/asset availability and fallback rules:
+- Font and asset requirements, where supply is reliable, and what the fallback must preserve:
 - Adopted token-to-export mappings, when applicable:
 
 ## 11. AI Guardrails

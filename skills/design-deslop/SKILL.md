@@ -48,10 +48,11 @@ creative alternatives and for keeping the original.
 
 ## Establish a comparison
 
-1. Resolve the screen or region and its visitor's job: reading, completing a
-   task, discovering work, or deciding to act. Read nearby implementation,
-   current design rules, real content, states and relevant sibling surfaces.
-   Ask only about a missing fact that could materially change the decision.
+1. Resolve the screen or region and what the visitor came to do, read, discover
+   or experience. Identify what each affected part contributes at this point.
+   Read nearby implementation, current design rules, real content, states and
+   relevant sibling surfaces. Ask only about a missing fact that could
+   materially change the decision.
 2. Inspect the rendered baseline at relevant sizes and states. Record the route,
    viewport, content, theme, scroll/selection and motion conditions needed to
    reproduce the comparison. Do not diagnose a loading frame or missing font as
@@ -62,7 +63,19 @@ creative alternatives and for keeping the original.
    dependencies: a revision plus working changes, or file fingerprints when
    needed. Keep the initial baseline and last accepted state distinct from
    unaccepted drafts. Record intentional features worth preserving and the
-   visual dimensions still open to exploration.
+   visual dimensions still open to exploration. When a change puts a useful
+   detail at risk, show what it helps someone tell or do and where that
+   relationship survives in the proposal. Intent can be unknown. Before
+   reporting a loss, reopen the relevant part of each version separately
+   at reading size. Check for the detail elsewhere and for changed wording.
+   Flag confirmed losses. If you cannot tell, say what remains uncertain.
+4. Before choosing a treatment, define what would favor either version. For a
+   task, start with what the visitor knows and ask for the outcome in their
+   words, without naming the control, the answer or the proposed improvement.
+   Separately identify what would count as success and a plausible mistake
+   where one exists. For expressive work, name the intended impression and
+   what could be lost. Reuse existing checks that test the same outcome under
+   the same conditions. Leave preference to the viewer.
 
 For diagnosis, read [Contextual patterns](references/patterns.md). Use its
 conditions and counterexamples to form hypotheses, not a checklist of required
@@ -81,11 +94,21 @@ the project's available tools.
 - Separate the observation from the interpretation. State why it matters here,
   including its relationship to content, hierarchy, identity or the visitor's
   task. Distinguish an established functional problem from a taste hypothesis.
+- Test the diagnosis against a case that could reverse it, such as a second
+  account that makes a seemingly redundant label necessary. Compare the same
+  facts and choices. Read reformatted values with their units and qualifiers
+  in both versions, including any row that uses a different basis. If an
+  authorized variant also changes the offer, data or behavior, disclose that
+  change and judge the bundle. Isolate the visual change before crediting
+  it alone. See [what a cleaner version keeps](references/patterns.md#trace-what-the-cleaner-version-keeps).
 - Give each independently selectable change a stable ID and each alternative a
   distinct label. Explain the proposed change, expected benefit, tradeoff,
   preserved elements, affected files/regions and a comparison question that can
-  discriminate improvement from novelty. Repeated text can serve different
-  orientation, grouping and filtering roles; do not erase a role to simplify it.
+  discriminate improvement from novelty. In the tradeoff, state what observation
+  would favor keeping the original, or which requirement rules it out. For
+  example, keep the grouping if removing it makes a price look like it belongs
+  to the next item. Repeated text can serve different orientation, grouping and
+  filtering roles; do not erase a role to simplify it.
 - Explore genuinely different compositions where useful, rather than cosmetic
   variations that all share the same weakness. A small region may support a bold
   visual change. Offer a more adventurous direction when the request or problem
@@ -196,7 +219,9 @@ iteration or silently apply a sequence of drafts.
    or design system merely to make the screen feel different. Update existing
    owner documents when the selected change alters a durable rule or behavior.
 5. Compare the actual integrated result with the original and last accepted
-   state at the relevant sizes and states. Check content and behavior
+   state at the relevant sizes and states. Revisit the comparison question in
+   the whole screen, including the case most likely to lose useful information
+   or character in the combined result. Check content and behavior
    preservation, keyboard/focus access, responsive layout and reduced motion
    where affected, plus applicable project checks. A good screenshot or passing
    lint alone does not establish usable behavior or better design. Return the
@@ -221,7 +246,9 @@ back another actor's work.
 Report the selected or retained outcome, the evidence for each comparison
 question, checks actually run, and remaining visual or behavioral limits.
 Distinguish a proposed benefit from one observed in a rendered comparison, and
-both from human preference or measured user success. No detector count or
+both from human preference or measured user success. A guided side-by-side
+review or a script targeting a known answer cannot establish that people
+would find it unaided. No detector count or
 composite aesthetic score substitutes for this explanation.
 
 Finish when the selected problem is addressed and the relevant checks pass, when

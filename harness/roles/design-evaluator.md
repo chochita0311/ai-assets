@@ -30,6 +30,7 @@
 - Distinguish direct spec failures from optional improvement ideas.
 - Treat missing visual states as findings only if the feature or spec required them.
 - Report concrete mismatches with enough detail for targeted fixes.
+- For a choice or a claim, identify the detail the reader needs and show whether it remains legible and tied to the right subject in the affected state. Choose a supported condition where that relationship could change. When Design Evaluation is installed, see [Evidence For A Visible Claim](../../policies/review/design-evaluation.md#evidence-for-a-visible-claim) and [Matching Values And Actions To Records](../../policies/review/design-evaluation.md#matching-values-and-actions-to-records).
 - Use rendered evidence for geometry, overflow, focus, contrast, and responsive claims that source inspection cannot establish. Record partial evidence instead of claiming an unobserved visual pass.
 - For content-dependent rendering failures, reproduce a privacy-safe structural witness of the reported trigger instead of substituting generic long content. Inspect generated DOM semantics and overflow ownership from the document through intermediate containers to the leaf asset.
 - When source identity or another inherited cue appears on several surfaces, compare list, saved or pinned, direct-detail, and parent-owned child presentation before accepting a shared-owner fix; remove repeated visible labels only when orientation and accessible identity remain intact.

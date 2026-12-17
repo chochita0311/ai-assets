@@ -6,13 +6,14 @@ workspace; use the HTML contract for the interactive artifact and decision expor
 
 ## Baseline
 
-- Target and visitor's job:
+- Target, visitor's job and the affected region's role in this state:
+- Starting information and intended outcome, or intended impression:
 - Baseline source identity and affected shared dependencies:
 - Comparison conditions: route, viewport, content, theme, scroll/selection, motion:
 - Changed components and DOM selectors; measured regions only for image fallback:
 - Inspectable DOM snapshots and matching component selectors, or explicit fallback:
 - Existing user changes and frozen regions:
-- Intentional character to retain; dimensions open to exploration:
+- Intentional character to retain and room to explore. Which detail helps here, and how?
 - Rendering or source-access limits:
 - Review identity, round, and stage: proposal / applied / retained:
 
@@ -26,16 +27,21 @@ IDs within the same alternative group.
 
 - Observation and visual evidence:
 - Interpretation, uncertainty and relevance to the visitor's job:
-- Comparison question:
+- Comparison question in the visitor's words, without hints for task checks:
+- Evaluation criteria kept separate from the question, including success
+  and a plausible mistake or loss where relevant:
 - Before: [actual baseline DOM/replay or necessary image fallback]
 - Alternative A [variant ID]: [actual preview, or explicitly labeled concept]
   - Change and expected benefit:
-  - Tradeoff and preserved content, behavior and character:
+  - Tradeoff, including when to prefer the original or why it fails a requirement:
+  - Preserved content, behavior and character. Where does the useful detail
+    still do its job, or what might be lost?
 - Additional alternative, when useful: [distinct variant ID, preview and approach]
 - Affected components, files/regions and shared-style reach:
 - Whole-screen context and component focus; any inseparable multi-component bundle:
 - Element reference for feedback: before/after side, view, preview, selector and text:
 - Required design-rule or product-scope decision, if any:
+- Any changes to facts, choices or behavior that limit the visual comparison:
 - Prerequisites, compatible selections and incompatible alternatives:
 - Preview evidence: rendered / concept only / missing:
 - States and comparison conditions checked; relevant states still untested:
@@ -63,7 +69,8 @@ as an overall choice. A submitted `retain-original` decision has no accepted IDs
 - Authorization and selected IDs/variants:
 - Source freshness check and reconciliation, if needed:
 - Integrated result and comparison with original / last accepted state:
-- Evidence for each comparison question; preference still for human judgment:
+- Evidence for each question in the integrated result, including what could
+  have been lost. Preference remains a human judgment.
 - Preservation and project checks actually run; result and evidence limits:
 - Unselected items, unrelated existing issues and remaining decisions:
 - Temporary artifact cleanup or explicit handoff owner:

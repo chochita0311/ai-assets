@@ -163,6 +163,16 @@ asset is unavailable; do not silently add a dependency. Record actual checks
 and their scope. A token table or aesthetic award alone establishes neither
 accessibility nor implementation correctness.
 
+For a recurring treatment, identify what arrives with each item and what
+someone had to make for this specimen. Try the rule with the next ordinary
+item and with a supported omission. A studio may commission a lettering
+artist for a festival opening but publish daily schedules from plain text.
+The relationship between act and time can carry across both. Restrict custom
+lettering to commissioned openings unless the production process supports
+it elsewhere. Where art is optional, describe the reading order that must
+survive without it. A reliable supply can justify an expressive rule within
+that family.
+
 Compare the proposed rules with existing rendered artifacts when possible.
 Where rendering is unavailable, perform a source-based walkthrough and state
 that limit. A representative specimen may help resolve a design decision when

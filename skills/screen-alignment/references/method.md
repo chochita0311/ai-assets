@@ -246,6 +246,13 @@ For `adapt`, preservation constraints should include product-truth constraints s
 - do not replace current repo titles, excerpts, tags, or note instances with target sketch copy unless the user explicitly wants content remapping
 - do not reconstruct frozen shell areas loosely; preserve them literally or leave them outside the adaptation deliverable
 
+When a relationship matters more than the outer rectangle, name both ends
+and their common reference. For example, a caption might align to the edge
+of the printed image inside a wider frame. Compare the same image and
+caption. In an adaptation that allows stacking, the caption may move below
+the image but must still identify it when the next image enters the view.
+Use the approved mode to decide which differences count.
+
 Good statements are concrete:
 
 - search field sits too far right
@@ -339,6 +346,7 @@ For the affected region, check the relationships and states that can distinguish
 
 - Measure the outer frame, painted glyph or shape, and interactive hit area separately. CSS box equality alone does not prove visible-edge alignment; preserve the approved hit area and visible keyboard focus while compacting the artwork.
 - Inspect closed and expanded controls, short and long content, and the effective rendered viewport at supported boundaries. For unexpected scroll extent, include positioned or visually hidden descendants and last-item reachability; preserve accessible labels and reachable content.
+- When a relationship changes at reflow, keep the record and state fixed and compare the nearest supported sizes on each side of the change. Measure the region that sets the layout, including a nested panel if it drives the change. Follow the same subject, label and control across the move. A matching outer box can conceal a label now paired with its neighbor.
 - Exercise repeated controls in sequence, including icon versus surrounding hit-area activation, dismissal, peer switching, and pointer-to-keyboard handoff. Keep selected state distinct from incidental pointer focus.
 - Record the served or bundled assets, host, and input mechanism actually observed. Browser automation, an isolated embedded-view probe, and the target native app establish different evidence; for native actions, follow the actual control through the chooser or host interaction to the resulting application state.
 

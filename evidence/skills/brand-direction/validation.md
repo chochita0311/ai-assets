@@ -3,14 +3,14 @@
   "format": "ai-assets-improvement-record",
   "schema_version": 1,
   "record_id": "ir-brand-direction-validation",
-  "revision": 16,
+  "revision": 18,
   "audience": "public",
   "subjects": [
     {
       "kind": "skill",
       "key": "skills/brand-direction",
       "source_revision": null,
-      "content_sha256": "cf560d8696e9274974ca0685ede0995423b785d6a006c4edfd2c2ec72de71577"
+      "content_sha256": "bcde22391ff319819168946edb1fe06b1eaf2e7804f8c1cf85ef4338c3709335"
     }
   ],
   "work": {
@@ -55,6 +55,90 @@ A prior collection had four pair reviewers and one collection reviewer. The exte
 
 ## Evidence and evaluation
 
+### Finding a different composition after the first ideas converge
+
+The [entry](../../../skills/brand-direction/SKILL.md) asks which other
+question matters before the same action. The
+[example](../../../skills/brand-direction/references/visual-character.md#when-the-first-ideas-converge)
+lets the evidence for that question organize the sketch. The comparison
+retains the option of keeping the original and respects a prior selection.
+
+Fresh model sessions received one instruction version and a synthetic brief.
+The material, six content blocks, and task stayed fixed within a comparison.
+The authors chose positions and sizes on a grid. A common renderer fitted
+the content. Readers received the images without version labels or explanations.
+Two readers per product saw reversed orders. A pair counted as distinct when
+both reported a change in what stood out first and the relation it suggested.
+The same sessions read several layouts. The author of the study knew its
+fixtures and graded the explanations with version assignments concealed.
+
+**Opening pair.** Three versions each produced four pairs for two products
+and two presentation orders. The starting package, short question and
+example-led draft yielded 1/4, 3/4 and 2/4 distinct pairs. All readers
+recognized the mirrored controls as the same relationship. One reader
+mistranscribed a destination throughout the travel task. Requiring both
+readers to recover that fact as well leaves each version with 1/4.
+The three versions named an observation favoring the supplied original
+in 0/4, 2/4 and 4/4 memos. One of the short version's two defended only
+the original illustration. The adopted package combines a brief question
+with an optional example. Neither draft alone is the adopted package.
+
+**Transfer.** On a new text-only exchange task, the starting and adopted
+packages gave 0/2 and 1/2 distinct pairs. Both kept the terms of the
+exchange. Both stayed within a separately approved composition in one
+further task each. One reader incorrectly reported a visible request
+and acceptance terms as missing in the adopted pair that passed.
+Excluding passes with such errors leaves 0/2 for each. Two new readers
+saw the same layouts with individual file digests hidden and gave 0/2
+and 2/2. They recovered the request and terms. These are separate readings
+of the same outputs. Three of four proposals had converged on the same
+two concerns, the exchanged items and the meeting.
+
+**Another direction.** Given two existing arrangements, each author could
+retain them or add one. This covered the exchange and a new folded print
+task with reversed presentation orders. A further draft explicitly asked
+authors to sketch the connection between two facts. The adopted version
+and that draft each produced 3/4 additions distinguished from both originals
+by both readers. The print results were 2/2 and 1/2 respectively. The
+exchange results were 1/2 and 2/2, but the two successes for the further
+draft were pixel-identical. Counting different passing images leaves three
+and two. The extra instruction was withheld.
+
+Readers could recognize duplicates from file hashes in this last comparison.
+The print renderer also showed ink beyond the paper edge. Four fresh readers
+received no per-image digests, with ink clipped to the sheet on every print.
+The eight strict decisions held, including one case of reader disagreement.
+The repeated readings cannot separate the effect of clipping from reader
+variation. Distinct readings do not establish better recognition or preference.
+
+**One image per reader.** To check whether earlier exposure was necessary
+to read the examples, nine fresh model sessions each saw one image. In
+three print layouts, each shown once per seal condition, all six readers
+correctly described whether the seal was intact or clipped and whether the
+review copy could still change before printing. Three
+others each read one exchange layout and recovered the items, quantities,
+direction of exchange, requirement for new yarn, and when and where to
+meet in person. All three recognized that acceptance confirms the exchange
+and the requester can cancel before then. Each image received one reading.
+The study author judged those answers. This check adds no new package
+comparison or evidence of human preference.
+
+The revision 16 subject was `cf560d8696e9274974ca0685ede0995423b785d6a006c4edfd2c2ec72de71577`.
+These local package identifiers use SHA-256 over a compact, sorted JSON map
+of relative paths to file SHA-256 values.
+
+| Input | SHA-256 |
+| --- | --- |
+| Starting package | `99bee2ed831b50d39521233afa51b33e84cade5a6898381b6c92f927666a6856` |
+| Short question | `18b8b33baddf40ef4901115fb018612e563b9512944bbbeaf23d88019b1f6419` |
+| Example-led draft | `02ceb08a5323ae23ce8e0bdfed5565614c7b12cdb861f62c572450df5a920b0d` |
+| Additional sketch draft | `084aeb6b9568fdcefcdc8fd5971ceea60abfbdd1680f0147407829ddf242a6ba` |
+
+The record metadata identifies the adopted package as tested before commit.
+The local skill link resolved to this checkout. The readings used one model family
+and constrained layouts. There are no new designer ballots, human results,
+live exports or consumer installation checks in this comparison.
+
 ### The atmosphere a reviewer wanted to keep
 
 An existing-product pilot began with a manually made light and dark pair. The product reviewer kept the contrast between modes and preferred the earlier dark reading scene to a later one with a prominent activity card. Two readers then saw the same scenes and request, with the reviewer's preference withheld. The reader using the earlier instructions favored the later scene for its paragraph flow. The reader using the revised instructions chose the earlier atmosphere and proposed reducing the borders around answers. Each version had one reader. Their disagreement showed how a plausible readability argument could lead to a different visual recommendation.
@@ -72,7 +156,7 @@ The same synthetic design author produced all eight studies. A browser exercised
 
 A separate fresh reader received a lighting-family photography brief and a mechanical-watch estimate question. The reader had the revised entry and no work or maker names. It found a retained object-family precedent, then found a maker outside the index that distinguishes base service, physical inspection and notice of extra charges. The retained work’s photographs had previously been inspected. The reader could recheck maker text but could not reload those photos. The author confirmed the outside maker’s service terms before adding the observation. This supports discoverability and open search in one prompted trial. Ordinary host routing and unaided repeat use remain untested.
 
-The collection trial used entry fingerprint `32d646c5c09bbf97c4c7944faa147f5b6a01cbdab3f628803ef0afdd1281aad0` and review-method fingerprint `e7828fc8c183e5c8d7115667fc8d5e4ec44fcd2a2df057d5d94483191bce7ed0`. The fresh retrieval trial used the revised entry `678cd6f211474008ff0b9a26e3ed474bd5826a6985f11284b9be7c33597b9219` and library `29ab3e67b72eea1d06914fd0d989b17781270d14d6c1c57c1e80d03177353394` before the watch observation and subsequent catalog edits. The metadata identifies the final package by hashing sorted compact JSON mapping relative package filenames to SHA-256. Final-package panel production has not been independently repeated. Reopen the relevant question if future readers repeatedly select the same sources despite distinct tasks, or if a user study contradicts the hierarchy selected here.
+The collection trial used entry fingerprint `32d646c5c09bbf97c4c7944faa147f5b6a01cbdab3f628803ef0afdd1281aad0` and review-method fingerprint `e7828fc8c183e5c8d7115667fc8d5e4ec44fcd2a2df057d5d94483191bce7ed0`. The fresh retrieval trial used the revised entry `678cd6f211474008ff0b9a26e3ed474bd5826a6985f11284b9be7c33597b9219` and library `29ab3e67b72eea1d06914fd0d989b17781270d14d6c1c57c1e80d03177353394` before the watch observation and subsequent catalog edits. The revision 16 fingerprint above identifies the package at the end of that cycle. Production of the full panel was not independently repeated on that package. Reopen the relevant question if future readers repeatedly select the same sources despite distinct tasks, or if a user study contradicts the hierarchy selected here.
 
 ### Follow-up on recurring color across unrelated briefs
 
@@ -238,9 +322,16 @@ and discovery on other hosts remain unverified by this check.
 
 ## Work and acceptance
 
+Revision 17 closes the scoped instruction and example change. Result
+**PASS WITH SUGGESTIONS**, Evidence Coverage **partial**. Retain the contrary
+readings and the errors on visible facts. Reopen if the prompt encourages
+unnecessary variants or erases a sound choice. To decide between layouts,
+measure unaided recovery of the actual terms before asking which a person
+prefers and why. Test unfamiliar material and record abstentions.
+
 The first cycle closed after the local studies and reviews of scoped design decisions, the reference contribution instructions and a product handoff. Each trial covers the conditions reported above. Two further readers examined all seven files of the revision 14 package for ownership and clarity. Both could trace a partial decision to a visual refactor that preserves behavior, distinguish private studies from public contributions, and find the comparison against the selected specimen. These were document readings. One reader also saw earlier review conclusions after its initial pass.
 
-The subject fingerprint identifies the package as captured before its first commit. The trials above used the versions identified in their own accounts. A new edition, independent production, a live export or an implemented redesign needs its own observation.
+The package captured before its first commit and the one checked for discovery at `526a681` both match the revision 16 fingerprint. The trials above used the versions identified in their own accounts. A new edition, independent production, a live export or an implemented redesign needs its own observation.
 
 ## Outcome and reuse
 
@@ -249,6 +340,16 @@ The [review method](../../../skills/brand-direction/references/reviewing-studies
 The studies support comparing the same task and content under competing visual treatments and retaining a dissenting judgment when a different task makes it relevant. A selected atmosphere can guide a visual refactor. The acceptance checks are whether the endorsed impression is visible on the working screen and whether the same task still produces its expected result. Human taste, measured performance and consistent quality across independent designers remain open. Distribution, consumer adoption and production results were outside the design trials.
 
 ## History
+
+Revision 18, 2026-12-17, separated single-image readings from the paired
+comparisons and identified the earlier collection package by revision.
+Revision 17 record SHA-256
+`11c36b6723614b95435dbcacfb56fc7c1d57abec1ce2d8d3e4f3df2fdbb9221b`.
+
+Revision 17, 2026-12-17, recorded the matched composition trials, duplicate
+layouts, conflicting readings and the limit on further exploration. The
+previous record SHA-256 was
+`f6981db90682a8e92299f62c877b4ae6f0489d93c711f16a5f746cd052813778`.
 
 Revision 16, 2026-11-20, added the local symlink installation and Codex discovery
 check for the committed package. The previous record SHA-256 was

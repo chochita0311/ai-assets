@@ -16,6 +16,7 @@
 ## Use
 
 - Apply these notes when evaluating visible implementation work.
+- When choosing where to start, try a record or state where two plausible readings of the surface would give different answers. Compare a nearby case that should still work.
 - Add new entries when the same class of design failure proves reusable beyond one feature.
 - Promote an entry into the constitution only when it becomes a broader product-wide visual law.
 
@@ -23,7 +24,9 @@
 
 - [Layout Containment And Readability](#layout-containment-and-readability)
 - [Information Hierarchy And Metric Meaning](#information-hierarchy-and-metric-meaning)
+  - [Evidence For A Visible Claim](#evidence-for-a-visible-claim)
   - [Choosing Records in List and Grid Views](#choosing-records-in-list-and-grid-views)
+  - [Matching Values And Actions To Records](#matching-values-and-actions-to-records)
 - [Boundary And Scope Discipline](#boundary-and-scope-discipline)
 - [Typography, Alignment, And Accent Consistency](#typography-alignment-and-accent-consistency)
 - [Card Metadata And Footer Structure](#card-metadata-and-footer-structure)
@@ -123,6 +126,7 @@
 - On image-backed interactive surfaces, foreground content, controls, selection, and transient feedback should remain distinguishable while the image retains its approved role, whether primary, contextual, or for inspection.
 - Tone changes should be evaluated in both directions: an image can overwhelm foreground content, but excessive dimming can also erase the subject or useful spatial landmarks. Brightness, overlay, saturation, and vignette values are implementation choices, not reusable acceptance thresholds.
 - Evaluators should compare bright and dark image regions, idle and selected content, active feedback, supported zoom levels, and wide and narrow layouts. Inspect the actual composite, including overlays and filters; a declared filter or stacking order alone does not prove legibility.
+- When the background changes, inspect what passes directly behind important text and controls during playback or transitions. Check the initial image and any still or reduced-motion alternative separately. A bright area elsewhere may be harmless, and a single clear frame can miss a brief loss of contrast.
 - Auxiliary overview or orientation tools should earn their screen area through an approved navigation need. When removing one, verify that the remaining controls and context still support orientation and recovery rather than treating removal as a universal simplification rule.
 
 #### Scrollable Table Frame And Fill
@@ -151,6 +155,8 @@
 #### Analytical Selection And Display-Domain Consistency
 
 - Distinguish the selected record population, requested date bounds, aggregation interval, metric, and rendered axis extent. A display transformation should preserve the selection, totals, URL state, and date fields unless changing them is an explicit part of the approved interaction.
+- For relative dates such as “today,” establish whose time zone and reporting boundary apply, and whether the view follows the clock or a saved snapshot. Check the date, weekday, visible marker and accessible name on both sides of that boundary. A selected day may legitimately differ from today.
+- When readers compare quantities by length or position, check rendered marks against the intended scale, including small and intermediate values. Recheck after resizing. Equal end times should align on a shared timeline even if the intervals differ. Independent progress indicators may use different widths.
 - Define whether the history retains, trims, aggregates, or compresses empty periods. Apply that policy to the currently selected data rather than retaining bounds from another source or using different rules for default and manually entered dates. Preserve intermediate time gaps or show their approved compression explicitly.
 - Keep genuine zero, missing observations, unavailable calculation, and no matching records distinguishable under the metric's contract. A compact axis must not turn unknown coverage into zero activity or imply that the displayed endpoints are the requested query bounds.
 - Evaluators should compare dense and sparse histories, empty leading/trailing and interior periods, all-zero and unavailable metrics, and source/metric/interval changes through controls, direct URLs, and back/forward navigation. Check selection and summary against the rendered extent; [Equivalent Scope Consistency](interaction-evaluation.md#equivalent-scope-consistency) and [In-Place Analytical Switch Continuity](interaction-evaluation.md#in-place-analytical-switch-continuity) own the associated transition behavior. Fixed axis padding, trimming, or bucket counts remain product choices.
@@ -158,12 +164,22 @@
 #### Secondary Metric Explanatory Burden
 
 - A derived or supporting metric should earn its space by improving a decision or interpretation beyond the primary observed values.
+- For progress or completion, name the milestone the indicator measures. Where activity and outcome can vary independently, check a case where only one advances, then the reverse. Compare the visible and accessible labels and values with each source. An attendance badge can be accurate even when a course assessment is pending.
 - If a secondary value needs extensive qualification, provenance, coverage, state, and timestamp copy but still adds little practical value, removing it may preserve hierarchy better than explaining it more loudly.
 - Evaluators should compare information value, false-precision risk, and explanatory burden before accepting another KPI block or repeated estimate.
+
+#### Evidence For A Visible Claim
+
+- When the approved surface uses an example, chart or preview to explain a claim, identify the detail a reader needs to check it. Inspect that detail and its qualifying context at the actual display size, crop and state. An authentic screenshot can still hide the very feature it illustrates.
+- For factual illustrations, compare the rendered detail and its text equivalent independently with the source. A mirrored or retouched view can reverse a physical relationship or duplicate an item even when the names and counts in the copy agree. Keep the intended viewpoint fixed. An arrow for the next page can follow reading direction while an entrance in a street view stays put.
+- If a marker points to a particular feature, check where it points after the image or plot changes shape, including an intermediate layout when the crop differs there. If it should follow one item through a transition, inspect the moment a neighbor passes its old position. A marker can fall between items or point to the neighbor even when both endpoints are correct. For an interactive marker, separately verify which item its accessible name and action identify.
+- Check what the surrounding words or an accessible equivalent already explain. Distinguish a missing source, an unsupported assertion and a presentation that obscures available evidence. Respect labeled samples, atmosphere and intentional abstraction where they serve the intended role. A factual claim needs support even when the illustration is decorative.
+- Separate a fact from directions for finding it. An accurate summary can supply a value omitted from a crowded graph. “Read the dashed line” still needs an identifiable dashed line in the current view. Compare the actual mark, nearby text and accessible description for the same subject. If another view carries the evidence, check whether the task permits that route and whether the directions still work.
 
 #### Instructional Copy Entitlement And Redundancy
 
 - Persistent helper or explanatory copy should earn its place by adding a consequence, decision boundary, validation rule, recovery path, or other information not already conveyed by the field label, status, control state, bounded preview, or nearby feedback.
+- When instructions point to a control, follow them from the reader's starting state. Can the reader identify the intended control among similar ones after a label or layout changes? Check the actual destination. Position, shape, color or sound can help, but the instructions must also make sense without those cues.
 - When a heading, badge, helper, preview, and validation region repeat the same fact, keep one clear owning explanation instead of distributing near-equivalent prose across the task. Optional setup should not appear required merely because its explanation is louder or repeated more often than the primary action; when Interaction Evaluation is installed, use its `Optional Setup Must Not Become A Prerequisite` section as the canonical interaction contract for required fields, validation, submission, and success conditions.
 - For a submitted search or lookup, evaluate the result state separately from its queryless setup entry. Healthy readiness, installation promotion and repeated instructions should not displace the requested results when they add no decision or recovery value. Keep preparation, partial coverage, query failure and relevant recovery actions explicit under the product contract.
 - When copy is removed, evaluators should confirm that required labels, errors, recovery guidance, and accessibility semantics remain discoverable and that the layout closes the vacated space without leaving a dead band or breaking responsive rhythm.
@@ -171,11 +187,13 @@
 #### Adjacent Metric Denominator Clarity
 
 - Adjacent totals, costs, counts, and activity metrics may legitimately use different eligible populations, but the layout and labels must not imply that they reconcile one-to-one.
+- Where the display does imply a calculation, work through an example using the underlying values, units, baseline, order of operations and rounding rules. Try inputs that separate plausible readings. If the basis is unknown or sources disagree, report the ambiguity or conflict without inventing a corrected value.
 - When one metric includes background or child activity while another counts only primary work, the distinction should be visible at the point of comparison or in a bounded trust explanation.
 - Evaluators should inspect denominator definitions together with hierarchy and supporting copy rather than assuming shared placement means shared scope.
 
 #### Estimate State And Calculation Basis
 
+- Distinguish past results, a forecast for this case and a commitment with conditions. When that distinction matters, compare the full explanation with the visible and accessible summaries where the user decides. Keep whichever qualifier carries the meaning. A high rate alone cannot establish a guarantee.
 - When execution cost or another estimate is part of interpreting a result, keep the selected record's value and calculation state discoverable beside that result. An aggregate total alone does not explain the selected operation.
 - Distinguish genuine zero, a positive amount below display precision, missing observations, unavailable calculation inputs or rates, partial coverage, and calculation failure. A blank, dash, rounded zero, or shared success treatment must not imply that all these states mean no consumption.
 - Keep the calculation basis that belongs to the recorded estimate inspectable through a bounded explanation. Do not label a historical estimate with today's settings or present a provider-reported amount, local estimate, and actual bill as interchangeable.
@@ -250,6 +268,15 @@
 #### Choosing Records in List and Grid Views
 
 - When list and grid present the same results for the same decision, switch between them both on results spanning collections and within an explicitly selected collection. Compare the outer content and pagination edges and ask what each secondary field tells the reader on representative records. A scope heading can carry a value shared by every result in that scope. Independently configured views or different reading tasks can justify different fields.
+
+#### Matching Values And Actions To Records
+
+- For a comparison or choice, start with a realistic question and two easily confused records where available. Establish the answer from the underlying content. Read across the rendered view and back to the subject. Which item owns each decisive value, unit, period, calculation basis, condition and action? Check whether a neighbor could appear to own it instead.
+- If individual values can differ but happen to match each other or a group summary, try a case where they differ. Where possible, hold the summary constant and change which item has which value. Matching examples alone cannot show whether each display follows its own record.
+- Compare visible grouping with programmatic relationships. A date can remain inside the correct card in the DOM while appearing to belong to the next card. Correct visual alignment can also mask an incorrect reading order or label association.
+- Where direction matters, check who does what to whom. Try a second example with the same names and reversed roles, especially when icons replace labels or the layout changes order. Compare both the visible and programmatic meaning with the source in each case. If the sources disagree, record the conflict and leave the direction open until authoritative evidence resolves it.
+- Vary relevant content lengths and optional fields. Recheck the association after wrapping, reflow, scrolling or disclosure, including the last reachable item.
+- Comparable fields should remain easy to locate. Follow the same position and the same emphasis across items, checking each separately. Does the bold figure always mean seats available, or does one item switch to total capacity? Different tasks can justify different positions, emphasis or levels of detail.
 
 #### Display Aggregation And Original Records
 
@@ -341,6 +368,7 @@
 #### Small Text Role Legibility
 
 - Small navigation, metadata labels, sidebar captions, and footer copy may share a font size only when their weight, letter spacing, and contrast still match their role.
+- For [WCAG text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), compare the unrounded ratio for each actual foreground and background pair against the threshold for its size and weight. An inactive control's exception does not extend to separate instructions explaining how to enable it.
 - A 12 px label can pass for compact metadata or navigation, but evaluators should check that it does not become too heavy, too faint, or visually dominant compared with adjacent body text.
 - Size normalization should use durable component classes or tokens rather than one-off selector overrides that make future typography changes brittle.
 
@@ -354,8 +382,8 @@
 
 #### Card Footer Baseline Consistency
 
-- Repeated cards in the same grid should keep footer metadata on the same visual levels even when title or summary length differs.
-- Tag rows, collection labels, dates, or similar footer metadata must align card-to-card instead of drifting with content height.
+- When a grid supports comparison across a row or specifies shared footer positions, corresponding tag rows, collection labels and dates must align within each rendered row. Recheck which cards share a row after reflow, with mixed title and summary lengths.
+- In a collection designed for independent reading with variable card heights, metadata can follow its own content. Check that each value still belongs clearly to its card. In either layout, verify that aligning footers preserves distinguishing text when spacing increases.
 - If footer content belongs to a fixed metadata zone, that zone should be anchored to the card box rather than to the variable text block above it.
 
 #### Metadata Layer Separation
@@ -374,7 +402,7 @@
 #### Width-Based Title Truncation Consistency
 
 - In repeated card grids, title truncation should respond to real card width rather than to the longest content in the dataset.
-- Short titles should keep their natural width, while long titles should truncate cleanly with ellipsis once they exceed the available title band.
+- Where truncation is intended, short titles should keep their natural width and long titles should end in an ellipsis. Verify that readers can still distinguish similar records before choosing one.
 - Evaluators should check mixed-length title sets to confirm the title row reads as one consistent horizontal band across the grid.
 
 #### Overflow Metadata Reveal Shape
@@ -388,6 +416,9 @@
 #### Visible And Programmatic Selection Parity
 
 - A visible active or selected treatment should have the matching programmatic current or selected state when the control represents navigation or selection; color or background treatment alone is not sufficient evidence.
+- Before choosing, can someone identify each option and its availability? When that depends on recognizing a [specific color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html), look for an equivalent visible cue even at high contrast. Check the accessible names and states separately.
+- Check the selection cue against the content it can actually appear on. A check mark visible on one option may disappear on another. Include any equivalent visible label in the judgment.
+- Where focus can move independently, select one item and focus another, then reverse their roles. Can the reader tell what remains selected and where the next key will act? Check both states against their programmatic values. If selection follows focus by design, verify that transition and the selection left visible when focus leaves.
 - The current item should remain visibly reachable after navigation. In hierarchical surfaces, required ancestors should expose the item rather than leaving an active descendant hidden inside a collapsed group.
 - Compact and narrow states should preserve the consuming product's approved target geometry, contrast, and readable state labels without forcing desktop density rules into touch-oriented layouts.
 - Evaluators should compare visible selection, accessibility semantics, focus treatment, ancestor disclosure, and narrow-screen reachability as one state contract.
@@ -414,6 +445,9 @@
 - Claims about geometry, overflow, contrast, selection visibility, focus, or responsive composition should use rendered evidence when those properties cannot be established from source inspection alone.
 - Before classifying or correcting a rendered mismatch, confirm the exact route, region, and scroll owner named by the report. A visually similar peer is useful comparison evidence, but it is not a substitute for observing the affected surface.
 - Broad screen-family work should sample the consuming product's supported viewport boundaries and representative long-content, empty, unavailable, error, and active-interaction states. Exact widths and required states belong to the consuming product's contract.
+- Before using a sample to judge layout, check whether its values can occur together under the product's rules. Try a valid combination that changes the space required, such as a month needing another week. An artificial stress case can expose a weakness, but establish reachability before attributing it to ordinary use.
+- For width-sensitive content, check likely wrapping and layout transitions between the usual checkpoints even when both endpoints pass. With the same content, inspect supported widths on either side of a failure. Record where it starts and, if it recovers, where it ends.
+- Identify which region actually changes. Opening a neighboring pane can change the available space without resizing the window. Compare the same item across that transition and record the region’s usable width when it explains the result. A value moving to a disclosure can satisfy the contract if it is still identifiable and reachable when needed.
 - Record the effective viewport rendered by the page rather than assuming that a requested window size was applied exactly. Browser minimum-window constraints, device-pixel ratio, zoom, or tool clamping can change the observed width; use viewport or device emulation when needed to reach a required minimum boundary.
 - At the supported minimum width, include a classic vertical scrollbar where the supported environment reserves space for one, and inspect expanded disclosures as well as the initial state. Record viewport width, document client width and scroll width: a page can fit the requested viewport while still exceeding the usable width after the scrollbar consumes space. Confirm that root minimum widths do not widen the document and that any intentional local scrolling remains reachable; clipping overflow is not evidence of containment.
 - For changed initialization or refresh, compare the phases required by the active contract, using the [initialization and recovery check sequence](interaction-evaluation.md#initialization-and-recovery-check-sequence) when that review asset is installed. Compare relevant early, pending, settled and recovery frames, their content and shell anchors using actual rendered evidence, and retain missing phase coverage explicitly.

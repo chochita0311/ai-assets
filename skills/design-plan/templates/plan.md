@@ -50,7 +50,7 @@
 - Why this grouping and priority:
 - Guardrails:
 - Targets and linked design decisions:
-- Prerequisites and shared impact:
+- Prerequisites, who can resolve them, shared impact and work that can proceed independently:
 - Validation:
 - Exit gate:
 - Current status and supporting evidence:

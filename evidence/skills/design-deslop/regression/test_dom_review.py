@@ -649,7 +649,7 @@ class DOMBrowserTests(unittest.TestCase):
         self.proposal("P1")
         self.page.locator("#zoom-actual").click()
         self.page.locator("#element-picker").click()
-        self.frame("after").locator("#page-heading").click()
+        self.click_visible_heading("after")
         reference = self.page.locator("#element-reference")
         from playwright.sync_api import expect
         expect(reference).not_to_have_value("")
@@ -671,12 +671,12 @@ class DOMBrowserTests(unittest.TestCase):
         self.wait_ready()
         if self.page.locator("#element-picker").get_attribute("aria-pressed") != "true":
             self.page.locator("#element-picker").click()
-        self.frame("before").locator("#page-heading").click()
+        self.click_visible_heading("before")
         expect(reference).to_have_value(re.compile(r"side=before;.*preview=baseline", re.DOTALL))
         baseline_ref = reference.input_value()
         self.assertIn("before", baseline_ref)
         self.assertIn("baseline", baseline_ref.lower())
-        self.frame("after").locator("#page-heading").click()
+        self.click_visible_heading("after")
         expect(reference).to_have_value(re.compile(r"side=after;.*preview=C12", re.DOTALL))
         combined_ref = reference.input_value()
         self.assertIn("C12", combined_ref)

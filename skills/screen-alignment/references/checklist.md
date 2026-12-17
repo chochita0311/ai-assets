@@ -31,7 +31,7 @@ continue with the implementation checks below.
 - acceptance checked the named visible relationship rather than only a substitute control or equal CSS boxes
 - issues were classified into narrow categories
 - edits were applied in owning layers
-- rendered verification happened after each narrow pass
+- rendered verification happened after each narrow pass, including the affected relationship on both sides of a relevant layout change
 
 ## Design Integrity
 

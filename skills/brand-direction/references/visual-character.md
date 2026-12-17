@@ -72,6 +72,14 @@ Sketch another way to organize the same task before committing to a familiar pic
 
 Carry an identifiable relationship into a second use with different content or a different job. A performance title might give way to a seat and time on an admission ticket. For a print proof, the full photograph and its crop have different purposes. Keep what identifies the product and change what leads according to the new task. Challenge the trade-off in place when enlarging a detail, retaining a source trace or moving a label could improve one judgment at the expense of another. A mobile version can need new space for a floor label or a different view of the same object.
 
+### When the first ideas converge
+
+A new palette, a different face or a mirror image can change the mood. If both studies still lead from the same object to the same fact, set that arrangement and its obvious opposite aside. Try answering a different doubt within the brief. A useful reference might show another use of this material, or the same decision in a different trade. Borrow the relationship you can actually show. Keep the facts, choices and cost of making the study comparable.
+
+For a rehearsal archive, a director choosing an excerpt may ask “Which voices overlap?” or “What will the cut leave out?” Lay the same lines beside each speaker along a shared beat, or set the chosen words between the lines immediately before and after the cut. Keep the same excerpt boundaries and play action. Moving the portrait across the page would leave both questions untouched. A shared beat needs timing evidence. With only an ordered script, use the passage and its context.
+
+Try the next recording with the material the editor normally receives. Which cue can travel onto the saved excerpt, and what can fall quiet there? Show the frames without an explanation. Ask what stood out and what it seemed to go with, then check the exact words and speaker. If only the explanation distinguishes the studies, try moving the evidence that answers the new question beside the point of choice. If the new arrangement suggests a different speaker or hides an essential cue while adding little to the impression, keep the stronger earlier frame. A brief with one settled priority can call for a single treatment.
+
 ## When two identities share the material
 
 A strong picture or an unusual industry can make ordinary layouts look original. For that specific doubt, find the nearest neighbor: two services that use the same object or words for different jobs. Give them the same source photograph, text and factual fields. Decide what each person needs to do with that material. Look for the change in the relationship: a portrait can identify a speaker in a transcript or remain large enough to judge a subtitle against the scene.

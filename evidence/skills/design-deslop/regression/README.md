@@ -5,6 +5,9 @@ outside the runtime skill. It contains synthetic product content only.
 
 The Fit and delayed-control picker checks target the visible heading text in
 the transformed iframe and verify a trusted child click and the returned selector.
+The reference-copy and feedback test now uses the same target helper.
+Its [interrupted presses, control and reruns](../validation.md#checking-a-reported-loss-in-a-matched-pair)
+are recorded with the corresponding package and test fingerprints.
 For the transient outer-frame hits, negative control and rerun counts see the
 [folder and picker revalidation](../validation.md#folder-review-and-image-only-selection-record-revision-9).
 

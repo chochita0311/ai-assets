@@ -23,10 +23,15 @@
 
 - [Transition Stability And Continuity](#transition-stability-and-continuity)
 - [Binding, Scope, And Responsive State Ownership](#binding-scope-and-responsive-state-ownership)
+  - [Action And Status Scope Parity](#action-and-status-scope-parity)
+  - [Information Needed To Choose](#information-needed-to-choose)
 - [Execution Confirmation And Action Ownership](#execution-confirmation-and-action-ownership)
+  - [Pending Outcomes After Submission](#pending-outcomes-after-submission)
+  - [Input Errors And Corrections](#input-errors-and-corrections)
 - [Analysis And Recommendation Flows](#analysis-and-recommendation-flows)
 - [Menus, Disclosures, And Affordances](#menus-disclosures-and-affordances)
 - [Repeated Controls And State Anchoring](#repeated-controls-and-state-anchoring)
+  - [Actions That Share An Initial Input](#actions-that-share-an-initial-input)
 - [Reading Surface Link Integrity](#reading-surface-link-integrity)
 - [First-State Isolation And Handoff](#first-state-isolation-and-handoff)
 - [Classification Guidance](#classification-guidance)
@@ -72,6 +77,7 @@ approved change; a settled screenshot alone does not cover earlier phases.
   refresh: a navigation or transient message clear must not silently erase an
   unresolved read failure. Gate each action by its actual confirmed prerequisites;
   one unknown dependency does not automatically disable unrelated actions.
+- When more results load on scroll, compare an overflowing list with one that fits, including after a batch is added. Use a known later item to check that supported inputs can still reach it, automatically or through an explicit control. Distinguish a request that never starts, a failed request and the actual end of the results.
 - When initialization assets and data requests can fail independently, test both
   boundaries. If an initial gate isolates the background, verify that an approved
   active surface or recovery path remains usable when the controller cannot
@@ -164,6 +170,9 @@ screen/state cross-product or infer guidance effectiveness from a passing run.
 
 - For a scope link with shareable filters or view settings, exercise ordinary activation, return navigation and focus. Inspect the rendered href and follow it in a fresh tab. If saved preferences could supply a value the URL omits, also use a context with absent or different defaults. Compare the fields the action should carry or clear on each path.
 - When a scope change redefines the result set, define preservation or reset per state owner instead of treating the whole page as one state. Query, filter, selection, disclosure, pane geometry, outer page scroll, and nested result or tree scroll may need different outcomes.
+- When filters can combine, establish how they combine and when edits take effect. Try items matching each condition alone, both and neither. Compare the current choices, any summary of applied filters and the actual matching items before and after applying or cancelling, or after each change for live results.
+- When the task requires removing a single filter, start with matching and nonmatching items. Apply the filter, then find and use a way to clear it. Check the visible and accessible action names, which items return under the remaining criteria, and what each count represents. Switching to the opposite subset does not restore the full set.
+- When an empty result suggests a remedy, compare a filter hiding matches with an empty collection and a failed lookup where applicable. Follow the suggestion. Can it produce the promised result within the remaining scope? Distinguish a retry or an explicit offer to look elsewhere from a promise to find matches here.
 - If global filtering and scoped search would conflict, the interaction should clear one state before entering the other instead of leaving both implicitly active.
 - A destination scope should normally start its own result-local, tree-local, or preview-local state at an intentional anchor. Carrying hidden local scroll depth, disclosure, selection, or layout state from an unrelated scope is usually a continuity failure.
 - Preserving the outer document position can still be intentional when it keeps the scope control or current task anchor stable; it is not automatically equivalent to inheriting the destination's local result state. Full-page versus partial navigation is an implementation detail and does not decide this contract by itself.
@@ -172,6 +181,8 @@ screen/state cross-product or infer guidance effectiveness from a passing run.
 #### Preference Scope And Lifetime
 
 - When a product promises to remember a preference, distinguish persistent user intent from navigation state whose lifetime is transient under the approved contract, such as hover or a temporary disclosure. Define what is remembered, its scope and lifetime, and the storage boundary rather than inferring persistence from the current screen.
+- If a choice can apply once or become a default, try both over an existing value. Try switching back to one-time use before confirming. Check what this action uses, then what the next action offers and actually uses. Do this before a reset can hide an unintended save.
+- To test the scope of a default, keep the user fixed, vary one part of the target at a time and return to the original. A note for one recipient might apply at every address or only at the specified one.
 - Evaluate the promise across applicable refresh, new-tab, browser reopen, application or service restart, site-data removal, and cross-client cases. A preference scoped to one browser need not follow another client; an account-wide promise needs evidence at that boundary.
 - Keep an absent preference distinct from an explicitly empty or cleared choice when they have different meanings. Defaults, migration, and precedence between saved values, current input, and legacy state should follow the approved contract without silently restoring a choice the user removed.
 - Confirmation should distinguish pending, saved, and failed persistence. A queued request is still pending until the owning storage boundary confirms success; failure should preserve correctable intent and offer the approved retry, rollback, or reset path.
@@ -196,6 +207,10 @@ screen/state cross-product or infer guidance effectiveness from a passing run.
 
 - A scoped action and the status or source summary placed beside it should describe the same operating boundary, or make their difference explicit.
 - Adjacent counts, labels, or source entries should not imply that an action will affect data that it intentionally excludes.
+- When a group and its members can both be selected, try selecting the members individually and clearing one after selecting the group. Check the visible and accessible summary, what the next group action does, and which members the result includes. A command to select all need not indicate current state.
+- When an action can affect different sets, try two with the same count but different members. Verify what was included and excluded. For a share or export, inspect an authorized test result outside the originating view. Check that it carries the context needed to interpret it and respects the intended audience.
+- When testing a revised choice, reach the same decision directly and by correcting an earlier choice at the last point the change should count. Where possible, keep the total steady. Compare the last confirmation, the feedback and the authorized result for both the chosen and displaced items. A permitted reorder can leave the right set intact. If the effect is unavailable, leave it unverified.
+- When another device or application must read a code, use a safe test item at the intended display size. Change the selection and compare the label, what the reader decodes and what the receiving application opens. Verify any same-device path separately.
 - Implementation annotations such as storage paths or internal identifiers should stay off ordinary product surfaces unless they are required for the approved user task.
 
 #### Navigation Context Restoration
@@ -203,6 +218,8 @@ screen/state cross-product or infer guidance effectiveness from a passing run.
 - Direct entry into a detail route should restore enough surrounding navigation context for the user to understand where the item belongs.
 - If the same detail item reached from a list expands or highlights a category, collection, or parent group, a direct URL entry should produce the same orientation state.
 - Evaluators should compare list-driven entry and direct-link entry for active navigation state, expanded groups, and visible parent labels.
+- Before treating two ways back as interchangeable, try a supported route where the last page visited differs from the preceding task step. If edits are possible, change a value first. Check where each control leads, which edits it keeps or discards, and what the next action uses.
+- When returning should restore a choice, start with a nondefault item. If the list can reorder, try a case where the prior item, the item now in its old position and the new default all differ. Check the restored selection, the intended focus destination and what the next action actually opens or changes.
 - When restoration depends on asynchronous rendering, check pending and settled content, background suspension and resumed callbacks where supported. An early page lifecycle event or an intact stored snapshot does not establish restored scroll, selection or view state; verify the result after relevant late callbacks, and ensure superseded work cannot overwrite the current entry.
 - If application-owned history is bounded separately from host history, exercise replacement, reload, branch creation and retained or unknown-entry boundaries. Available traversal must agree with the approved reachable history, without re-admitting an evicted entry merely because the host still retains it. The capacity and boundary recovery remain product decisions.
 - Distinguish entry-owned restoration from current window or user preferences. A back/forward cache restore must follow each owner's approved lifetime rather than silently restoring an obsolete preference with the document.
@@ -222,6 +239,20 @@ screen/state cross-product or infer guidance effectiveness from a passing run.
 - The destination should remain visible below sticky shell regions and use the nearest reachable document position when the exact offset cannot be attained near a scroll boundary.
 - Click-driven selection, back or forward restoration, and initial direct entry should have explicit, separately tested focus and scroll behavior rather than sharing one unconditional jump routine.
 - Repeated keyboard navigation must retain its intended control owner after relevant animation-frame or delayed focus callbacks. Compare two successive navigation keys with pointer activation; a pointer-appropriate editor or canvas focus must not silently consume the next key intended for a tablist or selector.
+
+#### Information Needed To Choose
+
+- Start with the user's goal and what they know on entry. If the judgment depends on an assumed goal, say what supports it beyond an audience label. Where the same person can have another supported goal, check whether that changes the judgment from the same starting state.
+- For a consequential choice, try a plausible alternative that differs in one decisive fact. Check whether the user can discover that fact and predict the target and consequence while they can still change their mind. Information revealed only after commitment can come too late.
+- For choices defined by ranges, test each cutoff and its nearest supported values on both sides. Compare the options implied by the labels, allowed by the rules and applied in practice. A gap or overlap can be intentional, and even a single match can be wrong.
+- For optional offers, find and follow the supported paths to accept, decline or decide later. What cues distinguish a quieter action from an explanation or an unavailable control? The actions can differ in emphasis. Check what each does now and what persists on return. Flag a label that assigns the user a motive or implies a loss the action does not cause. Keep accurate warnings about real consequences.
+- Follow the supported path to inspect a detail and resume. A clear inline distinction or a separate lookup can both work. When comparing alternatives, switch between them and identify which facts the user must remember or reopen. A summary can preserve a decisive difference even when only one panel stays open.
+- Check that the relevant draft, selection, place and focus survive the return as required. Compare the available guidance and next action before and after input so an initial prompt does not obscure the current task.
+- In an authorized test, compare the intended choice with what the action actually affected and what the feedback reports. If availability can change during review, include a choice that becomes unavailable before submission. Check the scope of any offered cancellation or undo.
+- For an ongoing commitment, return after it starts and look for the way to end it. Can the user distinguish leaving this session or skipping one occurrence from stopping future ones? In an authorized test, check what remains available now and what happens when the change takes effect. If a temporary pause could look like a permanent stop, check again when the pause would end.
+- When earlier changes affect what the user can do next, reach the same visible result directly and through those changes. Try the next action on both paths. Compare the options, any costs or limits, and which items actually change or remain in effect against the approved rules.
+- When time changes the options, check that each time shown tells the user what will become available, expire or happen automatically. If those events can occur at different times, separate them in a test. Compare waiting with acting on either side of each relevant change.
+- State what the evidence can establish. A script supplied with the right identifier tests execution but can skip the decision entirely. A mockup, preview or final message alone cannot establish the resulting effect. Keep predicted confusion separate from observed user behavior.
 
 #### Temporary Inspection And Committed Selection
 
@@ -255,6 +286,8 @@ screen/state cross-product or infer guidance effectiveness from a passing run.
 - Exercise shared commands from affected local controls that also consume the same keys. Recognized shell commands should reach their approved owner while ordinary local input remains local; compare modifier combinations, editable controls and composition rather than inferring behavior from a handler in isolation.
 - Dismissal and global shortcuts must preserve active text composition under the supported input contract. Scripted composition events check event routing, while actual operating-system IME behavior remains a separate observation.
 - Test commands while each affected native or custom modal or inert region owns interaction. A guard for one dialog implementation does not establish isolation for another; shell navigation and focus changes must respect the actual active owner.
+- When a panel overlaps other controls, check which should remain usable. Tab in both directions to the last affected control and inspect what is visible as focus arrives, before scrolling. For a persistent panel the user opened, check whether they can reveal a covered control without advancing focus. Test pointer and keyboard actions separately, including any that should be blocked.
+- For nested scrolling, reach each end of the inner region, scroll once more and reverse direction. Check which region moves and which item remains in view on return. Test deliberate scrolling outside the panel separately. A reader may need to continue into the surrounding text while a filter should preserve the place in the results.
 
 ### Execution Confirmation And Action Ownership
 
@@ -263,7 +296,13 @@ screen/state cross-product or infer guidance effectiveness from a passing run.
 - A preview or preflight for a remote, costly, destructive, or multi-target action should establish the exact known scope, selected targets, expected operation count or limit, and user-visible consequence without performing the action it is meant to confirm.
 - Readiness failures such as a missing connection, capability, executor, permission, or runtime dependency should gate execution rather than erase the preview. Preserve the user's inputs and target selection, explain the recovery path, and keep safe local navigation or organization work available.
 - Defaults should be inspectable and overridable before submission. Page load, ordinary browse, search, setup, or preview must not silently become execution merely because the required dependency is available.
+- When an action requires a separate confirmation, distinguish visual emphasis, initial focus and the default action. In a safe test, check whether holding the opening key or pressing Enter in a field can bypass that decision. Verify that dismissal leaves the target unchanged and deliberate confirmation acts once on the intended target.
 - Evaluators should test preview with execution ready and unavailable, positive target data, zero targets, limit boundaries, partial failure, selected-only retry, and no-script fallback where progressive enhancement is part of the contract.
+
+#### Pending Outcomes After Submission
+
+- When the screen changes after submission while the outcome is still pending, distinguish immediate feedback from the confirmed effect. A lost reply can leave the outcome unknown. Check the supported way to verify or safely retry the action, including whether a repeated request can duplicate an effect.
+- Where independent changes can overlap, let a later change succeed before an earlier one is rejected. Check the affected items, counts and available actions against the confirmed results. Restoring the whole earlier view can erase a later success or bring back a removed item.
 
 #### Multi-Target Action Outcome Legibility
 
@@ -271,6 +310,13 @@ screen/state cross-product or infer guidance effectiveness from a passing run.
 - Distinguish `not attempted`, `unavailable or invalid configuration`, `completed with zero results`, and `completed with removals` when those states have different consequences. If prior indexed or saved data is retained after a readiness failure, say so at the point of feedback so the user does not infer silent deletion.
 - Retry, reload, and recovery guidance should stay scoped to the failed target or clearly state when the only available action repeats the whole batch. Preserve the user's current filter, source selection, and readable successful results while recovery is pending.
 - Evaluators should exercise all-success, partial-success, all-failed, missing or invalid target, valid empty target, and successful reconciliation states when they belong to the approved contract. Confirm both the visible summary and the per-target consequence.
+
+#### Input Errors And Corrections
+
+- Check whether the task requires a fresh answer or permits a default or saved value. Compare submitting without touching the field with deliberately choosing the same value. If leaving it unanswered is valid, try returning to that state without losing unrelated edits.
+- When a field restricts or changes input, try the same value through relevant supported paths such as typing, inserting a whole value and restoring a draft. Check what remains during editing and when validation runs. A blocked keystroke alone cannot establish that an error state is unreachable.
+- Distinguish formatting that preserves meaning from silently substituting a different value. For a detected input error, identify the field and describe the problem in text, including any automatic correction. Correct the entry and compare the displayed result with the value actually applied.
+- When a value can remain set while editing is disabled, check that its value and editability are both clear and match actual behavior. Change only a neighboring field, save and reopen. Verify what the product should retain or clear. A value omitted from the submission does not by itself establish either outcome.
 
 #### Effective Execution Input Confirmation
 
@@ -297,7 +343,8 @@ screen/state cross-product or infer guidance effectiveness from a passing run.
 #### Single Execution-Path Ownership
 
 - One user task at one lifecycle stage should normally have one primary initiation action.
-- A marker, preparation, or alternate run control that produces the same practical outcome should be consolidated or removed unless its distinct side effects and lifecycle are clear to the user.
+- A marker, preparation, or alternate run control that starts a competing path to the same practical outcome should be consolidated or removed unless its distinct side effects and lifecycle are clear to the user.
+- One action can have several entry points to keep it within reach, as at both ends of a long list. Check that each uses the current targets and reflects the same pending work. Try the other entry while the first is busy and check for unintended duplicate effects. Distinguish an action on one row from an action on the selection by selecting a different row.
 - Evaluators should confirm that action labels, progress, errors, cancellation or retry, and resulting history all belong to the same visible execution path.
 
 #### Long-Running Action Progress Legibility
@@ -335,9 +382,9 @@ screen/state cross-product or infer guidance effectiveness from a passing run.
 
 #### Immediate Dropdown Dismissal
 
-- Hover-driven dropdowns should close immediately after the user makes a selection.
-- Leaving the dropdown open after selection slows recognition of the newly loaded destination state.
-- Evaluators should verify both the selected result and the menu-dismiss behavior, not just the navigation target.
+- A transient hover-driven dropdown should close immediately when the selection completes its navigation task. Check whether a lingering panel covers the destination or its focus indicator.
+- A checkable menu may intentionally stay open for several changes. Persistent navigation may support repeated moves between destinations. Test the next choice and the supported ways to finish or dismiss the panel according to the pattern in use.
+- Verify the selected result, visible and accessible state, focus and dismissal for each supported input method. Check what persists after closing and reopening.
 
 #### Data-Ready Disclosure Gate
 
@@ -370,11 +417,13 @@ screen/state cross-product or infer guidance effectiveness from a passing run.
 
 #### Disclosure Direction And Reading Order
 
-- A compact disclosure control should not visually imply one expansion direction while actually opening in another.
-- If a menu opens downward, its cue should remain stable or reinforce downward attachment rather than flipping into an upward state on open.
+- For a set of panels, establish whether none, one or several may be open together and which controls share that rule. From the same starting state, activate the current heading again and, separately, another heading. Check which content remains, including in a neighboring group. Distinguish selecting a tab from expanding a section even when both show one panel.
+- Determine what the label, symbol and surrounding pattern communicate. A cue that promises a placement should agree with where the content opens. Test available space near an edge as well as the usual position.
+- A chevron can indicate menu availability, expansion state or the action to collapse. A menu may open above its trigger or show an upward collapse cue while its content remains below. Check the actual transition, attachment and accessible expanded state before calling a direction misleading.
 - A sequential `show more` control that extends a reading run should keep the collapse action at the boundary the user reaches after reading the revealed content. An accordion-style heading or native summary may instead remain before the content as its stable orientation anchor.
 - The rendered position and programmatic sequence should support the chosen pattern. When visual and DOM placement differ, define an intentional reading and focus handoff; CSS ordering alone is not evidence that newly revealed content remains discoverable and reachable.
 - Evaluators should check both closed and expanded states and confirm that the label, cue, control placement, revealed content, DOM order, and keyboard focus order remain coherent. In a sequential disclosure, the revealed content and collapse action should remain reachable without skipped targets or an unexplained reversal of visual progression; in an accordion, the stable heading should remain the anchor before its content. Collapsing should leave focus on a visible control.
+- If a panel controls ongoing activity, check visibility and activity separately. Start one item, switch to another, hide the panel and return. Observe which items actually continue, pause or stop at each step. Where background activity is intentional, verify the promised way to monitor or stop it.
 
 ### Repeated Controls And State Anchoring
 
@@ -383,8 +432,17 @@ screen/state cross-product or infer guidance effectiveness from a passing run.
 - Exercise repeated controls as a sequence: open one, dismiss it through supported outside-click or Escape paths, open a peer, then return. Transient open, hover, and focus states must not alter another record's committed selection or leave obsolete menus active.
 - Compare activation on the painted icon, text, and surrounding hit area rather than only the button center. Child event targets and host focus behavior can make visually equivalent parts behave differently; observe the reported path in each affected supported host or state the missing evidence.
 - When asynchronous updates can change a control while the user targets it, compare DOM identity and painted hit bounds from pointer targeting through press and release. Exercise relevant badge removal, result acknowledgement or metadata refresh during that interval, and retain the intended activation or approved cancellation outcome. Keeping the same node does not preserve its position; a direct handler call or always reacquiring coordinates after updates does not exercise this race. Do not hide a missed hit with a retry that omits the intervening update.
+- Keep keyboard focus on an item action through an automatic update, then activate it. Check the visible item, accessible name and actual target. A stable focus ring can hide a change of record. An explicit action such as opening the latest item may intentionally follow the current position.
+- For content that advances automatically, check the applicable ways to control it, including what happens on focus, hover and departure. Verify that a requested pause lasts through the next scheduled change and that the control describes what activating it will do. Check manual navigation separately.
+- For a sequence, identify what one position represents, such as an item or a page. After a change to the set, compare the visible and accessible position cues with the actual contents reached in both directions and by direct selection where offered. A correct total can hide a skipped or repeated destination.
 - Distinguish the selected value from incidental focus retained after pointer activation. Test pointer-to-keyboard handoff and genuine keyboard navigation so selection, accessible state, and the focus indicator remain coherent without stale or doubled emphasis.
 - A pointer-focus correction must preserve visible keyboard focus and the control's accessible meaning. Blanket focus suppression is not evidence that the interaction is fixed.
+
+#### Actions That Share An Initial Input
+
+- When actions share a first event, trace each path from press through recognition, commitment and feedback. For example, selecting a cell can be a valid first step toward editing it. Immediately navigating away can prevent the second click from reaching the cell.
+- Exercise the short and extended actions, separate repeated inputs, and supported interruption or cancellation paths. Check what actually fired, in order, against the intended target and count. Look for a stray navigation or mutation even if the final screen looks correct.
+- Check the supported keyboard and other alternatives to a timed or precise gesture. For pointer actions, inspect the effect of moving away before release and the applicable prevention, reversal or undo behavior. Use the platform and product contract for timing and any action that requires activation on press.
 
 #### List Reordering Feedback And Commit
 
@@ -411,7 +469,7 @@ screen/state cross-product or infer guidance effectiveness from a passing run.
 - For inline text editing, compare pointer and keyboard entry with the approved caret or selection contract. A pointer-position contract needs a collapsed caret at the clicked text point rather than unconditional whole-value selection; check relevant text positions, padding, long or truncated values and supported engine fallbacks. Keyboard entry may follow a separately approved selection rule.
 - The apparent editing field and actual editable hit area should agree. Check outline, surface and padded edges as well as text clicks; preserve the approved row/heading geometry and independent utility positions. Exercise save, clear/fallback, cancel, composition, pending and failure/retry paths according to the product's persistence contract.
 - Successful in-place mutation should preserve the current query, filter, page, outer and nested scroll positions, and a meaningful focus target. Replacing state must not resize the control box, shift sibling metadata, or reorder the record unless ordering is an explicit consequence.
-- Failure should preserve or restore the prior visible state and place bounded feedback beside the owning action without replacing the primary task.
+- On confirmed failure, preserve or restore the affected state without undoing independent changes. Keep feedback beside the owning action and preserve the primary task. For delayed outcomes, see [Pending Outcomes After Submission](#pending-outcomes-after-submission).
 - Evaluators should test rows with and without optional child controls, list and detail entry points, parent-link isolation, idle/hover/focus/pressed presentation, mutation failure, and the exact scroll and focus positions before and after activation.
 - When a utility shows help or result feedback, evaluate its declared anchor independently of pointer position. Small movement within the control should not move control-anchored feedback; parent clipping, usable viewport bounds, and approved alternate placement should keep it readable. Native and custom tooltips on the same control should not compete or duplicate the explanation.
 - Evaluate action availability, help visibility, accessible identity and the hit cursor separately. A disabled action may retain approved hover help; removal of unavailable-state copy does not by itself remove that help. If a wrapper receives pointer events for a disabled control, test the actual hit surface, no activation and no unintended parent or native window-drag action. Preserve the approved accessible explanation; retaining hover help does not by itself require making a disabled control focusable.

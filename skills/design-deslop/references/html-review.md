@@ -91,11 +91,11 @@ Each proposal has these fields:
 |---|---|
 | `id`, `title` | Stable selectable identity and meaningful name |
 | `group` | Optional mutually exclusive alternative group; defaults to its own ID. Another proposal explicitly naming that ID joins the same group |
-| `observation`, `benefit`, `tradeoff` | What is visible, what might improve, and what the user gives up |
-| `question` | A concrete comparison question for human judgment |
+| `observation`, `benefit`, `tradeoff` | What is visible, what might improve, and what the user gives up. In `tradeoff`, say when the original would serve them better or why it cannot meet the brief |
+| `question` | A concrete question for human judgment. For a task, give the starting context and goal without suggesting the path or answer |
 | `scope` | A list of affected regions/files, shared reach and any owner-rule changes |
 | `preserved` | Optional list of content, behavior and intentional character retained |
-| `checks` | Optional list of checks actually performed and relevant limits |
+| `checks` | Optional list of checks actually performed and relevant limits, including what could be verified about the outcome or a competing interpretation |
 | `requires`, `conflicts` | Optional lists of other proposal IDs; never silently select them |
 | `evidence` | `rendered`, `concept` or `unavailable` |
 | `captures` | Optional map containing every view ID, with local PNG paths or null; omitted normalizes to all-null |

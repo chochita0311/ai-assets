@@ -3,14 +3,14 @@
   "format": "ai-assets-improvement-record",
   "schema_version": 1,
   "record_id": "ir-design-deslop-validation",
-  "revision": 15,
+  "revision": 17,
   "audience": "public",
   "subjects": [
     {
       "kind": "skill",
       "key": "skills/design-deslop",
       "source_revision": null,
-      "content_sha256": "a0ed4750f57da02924e08cb273e632f653572ab8f22b20a00fbe6f477c57fefc"
+      "content_sha256": "4c6ad69505fde1932086a8cbfcf28d4404652c543070ae6ffde3e545fc2af014"
     }
   ],
   "work": {
@@ -72,14 +72,99 @@ Neighboring design skills remain optional boundaries, not required dependencies.
 The candidate preserves product truth and intentional character while allowing
 composition changes and explicitly scoped rule departures. Original retention
 is a valid choice. Familiar fonts, glow, cards and gradients are contextual
-signals, not mandatory defects. The pinned Impeccable source informed the
-pattern reference; that reference does not import its entire workflow.
+signals, not mandatory defects. The [pattern reference](../../../skills/design-deslop/references/patterns.md#sources-and-limits)
+draws on Impeccable for critique and existing strengths, Hallmark for
+available material and close comparisons, and Taste Skill for what a product
+example shows. These are sources for diagnostic questions. The comparison
+did not run the three packages against one another or adopt their workflows.
 
 ## Evidence And Evaluation
 
+### Checking a reported loss in a matched pair
+
+A private synthetic study compared initial review memos under matched briefs.
+Each cell had a fresh model context, one advisory revision and the same
+screens as its counterpart. The first responses were kept. The operator
+graded the task before opening the revision key but knew the cases.
+This is a test of an early judgment within an HTML review.
+
+**Value already present.** Two products, two presentation orders and two
+versions yielded eight memos. All eight identified a useful existing detail
+and proposed a smaller comparison. The early candidate caught the gap between
+two pickup windows in 2/2 memos versus 1/2. It explicitly connected ambiguous
+playback controls to their targets in 0/2 versus 1/2. A reason to prefer the
+original appeared in 3/4 versus 4/4. Requiring a longer inventory showed no
+consistent gain. The retained prompt follows a useful detail when it is at risk.
+
+**False loss.** In a separate control both versions distinguished an edited
+pickup list from a change in its offer. Both wrongly described two footer
+lines as missing from a recording list at both sizes. Matching supplied
+captures to fresh renders and measuring the corresponding regions showed
+identical visible text and pixels there. Repeating this input with the
+integrated draft reproduced the error. The exact cause of the misreading
+is unknown.
+
+**Rereading.** With the same four cases per version, a draft asking reviewers
+to reopen the relevant regions separately gave four accurate comparisons.
+Its predecessor gave two. Both recognized a relocated condition and an edited
+deadline. Only the rereading draft got both the intact recording and a version
+missing one line right at both widths. The review packets supplied full
+captures without highlighted regions. No image-diff procedure was mandated.
+
+**Final check.** The final instruction retains explicit reporting of confirmed
+losses and describes how to check a crop or rendered element when available.
+A fresh comparison with the starting package reused the two recording cases
+and added a new pair of print sample cases. Both versions identified the
+unchanged print terms and a restriction hidden only on the narrower layout
+(2/2 each). In the recording pair, the final version caught a missing line at
+both widths. The starting version reported it only at the narrower width.
+Neither intact-case response established that the separate resume explanation
+remained, so that observation stays unassessed on both sides. Overall, the
+starting package had two complete passes, one failure and one unassessed case.
+The final package had three passes and one unassessed case. Each case had
+one planned attempt. The two comparisons have different controls and cannot
+be pooled. The final direct comparison supports a correction on one case.
+It leaves prevention of false loss on the intact screen unresolved.
+
+**Review controls.** Three independently selectable edits produced an original
+and seven combinations at two widths. All sixteen frozen views matched their
+source pixels. The validator accepted the original as feedback and the seven
+simulated combinations as ready for application. These inputs grant no user
+approval. The trials exercised choice and disclosure, without applying an edit.
+
+**Picker test.** A reference-copy and feedback test stopped in runs 5 and 7
+of twelve instrumented repetitions. A trusted press hit the outer frame, the
+release reached the inner heading and no child click followed. The
+[regression test](regression/test_dom_review.py) now uses the existing
+visible-heading helper for its three target clicks. All twelve traced and
+eight uninstrumented repetitions passed. Dropping the original-side pick
+message in a disposable viewer still failed the same assertion (one run).
+The viewer was unchanged in this repair. The final package passed 31 artifact,
+38 DOM and 12 workflow checks with no skips in Chrome 156 and Python 3.11.
+These runs do not estimate flakiness on other hosts.
+
+The revision 15 record covered package
+`a0ed4750f57da02924e08cb273e632f653572ab8f22b20a00fbe6f477c57fefc`.
+The working inputs below include intervening uncommitted guidance, so they
+differ from that record. Package hashes use the same compact relative path
+and SHA-256 map as earlier revisions.
+
+| Input | SHA-256 |
+| --- | --- |
+| Starting package | `c9c36105d430ed8b81a9abc6f0bb6fea4c735416be375bea67417aab88c9066c` |
+| Early inventory | `a8fd7177143c3fa96004882f81dccdb66b604f1d7153cbbc9cb15c72db879d8e` |
+| Integrated draft | `b93518e9bb0c8db3f9dc93982c7683bf9e93add1a3ff8adea30552d31269e094` |
+| Rereading draft | `7174642b0beb7aecc6747a1e95fcf80a181129b77d95fa998e19586b06f8fde6` |
+| Picker test before | `b820e0e97df6762fb5c66faf3083574387db350fb526e5c96004c65000be9b46` |
+| Picker test after | `0b9a7f08502653c0c22e842c7b421da7aff86def4c082bf07e3281bb0890d794` |
+
+The record metadata identifies the final source package as tested before commit.
+The local skill link resolved to this checkout. Consumer copies, other
+model families, actual playback and human preferences have no new evidence.
+
 ### Whole-screen recovery and decision checks
 
-In a fresh review built from the final nine-file package, a component selector
+In the revision 15 review built from its nine-file package, a component selector
 that matched no element blocked application in component focus. In both
 English and Korean, the displayed instruction led back to Whole. With the
 exact selection and its other checks satisfied, the operator exported an
@@ -1265,9 +1350,9 @@ artifact labels. All classification conditions, historical file/fingerprint
 identities and pre-DOM qualifications were preserved. No new document owner or
 separate session log was created.
 
-### Current package and artifact identities
+### Earlier package and artifact identities
 
-The record metadata identifies the final viewer and guide. The Harborline
+Revision 15 recorded its then-current viewer and guide. The Harborline
 partial-selection check in record revision 13 used package
 `2f63505b3165c67591cc6c28229fc7f6e9ec1e84522810c5cf5bcbae45f1d91e`.
 A submitted receipt belongs to its reviewed HTML. The
@@ -1311,6 +1396,13 @@ sizes and hashes; no personal paths or private product content enter the package
 or evidence.
 
 ## Work And Acceptance
+
+Revision 16 closes the bounded reporting and test-target changes. Resource
+Result **PASS**. Matched critique Result **PASS WITH SUGGESTIONS**, Evidence
+Coverage **partial**. Keep the missed and unassessed observations above.
+Before claiming reliable absence detection, require direct evidence on an
+intact region, a moved detail and a true omission at each relevant width.
+A confirmed false removal warrants reopening this comparison.
 
 Revision 9 reconciles the two supported preview forms and decision scopes.
 Revision 8 closes the reproduced hidden-component availability failure and
@@ -1382,6 +1474,15 @@ user-scoped symlink installation. This record has no observation of consumer
 activation or runtime skill selection.
 
 ## History
+
+- 2026-12-17, revision 17. Identified the three reference contributions and
+  separated the tested package from earlier artifact identities. The picker
+  and package inputs are unchanged from revision 16. Previous record SHA-256
+  `dc9691482ff7ff64aa7d75ccbabe16aaea0931892520d56decf15dd8bda441ab`.
+
+- 2026-12-17, revision 16. Recorded the preservation trials, the false
+  removal and the picker regression repair. Revision 15 record SHA-256
+  `9a450fd4e5aa9d67230b8ff682a043092d45f79bb57d062465e17eb03bd5e534`.
 
 - 2026-11-30, revision 15. Recorded the final English and Korean component-focus
   recovery, the three decision checks and the original receipt's rebuild boundary.
