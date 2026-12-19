@@ -1,6 +1,14 @@
 # Evidence and validation
 
-Use this reference when source conflicts, empirical claims, or transferred methods can change the answer. Keep a compact working record appropriate to the task in the session or task-owned scratch; use an existing durable research owner only when persistence is already called for.
+Use this reference to find a different approach, reassess findings after a change, or evaluate conflicting sources, empirical claims and transferred methods. Keep a compact working record appropriate to the task in the session or task-owned scratch. Use an existing durable research owner only when persistence is already called for.
+
+## Finding a different approach
+
+Choose a useful prompt when the search needs another direction. Apply it within the requested scope.
+
+- **Follow the outcome.** What will someone do with the deliverable, and what would count as success afterward? Work back from the most useful outcome you can check. If you can observe only an intermediate step, explain what would link it to that outcome.
+- **Describe the action.** Replace the artifact's name with the action someone needs to perform. Which other field studies that action? For a catalog, “find an item again” suggests testing how well its labels distinguish similar items. A count of distinguishable pairs can rule out an uninformative label. Measuring retrieval time requires observing people use the catalog.
+- **Challenge a shared assumption.** What do all the options take for granted? Vary that condition while holding the others fixed, or seek a case where the explanations predict different results. A demanding, measurable target can reveal a limiting factor. Keep the user's acceptance criteria intact even if the experiment misses that target.
 
 ## Connect claims to materials
 
@@ -20,6 +28,8 @@ Specify the comparison, metric or qualitative decision rule, and acceptance or f
 
 Use the checks that bear on the claim, such as raw-data reproduction, counterexamples or negative controls, sensitivity to plausible assumptions, repeat measurements, or independent instruments. Verify the check itself: inputs, units, expected result, fixture, environment, and whether the observation distinguishes the explanations. Keep reproducible commands, settings, input versions and fingerprints, and output locators when computation is involved. A successful command establishes only what it actually measured.
 
+For a claim about a whole set, match the evidence to the required unit. A file list can establish which documents exist. Tracing links from the index can establish which documents it reaches. A full content review also needs coverage of the text within each document. Name skipped or inaccessible parts and keep sample findings scoped to the sample. A narrower request can be complete on its own terms.
+
 ## Keep kinds of independence separate
 
 | Dimension | What to record | What it does not establish |
@@ -37,4 +47,6 @@ If untouched data or an external instrument is unavailable, use the checks that 
 
 Report the comparison outcome, important failures and null results, and which explanations remain viable. Keep causal, predictive, and descriptive claims at the strength supported by the design. Distinguish a promising hypothesis from an established finding, and explain what differs from the existing baseline before calling an insight new.
 
-When inputs, methods, criteria, or environment change, identify which earlier evidence still applies and which claims need rechecking. Retain opposing evidence and the reason for each material judgment in the continuation record. Reassess a planning allowance before treating it as a barrier to useful validation. If a limit blocks one check, continue other useful permitted validation or analysis. End with a bounded conclusion and a concrete next discriminating observation when no further useful validation or analysis is available within authority and actual limits; do not upgrade missing evidence into success.
+When inputs, assumptions, methods, criteria or the environment change, identify which earlier evidence still applies and which claims need rechecking. Reuse unaffected results unless a fresh check is required. Distinguish a newly exposed omission in the earlier work from a difference caused by changed conditions. If the cause is unclear, keep it open until a comparison can separate them.
+
+Retain opposing evidence and the reason for each material judgment in the continuation record. Reassess a planning allowance before treating it as a barrier to useful validation. If a limit blocks one check, continue other useful permitted validation or analysis. End with a bounded conclusion and a concrete next discriminating observation when no further useful validation or analysis is available within authority and actual limits. Never treat missing evidence as success.

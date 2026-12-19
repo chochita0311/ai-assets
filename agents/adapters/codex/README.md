@@ -202,6 +202,8 @@ The worker disables memories to reduce prior-context input and permission reques
 
 Before relying on the binding, use a fresh runtime to verify the exact registered name, actual model/effort, method and instruction identities/fingerprints, input history, inherited permissions and feature reductions from observable runtime evidence. Record unexposed fields as unknown; file equality and worker self-report do not establish activation. Then test answer-isolated exploration that can find an alternative framing, a challenge with a legitimate null result, an informed dispute with evidence on both sides, and a needed-source access gap. Verify support, counterevidence and method applicability, honest partial returns under actual limits, and the routing controls below. Include a source available only through an approved app or plugin to check the inherited-access choice. Confirm the binding appears in the existing audit's discovered manifest; no new scheduler is required.
 
+See the [Research SADR validation record](../../../evidence/skills/research-sadr/research-validation.md) for observed worker behavior and remaining acceptance checks.
+
 Adding `research_worker` preserved the other workers' roles and bindings. Code-change omission review remains with `review_challenger` under its owning contract. Optional unavailability leaves feasible research and explicit self-review with the primary, while any required independence or evidence gap remains open.
 
 Do not add an automatically invoked code-writing worker until real runs show that its task class is consistently bounded, reversible, and cheaper to review than direct primary-agent work.

@@ -7,6 +7,7 @@ Use this protocol for authorized fresh exploration, challenge, or adjudication. 
 Give the worker a bounded task packet with:
 
 - The research question, decision to inform, full constraints, relevant acceptance criteria, and permitted scope. Include material facts even when they weaken the author's view.
+- The exact location, revision and content fingerprint of any method or instructions the worker must load. Check the selected files against the assignment before dispatch. Reuse verified identities only while the same inputs are known to be unchanged. Mark unavailable fields explicitly. If the worker requires a missing or mismatched identity, resolve it before assigning dependent work or use the missing-capability fallback.
 - Raw artifacts and source access, their identifiers, versions and content fingerprints where available, fixed comparison states where relevant, and environment or observation conditions. Identify inaccessible evidence and summaries as such. Do not substitute a selective author summary for available primary material.
 - Allowed actions and tools, prohibited decisions, output or editing ownership where applicable, actual hard limits and their sources, a finite planning allowance and reassessment point, and the assignment's stopping or return conditions.
 - The requested evidence return: investigated scope, methods and assumptions, findings or null findings, alternatives and counterevidence, source locators and access limits, observed resource use and remaining capacity, and the next discriminating check if needed.
