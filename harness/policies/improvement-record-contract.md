@@ -128,6 +128,11 @@ self-referential hash field inside the record.
 | `adoption` | Public-fitness review, case acceptance and normative adoption as separate states |
 | `relations` | Related and superseded record IDs in the same audience; public records must not expose private IDs |
 
+When recording a new digest for an entire skill package in the public
+ai-assets collection, use `package-v1`. See
+[Fingerprint A Skill Package](../../evidence/README.md#fingerprint-a-skill-package)
+for the source checkout's digest procedure and supported historical encodings.
+
 Required narrative sections, in order:
 
 1. **Context And Applicability:** problem, purpose/cue, target and current owner,

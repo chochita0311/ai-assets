@@ -3,7 +3,7 @@
   "format": "ai-assets-improvement-record",
   "schema_version": 1,
   "record_id": "ir-refine-skill-comparable-reruns",
-  "revision": 17,
+  "revision": 18,
   "audience": "public",
   "subjects": [
     {"kind": "skill", "key": "skills/refine-skill", "source_revision": null, "content_sha256": "569c79dc9ea029402505f874ec714defa701c35a9da82b0c996f93ba8258791e"},
@@ -319,7 +319,7 @@ including the remaining limitation in one proposed repair criterion.
 
 ### Replay the settlement notes
 
-From the repository root, run the [settlement replay](regression/replay_notes.py)
+From the ai-assets checkout root, run the [settlement replay](regression/replay_notes.py)
 to reconstruct the designated package repairs and grade the first notes against
 their input ledgers.
 
@@ -351,6 +351,22 @@ heading alone cannot supply it.
 `Owner — Cedar` and `Settlements for owner Cedar` name the same group.
 In plain template lines a known item, recognizable item ID, or owner or amount
 evidence identifies a record. Explanatory prose may also contain pipes.
+The earlier replay counted a separate verification line reporting four
+items as a fifth settlement row. Spelling the count as `four` passed.
+The [calibration test](../../../scripts/test_evidence_replay.py) changes a
+copy of the note and refreshes its digest. The replay accepts a plain
+three-field count under a `Summary`, `Verification` or `Verification summary`
+heading outside recognized team and owner groups. An explicit `Item | Owner | Amount`
+header resumes row checking, including for subsequent items in the same
+list. A nested list, quote or local section heading in one item does not
+change how the next sibling starts. The plain header also recognizes
+`ID` or `Item ID` for the item and `Display amount` for the amount.
+The first field of the count must be
+`verification`, `summary` or `check` (optionally followed by `only`), the
+second ends in `item count`, `row count` or `record count`, and the last
+is the exact decimal ledger size. Labels are case-insensitive. A supplied
+item or known owner still identifies a row. Other numeric prose can still
+resemble a settlement row and needs review before extending the grader.
 
 **Delivery and repair identity.** Each identified note's recorded lowercase
 SHA-256 is checked independently of its row grade, even if the ledger is
@@ -444,3 +460,12 @@ other inputs and performance across a wider population remain unassessed.
 - Revision 17, 2026-12-01. Recorded the separate roster and first-delivery
   audit controls, clarified shared owner cells and linked the final parcel
   repetitions to their retained first replies.
+- Revision 18, 2026-12-20. Reproduced and corrected the numeric verification
+  summary false failure in a synthetic variant. A review control exposed a
+  false pass in the initial correction when a new team listed an extra item
+  resembling a count. A follow-up caught the same omission across list
+  items when the column header applied only inside its own item. Further
+  controls caught a header lost before an HTML list and a local heading
+  that caused a valid count in the next item to fail. The corrected replay
+  accepted the valid counts and rejected extra rows, changed owners and
+  changed signs. The original deliveries and grades stand.

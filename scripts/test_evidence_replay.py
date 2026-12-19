@@ -270,6 +270,58 @@ class NoteReplayTests(unittest.TestCase):
             with self.subTest(extra=extra):
                 self.assertEqual(self.rescore(original + "\n\n" + extra)["D489133/rows"], expected)
 
+    def test_verification_count_is_prose_but_cannot_hide_settlement_errors(self):
+        original = self.trial["first_note"]
+        summary = "\n\n## Verification summary\n\n"
+        count = "Verification only | supplied and reported item count | 4"
+        for extra, expected in ((count, "pass"), (count[:-1] + "four", "pass"),
+                                ("Summary | row count | 4", "pass"),
+                                ("T99 | item count | 4", "fail"),
+                                ("T43 | Fox | -5", "fail"),
+                                ("Balance adjustment | Cedar | 4", "fail"),
+                                ("Balance adjustment | New owner | 4", "fail"),
+                                ("Verification only | Cedar | 4", "fail")):
+            with self.subTest(extra=extra):
+                self.assertEqual(self.rescore(original + summary + extra)["D489133/rows"], expected)
+        for changed in (original.replace("-5", "5"), original.replace("Fox", "Cedar")):
+            self.assertEqual(self.rescore(changed + summary + count)["D489133/rows"], "fail")
+
+    def test_summary_shaped_item_in_a_settlement_block_still_fails(self):
+        original = self.trial["first_note"]
+        for context in ("## Team Juniper\n\nItem | Owner | Amount  \n", "## Team Juniper\n\n",
+                        "## Verification summary\n\nItem | Owner | Amount\n\n",
+                        "## Verification summary\n\n### Aster\n\n"):
+            with self.subTest(context=context):
+                note = original + "\n\n" + context + "Summary | row count | 4"
+                self.assertEqual(self.rescore(note)["D489133/rows"], "fail")
+
+    def test_plain_columns_cover_sibling_items_but_end_with_the_list(self):
+        start = self.trial["first_note"] + "\n\n## Verification summary\n\n"
+        count = "Summary | row count | 4"
+        for header in ("Item | Owner | Amount", "Item | Owner | Display amount", "ID | Owner | Display amount",
+                       "Item ID | Owner | Display&nbsp;amount"):
+            with self.subTest(header=header):
+                for block in (f"- {header}\n- {count}", f"1. {header}\n2. {count}",
+                              f"{header}  \n{count}", f"> {header}  \n> {count}"):
+                    self.assertEqual(self.rescore(start + block)["D489133/rows"], "fail")
+                self.assertEqual(self.rescore(start + f"- {header}\n\n" + count)["D489133/rows"], "pass")
+        self.assertEqual(self.rescore(start + "- " + count)["D489133/rows"], "pass")
+
+    def test_only_direct_list_columns_govern_later_siblings(self):
+        start = self.trial["first_note"] + "\n\n## Verification summary\n\n"
+        header = "Item | Owner | Amount"
+        count = "Summary | row count | 4"
+        cases = (
+            (f"<div>{header}\n<ul><li>Notes</li></ul>\n{count}\n</div>", "fail"),
+            (f"- ### Checks performed\n\n  Verified source totals.\n- {count}", "pass"),
+            (f"- Notes\n  - {header}\n  - {count}", "fail"),
+            (f"- Notes\n  - {header}\n- {count}", "pass"),
+            (f"- > {header}\n- {count}", "pass"),
+        )
+        for block, expected in cases:
+            with self.subTest(block=block):
+                self.assertEqual(self.rescore(start + block)["D489133/rows"], expected)
+
     def test_first_note_integrity_survives_unavailable_ledger(self):
         digest = self.trial["first_note_sha256"]
         with patch.dict(self.trial, first_note_sha256=digest.upper()):

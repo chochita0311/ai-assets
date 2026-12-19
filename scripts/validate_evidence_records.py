@@ -3,7 +3,7 @@
 # requires-python = ">=3.9"
 # dependencies = ["jsonschema>=4.18,<5", "markdown-it-py>=3,<5", "html5lib>=1.1,<2"]
 # ///
-"""Check the public improvement-record collection and its available historical file hashes."""
+"""Check the public improvement-record collection and its historical subject hashes."""
 
 import argparse
 import hashlib
@@ -15,6 +15,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
+
+from evidence_subjects import historical_package, is_package, package_hashes
 
 
 DOMAINS = {"agents", "harness", "policies", "skills"}
@@ -64,38 +66,44 @@ def narrative_content(html):
 def markdown_sections(tokens):
     name = None
     start = 0
+    first_line = 0
     for index, token in enumerate(tokens):
         if token.type != "heading_open" or token.level != 0 or token.tag not in ("h1", "h2"):
             continue
         if name is not None:
-            yield name, tokens[start:index]
+            yield name, tokens[start:index], slice(first_line, token.map[0])
         name = None
         if token.tag == "h2":
             title = tokens[index + 1].children
             name = "".join(t.content for t in title if t.type in ("text", "code_inline")).strip().casefold()
         start = index + 3  # heading_open, inline title, heading_close
+        first_line = token.map[1]
     if name is not None:
-        yield name, tokens[start:]
+        yield name, tokens[start:], slice(first_line, None)
 
 
-def check_sections(body, links=None):
+def check_sections(body, links=None, sections=None):
     from markdown_it import MarkdownIt
 
     markdown = MarkdownIt("commonmark").enable("table")
     document = markdown.parse(body)
-    required = [(name, tokens) for name, tokens in markdown_sections(document) if name in SECTIONS]
-    if tuple(name for name, _ in required) != SECTIONS:
+    required = [section for section in markdown_sections(document) if section[0] in SECTIONS]
+    if tuple(name for name, _, _ in required) != SECTIONS:
         raise ValueError("missing, duplicate or out-of-order required narrative section")
-    for name, tokens in required:
+    lines = body.split("\n")
+    for name, tokens, source in required:
         present, _ = narrative_content(markdown.renderer.render(tokens, markdown.options, {}))
         if not present:
             raise ValueError(f"empty required section {name!r}")
+        if sections is not None:
+            # Reference definitions can sit after the last rendered block.
+            sections[name] = "\n".join(lines[source]).strip("\n")
     if links is not None:
         _, rendered_links = narrative_content(markdown.renderer.render(document, markdown.options, {}))
         links.extend(rendered_links)
 
 
-def read_record(text, validator, *, links=None):
+def read_record(text, validator, *, links=None, sections=None):
     parts = text.split("\n---\n", 1) if text.startswith("---\n") else []
     if len(parts) != 2:
         raise ValueError("expected JSON front matter between --- lines")
@@ -105,11 +113,35 @@ def read_record(text, validator, *, links=None):
         raise ValueError(f"{error.json_path}: {error.message}")
     if metadata["audience"] != "public" or metadata["adoption"]["public_fitness"] != "approved":
         raise ValueError("public records require public audience and approved public fitness")
-    check_sections(parts[1], links)
+    check_sections(parts[1], links, sections)
     return metadata
 
 
-def attachment_errors(evidence, record_path, links):
+def attachment_paths(evidence, target, resolved):
+    """Include each internal link whose retargeting can change the attachment."""
+    paths = {target, resolved}
+    pending = [target] if target != resolved else []
+    visited = set()
+    while pending:
+        path = pending.pop()
+        # Keep raw link components. In a destination like current/../report,
+        # the filesystem follows current before taking the parent step.
+        for prefix in (path, *path.parents):
+            if prefix == evidence:
+                break
+            if not prefix.is_symlink():
+                continue
+            link = prefix.parent.resolve() / prefix.name
+            if link in visited:
+                continue
+            visited.add(link)
+            if link.is_relative_to(evidence):
+                paths.add(link)
+            pending.append(link.parent / link.readlink())
+    return paths
+
+
+def attachment_errors(evidence, record_path, links, attachments=None):
     for tag, href in sorted(set(links)):
         url = urlsplit(href)
         path = unquote(url.path)
@@ -119,13 +151,17 @@ def attachment_errors(evidence, record_path, links):
         if not target.is_relative_to(evidence):
             continue
         try:
-            if not target.resolve().is_relative_to(evidence):
+            resolved = target.resolve()
+            if not resolved.is_relative_to(evidence):
                 yield f"evidence attachment resolves outside evidence/: {href}"
                 continue
             if path.endswith("/"):
                 present = tag != "img" and target.is_dir()
             else:
                 present = target.is_file() or (tag == "a" and target.is_dir())
+            if present and attachments is not None:
+                attachments.update(p.relative_to(evidence.parent).as_posix()
+                                   for p in attachment_paths(evidence, target, resolved))
         except (OSError, RuntimeError, ValueError):
             present = False
         if not present:
@@ -140,7 +176,7 @@ def catalog_entries(path):
     catalog_url = path.resolve().as_uri()
     directory_url = catalog_url.rsplit("/", 1)[0] + "/"
     markdown = MarkdownIt("commonmark").enable("table")
-    for name, tokens in markdown_sections(markdown.parse(path.read_text(encoding="utf-8"))):
+    for name, tokens, _ in markdown_sections(markdown.parse(path.read_text(encoding="utf-8"))):
         if name != "select records":
             continue
         found_section = True
@@ -184,6 +220,14 @@ def check_pin(root, subject):
         return "unverified", f"{revision} unavailable in this checkout"
     if commit.stdout.strip() != b"commit":
         return "invalid", f"{revision} is not a commit"
+    if is_package(key) and git_object(root, "-t", f"{revision}:{key}").stdout.strip() == b"tree":
+        try:
+            files = historical_package(root, key, revision)
+        except (OSError, ValueError) as error:
+            return "unverified", f"{key} at {revision}: {error}"
+        if digest not in package_hashes(key, files).values():
+            return "invalid", f"{key} at {revision}: package SHA-256 mismatch"
+        return "verified", ""
     blob = git_object(root, "blob", f"{revision}:{key}")
     if blob.returncode:
         return "unverified", f"{key} at {revision} is not an available file blob"
@@ -192,7 +236,7 @@ def check_pin(root, subject):
     return "verified", ""
 
 
-def validate(root, validator):
+def load_collection(root, validator):
     root = root.resolve()
     evidence = root / "evidence"
     catalog = catalog_entries(evidence / "README.md")
@@ -211,15 +255,19 @@ def validate(root, validator):
             continue
         try:
             links = []
-            record = read_record(text, validator, links=links)
-            errors.extend(f"{relative}: {error}" for error in attachment_errors(evidence, path, links))
+            sections = {}
+            record = read_record(text, validator, links=links, sections=sections)
+            attachments = set()
+            errors.extend(f"{relative}: {error}"
+                          for error in attachment_errors(evidence, path, links, attachments))
         except ValueError as error:
             errors.append(f"{relative}: {error}")
             continue
         identity = record["record_id"]
         if identity in records:
-            errors.append(f"{relative}: duplicate ID {identity} also in {records[identity]}")
-        records[identity] = relative.as_posix()
+            errors.append(f"{relative}: duplicate ID {identity} also in {records[identity]['path']}")
+        records[identity] = {"path": relative.as_posix(), "metadata": record,
+                             "sections": sections, "attachments": attachments}
         for related in record["relations"].values():
             relations.extend((identity, target) for target in related)
         for subject in record["subjects"]:
@@ -230,16 +278,30 @@ def validate(root, validator):
             elif status == "unverified":
                 gaps.append(f"{relative}: {message}")
     for identity in sorted(records.keys() | catalog.keys()):
-        if records.get(identity) != catalog.get(identity):
-            errors.append(f"{identity}: record {records.get(identity)!r}, catalog {catalog.get(identity)!r}")
+        location = records.get(identity, {}).get("path")
+        if location != catalog.get(identity):
+            errors.append(f"{identity}: record {location!r}, catalog {catalog.get(identity)!r}")
     for identity, target in relations:
         if target not in records:
             errors.append(f"{identity}: unresolved related record {target}")
+    return records, pins, errors, gaps
+
+
+def validate(root, validator):
+    records, pins, errors, gaps = load_collection(root, validator)
     return len(records), pins, errors, gaps
 
 
-def main():
+def record_validator(root):
     from jsonschema import Draft202012Validator
+
+    schema = json.loads((root / "harness/schemas/improvement-record.schema.json").read_bytes(),
+                        object_pairs_hook=unique_keys, parse_constant=invalid_constant)
+    Draft202012Validator.check_schema(schema)
+    return Draft202012Validator(schema)
+
+
+def main():
     from jsonschema.exceptions import SchemaError
 
     parser = argparse.ArgumentParser(description=__doc__)
@@ -247,17 +309,14 @@ def main():
                         help="ai-assets checkout to check (default: this checkout)")
     root = parser.parse_args().root.resolve()
     try:
-        schema = json.loads((root / "harness/schemas/improvement-record.schema.json").read_bytes(),
-                            object_pairs_hook=unique_keys, parse_constant=invalid_constant)
-        Draft202012Validator.check_schema(schema)
-        count, pins, errors, gaps = validate(root, Draft202012Validator(schema))
+        count, pins, errors, gaps = validate(root, record_validator(root))
     except (OSError, ValueError, SchemaError) as error:
         parser.exit(1, f"ERROR: {error}\n")
     for issue in errors:
         print(f"ERROR: {issue}", file=sys.stderr)
     for gap in gaps:
         print(f"UNVERIFIED: {gap}", file=sys.stderr)
-    print(f"{count} record IDs; subject file hashes: {pins['verified']} verified, "
+    print(f"{count} record IDs; subject hashes: {pins['verified']} verified, "
           f"{pins['no pair']} without a revision/digest pair, {len(gaps)} unavailable; "
           f"{len(errors)} errors.")
     return 1 if errors else 2 if gaps else 0

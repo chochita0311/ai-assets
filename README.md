@@ -18,7 +18,7 @@ Reusable AI assets for project work, centered on portable Codex skills and share
 - Start with [AGENTS.md](AGENTS.md) for the operational repo map and working rules.
 - Browse AI development references and bookmarks in the [link library](links/README.md).
 - Read [skills/SKILL-QUALITY.md](skills/SKILL-QUALITY.md) for the quality bar and maintenance reference for reusable skills.
-- Use the [improvement record catalog](evidence/README.md) for reusable knowledge and pending improvements across asset domains, stored by component. The [record and exchange contract](harness/policies/improvement-record-contract.md) governs their shared format, placement, import, export and feedback.
+- Browse the [improvement record catalog](evidence/README.md) by component or [look up prior decisions, pending work and changed subjects](evidence/README.md#review-prior-decisions) across asset domains. The [record and exchange contract](harness/policies/improvement-record-contract.md) governs their shared format, placement, import, export and feedback.
 - Read [harness/README.md](harness/README.md) for shared workflow roles, orchestration, and adoption; [agents/README.md](agents/README.md) covers independent runtime instructions, presets, and adapters.
 - Use the [optional research workflow](harness/flows/research.md) for bounded, resumable investigation in a harness that explicitly adopts it.
 - Use [Codex Prompt Presets](agents/presets/codex/README.md) to list prompts or import all or selected preset numbers on a PC; that package owns its import procedure separately from runtime adapters.

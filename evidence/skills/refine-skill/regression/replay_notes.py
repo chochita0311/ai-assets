@@ -40,6 +40,12 @@ COLUMN_NAMES = {"id": "item", "item id": "item", "display amount": "amount"}
 ORIGINAL_FILES = ("SKILL.md", "templates/note.md")
 
 
+def column_name(text):
+    # Normalize word spacing in labels only. Keep supplied values exact.
+    label = " ".join(text.casefold().split())
+    return COLUMN_NAMES.get(label, label)
+
+
 def expected_rows(raw):
     try:
         rows = list(csv.reader(io.StringIO(raw, newline=""), strict=True))
@@ -138,11 +144,14 @@ class RenderedRows:
     """Read each visible row with the team assignments that apply to it."""
 
     def __init__(self, expected, columns=("item", "owner", "amount")):
+        self.item_count = len(expected)
         self.items = {row[1] for row in expected}
         self.teams = {row[0] for row in expected}
         self.columns = columns
         self.owners = {row[1 + columns.index("owner")] for row in expected} if "owner" in columns else set()
         self.sections = {}
+        self.in_summary = False
+        self.saw_columns = False
         self.list_groups = []
         self.buffer = ""
         self.rows = []
@@ -218,13 +227,18 @@ class RenderedRows:
             self.flush()
             level = int(tag[1])
             self.sections = {k: v for k, v in self.sections.items() if k < level}
-            heading = self.group_heading(visible_text(element).strip())
+            title = visible_text(element).strip()
+            heading = self.group_heading(title)
             if heading is not None:
                 self.sections[level] = heading
+            self.in_summary = title.casefold() in ("summary", "verification", "verification summary")
             return
-        outer_sections = self.sections if tag in ("li", "blockquote") else None
-        if tag in ("li", "p", "blockquote"):
+        scoped = tag in ("li", "ul", "ol", "blockquote")
+        if scoped or tag == "p":
             self.flush()
+        if scoped:
+            outer = self.sections, self.in_summary, self.saw_columns
+            self.saw_columns = False
         list_group = self.list_heading(element) if tag == "li" else None
         if list_group is not None:
             self.list_groups.append(list_group)
@@ -234,26 +248,39 @@ class RenderedRows:
         for child in element:
             self.read_element(child)
             self.buffer += child.tail or ""
-        if tag in ("li", "p", "blockquote"):
+        if scoped or tag == "p":
             self.flush()
         if list_group is not None:
             self.list_groups.pop()
-        if outer_sections is not None:
-            self.sections = outer_sections
+        if scoped:
+            # Only a direct column header carries across sibling items.
+            # Headings, nested lists and quotes retain their own scope.
+            resume_rows = tag == "li" and self.saw_columns
+            self.sections, self.in_summary, self.saw_columns = outer
+            if resume_rows:
+                self.in_summary = False
 
     def flush(self):
         for line in self.buffer.splitlines():
             parts = [v.strip() for v in line.strip().strip("|").split("|")]
-            if tuple(v.casefold() for v in parts) == self.columns:
+            if tuple(column_name(v) for v in parts) == self.columns:
+                self.saw_columns = True
+                self.in_summary = False
                 continue
             looks_like_item = parts[0] in self.items or re.fullmatch(r"[A-Za-z]+[0-9]+", parts[0])
-            # Item IDs are supplied by the ledger and can contain spaces.
-            # A further ledger-shaped line is an extra item. Prose with
-            # separators alone does not establish another settlement row.
-            settlement_line = (self.owners and len(parts) == 3 and parts[0] and
-                               (parts[1] in self.owners or re.fullmatch(r"Pending|[+-]?[0-9]+", parts[2])))
-            if looks_like_item or settlement_line:
+            if looks_like_item:
                 self.add_row(parts)
+            elif self.owners and len(parts) == 3 and parts[0]:
+                # A separate verification line may report the ledger size.
+                # Keep item IDs, known owners and grouped rows authoritative.
+                label, owner, amount = parts
+                if (self.in_summary and not self.sections and not self.list_groups and owner not in self.owners
+                        and re.fullmatch(r"(?:verification|summary|check)(?: only)?", label, re.I)
+                        and re.search(r"\b(?:item|row|record) count$", owner, re.I)
+                        and amount == str(self.item_count)):
+                    continue
+                if owner in self.owners or re.fullmatch(r"Pending|[+-]?[0-9]+", amount):
+                    self.add_row(parts)
         self.buffer = ""
 
     def read_table(self, table):
@@ -284,9 +311,7 @@ class RenderedRows:
                         else:
                             band = heading
                     continue
-                # Normalize word spacing in labels only. Keep supplied values exact.
-                labels = [" ".join(s.text.casefold().split()) for s in slots]
-                labels = [COLUMN_NAMES.get(label, label) for label in labels]
+                labels = [column_name(s.text) for s in slots]
                 plain = (first_row and all(s.tag == "td" for s in slots)
                          and all(label in (*self.columns, "team") for label in labels))
                 first_row = False

@@ -7,7 +7,8 @@ an observed success. Runtime assets, harness contracts, shared policies, and
 skill instructions remain with their owners under `agents/`, `harness/`,
 `policies/`, and `skills/`; private originals remain private.
 
-[Select a record](#select-records) by subject or improvement question.
+[Select a record](#select-records) by subject or improvement question, or
+[review prior decisions](#review-prior-decisions) in the ai-assets checkout.
 
 ## Ownership And Placement
 
@@ -49,9 +50,83 @@ Use the shared [record and exchange contract](../harness/policies/improvement-re
 domains use one format, lifecycle and ID space. This catalog is their only
 public discovery list and owns no independent work state or rule authority.
 
+## Review Prior Decisions
+
+Run the commands on this page from the **ai-assets Git checkout**. A harness
+import brings selected records and their catalog entries. It does not install
+these scripts or the source history. In a consuming project, read the selected
+records directly and check their applicability to the local task.
+
+The read-only [review command](../scripts/review_evidence.py) validates the
+collection before filtering. The first example lists open and active work,
+including waiting and blocked items. Omit `--open` to include earlier
+resolutions and reference material.
+
+```sh
+uv run scripts/review_evidence.py --domain skills --open
+uv run scripts/review_evidence.py --subject skills/docs-shaping --details
+uv run scripts/review_evidence.py --record ir-refine-skill-comparable-reruns
+uv run scripts/review_evidence.py --since HEAD --json
+```
+
+- `--domain` selects the current owner. `--subject` searches declared keys
+  across owners, including descendants and the package containing a named skill
+  file. `--record` and `--details` show the record's Work And Acceptance and
+  Outcome And Reuse sections. Read its Evidence And Evaluation for the actual
+  test conditions. A record can contain later observations about other versions.
+- `--since COMMIT` uses the net Git diff to the working tree, with both
+  sides of moves and nonignored untracked files. It selects records by
+  changes to subject paths, the records themselves and directly
+  linked evidence files or directories, including internal symlinks on the
+  path and their destinations.
+  A broad key such as `skills` leaves changed paths visible among those
+  without a specific match in the selection.
+  Inspect those paths, indirect consumers, renamed keys and shared graders
+  separately. Git filters and line-ending normalization can hide raw byte
+  differences. Omit `--since` to compare all selected digests. An empty
+  selection cannot establish absence of impact.
+- `match` and `different` compare the declared digest with current bytes
+  under the encodings below. `unknown` means the record has no digest.
+  `unavailable` means a recorded digest lacks a comparable current source.
+  JSON includes the recorded identity, the current file or `package-v1`
+  digest when compared, the matching encoding and historical pin gaps across
+  the collection. A legacy match can differ from the current `package-v1` value.
+
+Start with the last applicable decision and its reopening conditions. Trace
+each change to the affected checks, including previously successful cases.
+Reuse a result only where the artifact, inputs, grader and relevant conditions
+still match. Regrade retained outputs when they settle a question. Keep the
+historical results and denominator when new evidence changes acceptance.
+Follow the [repeat review rules](../skills/refine-skill/references/method.md#stop-and-report)
+for missing evidence and explicit replay requests. A match or recorded
+readiness alone grants no authority to run, close or adopt anything.
+
+### Fingerprint A Skill Package
+
+In the ai-assets checkout, the following command prints a `package-v1`
+digest for a working-tree package with a root `SKILL.md`.
+
+```sh
+uv run scripts/review_evidence.py --fingerprint skills/docs-shaping
+```
+
+The command includes regular tracked files still present and nonignored
+untracked files. A Git revision covers the regular blobs in that tree.
+Symlinks and submodules are unsupported.
+Hash each file's exact bytes with SHA-256, map its package-relative POSIX path
+to its lowercase hexadecimal digest, then hash the UTF-8 bytes of Python
+`json.dumps(mapping, sort_keys=True, separators=(",", ":"), ensure_ascii=True)`
+without a trailing newline. Record a source commit only if it identifies the
+tested bytes. The fingerprint command is independent of record validation.
+
+Earlier records keep their declared identities. The [comparator](../scripts/evidence_subjects.py)
+also recognizes Python's default JSON spacing, sorted path/NUL/digest/newline
+entries and two-space indented JSON with package-name-prefixed paths and a
+final newline. Individual files use SHA-256 of their bytes.
+
 ## Validate Public Records
 
-From the checkout root, run `uv run scripts/validate_evidence_records.py`.
+From the ai-assets checkout root, run `uv run scripts/validate_evidence_records.py`.
 For direct Python execution, install `jsonschema>=4.18,<5`, `markdown-it-py>=3,<5` and `html5lib>=1.1,<2`.
 The read-only check validates metadata, required narrative headings in order,
 public admission flags, links in the catalog's record table, and relation
@@ -66,17 +141,21 @@ A linked directory may identify a collection. The check follows reference-style
 links and checks the destination file of a fragment link. The owning grader
 checks the contents of an attachment used for a verdict.
 When both subject fields are given, it verifies SHA-256 against the original
-historical Git blob even in a checkout with replacement refs. Exit 1
-reports an error and exit 2 reports an unavailable
-declared pin when there are no errors. Subjects without a complete pin are
-counted separately. Source truth, disclosure fitness and behavioral judgments
-still require review of the evidence described in each record.
-This command exercises malformed records, attachment and catalog drift, and incorrect
-historical hashes using the validator's declared dependencies.
+historical Git blob or [skill package tree](#fingerprint-a-skill-package)
+even in a checkout with replacement refs. For valid invocations of either
+collection command, exit 1 reports an error. Exit 2 reports an unavailable
+declared pin when there are no errors, even if the affected record falls
+outside the selection. Subjects without a complete pin are counted separately.
+Source truth, disclosure fitness and behavioral judgments still require
+review of the evidence described in each record.
+
+Run the evidence tests to exercise malformed records, attachment and catalog
+drift, historical hashes, change selection and replay controls.
 
 ```sh
 uv run --with-requirements scripts/validate_evidence_records.py \
-  python -B -m unittest discover -s scripts -p 'test_validate_evidence_records.py'
+  --with-requirements evidence/skills/refine-skill/regression/replay_notes.py \
+  python -B -m unittest discover -s scripts -p 'test_*evidence*.py'
 ```
 
 ## Replay Recorded Cases
@@ -91,14 +170,8 @@ Exit 2 means a required input is missing with no known disagreement.
 The harness record also describes how to reproduce the [historical installation](harness/harness-improvement/harness-improvement-adoption-review.md#reproducing-the-recorded-installation)
 and the [operations registered in the decision plans](harness/harness-improvement/harness-improvement-adoption-review.md#reproduce-the-operation-revisions).
 The shared [replay tests](../scripts/test_evidence_replay.py) exercise known
-wrong grades, incomplete evidence and equivalent output formats. Run them from
-the repository root.
-
-```sh
-uv run --with-requirements scripts/validate_evidence_records.py \
-  --with-requirements evidence/skills/refine-skill/regression/replay_notes.py \
-  python -B -m unittest discover -s scripts -p 'test_evidence_replay.py'
-```
+wrong grades, incomplete evidence and equivalent output formats. The
+[evidence test command](#validate-public-records) includes them.
 
 ## Select Records
 
@@ -134,6 +207,7 @@ Current records have responsible owners in harness, agents, policies and skills.
 | [ir-refine-skill-comparable-reruns](skills/refine-skill/refine-skill-comparable-reruns.md) | `skills/refine-skill` | Repeated handoff corrections, healthy controls, skill-present and skill-absent maintenance, and first notes from the delivered repairs |
 | [ir-documentation-adaptive-review](skills/documentation/documentation-adaptive-review.md) | `skills/docs-structuring`, `skills/docs-shaping` | Documentation skill adaptive-review follow-up |
 | [ir-documentation-content-role-validation](skills/documentation/documentation-content-role-validation.md) | `skills/docs-structuring`, `skills/docs-shaping` | Documentation content-role validation |
+| [ir-workflow-context-handoff-review](skills/workflow-context-sync/handoff-review.md) | `skills/workflow-context-sync`, context freshness, both documentation skills and the sync-context-docs preset | Separating handoff completion from review before an edit, with four version combinations and a checklist removal comparison |
 | [ir-context-freshness-independent-maintenance](skills/maintain-context-freshness/context-freshness-independent-maintenance.md) | `skills/maintain-context-freshness` | Independent context maintenance validation |
 | [ir-context-freshness-disposal-validation](skills/maintain-context-freshness/context-freshness-disposal-validation.md) | `skills/maintain-context-freshness` | Context archive and deletion validation |
 | [ir-pr-review-semantic-corpus](skills/gh-review-pr/pr-review-semantic-corpus.md) | `skills/gh-review-pr` | PR review semantic corpus and comparisons |
