@@ -4,6 +4,8 @@ Use this form when creating a new refactor tracking file or reshaping an existin
 
 Use [../references/method.md](../references/method.md) for create-versus-extend, phase, parity, and artifact-selection decisions.
 
+Unless a stronger mandatory repository format applies, keep the ten sections from `Purpose` through `Exit Goal` in this exact order and all six field labels shown for Step 1 in every step. Mark incomplete answers provisional. Append `Handoff to Next Track` only for a transfer or deferral.
+
 ## Standard Template
 
 ```md
@@ -33,9 +35,11 @@ Use [../references/method.md](../references/method.md) for create-versus-extend,
 
 ## Invariants
 
+- Current requirements and their sources: [what must hold, including any mismatch with the baseline]
 - Functional: [inputs, outputs, side effects, contracts]
 - Runtime: [transactions, startup wiring, concurrency, registrations]
 - Data: [defaults, statuses, schemas, semantics]
+- Structural, where applicable: [owner, responsibility and affected peers]
 
 ## Planned Work
 
@@ -57,7 +61,7 @@ Targets:
 
 Validation:
 - [build or compile gate]
-- [targeted tests]
+- [targeted tests, distinguishing inputs and observable results]
 - [startup, registration, or runtime smoke if needed]
 - [when parity is required: explicit baseline-compare audit tasks]
 - [when parity is required: explicit side-effect and failure-mode compare tasks]
@@ -84,8 +88,9 @@ Exit gate:
   - `[finite planning allowance, reassessment point, and integration/verification/cleanup capacity]`
 - Parity audit coverage (required when parity is requested):
   - `[baseline pinned with resolved commit SHA when available]`
-  - `[old->new source mapping complete]`
-  - `[query/write semantics audited at logic-unit level]`
+  - `[baseline paths and candidate changes reconciled in both directions]`
+  - `[query semantics audited at logic-unit level]`
+  - `[write semantics audited at logic-unit level]`
   - `[payload/output mapping audited]`
   - `[side-effect paths audited explicitly]`
   - `[failure-mode paths audited explicitly]`
@@ -94,12 +99,12 @@ Exit gate:
 
 ## Intentional Deltas
 
-- `None yet` or [explicit list]
+- `None approved` or [baseline behavior, approved difference, exact limits and decision source]
 
 ## Risks / Open Questions
 
 - [Known risk]
-- [Decision still needed]
+- [Proposed change or unresolved requirement, affected step and decision still needed]
 
 ## Exit Goal
 
@@ -107,5 +112,5 @@ Exit gate:
 
 ## Handoff to Next Track
 
-- [Only include when work is intentionally deferred or handed off]
+- [Destination, completed scope, remaining obligations, decisions and evidence to carry forward]
 ```

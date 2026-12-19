@@ -14,6 +14,12 @@ Two callers lowercase a string. One normalizes login identifiers; another export
 
 Keep independently changing policies separate. Conversely, when several paths implement the same current business rule, consolidating its owner can prevent divergent fixes. Trace inputs, null/empty behavior, errors, callers, and required differences before merging. If an existing shared helper has accumulated caller-specific switches, inspect whether specializing its callers removes accidental coupling; do not declare every parameterized function a wrong abstraction.
 
+## Revisiting a shared rule
+
+Suppose two entry points must apply one discount policy. After consolidation, someone asks whether inlining the short helper would be clearer. Locate the next threshold change. If inlining means editing both callers again, keep the single owner and explain why. A passing price test cannot establish who owns the rule.
+
+If a later approved requirement gives one caller a different threshold, revisit that premise. Separate the variable decision while preserving any shared calculation and check both callers. A proposal alone leaves the existing agreement in force.
+
 ## Apparent duplicate checks across effects
 
 Consider this language-neutral sequence:

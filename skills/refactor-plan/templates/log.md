@@ -1,6 +1,6 @@
 # Refactor Log Form
 
-Use this template for a step, batch, blocker, runtime-smoke, wrap-up, or handoff event. Record a parity or merge-safety decision in [the merge-check](merge-check.md). The [logging method](../references/method.md#artifact-selection-and-logging) explains how an event can cite that decision.
+Use this template for a step, batch, blocker, runtime-smoke, wrap-up, or handoff event. Use the [checkpoint form](merge-check.md) for parity or merge safety, including when an existing evaluation holds the decision. The [logging method](../references/method.md#artifact-selection-and-logging) explains when an event can carry its verdict forward.
 
 ## Canonical Log Template
 
@@ -38,14 +38,14 @@ Use this template for a step, batch, blocker, runtime-smoke, wrap-up, or handoff
 
 - Behavior-preserving intent:
   - `...`
-- Intentional deltas:
+- Approved deltas and decision source:
   - `None` or `...`
 - Important compatibility or contract notes:
   - `...`
-- Existing parity or merge decision for the same baseline, candidate, and scope (choose one):
-  - `No matching decision`
-  - `[link to merge-check] — [its verdict, evidence basis, and material qualifications, including any confirmed regression]`
-  - `[link to merge-check] — Verdict withheld pending reassessment. [What changed, what remains established, and the next check.]`
+- Applicability of prior checkpoints (choose one):
+  - `No relevant checkpoint. Record observations only.`
+  - `[Still-valid decision for the same question, baseline, candidate and scope] — [verdict, evidence basis and material qualifications, including any confirmed regression]`
+  - `[Prior checkpoint affected by a change or contradiction] — Verdict withheld pending reassessment. [What changed, what remains established, and the next check.]`
 
 ## Validation
 
@@ -76,5 +76,5 @@ Use this template for a step, batch, blocker, runtime-smoke, wrap-up, or handoff
 - Next step:
   - `...`
 - Handoff note:
-  - `None` or `...`
+  - `None` or `[outstanding obligations, pending decisions and destination]`
 ```

@@ -49,8 +49,13 @@ Use this file for detailed refactor planning, parity analysis, validation design
 - Avoid steps that are only miscellaneous-cleanup buckets.
 - Leave handoff notes when work moves to another track.
 - Record non-goals so unrelated cleanup does not silently enter the diff.
+- Use the existing planning location and naming scheme, including numbering if established. Retain earlier rationale unless the project explicitly treats it as disposable working notes.
 
 ## 1) Define Invariants Up Front
+
+For each affected rule distinguish the observed baseline, the current requirement and its source, and the exact authorized change, if any. Keep proposed changes separate. Preserve the actor, predicate, timing and exceptions. For example, permission to act from a time onward sets a lower bound and supplies no deadline.
+
+An old defect can survive a refactor. A required correction can break parity. When a decision changes, identify what it supersedes and which other obligations still apply. Resolve material conflicts from authoritative evidence or leave only the dependent decision open.
 
 - Functional invariants:
   - inputs and outputs for key flows
@@ -59,9 +64,9 @@ Use this file for detailed refactor planning, parity analysis, validation design
 - Non-functional invariants:
   - transaction scope and rollback expectations
   - performance, locking, latency, and throughput expectations
-- Intentional changes:
-  - identify any planned breaks from existing invariants
-  - mark each as intentional or unintentional
+- Structural obligations, where requested:
+  - who must own each rule or state and which peers must use it
+  - which change should be possible at that owner without editing the peers
 
 ## 2) Classify Diff Scope
 
@@ -70,6 +75,7 @@ Use this file for detailed refactor planning, parity analysis, validation design
   - `Structural`: move, rename, extract, split, inline, reformat
   - `Interface`: signatures, payloads, public contracts, integration boundaries
 - Focus review effort on `Behavioral` and `Interface` areas first.
+- When types, packages or module boundaries move, trace coupled interfaces, schemas, configuration and generated artifacts. Check wiring and registration for affected plugins, containers, consumers, handlers and adapters.
 - Call out intentional deltas explicitly, especially:
   - exception type or message changes
   - null-handling strictness changes
@@ -88,6 +94,7 @@ Use this file for detailed refactor planning, parity analysis, validation design
   - validation method
   - ownership boundary
 - Avoid phase definitions that are only chronological and say nothing about risk or review strategy.
+- State each phase's purpose, targets, validation and exit gate. Keep unrelated modernization, formatting and naming churn separate unless explicitly in scope. Use targeted contract checks and the applicable [validation gates](#5-validation-gates).
 
 ## 4) Review for Behavior Parity
 
@@ -103,12 +110,13 @@ Use this file for detailed refactor planning, parity analysis, validation design
 
 ### 4.1 Trace Critical Paths End to End
 
+- Before judging findings, inventory the affected baseline obligations and trace each to its candidate outcome, including deletions. Then work back from additions, removals, moves and changes in the diff or manifest to their callers, shared rules and consumers. Account for unmatched paths in either direction, including new behavior with no predecessor.
 - Trace each important operation from entry through orchestration, query/write, and payload/output to terminal consumers. Include relevant callers, registration/wiring, startup/shutdown, generated code and copied historical artifacts, batch/helpers, and fallback/recovery paths. Changed files and the existing test list alone do not define the full affected flow.
 - Compare old and new call order and identify:
   - removed steps
   - reordered steps
   - newly introduced branches
-- For every material path, record old/new source locators, the contract or branch compared, a concrete witness, review method, result, and any unaudited reason. Retain distinct paths even when they share a cause.
+- For each material path record old/new locators, the contract or branch, a concrete input or state, method, actual outcome on each side and gaps. Distinguish an inventoried path, a source trace, an executed path and the values or effects actually observed. A successful call count cannot establish payload correctness or what a later action consumes.
 
 ### 4.2 Check Persistence and Write Equivalence
 
@@ -127,10 +135,8 @@ For every changed write path, verify:
   - default mapping behavior
   - null and blank handling
   - formatting, truncation, normalization, or fallback behavior
-- Mark each drift as:
-  - intentional and approved
-  - unintentional and must fix
-- Compare actual value types, null/blank cases, exact predicates, and distinguishing boundary combinations at logic-unit level. Include applicable storage/state combinations such as memory/disk and fresh/existing targets.
+- Record observed differences against the [current agreement](#1-define-invariants-up-front). Classify them during [adjudication](#49-adjudicate-candidates-against-evidence).
+- Compare actual types, null/blank cases, exact predicates and distinguishing combinations at logic-unit level. Include applicable storage/state combinations such as memory/disk and fresh/existing targets. Choose cases that could overturn the judgment. For example, pair a repeat that must be suppressed with distinct events sharing part of the key that must survive. Check interacting conditions where they affect the outcome.
 - Inspect the actual old and new dependency implementations and configuration branches reached by the application. An unchanged call name or application body does not establish equivalent library behavior; unavailable dependency evidence leaves the affected conclusion provisional.
 - When an acceptance claim depends on a shipped default, verify the normal entry point with the shipped configuration, including settings it omits. Record what a fixture overrides and which behavior that run establishes.
 
@@ -141,6 +147,7 @@ For every changed write path, verify:
 - Define acceptable failure behavior:
   - rollback, retry, compensation, or partial commit
 - Verify idempotency and retry safety where relevant.
+- Follow a failure after partial progress through cleanup, the caller's result and the next permitted action. Check which state and effects survive and whether retry changes their count or order.
 
 ### 4.5 Check Side-Effect Parity
 
@@ -163,7 +170,7 @@ For every changed write path, verify:
   - branch, commit, or release compare target is pinned
   - resolved immutable reference (commit SHA) is recorded when available
 - Candidate identity and both sides' dependency/configuration/environment and guidance evidence satisfy [4.0](#40-freeze-the-comparison-and-review-allowance).
-- Old-to-new source mapping is complete for affected flow:
+- The [two-way path check](#41-trace-critical-paths-end-to-end) accounts for the full affected flow:
   - entrypoint
   - orchestration/service path
   - repository/query path
@@ -208,15 +215,18 @@ For every changed write path, verify:
 
 - For each candidate, require a concrete trigger, reachability, baseline and candidate behavior, causal location/delta, impact, supporting and counterevidence, severity, and confidence under the active review contract. Preserve that contract's delta eligibility and causality criteria rather than importing another review system's thresholds.
 - Separate new regression, pre-existing defect, authorized intentional delta, and unproven concern. Inspect plausible adjacent occurrences of a supported cause, with separate evidence for each path. Deduplicate repeated claims without losing distinct triggers, causal paths, or impacts; neither agreement nor finding count establishes correctness.
+- Judge the observed difference and compliance separately. Link an authorized delta to the decision covering that exact behavior. If authorization is unclear, keep the observed facts and leave the dependent judgment open. A proposal supplies no approval. An unchanged defect may still block a current requirement without qualifying as a new regression.
+- State how each material finding affects the requested decision and why. Check any required ownership relationship across all affected peers even when their outputs match. Keep the need for a local repair separate from uncertainty about deployment or incidence.
 - Keep claim status (`supported`, `refuted`, `unresolved`) separate from action (`fixed`, `accepted intentional delta`, `retained`, `deferred`). Record source locators, observation/state identities, arguments, counterevidence, decision reason, and remaining uncertainty, including rejected or deferred objections.
 - Prefer discriminating tests, differential execution, source reproduction, or measurement where permitted. Validate fixture inputs, expected values/oracle, and environment equivalence before treating a differential failure as a regression; an invalid fixture is not a reason to change product behavior.
 - For a significant disputed or high-impact claim, or a conflict from adjudicating one's own decision, obtain a separate competent informed adjudicator or objective discriminating validation when needed. Do not assign a judge to every small issue. Preserve unresolved limits if that evidence is unavailable; adjudicator output does not expand authority or replace the primary's final responsibility.
 
 ### 4.10 Reconcile Repairs and Stop Within Scope
 
-- After an authorized repair, inspect both baseline -> current candidate across the whole reviewed scope and previously reviewed candidate -> current candidate. Repair confirmation is not automatically fresh omission discovery; label each stage honestly.
+- After an authorized repair or rebase, inspect both baseline -> current candidate across the whole reviewed scope and previously reviewed candidate -> current candidate. Recheck the trigger and a nearby case the repair must preserve. Repair confirmation is not automatically fresh omission discovery.
 - Invalidate affected witnesses when code, callers/terminal consumers, contracts, dependency/configuration/environment, guidance, or assumptions change. Rebuild the affected evidence rather than reusing a stale pass. Preserve prior claim status, actions, and unresolved issues; zero new candidates does not erase them.
-- Start substantive follow-up only for new evidence, a question/path, changed input or repair, or a concrete unresolved concern. Before another pass, name the material decision it could change, the new information it could supply, and its estimated cost within actual limits; reassess the planning allowance when needed. Do not repeat the same evidence and method merely to obtain agreement.
+- On a challenge, test the objection against the requirement and prior evidence. Explain a still-supported conclusion. Reopen it for a missed case, invalid premise, changed requirement or other material evidence and say what changed the judgment. A new counterexample can overturn acceptance without erasing earlier results.
+- Before another pass, identify the decision, expected information, estimated cost and any needed adjustment to the review allowance. Reopen only for new evidence, a question or path, changed input, repair, a concrete unresolved concern or an explicit replay request. Honor the requested replay scope within actual limits. Repetition can test reproducibility without adding coverage or independence. Avoid repeats solely to obtain agreement.
 - Stop when the declared scope and evidence gates are satisfied. Continue useful, authorized work that can resolve material gaps when a limit blocks only one action or resource. Return an explicitly partial result when evidence, required independence, or material objections cannot be resolved with available means, or when actual limits, scope, or authority prevent further useful authorized work, including at a whole-task deadline. Keep the resource stop, unmet acceptance conditions, and quality verdict distinct. Exhaustion and repeated rereading are not acceptance; no loop must continue until “spotless.”
 - Keep claims scoped to audited contracts and observed checks. Report drift immediately and revise prior parity claims; explicitly retract and correct a contradicted safety or preservation statement. Record the next bounded check and resume condition for remaining work without silently expanding the task.
 - In the first paragraph of a checkpoint, answer the requested decision for the reviewed candidate. Name any code repair the evidence shows is still needed. If work remains, identify the next local check or the decision that needs target-environment evidence, or both when they apply. A required fix for an in-scope regression stays actionable even when its occurrence at a particular site is unknown. If the checked scope establishes no required fix, say so and keep any unmet acceptance condition open.
@@ -254,6 +264,8 @@ Treat these as warning signs that the plan is weak or the change is violating re
 
 ## 7) Clean Tree and Merge Scope Gate
 
+- Before authorized edits, identify existing staged, unstaged and untracked changes, including local setup. Separate task changes within mixed files. Preserve unrelated and concurrent work. A local test may use inputs absent from the proposed commit.
+- Before an authorized commit, inspect the exact content to be included. Isolate unrelated changes without discarding or resetting them. If ownership is unclear, hold the affected action and continue independent work.
 - Before a parity or merge decision, compare the frozen candidate with the chosen baseline. Use the diff or immutable bundle manifest to check for changes outside the intended scope. List any such changes or identify the evidence gap if the comparison is incomplete.
 - Record whether the working tree was inspected and what was observed. Local edits count toward the review only if they belong to the frozen candidate. For a commit-only review without working-tree access, record that limit and assess the committed diff.
 - Do not mix:
@@ -285,9 +297,13 @@ Adapt the general log by event:
 - `runtime smoke`: replace change narration with environment, assumptions, checks, observed results, and unverified scope
 - `wrap-up` or `handoff`: summarize closure, accepted deltas, deferred work, and the destination track
 
-Use the dedicated merge-check whenever the active question is whether a reviewed scope is parity-safe, merge-safe, or blocked by missing proof. A standalone decision can identify its scope without an active plan.
+Use a dedicated checkpoint for a parity or merge-safety decision, including a hold. It can stand alone without a plan. If an existing run or evaluation owns the evidence, place the decision there or link it once. Cite identifiable evidence in place and supply only missing checkpoint information. Do not create parallel plans, logs or approvals.
 
-An execution log may cite an existing merge-check when the event identifies the same baseline, candidate, and reviewed scope. Link the decision and carry over its verdict, evidence basis, and material qualifications, including confirmed regressions. Carry forward `Preserved` only if the decision meets the [strict baseline audit gate](#47-strict-baseline-audit-gate-required-for-parity-claims).
+When a project workflow is active, use its approved scope, specification and required checks. It owns evaluator results, evidence coverage, retries, returns to specification or planning, and human acceptance. Report whether a finding contradicts a clear requirement, exposes a missing decision or changes the planned boundary. Follow the workflow's routing. A passing evaluation and a parity or merge verdict answer different questions.
+
+Reuse prior observations only where their identities, method, coverage and relevant inputs still support the claim. Check the [comparison inputs](#40-freeze-the-comparison-and-review-allowance), contract, independence, witnesses and contradictory evidence. Reassess affected claims and fill required gaps. An incomplete evaluation can supply valid observations without supplying a verdict.
+
+An execution log may carry a verdict only for the same question, baseline, candidate and scope with still-valid supporting evidence. Link the checkpoint and carry over its verdict, evidence basis and material qualifications, including confirmed regressions. Carry forward `Preserved` only if the decision meets the [strict baseline audit gate](#47-strict-baseline-audit-gate-required-for-parity-claims).
 
 If material inputs change or a new observation contradicts a matching decision, link it, record what changed, and leave the current verdict unassessed until [the affected evidence is rechecked](#410-reconcile-repairs-and-stop-within-scope). Without a matching decision, record the event's observations and leave parity and merge safety unassessed in that log.
 

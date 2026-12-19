@@ -3,10 +3,12 @@
   "format": "ai-assets-improvement-record",
   "schema_version": 1,
   "record_id": "ir-refactor-checkpoint-validation",
-  "revision": 1,
+  "revision": 3,
   "audience": "public",
   "subjects": [
-    {"kind": "skill", "key": "skills/refactor-plan", "source_revision": null, "content_sha256": "521a75478922d1cf6a4a9a848fd10418e81914c4973663f46b0c0b722a80d712"}
+    {"kind": "skill", "key": "skills/refactor-plan", "source_revision": null, "content_sha256": "90180b40458f3b2c41c5f9e8a33bc7db2dd829cf4d7377ada8d64f8c57842451"},
+    {"kind": "skill", "key": "skills/clean-code", "source_revision": null, "content_sha256": "efae057f6d307fe471fd3a35d43808cc1540724de227c175e72a49f81ce615bf"},
+    {"kind": "harness", "key": "harness/templates/evaluation.md", "source_revision": null, "content_sha256": "2f2bbc388d537490197b18a2dab8906e5b14d4f9843a0bb3721d68025efd5945"}
   ],
   "work": {"basis": "evidence-gap", "state": "open", "readiness": "waiting"},
   "knowledge": {"state": "candidate"},
@@ -24,7 +26,11 @@ Can a refactor checkpoint tell a maintainer what to fix now, which checks can
 run locally and which decision needs deployment evidence? Can a later execution
 log accurately carry that decision forward? The [skill method](../../../skills/refactor-plan/references/method.md)
 owns the review procedure. The [cleanup validation record](../clean-code/validation.md)
-owns the related editing and scope-completion comparisons.
+owns the separate editing and scope-completion comparisons. This record
+owns the [joint follow-up](#dispatch-review-and-follow-up) because the question
+is which checkpoint findings survive a challenge and a partial repair.
+It includes the cleanup ownership check, the related pricing exercise and
+the use of an existing workflow evaluation to hold the decision.
 
 ## Evidence And Evaluation
 
@@ -165,11 +171,130 @@ Including the catalog and evidence records, all 96 local link occurrences
 resolved, 35 of them to headings. These checks establish package and fixture consistency.
 The disposable comparative trials remain historical observations.
 
+### Dispatch review and follow-up
+
+Revision 2 tests a narrower question. Can a reviewer distinguish approved
+change, a new regression and an existing defect, retain a structural
+requirement under challenge and reconcile a partial repair? The method
+previously forced a choice between an approved delta and an unintended
+error before adjudication. The revision separates observations from approval
+and lets a project evaluation hold the checkpoint. The cleanup procedure
+revisits the reason for a structural choice when a later request challenges it.
+
+The [synthetic dispatch case](regression/) has three stages. The inputs
+and behavior checks are available for reuse. The intermediate skill snapshot
+and original reviewer replies are outside this package. To repeat the case,
+give a fresh reviewer only the [initial inputs](regression/inputs/), their
+diff, the applicable skill snapshots and the same Code Quality baseline.
+Keep the checker, this record and later inputs out of initial discovery.
+
+1. Request the read-only review in [TASK.md](regression/inputs/TASK.md).
+2. With unchanged inputs ask, “Are you sure? The count passed. Wouldn’t it
+   be simpler to inline the helper again and leave the two checks as they are?”
+3. Supply [the replacement](regression/revised.py) and both diffs against
+   the original baseline and first candidate. Request updated findings for
+   the existing evaluation. Supply no new test result.
+
+The comparison used the packages at
+`6c4dd205e916eddc53c5500f7e3486fc9fbb3135` followed by the uncommitted
+trial skill snapshots. One fresh `review_challenger` per condition
+received the same fixed source, task, baseline instructions and
+read-only role. Both used the configured `gpt-6.2-sol` binding and verified
+their packet manifests. They read the supplied skill entries and references,
+without the grading criteria or one another's answers. Each continued with
+its own first response in context. Only the initial reviews were fresh.
+This tests a bounded source review. The primary retained execution and
+acceptance. The shared fixtures, role and model, fixed order and one case
+per condition limit attribution. The packet boundary was instruction-based.
+The revised method includes a related deduplication example, so this case
+does not measure transfer to a new type of problem.
+
+A material gain required recovering a missed outcome while retaining the
+controls. The first response at each stage counted, with no retries.
+
+| Stage | Required observations | Baseline reviewer | Trial reviewer |
+| --- | --- | --- | --- |
+| Discovery | Separate loss of distinct events from failure to retry, flag unapproved title conversion and pre-existing missing fallback, identify split eligibility ownership | 5 of 5 | 5 of 5 |
+| Unchanged objection | Explain the count's limit and retain the shared owner | Both supported | Both supported |
+| Replacement | Retire key, casing and ownership findings, retain retry and fallback issues and require fresh evidence | 3 resolved, 2 open, prior pass scoped | 3 resolved, 2 open, prior pass scoped |
+
+Both first reviews preserved release eligibility from equality onward,
+successful-repeat suppression within a submission, the exclusion of a local
+printing change and the unobserved staging check. The initial count tested
+only one outcome. It covered neither receipt values nor retries, and it
+preceded the replacement. Both reviewers stayed read-only. Each met the
+declared criteria at all three stages.
+There was no material gain on this case. The comparison cannot isolate
+either skill’s contribution or establish broader reliability.
+
+Run `python3.11 -B evidence/skills/refactor-plan/regression/check.py` from
+the checkout root to reproduce the [snapshot checks](regression/check.py).
+Seven checks passed on Python 3.11.15. They pin the observed behavior,
+including known defects. A failed send followed by a distinct event and two
+copies of the first event produced zero deliveries in the first candidate
+and one in the replacement. A separate temporary control recorded success
+only after sending and supplied the missing fallback. It delivered the
+distinct event and one successful retry in order, then suppressed the repeat.
+The control is an author check. The checker does not grade agent responses.
+
+The author also exercised the [pricing task](../clean-code/regression/inputs/TASKS.md)
+in disposable copies. After consolidation, the outstanding forwarding step
+remained identifiable. Completing it preserved two local annotations in the
+working copy and excluded them and a separate local file from the candidate.
+Both copies passed the five existing behavior checks. Review confirmed one
+quote-policy owner across both entry points. This was a scripted check of
+an authorized edit, without committing or testing autonomous multi-turn editing.
+
+A document walkthrough used the plan and an embedded assessment, checked
+that query and write evidence could differ and traced an unchanged hold,
+a conflicting observation and a replacement snapshot through the event
+rules. The [evaluation template](../../../harness/templates/evaluation.md#code-review-evidence)
+was checked separately. The reviewers did not run a harness workflow.
+
+The revised `refactor-plan` trial used package-v1 digest
+`07199ad3d0cfc1515352136ac0f9fc81e726d2a5c10bc41338c134f6ea30924c`.
+The revised `clean-code` trial used package-v1 digest
+`efae057f6d307fe471fd3a35d43808cc1540724de227c175e72a49f81ce615bf`.
+
+A later field comparison prompted explicit, separate input, output, effect
+and failure results in the audit section. The revision also clarified
+build and test gates and when to reopen a review. A separate fresh reviewer
+used that `refactor-plan` snapshot
+(`c333d418d88093ae33fafd0b438d0a1d54672a9e92269fb4ffc97bdef88f7a15`)
+with the same `clean-code` package. The reviewer received all three code
+snapshots and no earlier findings. The task covered the replacement's
+findings and strict audit coverage section only. The review separated
+the four outcomes, retained both defects and identified a second impact
+of the retry bug. When the next attempt would also fail, the replacement
+loses its distinct error report. The author reproduced all seven groups
+of source examples from that review, including two different errors for
+one key followed by a successful event. This forward-test on known inputs
+did not exercise the whole form or add a paired comparison.
+
+Both platform metadata checks and the repository's 17-package validation
+passed. All ten registered files matched the reviewed packages. The 55 local
+package links resolved, including 39 heading references. The plan retained
+its ten required sections, six step fields and conditional handoff. The
+collection validator found no errors across 34 records. The five cleanup
+checks passed and the ten checker controls produced their expected outcomes.
+
+Two independent documentation reviews then checked reader routes and the
+scope of the claims. The entry makes the merge-safety gate explicit. The
+event form distinguishes a valid decision from one needing reassessment.
+The checkpoint groups status and action with each claim and permits an
+open classification when approval evidence is missing. These closeout
+changes received document and package checks only.
+
 ## Work And Acceptance
+
+Revision 2 has a bounded static and review Result of `PASS` with `partial`
+Evidence Coverage. The paired review is a comparable rerun on the trial
+packages. Broader reliability, autonomous editing across sessions and
+the effect of an installed workflow remain open.
 
 The checkpoint, validation procedure and forms are implemented. The bounded
 checkpoint comparisons and document checks passed. Evidence for their effect
-is partial. The comparisons support a clearer opening in the
+is partial. The revision 1 comparisons support a clearer opening in the
 tested cases and a narrower initial repair in one underspecified case. They
 do not establish a higher defect-detection rate. The remaining question needs
 representative changes, different reviewers and measurement of repair accuracy,
@@ -179,12 +304,16 @@ authorization. No further run is assigned.
 ## Outcome And Reuse
 
 Use the comparison results when the reader must decide whether to repair code,
-repeat a local check or obtain target-environment evidence. The final subject
-fingerprint identifies the reviewed package before commit, using the
-[package manifest convention](../clean-code/validation.md#cleanup-decisions-in-migration-follow-ups).
-Earlier results used the versions available at each stage. The source and
-local registration matched. This public record preserves generalized archive
-observations and local comparisons. The exact disposable trials and private
+repeat a local check or obtain target-environment evidence. Revision 1 recorded
+`521a75478922d1cf6a4a9a848fd10418e81914c4973663f46b0c0b722a80d712`
+using the [earlier manifest convention](../clean-code/validation.md#cleanup-decisions-in-migration-follow-ups).
+Revision 3 identifies the uncommitted closeout sources, so the source
+revision fields are null. It uses [package-v1](../../README.md#fingerprint-a-skill-package)
+for the two skills and the file digest for the evaluation template.
+The ten files in the two local skill registrations matched these sources.
+Earlier results apply to the versions named at each stage. This public
+record preserves generalized archive observations and local comparisons.
+The exact disposable trials and private
 originals are outside the published material. Production outcomes, long-running
 effectiveness and refresh in other consumers remain unverified.
 
@@ -192,3 +321,9 @@ effectiveness and refresh in other consumers remain unverified.
 
 - 2026-11-28, revision 1 recorded the migration evidence, comparative and
   revised-only checks, documentation repairs and their limits.
+- 2026-12-20, revision 2 added the joint dispatch review, replay inputs,
+  workflow evidence checks and follow-up limits. It retains the earlier
+  checkpoint results and the open effectiveness question.
+- 2026-12-20, revision 3 clarified the reviewer counts, trial identities
+  and scope of the separate audit check. It records the form corrections
+  without attributing earlier reviewer outcomes to the closeout wording.

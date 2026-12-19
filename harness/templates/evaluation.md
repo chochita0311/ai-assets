@@ -49,6 +49,7 @@ For `docs-content`, replace the Spec example with the designated writing contrac
 
 ## Code Review Evidence
 - Use when the [independent code challenge gate](../policies/execution-loop-governance.md#independent-code-challenge) is assessed; omit for unrelated evaluation.
+- When parity or merge safety is in scope, include or link the scoped decision and its limits here. Reference matching evidence once. Keep the domain decision separate from Result, Evidence Coverage and human acceptance.
 - Risk, challenge decision, and acceptance impact:
 - Frozen baseline and candidate identities (full commits or bundle/manifests); requested moving-reference recheck:
 - Each side's dependency/configuration/environment state and guidance source, revision, content fingerprint:
