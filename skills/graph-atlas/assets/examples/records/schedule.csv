@@ -1,0 +1,6 @@
+id,label,duration,parents,relation
+spec,Confirm scope,2,,
+api,Build endpoint,5,spec,precedes
+ui,Prepare receipt UI,3,spec,precedes
+test,Integration test,2,api|ui,precedes
+release,Release,1,test,precedes

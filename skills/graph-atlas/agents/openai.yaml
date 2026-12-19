@@ -1,0 +1,4 @@
+interface:
+  display_name: "Graph Atlas"
+  short_description: "Analyze local evidence or draw graphs, diagrams and charts"
+  default_prompt: "Use $graph-atlas offline and preserve the source evidence. Stop at advice or analysis if requested. For a drawing, use the supplied data directly, honor my layout and theme, and choose a view if I leave the format open."

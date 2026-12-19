@@ -1,0 +1,7 @@
+id,label,kind,parents,relation
+lead,Store director,role,,
+tech,Engineering,team,lead,manages
+service,Customer care,team,lead,manages
+platform,Platform,team,tech,manages
+web,Web,team,tech,manages
+returns,Returns,team,service,manages

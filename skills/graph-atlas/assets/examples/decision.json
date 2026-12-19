@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "lang": "en",
+  "view": "flowchart",
+  "title": "What should an order retry return?",
+  "summary": "In this synthetic example, a new key creates an order. An existing key returns the earlier result only when the request body also matches.",
+  "nodes": [
+    {"id": "receive", "label": "Receive order", "kind": "start", "source": "Synthetic order rule · 1"},
+    {"id": "key", "label": "Key on file?", "kind": "decision", "source": "Synthetic order rule · 2"},
+    {"id": "store", "label": "Save order and result", "kind": "process", "source": "Synthetic order rule · 2a"},
+    {"id": "same", "label": "Same body?", "kind": "decision", "source": "Synthetic order rule · 2b"},
+    {"id": "new", "label": "Return new order ID", "kind": "end", "source": "Synthetic order rule · 3"},
+    {"id": "reuse", "label": "Return existing ID", "kind": "end", "source": "Synthetic order rule · 4"},
+    {"id": "conflict", "label": "Reject key conflict", "kind": "end", "source": "Synthetic order rule · 5"}
+  ],
+  "edges": [
+    {"from": "receive", "to": "key", "label": "Check key", "status": "confirmed", "source": "Synthetic order rule · 1"},
+    {"from": "key", "to": "store", "label": "No", "status": "confirmed", "source": "Synthetic order rule · 2a"},
+    {"from": "key", "to": "same", "label": "Yes", "status": "confirmed", "source": "Synthetic order rule · 2b"},
+    {"from": "store", "to": "new", "label": "Saved", "status": "confirmed", "source": "Synthetic order rule · 3"},
+    {"from": "same", "to": "reuse", "label": "Yes", "status": "confirmed", "source": "Synthetic order rule · 4"},
+    {"from": "same", "to": "conflict", "label": "No", "status": "confirmed", "source": "Synthetic order rule · 5"}
+  ],
+  "warnings": ["Only valid requests arriving in sequence are covered. Concurrent requests and storage failures are outside this example."]
+}

@@ -1,0 +1,108 @@
+/* The two end states remain available with reduced motion. */
+#formation {padding:0;margin:0 0 12px}
+#adjustPane:has(#formation) .preset {border-top:1px solid var(--rule);margin-top:18px;padding-top:15px}
+.shape-line {display:flex;align-items:center;gap:6px}
+.shape-line button {font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:36px;flex:1 1 auto;padding:5px 7px;white-space:nowrap}
+.shape-line svg {width:20px;height:16px;stroke:currentColor;fill:currentColor;stroke-width:1.1}
+.shape-line #playSpread {flex:0 0 auto;min-width:55px}
+#motionNote {display:block;font-size:12px;line-height:1.55}
+#formation .dial {margin-bottom:2px}
+#formation ~ .setting .dial {margin:8px 0 4px}
+#formation ~ .setting .dial output,#formation output {font:12px/1.5 ui-monospace,Menlo,Consolas,monospace}
+#viewport.settling :is(.map-label,.isolation,.star[data-group="0"]) {visibility:hidden}
+#viewport.settling .group-name {opacity:.72}
+#viewport.settling .star.moving .sight {visibility:visible}
+@media(min-width:901px) {
+  #formation ~ .setting .dial {grid-template-columns:minmax(72px,auto) minmax(82px,1fr) 44px;column-gap:8px;margin:6px 0}
+  #formation ~ .setting input[type=range] {grid-area:1/2}
+  #formation ~ .setting .dial output {text-align:right;grid-area:1/3}
+}
+@media(max-width:900px) {
+  #formation {margin-bottom:7px}
+  #formation ~ .setting .dial {margin:6px 0}
+  #formation .dial {margin-top:7px}
+  .shape-line button {min-height:39px}
+}
+@media(max-width:365px){.shape-line button{gap:3px;padding:4px 6px}.shape-line svg{width:16px}}
+#paper.motion-paper {position:relative}
+#paper.motion-paper > svg {opacity:0;pointer-events:none}
+#paper.motion-paper .sky * {pointer-events:none}
+#viewport.settling:has(.motion-paper) {cursor:progress}
+#viewport.settling .starlight {filter:none}
+/* One clip at the viewport, including for SVG filters and moving lights. */
+#viewport.movable {display:flex;align-items:center;justify-content:center;overflow:clip;touch-action:none;isolation:isolate;background:var(--canvas)}
+.movable #paper {margin:0;position:relative}
+.movable #paper>svg,.movable .sky {overflow:visible}
+.movable #paper>svg>rect:first-of-type {fill:transparent;pointer-events:none}
+.movable.turning,.movable.turning :is(.star,[data-edge]) {cursor:move}
+.movable.dragging,.movable.dragging * {cursor:grabbing;user-select:none}
+#spaceTools {margin-left:auto;display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+#spaceTools:not([hidden]) + .zoom {margin-left:5px;padding-left:8px;border-left:1px solid var(--rule)}
+#spaceTools select,#spaceTools button {font-size:13px;font-weight:500;line-height:1.3;color:var(--ink);border-radius:4px}
+#pullMode {min-height:30px;padding:4px 7px;font-size:13px;border:1px solid var(--rule);background:var(--canvas)}
+#spaceTools :is(#orbit,#roll,#quarter) {display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+#spaceTools button {padding:5px 7px;min-height:30px}
+#spaceTools #sideView {color:var(--teal);border-color:var(--rule);font-weight:600}
+@media(max-width:1340px){#spaceTools {order:3;flex-basis:100%;margin-left:0} #spaceTools:not([hidden]) + .zoom {margin-left:auto}}
+@media(max-width:530px){#spaceTools :is(#orbit,#roll,#quarter) {padding-inline:4px} #spaceTools #roll svg {display:none} #angles {display:none}}
+#orbit svg {width:19px;height:19px}
+#spaceTools :is(#orbit,#roll)[aria-pressed=true] {background:var(--teal);color:var(--reverse)}
+#angles {font:11px ui-monospace,Menlo,monospace;color:var(--muted);white-space:nowrap}
+#spaceTools #restorePoints {color:var(--teal)}
+@media(max-width:1150px) {
+  #spaceTools {margin-left:0;gap:2px}
+  #spaceTools:not([hidden]) + .zoom {margin-left:auto}
+  #spaceTools button {padding-inline:6px}
+}
+@media(max-width:720px) {
+  #spaceTools {order:3;flex-basis:100%;margin:3px 0 0}
+  #spaceTools:not([hidden]) + .zoom {padding:0;border:0}
+  #angles {order:1}
+  #stage:has(#spaceTools:not([hidden])) #caption {padding-bottom:4px}
+}
+#activityLine {margin:0 18px 4px;border-top:1px solid var(--rule);padding-top:8px;min-width:0}
+#activityLine div {display:flex;gap:12px;align-items:center;min-width:0;overflow:auto;font-size:13px;scrollbar-width:thin}
+#activityLine div:first-child {flex-wrap:wrap;gap:3px 12px;line-height:1.4}
+#activityLine div:first-child button {font-weight:670}
+#activityLine small {margin-inline-start:auto;color:var(--muted);font-size:12px}
+#activityLine div+div {gap:2px 0;padding:3px 0 7px}
+#activityLine button {flex:0 0 auto;font-weight:510;font-size:13px;padding:5px 10px;border:0;background:none}
+#activityLine :is(button[aria-pressed=true],button:hover) {background:var(--raised)}
+#activityLine div+div button {padding:6px 13px;text-align:left;line-height:1.35;border-radius:0;border-left:1px solid var(--rule)}
+#activityLine button:focus-visible {outline-offset:-2px}
+#activityLine time {display:block;font:11px/1.6 ui-monospace,Menlo,monospace;color:var(--muted)}
+@media(min-width:901px) {#stage:has(#activityLine:not([hidden])) #viewport {height:calc(var(--drawing) - 112px)}}
+@media(max-width:720px) {#activityLine {margin-inline:10px}#activityLine small{margin-inline:8px}}
+/* Continuous, unmarked light beyond the graph. No bounded SVG rectangle,
+   repeated stars, artificial links or synthetic points. */
+[data-finish=night] #viewport.movable::before,
+[data-finish=night] #viewport.movable::after {
+  content:"";position:absolute;inset:-65%;z-index:-1;pointer-events:none;
+  opacity:var(--distance,0);transform-origin:50% 50%;
+}
+#viewport.movable {position:relative}
+[data-finish=night] #viewport.movable::before {
+  background:radial-gradient(ellipse 31% 15% at 35% 44%,#192142 0%,#111831 40%,#0a0c1b55 83%,transparent),
+    radial-gradient(ellipse 32% 24% at 64% 54%,#192238,#101524 37%,transparent 84%),
+    radial-gradient(ellipse 21% 21% at 56% 57%,#23163099,transparent 85%);
+  transform:translate(calc(var(--far-x) + var(--drift-x) * .45),calc(var(--far-y) + var(--drift-y) * .45)) rotate(var(--bank));
+}
+[data-finish=night] #viewport.movable::after {
+  background:radial-gradient(ellipse 30% 48% at 47% 89%,transparent 71%,#0e0c220b 79%,#48426a2a 88%,#51476924 89.7%,#34427324 93%,transparent 101%),
+    radial-gradient(ellipse 24% 9% at 49% 45%,#25254a73,transparent 88%);
+  transform:translate(calc(var(--far-x) * 1.8 + var(--drift-x)),calc(var(--far-y) * 1.65 + var(--drift-y))) rotate(calc(var(--bank) * 1.45));
+}
+@media(prefers-reduced-motion:reduce) {
+  [data-finish=night] #viewport.movable::before,[data-finish=night] #viewport.movable::after {transform:rotate(-14deg)}
+}
+#activityLine div {scrollbar-color:var(--rule) transparent;scrollbar-width:thin}
+#activityLine div::-webkit-scrollbar {height:5px}
+#activityLine div::-webkit-scrollbar-thumb {background:var(--rule)}
+#activityLine div::-webkit-scrollbar-track {background:transparent}
+@media(max-width:530px){
+  #spaceTools #pullMode {width:76px;padding-inline:4px}
+  #spaceTools :is(#quarter,#orbit) svg {display:none}
+  #spaceTools :is(button,select) {min-height:34px}
+  #activityLine div:first-child {gap:1px 6px}
+  #activityLine div:first-child button {padding-left:4px}
+}

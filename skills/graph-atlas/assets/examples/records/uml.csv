@@ -1,0 +1,6 @@
+id,label,kind,attributes,methods,parents,relation
+card,CardPayment,class,- token: String,+ charge(amount),,
+payment,Payment,interface,,+ charge(amount),card,implements
+order,Order,class,+ id: OrderId|- status: Status,+ confirm()|+ cancel(),,
+line,OrderLine,class,+ quantity: Int|+ price: Money,+ subtotal(),order,composes
+checkout,Checkout,class,- total: Money,+ submit(),order|payment,associates

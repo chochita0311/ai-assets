@@ -1,0 +1,8 @@
+id,label,kind,group,parents,relation,status
+batch,Large batches,cause,Processing,,,
+retry,Repeated work,cause,Processing,,,
+pool,Connection limits,cause,Capacity,,,
+queue,Queue saturation,cause,Capacity,,,
+cache,Cold cache,cause,Data,,,
+stats,Stale statistics,cause,Data,,,
+ship,Slow dispatch,effect,,batch|retry|pool|queue|cache|stats,may contribute,inferred

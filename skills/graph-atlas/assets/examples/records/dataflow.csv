@@ -1,0 +1,8 @@
+id,label,kind,parents,relation
+client,Storefront,external,,
+check,Validate basket,process,client,cart
+orders,Order records,store,check,validated order
+pack,Prepare shipment,process,orders,pick list
+carrier,Carrier,external,pack,parcel data
+receipt,Send receipt,process,orders,invoice
+inbox,Customer inbox,external,receipt,confirmation

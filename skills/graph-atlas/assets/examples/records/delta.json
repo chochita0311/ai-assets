@@ -1,0 +1,96 @@
+{
+  "version": 2,
+  "view": "records",
+  "lang": "en",
+  "title": "Moving dispatch to a queue",
+  "summary": "The order API remains. A queue replaces its direct connection to dispatch.",
+  "nodes": [
+    {
+      "id": "web",
+      "label": "Storefront",
+      "source": "design notes §1",
+      "kind": "component",
+      "data": {
+        "change": "unchanged"
+      }
+    },
+    {
+      "id": "api",
+      "label": "Orders API",
+      "source": "design notes §2",
+      "kind": "component",
+      "data": {
+        "change": "modified"
+      }
+    },
+    {
+      "id": "runner",
+      "label": "Dispatch",
+      "source": "design notes §3",
+      "kind": "component",
+      "data": {
+        "change": "unchanged"
+      }
+    },
+    {
+      "id": "jobs",
+      "label": "Job queue",
+      "source": "design notes §4",
+      "kind": "component",
+      "data": {
+        "change": "added"
+      }
+    },
+    {
+      "id": "timer",
+      "label": "Poller",
+      "source": "design notes §5",
+      "kind": "component",
+      "data": {
+        "change": "removed"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "web",
+      "to": "api",
+      "label": "submit",
+      "change": "unchanged",
+      "source": "design notes §6",
+      "status": "observed"
+    },
+    {
+      "from": "api",
+      "to": "runner",
+      "label": "push",
+      "change": "removed",
+      "source": "design notes §7",
+      "status": "observed"
+    },
+    {
+      "from": "timer",
+      "to": "runner",
+      "label": "poll",
+      "change": "removed",
+      "source": "design notes §8",
+      "status": "observed"
+    },
+    {
+      "from": "api",
+      "to": "jobs",
+      "label": "publish",
+      "change": "added",
+      "source": "design notes §9",
+      "status": "observed"
+    },
+    {
+      "from": "jobs",
+      "to": "runner",
+      "label": "deliver",
+      "change": "added",
+      "source": "design notes §10",
+      "status": "observed"
+    }
+  ]
+}

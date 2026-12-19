@@ -1,0 +1,6 @@
+id,label,kind,zone,host,parents,relation
+web,Storefront,service,Public,Gateway,,
+api,Orders API,service,Application,Cluster A,web,HTTPS
+worker,Dispatch worker,service,Application,Cluster B,api,enqueue
+store,Order data,store,Data,Primary,api|worker,SQL
+logs,Audit log,store,Data,Archive,worker,append

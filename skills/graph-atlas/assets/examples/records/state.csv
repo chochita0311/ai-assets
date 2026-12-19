@@ -1,0 +1,7 @@
+id,label,kind,parents,relation
+open,Created,initial,,
+pending,Awaiting payment,state,open,submit
+hold,Awaiting review,state,pending,flagged
+paid,Paid,state,pending|hold,approved
+expired,Expired,final,pending,timeout
+closed,Shipped,final,paid,dispatch

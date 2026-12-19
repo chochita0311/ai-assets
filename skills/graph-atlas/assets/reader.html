@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>{{TITLE}} · Graph Atlas</title>
+<style>{{STYLE}}</style>
+</head>
+<body>
+<noscript>{{SVG}}</noscript>
+<section id="practice" aria-labelledby="prompt" hidden>
+  <p class="eyebrow" id="questionNumber"></p>
+  <h2 id="prompt" tabindex="-1"></h2>
+  <p id="instruction"></p>
+  <div><button id="reveal" class="primary"></button><button id="nextQuestion"></button>
+    <button id="return"></button></div>
+</section>
+<main hidden>
+  <header>
+    <div class="brand">
+      <svg width="38" height="32" viewBox="0 0 42 34" aria-hidden="true">
+        <path d="M4 24 14 5 22 19 34 13M13 27 22 19 32 29" fill="none" stroke="var(--teal)" stroke-width="1.6" stroke-linejoin="round"/>
+        <g fill="var(--ink)">
+          <circle cx="4" cy="24" r="2.1"/><circle cx="14" cy="5" r="2.5"/>
+          <circle cx="13" cy="27" r="1.6"/><circle cx="32" cy="29" r="2"/>
+        </g>
+        <path fill="var(--teal)" d="M22 12q.7 6.3 7 7-6.3.7-7 7-.7-6.3-7-7 6.3-.7 7-7Z"/>
+        <path fill="var(--clay)" d="M34 7q.7 5.2 6 6-5.3.8-6 6-.7-5.2-6-6 5.3-.8 6-6Z"/>
+      </svg>
+      <span class="wordmark">Graph Atlas</span>
+    </div>
+    <div class="subject"><h1>{{TITLE}}</h1><p id="summary"></p></div>
+    <div class="actions">
+      <label class="appearance">
+        <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><g class="sky-mark"><path d="M17 12A7.8 7.8 0 0 1 8 3a7.4 7.4 0 1 0 9 9Z"/><path d="M14 2v6m-3-3h6"/></g><g class="page-mark"><path d="M4 2h8l4 4v12H4ZM12 2v5h4M7 10h6M7 13h4"/></g><g class="ink-mark"><circle cx="10" cy="10" r="7.5"/><path fill="currentColor" stroke="none" d="M10 2.5a7.5 7.5 0 0 0 0 15Z"/></g></svg>
+        <select id="theme"></select>
+      </label>
+      <button id="exportToggle" class="primary" aria-controls="downloads" aria-expanded="false"></button>
+    </div>
+  </header>
+  <div id="downloads" hidden>
+      <select id="exportPaint"></select>
+      <button id="bundle" class="primary" aria-describedby="exportNote"></button>
+      <div class="single-files">
+        <button id="svg">SVG ↓</button><button id="png">PNG ↓</button>
+        <button id="figureMd">MD ↓</button><button id="wiki">Wiki ↓</button><button id="markdown">Mermaid ↓</button>
+      </div>
+      <small id="exportNote"></small>
+  </div>
+  <article>
+    <div id="downloadNotice">
+      <p id="downloadStatus" role="status"></p>
+      <button id="dismissDownload" type="button">×</button>
+    </div>
+    <div class="controls">
+      <select id="layout"></select>
+      <div class="find">
+        <input type="search" id="search" autocomplete="off" aria-controls="results" spellcheck="false">
+        <div hidden id="results"><small id="matches" role="status"></small></div>
+      </div>
+      <button id="filterToggle" class="fold" aria-controls="filters" aria-expanded="false"></button>
+      <div id="filters">
+        <select id="relation"></select>
+        <select id="trust"></select>
+        <label id="selfOption"><input type="checkbox" id="hideSelf"><span id="selfLabel"></span></label>
+      </div>
+      <button id="recall" hidden></button>
+      <div class="switch">
+        <button id="map"></button><button id="list"></button>
+      </div>
+    </div>
+    <div class="board">
+      <div id="stage">
+        <div class="status">
+          <span id="mode"></span><button id="back"></button><button id="reset"></button><button id="whole"></button>
+          <span id="counts" aria-live="polite"></span>
+          <button id="more"></button>
+          <div id="spaceTools" hidden>
+            <select id="pullMode"></select>
+            <button id="orbit" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" stroke-opacity=".42"/><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-32 12 12)" stroke-opacity=".7"/>
+              <line x1="12" y1="12"/><line x1="12" y1="12"/><line x1="12" y1="12"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/>
+            </svg><span></span></button>
+            <button id="roll" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M17 7A7.5 7.5 0 1 0 17 13M17 2v5h-5M5.5 12.5l9-5"/></svg><span></span></button>
+            <button id="quarter"><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M3 16V4h10m-5 5h8v7H8zM11 1l3 3-3 3"/></svg>90°</button>
+            <button id="sideView" hidden></button>
+            <output id="angles" hidden></output>
+            <button id="front"></button><button id="restorePoints" hidden></button>
+          </div>
+          <div class="zoom">
+            <button id="smaller">−</button><button id="fit"></button><button id="bigger">+</button>
+            <details id="zoomSettings">
+              <summary>
+                <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5">
+                  <path d="M3 6h3m5 0h6M3 14h6m5 0h3"/>
+                  <circle cx="8.5" cy="6" r="2.4"/><circle cx="11.5" cy="14" r="2.4"/>
+                </svg>
+              </summary>
+              <div class="zoom-panel">
+                <div><strong id="zoomTitle"></strong><button id="zoomReset" type="button"></button></div>
+                <div id="zoomDevice"><label id="zoomInputLabel" for="zoomInput"></label><select id="zoomInput"></select></div>
+                <div><label id="zoomSpeedLabel" for="zoomSpeed"></label><output id="zoomValue" for="zoomSpeed"></output></div>
+                <input type="range" id="zoomSpeed" min="25" max="200" step="5" value="100">
+                <p id="zoomHelp"></p>
+              </div>
+            </details>
+          </div>
+          <button id="expand" aria-pressed="false">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3H8M12 3H17V8M17 12V17H12M8 17H3V12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </button>
+        </div>
+        <div class="caption-line">
+          <p id="caption"></p>
+          <button id="compare" aria-expanded="false" aria-controls="comparison" hidden></button>
+        </div>
+        <section id="comparison" aria-labelledby="compare" hidden>
+          <p id="compareNote"></p>
+          <div id="viewOptions"></div>
+          <div id="viewLimits"></div>
+        </section>
+        <div id="viewport" tabindex="0"><div id="paper"></div></div>
+        <div id="activityLine" hidden></div>
+        <div id="shortcuts" hidden></div>
+        <div id="tip" aria-hidden="true" hidden></div>
+        <div id="key"></div>
+      </div>
+      <aside id="rail">
+        <div id="tabs">
+          <button id="evidenceTab" aria-controls="evidencePane"></button>
+          <button id="adjustTab" aria-controls="adjustPane"></button>
+          <button id="groupsTab" aria-controls="groupsPane"></button>
+        </div>
+        <section id="evidencePane">
+        <button id="backToGraph"></button>
+        <div id="inspector"></div>
+        <div id="scope">
+          <button class="primary" id="center"></button>
+          <select id="direction"></select><select id="depth"></select>
+          <button id="route"></button>
+          <button id="shared" hidden></button>
+          <p id="routeInfo"></p>
+        </div>
+        <div id="connections"></div>
+        </section>
+        <section id="adjustPane" hidden>
+          <div id="tuningTools">
+            <div class="preset"><label id="presetLabel" for="preset"></label><select id="preset"></select><button id="resetTune"></button></div>
+            <small id="largeHint" hidden></small>
+            <div id="adjustments"></div>
+            <div id="pinHelp"><p id="pinText"></p><button id="unpin"></button></div>
+          </div>
+          <div id="switchNetwork"><p id="switchHint"></p><button id="openNetwork" class="primary"></button></div>
+          <div class="recipes"><button id="saveStyle"></button><button id="loadStyle"></button>
+            <input type="file" id="styleInput" accept=".json" hidden>
+            <small id="styleNote" role="status"></small>
+          </div>
+        </section>
+        <section id="groupsPane" hidden>
+          <p id="groupIntro"></p>
+          <div class="group-tools"><button id="showAll"></button><button id="hideAll"></button></div>
+          <input type="search" id="groupSearch" autocomplete="off" spellcheck="false">
+          <div id="members"></div>
+          <button id="moreGroups"></button>
+        </section>
+      </aside>
+    </div>
+  </article>
+  <div role="status" id="feedback"></div>
+  <details id="notes"><summary></summary><ol></ol></details>
+  <footer id="hint"></footer>
+</main>
+<script type="application/json" id="payload">{{DATA}}</script>
+<script type="module">{{SCRIPT}}</script>
+</body>
+</html>

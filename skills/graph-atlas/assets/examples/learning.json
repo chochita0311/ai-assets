@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "lang": "en",
+  "view": "map",
+  "title": "Did the order fail when the response timed out?",
+  "summary": "Two synthetic sessions cite the same order log. Delivery failed after the order was saved. A retry with the same key and body returned the original order ID.",
+  "nodes": [
+    {"id": "s1", "label": "01  Response timeout", "kind": "session", "source": "Synthetic session A · message 03", "detail": "The wait ended five seconds after the user pressed the payment button."},
+    {"id": "s2", "label": "02  Order retry", "kind": "session", "source": "Synthetic session B · message 08", "detail": "The retry used the same key and body and returned the previous order ID."},
+    {"id": "log", "label": "Order 42 log", "kind": "source", "source": "Synthetic log · events 7–9", "detail": "The log shows one save, failed response delivery and a lookup of the original order using the same key and body."},
+    {"id": "commit", "label": "Saving and sending are separate", "kind": "concept", "source": "Synthetic session A · message 06", "detail": "An order may have been saved even if the user never received a response."},
+    {"id": "reuse", "label": "Reuse requires the same key and body", "kind": "concept", "source": "Synthetic session B · message 11", "detail": "This example allows reuse of a stored result only if both the request key and the body match. There is no trace of a request with a different body."},
+    {"id": "check", "label": "Are concurrent requests safe?", "kind": "question", "source": "Synthetic review note · question 2", "prompt": "Two successive requests with the same key and body created one order. Can the result be reused if only the body changes? Will the system prevent duplicates if identical requests arrive at the same time?", "detail": "A different body rules out reuse. The two sessions only show sequential retries. For simultaneous requests, check for serialization by key or a uniqueness constraint that prevents duplicate orders."}
+  ],
+  "edges": [
+    {"from": "s1", "to": "log", "label": "cites", "status": "observed", "source": "Synthetic session A · message 03"},
+    {"from": "s2", "to": "log", "label": "cites", "status": "observed", "source": "Synthetic session B · message 08"},
+    {"from": "log", "to": "commit", "label": "supports", "status": "observed", "source": "Synthetic log · events 7–8", "detail": "Response delivery failed after the order was saved."},
+    {"from": "log", "to": "reuse", "label": "illustrates", "status": "observed", "source": "Synthetic log · event 9", "detail": "The second request used the same key and body and received the original ID. Message 11 in session B states the rule."},
+    {"from": "reuse", "to": "check", "label": "raises", "status": "inferred", "source": "Synthetic review note · question 2", "detail": "Sequential retries cannot establish what happens under concurrency."}
+  ]
+}

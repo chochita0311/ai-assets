@@ -1,0 +1,7 @@
+from,to,value
+Web,Basket,80
+Mobile,Basket,40
+Basket,Checkout,90
+Basket,Exit,30
+Checkout,Paid,75
+Checkout,Exit,15

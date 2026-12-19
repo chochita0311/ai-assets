@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "lang": "en",
+  "view": "map",
+  "title": "Was the order saved before the timeout?",
+  "summary": "The synthetic trace records a save three seconds before the timeout. The retry returned the same order ID.",
+  "nodes": [
+    {
+      "id": "submit",
+      "label": "Request received",
+      "kind": "event",
+      "at": "2026-02-03T09:00:00Z",
+      "source": "Synthetic order trace · event 1"
+    },
+    {
+      "id": "save",
+      "label": "Order saved",
+      "kind": "event",
+      "at": "2026-02-03T09:00:02Z",
+      "source": "Synthetic order trace · event 2"
+    },
+    {
+      "id": "stop",
+      "label": "Client timed out",
+      "kind": "event",
+      "at": "2026-02-03T09:00:05Z",
+      "source": "Synthetic order trace · event 3"
+    },
+    {
+      "id": "retry",
+      "label": "Same key submitted",
+      "kind": "event",
+      "at": "2026-02-03T09:00:08Z",
+      "source": "Synthetic order trace · event 4"
+    },
+    {
+      "id": "lookup",
+      "label": "Order ID reused",
+      "kind": "event",
+      "at": "2026-02-03T09:00:09Z",
+      "source": "Synthetic order trace · event 5"
+    }
+  ],
+  "edges": [
+    {
+      "from": "submit",
+      "to": "save",
+      "label": "next event",
+      "source": "Synthetic order trace · events 1–2",
+      "status": "observed"
+    },
+    {
+      "from": "save",
+      "to": "stop",
+      "label": "next event",
+      "source": "Synthetic order trace · events 2–3",
+      "status": "observed"
+    },
+    {
+      "from": "stop",
+      "to": "retry",
+      "label": "next event",
+      "source": "Synthetic order trace · events 3–4",
+      "status": "observed"
+    },
+    {
+      "from": "retry",
+      "to": "lookup",
+      "label": "next event",
+      "source": "Synthetic order trace · events 4–5",
+      "status": "observed"
+    }
+  ]
+}

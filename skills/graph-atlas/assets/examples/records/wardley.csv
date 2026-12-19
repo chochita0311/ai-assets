@@ -1,0 +1,7 @@
+id,label,stage,visibility,parents,relation
+need,Receive an order,1,100,,
+track,Delivery estimate,2,83,need,needs
+store,Order tracking,3,65,track,needs
+route,Routing logic,2,45,track,needs
+carrier,Carrier feed,3,30,store|route,needs
+hosting,Hosting,4,9,store|route,needs

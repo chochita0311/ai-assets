@@ -1,0 +1,29 @@
+{
+  "projection_version": "localbrain.workflow-focus.v1",
+  "status": "ready",
+  "selected_episode_key": "case-a",
+  "episodes": [
+    {
+      "episode": {
+        "session_id": "demo",
+        "episode_key": "case-a",
+        "display_title": "Review retry behavior",
+        "observed_start_at": "2026-02-03T09:15:00Z"
+      },
+      "evidence_groups": [
+        {
+          "source_family": "local-context",
+          "items": [
+            {
+              "identity": "checkout.md",
+              "evidence_key": "demo:1",
+              "evidence_kind": "user_mention",
+              "authority": "observed"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

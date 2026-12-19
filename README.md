@@ -92,6 +92,7 @@ separate merge that preserves its existing instructions and settings; see the
 - [docs-shaping](skills/docs-shaping/SKILL.md): reshape document composition while preserving meaning
 - [docs-structuring](skills/docs-structuring/SKILL.md): organize layered repository documentation and ownership
 - [gh-review-pr](skills/gh-review-pr/SKILL.md): review, draft, audit, refresh, publish, or safely maintain frozen-snapshot GitHub PR reviews with verified inline threads
+- [graph-atlas](skills/graph-atlas/SKILL.md) — review source relationships, trace code changes, explore local graphs or draw a specific diagram or quantitative chart for Markdown and Confluence
 - [init-design](skills/init-design/SKILL.md): derive a durable design constitution from an initial source set
 - [maintain-context-freshness](skills/maintain-context-freshness/SKILL.md): audit and safely maintain context freshness without erasing unique evidence
 - [pr-descriptor](skills/pr-descriptor/SKILL.md): create and evaluate evidence-based pull request artifacts, and safely apply explicitly requested description updates

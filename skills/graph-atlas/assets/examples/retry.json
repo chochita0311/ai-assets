@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "lang": "en",
+  "view": "sequence",
+  "title": "Where does the system prevent a duplicate order?",
+  "summary": "In this synthetic exchange the app retries with the same key and body. The API looks up the original order on the second request.",
+  "nodes": [
+    {"id": "app", "label": "Shopping app", "kind": "client", "source": "Synthetic scenario · app"},
+    {"id": "api", "label": "Order API", "kind": "service", "source": "Synthetic scenario · server"},
+    {"id": "db", "label": "Order store", "kind": "store", "source": "Synthetic scenario · store"}
+  ],
+  "edges": [
+    {"from": "app", "to": "api", "label": "Order request · key A", "status": "observed", "source": "Synthetic trace · 01"},
+    {"from": "api", "to": "db", "label": "Save key A with the order", "status": "observed", "source": "Synthetic trace · 02"},
+    {"from": "db", "to": "api", "label": "Order 42 saved", "status": "observed", "source": "Synthetic trace · 03"},
+    {"from": "api", "to": "api", "label": "Log failed response delivery", "status": "observed", "source": "Synthetic trace · 04"},
+    {"from": "app", "to": "api", "label": "Retry with same key and body", "status": "observed", "source": "Synthetic trace · 05"},
+    {"from": "api", "to": "db", "label": "Look up key A", "status": "observed", "source": "Synthetic trace · 06"},
+    {"from": "db", "to": "api", "label": "Return existing order 42", "status": "observed", "source": "Synthetic trace · 07"},
+    {"from": "api", "to": "app", "label": "Confirm order 42", "status": "observed", "source": "Synthetic trace · 08"}
+  ]
+}

@@ -1,0 +1,8 @@
+label,state,group
+Define retry rules,Planned,Platform
+Document refunds,Planned,Support
+Simplify checkout,In progress,Client
+Add metrics,In progress,Platform
+Check accessibility,Review,Quality
+Publish order schema,Done,Design
+Create fixtures,Done,Quality

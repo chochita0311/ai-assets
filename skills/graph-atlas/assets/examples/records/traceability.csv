@@ -1,0 +1,8 @@
+id,label,kind,parents,relation
+retry,Safe retries,requirement,,
+cancel,Allow cancellation,requirement,,
+key,Request key,design,retry,specified by
+api,Retry handler,implementation,key,implemented by
+undo,Cancel endpoint,implementation,cancel,implemented by
+race,Concurrent requests,test,api,checked by
+repeat,Duplicate key,test,api,checked by

@@ -1,0 +1,26 @@
+[
+  {
+    "left": {
+      "path": "checkout.md",
+      "line": 3
+    },
+    "right": {
+      "path": "retry.md",
+      "line": 3
+    },
+    "term": "Repeat purchase",
+    "reason": "Both describe reuse of an earlier result by identifier. Verify the scope of the retry."
+  },
+  {
+    "left": {
+      "path": "checkout.md",
+      "line": 3
+    },
+    "right": {
+      "path": "capacity.md",
+      "line": 3
+    },
+    "term": "Concurrent deduplication",
+    "reason": "Check whether the tests confirm that simultaneous orders are safe."
+  }
+]

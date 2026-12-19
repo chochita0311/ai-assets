@@ -1,0 +1,8 @@
+id,label,kind,group,parents,relation
+start,Place order,start,Customer,,
+check,Check inventory,process,Store,start,order
+ok,In stock?,decision,Store,check,result
+pick,Pick items,process,Warehouse,ok,yes
+cancel,Issue refund,process,Store,ok,no
+ship,Send tracking,process,Warehouse,pick,packed
+end,Receive update,end,Customer,cancel|ship,notify

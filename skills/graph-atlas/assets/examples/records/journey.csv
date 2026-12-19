@@ -1,0 +1,5 @@
+label,action,touchpoint,value,pain
+Discover,Search for a jacket,Search,1,
+Compare,Review sizes,Product page,0,Missing size chart
+Pay,Retry payment,Checkout,-2,Unclear timeout
+Receive,Open the parcel,Delivery,2,

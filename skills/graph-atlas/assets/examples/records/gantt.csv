@@ -1,0 +1,6 @@
+id,label,group,start,end,parents,relation
+spec,Confirm scope,Design,2026-02-02,2026-02-04,,
+api,Build endpoint,Platform,2026-02-05,2026-02-10,spec,precedes
+ui,Prepare receipt UI,Client,2026-02-05,2026-02-08,spec,precedes
+test,Run integration tests,Quality,2026-02-11,2026-02-13,api|ui,precedes
+release,Release,Platform,2026-02-16,2026-02-16,test,precedes
