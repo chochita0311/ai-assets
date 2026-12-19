@@ -49,7 +49,7 @@ Produce a documentation system with these properties:
 4. Reorganize by moving or rewriting content into the owning doc.
 5. Add cross-links where they materially improve context discovery.
 6. Track the changes explicitly as `before -> after`.
-7. Validate the result with the checklist.
+7. Follow affected reader and agent routes to the intended content, then validate the result with the checklist.
 
 ## Operating Modes
 
@@ -103,7 +103,7 @@ When content roles are mixed, identify the retained owners and any unresolved de
 
 For a full pass, expand the relevant parts into:
 - operating mode used (`incremental` or `restructure`)
-- review coverage and any limits
+- review coverage, including the routes verified and any limits
 - doc-role map
 - ownership changes
 - `before -> after` structure summary

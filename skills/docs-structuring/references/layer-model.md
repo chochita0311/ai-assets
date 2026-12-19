@@ -11,7 +11,7 @@ Use this model to assign documentation responsibility.
 ## Overview Layer
 - Purpose: explain what the repository is and how to use it.
 - Typical file: `README.md`
-- Should contain: concise overview, local usage, navigation to deeper docs.
+- Should contain: a concise current overview, local usage, and routes to deeper docs. Keep the conditions readers need to choose a route or act safely here. Link to the owner for changing details such as component settings and command variants.
 - Should not contain: detailed project policy or duplicated architecture guidance.
 
 ## Project Layer

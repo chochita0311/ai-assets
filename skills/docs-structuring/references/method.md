@@ -43,6 +43,12 @@ Use this file for the full document-structuring procedure.
 - When paired or delegated reviews are already authorized, share neutral discovery evidence and changed-fact context when available. Each reviewer still checks the decisive source passages and applies its own lens; another reviewer's conclusion is a lead, not verification. Keep explicitly requested independent discovery independent.
 - On a follow-up, recheck the changed findings, affected passages, and dependent references against the last reviewed state. Restart broader discovery when that baseline is stale or new evidence expands the impact, not merely because the skill was invoked again.
 
+### Verify the reader's route
+- For each affected task, identify the expected owner from the established documentation map and the reader's usual starting point. Include distinct human and agent entrances where they exist. If readers look up an item by name, check its own entry even when a global index or dated archive already reaches the material.
+- Follow the route within the authorized scope, including section anchors, and read the destination. Check that the label, identifier, subject, and promised role match the passage. A working link to a past observation can still misdirect someone seeking the current rule.
+- Compare the overview's current claims with the affected owners. When an item is replaced or retired, follow both names from the overview and any agent map. Keep needed historical lookups clearly dated or labeled, and route current use to the verified successor if one exists. Preserve local prerequisites when removing duplicated detail.
+- Check from the other direction as well. Account for each affected owner or retained source that readers need to find. If a normal route is missing or misleading, repair the smallest authorized pointer and retrace it. Keep intentional indirect routes and historical references. If the owner is unclear or the fix exceeds authority, report where the route fails and preserve the material.
+
 ### Finish at the evidence boundary
 - Stop when requested coverage is met, material findings are resolved or explicitly withheld/unresolved under the existing gates, and affected links and ownership have been checked. An unchanged result is valid.
 - If coverage cannot be completed, report the specific gap; do not silently narrow the task or describe unreviewed material as verified or stable. Keep evidence notes in the session unless an existing owner or user request requires an artifact.
@@ -207,6 +213,7 @@ Use this file for the full document-structuring procedure.
 - Record:
   - operating mode used
   - target, scope basis, and coverage (content-reviewed, mechanically checked, or only inventoried)
+  - for navigation findings, the entry, expected task, and destination actually reached after any repair, grouping equivalent routes
   - severity summary
   - structure changes
   - ownership changes

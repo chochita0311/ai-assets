@@ -85,7 +85,7 @@ Keep run-control state separate from document content.
 2. read the target's entrance and owner documents and select freshness-sensitive claims
 3. prioritize the selected claims by decision consequence, then freeze a bounded initial claim and source map
 4. expand only for sources that can change a named finding's disposition or confidence, recording checked and materially important unchecked sources without turning source inventory into the audit
-5. assign stable finding IDs and classify each atomic claim's freshness status, lifecycle role, disposition, and confidence
+5. separate claims by time, evidence and responsible actor, assign stable finding IDs and classify each atomic claim's freshness status, lifecycle role, disposition and confidence
 6. prove preservation before proposing condensation, archive, or deletion
 7. present the audit and wait for the review signal required by the mode
 8. apply only the smallest approved maintenance or disposal actions
@@ -151,7 +151,7 @@ For validation:
 
 - `Result` (`PASS`, `PASS WITH SUGGESTIONS`, or `FAIL`) evaluates whether the requested mode's checks and actions completed correctly; it does not grade the target's freshness.
 - `Target Outcome` summarizes the material target findings or applied effects for the requested mode.
-- `Evidence Coverage` (`complete`, `partial`, or `unavailable`) reports coverage of the selected material claims and their decision-required source map, not the percentage of files scanned.
+- `Evidence Coverage` (`complete`, `partial`, or `unavailable`) reports coverage of the selected claims and required sources for the requested time window. Distinguish a verified pending state from a missing source needed to decide a claim. See [Validate The Result](references/method.md#11-validate-the-result).
 - Target drift, unresolved findings, and partial `Evidence Coverage` do not by themselves lower `Result` when the requested mode completed correctly.
 
 ## Package Roles

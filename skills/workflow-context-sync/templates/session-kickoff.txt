@@ -26,5 +26,7 @@ source relationships:
 known facts:
 approval mode for this session: strict (default)|optional|skip
 explicit user request for optional or skip, if selected:
-pause for reconciliation confirmation: [after reconciling sources, apply the selected mode under "Reconciliation Approval Gate" in SKILL.md]
-independent downstream blockers:
+requested downstream action, if any:
+reconciliation review for that action: [apply "Reconciliation Approval Gate" in SKILL.md when applicable]
+independent blockers to saving or proceeding:
+user reply needed now: no|yes (decision and affected action)

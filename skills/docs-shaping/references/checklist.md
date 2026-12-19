@@ -6,7 +6,8 @@ Use this as the final quick validator after a document-shaping pass.
 - Was the target and starting scope inferred from the request and task evidence without requiring a special prompt or Git diff?
 - Was review breadth sufficient for the task, allowing whole-target discovery without a prior local defect or special request, while honoring whole-target requests and preservation needs rather than relying only on changed hunks?
 - Was reused evidence still current and applicable, with independent composition judgments preserved in paired reviews?
-- Did the report distinguish content review from inventories or mechanical checks, and state any coverage gaps without claiming unreviewed material was stable?
+- For whole-content reviews, was every in-scope passage read or matched to reviewed text with local variations checked?
+- Did the report distinguish content review from inventories or mechanical checks and identify any gaps and their effect on the conclusions?
 - Was restructuring actually necessary?
 - If no meaningful improvement was available, was the document left unchanged?
 - Before editing, was a concrete obstructed reader task or likely misreading identified rather than only a potentially cleaner presentation?
@@ -18,7 +19,8 @@ Use this as the final quick validator after a document-shaping pass.
 - Was the intervention classified before editing from its complete planned surface area, counting source sections whose claims were synthesized or reframed rather than only destination sections edited?
 - If a high-risk `major` intervention was not explicitly authorized, was that intervention withheld before the affected material was mutated and a concise change map provided instead?
 - If a high-risk `major` intervention was explicitly authorized, did the report name the authorization basis and pre-edit preservation inventory, were the inventoried unique content and constraints preserved, and were any requested tradeoffs kept explicit?
-- Is the new structure easier to follow than the original?
+- Is the result easier to follow, with each distinct topic, choice and exception still findable after consolidation?
+- Does an intake artifact support the requested use, including step order, conditions and results for repeatable procedures?
 - Do headings now match the content they own?
 - Are current explanation, active work, and dated evidence distinguishable without making work history look like guidance through heading changes?
 - Does each displayed execution identifier or technical value serve the reader here, while necessary compatibility, identifier-format, and reproduction details remain exact?

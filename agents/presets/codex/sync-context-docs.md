@@ -27,8 +27,14 @@ task-owned temporary directory, never as another durable documentation destinati
 After destination confirmation, review and consolidate everything covered in this session from start
 to finish: work performed, discussions, decisions and their rationale, findings, and verification
 results. Preserve all relevant details and distinguish completed work from unresolved or deferred
-items. Reconcile the session's outcomes with actual implementation, changes, and available evidence;
-retain material conflicts and uncertainty explicitly.
+items. Reconcile the outcomes with actual implementation, changes and available evidence. Identify
+the revision, environment and time that matter for each material claim. Check current behavior
+against the intended implementation and deployment against operational evidence. Verify the unit
+of each quantity against its source. Before extending a limit from one step to a whole operation,
+check how the steps combine. A replay of an older revision shows how it behaved under the replay
+conditions. A failed check can still disprove a claim. Correct it where the observed result is
+decisive. For checks that could not run or left gaps, seek direct evidence within scope and leave
+unsupported claims open. Preserve failed checks, material conflicts and uncertainty.
 
 Distinguish verified observations, reviewer judgments, agreed requirements and decisions, and
 required follow-up. Treat previous assistant or subagent reviews as dated evidence with their scope,
@@ -36,7 +42,9 @@ conditions, and current disposition. Reconcile review recommendations with the a
 and evidence limits before adopting them as implementation duties or release blockers. Apply the
 latest relevant corrections and withdrawals available at synchronization time to dependent
 current-state documents and next actions. Preserve earlier observations as dated history, and
-distinguish a code fix from a corrected interpretation or withdrawn finding.
+distinguish a code fix from a corrected interpretation or withdrawn finding. Separate completed
+handoffs from remaining work. Keep each follow-up with its evidenced owner and trigger, and leave
+uncertain responsibility open.
 
 Read the confirmed target's entrance and ownership guidance. Update the owning documents and records
 where needed, including a necessary new owner-specific record only when its creation is already
@@ -47,17 +55,26 @@ proposals. Consulting a skill does not by itself require a new approval checkpoi
 strict/pending record; preserve actual existing approval requirements and unresolved decisions.
 
 Have two read-only subagents independently review the consolidated material and relevant
-documentation: one using $docs-structuring for ownership, organization, and duplication; the other
-using $docs-shaping for clarity, coherence, and meaning preservation. Give both the confirmed
-destinations, planned files, review scope, relevant session context, and source references needed to
-verify completeness and accuracy. They may inspect relevant evidence beyond the planned files, but
-must not edit files or expand the write boundary.
+documentation. Prepare one compact, neutral brief with confirmed destinations, planned files, scope,
+relevant session context and decisions, source locations, revision, environment, time and evidence
+limits. Point both to accessible material, including the draft, inventory and valid checks. Include
+necessary excerpts when the reviewers lack access. Ask each reviewer a distinct question without
+prescribing a verdict. Neither reviewer may edit files or expand the write boundary.
 
-Evaluate their findings against the session evidence and agreed requirements. The primary agent
-applies only necessary, authorized document revisions within the confirmed boundary, updating the
-planned file list when a relevant owning document or required derived file is discovered. Recheck
-target content before writing; reconcile concurrent changes rather than overwriting them, and
-preserve unrelated changes. Avoid unnecessary restructuring.
+- Use $docs-structuring to check ownership, organization and duplication by following the affected
+  reader and agent routes from the overview to the responsible documents.
+- Use $docs-shaping to try the reader's task against the text and check clarity, coherence and
+  preservation of distinct questions, conditions and exceptions.
+
+Each reviewer must inspect decisive passages independently, flag a mistaken baseline and follow
+gaps or conflicts beyond the planned files when needed. On follow-up, reuse unchanged work and
+recheck affected claims and dependencies.
+
+Evaluate findings against the session evidence and agreed requirements even when both reviewers
+agree. The primary agent applies only necessary, authorized revisions within the confirmed
+boundary. Update the planned file list when a relevant owner or required derived file is discovered.
+Recheck target content before writing, reconcile concurrent changes and preserve unrelated changes.
+Avoid unnecessary restructuring.
 
 Verify the final documents for accuracy, completeness, consistency with the session's outcomes,
 links, and status. If code changed during the session, check the relevant code-review and test

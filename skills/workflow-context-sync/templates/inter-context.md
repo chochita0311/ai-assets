@@ -28,7 +28,7 @@ workflow name:
 branch purpose:
 current goal:
 
-reconciliation review history (historical evidence, not current-session authority):
+reconciliation review history (omit if empty, retain prior entries as historical evidence only):
 - review session:
   review date:
   reconciliation scope:
@@ -68,7 +68,7 @@ reconciliation review history (historical evidence, not current-session authorit
       claim:
   status: aligned|conflict|open
   working assumption:
-  follow-up target:
+  follow-up target, owner and recheck condition (if applicable):
 
 ## Confirmed Facts
 

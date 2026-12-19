@@ -10,7 +10,7 @@ For a bounded or unchanged pass, use a compact result instead (see the closing e
 - `incremental`
 
 ## Review Coverage
-- Reviewed the five documents below and checked affected ownership pointers; this is not a semantic audit of every other repository document.
+- Reviewed the five documents below. After the edits, both AI entrances led to the setup instructions in `README.md`. Following its payments link reached the package flags in `packages/payments/README.md`. Other packages were outside this review.
 
 ## Doc-Role Map
 | File | Role | Owner Level | Current Problems | Planned Action |

@@ -114,6 +114,8 @@ Choose priority per claim domain. Examples:
 - plans express intent and expected work, not completed reality
 - historical notes prove what was known at a time, not what remains true now
 
+Separate what was checked then from what can be checked now. A dated result can establish the earlier check within its recorded scope even after temporary inputs disappear. If reproduction is requested, assess the inputs and ability to rerun separately. An older replay cannot establish current behavior. A failed check on the intended version may directly contradict a claim. Classify the observed result by its scope and authority. For anything the check could not establish, look for direct evidence within scope and leave unsupported claims open.
+
 Avoid refreshing every linked external source. Refresh only what can change the disposition or confidence of a material claim.
 
 Before opening an additional source, name the existing finding or prospective material claim it could affect and how it could change the disposition or confidence. If that impact cannot be stated, do not open the source merely to increase coverage.
@@ -145,7 +147,9 @@ Choose the status in this order:
 5. use `unverified` when a material current claim cannot be decided because required evidence was not checked or is unavailable
 6. otherwise use `aligned` for the claimed scope
 
-Do not let a time-scoped parent label settle its child claims. For example, an expired schedule heading may need reclassification while the actions beneath it remain active or unverified. Likewise, narrow completion evidence does not close a broader task or responsibility; split the scope first.
+Do not let a time-scoped parent label settle its child claims. For example, an expired schedule heading may need reclassification while the actions beneath it remain active or unverified.
+
+Judge completion against each actor's obligation. Check what was delivered, whether acceptance was required and evidenced, and who owns the next action. Close only the supported portion. Keep separate duties such as a required signature active. A recipient's unfinished work does not reopen the sender's completed task. Record an unknown owner or missing trigger as a gap without assigning it to the user.
 
 Assign one lifecycle role:
 
@@ -263,6 +267,7 @@ For every mode, confirm:
 - reusable learning and operational guidance remain discoverable
 - historical and superseded material retains provenance and scope
 - unresolved conflicts remain explicit
+- next actions still belong to the named actors across the overview, checklists and handoff within scope
 - links and owner pointers checked within scope remain valid
 
 Then validate the requested mode:
@@ -279,9 +284,13 @@ Report three separate fields:
   - `FAIL`: the mode could not complete safely or a performed action failed its validation
 - `Target Outcome`: the material drift, unresolved evidence, proposed maintenance, applied maintenance, or disposal effects found for the target
 - `Evidence Coverage`: coverage of the selected material claims and their decision-required source map
-  - `complete`: every decision-required source was checked and no material unchecked source could change a disposition or confidence level
-  - `partial`: useful evidence was checked, but at least one material source or scenario remains unchecked
-  - `unavailable`: required evidence could not be accessed or was insufficient to evaluate the material claims
+  - `complete`: the evidence covers every selected claim within the requested window and all decision-required sources and scenarios were checked
+  - `partial`: at least one selected claim can be assessed, but another lacks necessary evidence or a decision-required source or scenario remains unchecked
+  - `unavailable`: the accessible evidence is insufficient to assess any of the selected material claims
+
+Use the requested decision and cutoff even if the available records end earlier. A missing observation is a gap even if the entire source was read. Name the affected claim and missing evidence. An authoritative record that explicitly establishes a pending state can settle the status at the cutoff. Silence alone cannot establish that nothing happened.
+
+For example, a complete handoff record shows delivery accepted and a permit still undecided on Monday. With all required sources checked, coverage of Monday's handoff is `complete`. Keep the permit outcome open. If the request also asks for Tuesday's ruling and the required notice is missing, coverage is `partial`. For Tuesday's ruling alone, with no usable evidence, it is `unavailable`.
 
 Target drift is a normal audit finding and does not by itself make `Result` fail. Evidence coverage is not the percentage of files read in the target tree.
 

@@ -16,6 +16,8 @@ For an unchanged follow-up: "Rechecked the edited procedure and qualifying warni
 
 A request to check whether an expanded guide set still reads as a coherent whole can begin with whole-set exploration. It need not wait for a local defect or the words "full audit"; any resulting major rewrite still follows the existing approval boundary.
 
+For an incomplete set: "Read the policy and the common instructions on all six cards. Compared each card with the common text and checked both local exceptions. The export cuts off the last card's return procedure after step 2, so I could not verify whether its final steps preserve the deadline."
+
 ## Operating Mode Used
 - `reshape`
 
@@ -96,6 +98,9 @@ A failed probe to `/ready` is exempt. A failed user request to the same path mus
 - whether the implementation notes should eventually move to a separate reference doc if the file grows again
 
 ## Intake Example Notes
+
+For a repeat task, a useful report might read “Grouped the notes by operator goal. The guide shows how to check readiness, when to stop, and which output to hand off. I walked through both outcomes against the notes. No commands were run.” For an audit of the same notes, the order and source of each observation may be the primary result.
+
 - In `intake` mode, include:
   - the primary shaped artifact
   - any derived views, labeled explicitly

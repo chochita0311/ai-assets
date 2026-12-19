@@ -171,12 +171,12 @@ Avoid broad external refresh when existing evidence already decides the current 
 For each important claim:
 
 - capture the relevant source statements
-- apply the claim-domain source-priority rule
+- apply the claim-domain source-priority rule to the requested revision, environment and time. Distinguish a dated check from a current implementation, a deployment and the ability to repeat the check
 - mark `aligned`, `conflict`, or `open`
 - record the current working assumption
-- name the follow-up owner that can close any mismatch
+- identify the evidence that could close any mismatch, the responsible actor and when to recheck if known
 
-Do not blend conflicting sources into an apparently settled summary.
+Keep conflicts explicit. Separate a completed transfer from the recipient's work and any independent duty the sender retains. Carry that distinction into the next handoff. Do not turn every open fact into a task for the user or reopen a completed check solely because a temporary source is gone.
 
 ### 9. Update The Canonical Target
 
@@ -216,9 +216,11 @@ Show:
 - conflicts and open questions
 - working assumptions
 - files updated
-- user review status
+- any requested downstream action and its reconciliation review status, if applicable
 
-Apply the [Reconciliation Approval Gate](../SKILL.md#reconciliation-approval-gate) for the selected mode's proceed rule and review status. Record independent authority, target, or decision blockers separately; a waived review is not user confirmation.
+Apply the [Reconciliation Approval Gate](../SKILL.md#reconciliation-approval-gate) to the requested work. Separate the need for a reply now from open facts and future follow-up. For a summary or handoff alone, preserve actual review history without assigning a new review status. If the user later requests downstream work, apply the mode in force for that session and scope.
+
+When a reply is necessary, name the affected action and the exact confirmation or independent decision needed. For example, a missing destination can block a requested save even when reconciliation review has been waived. A status question alone requires neither a destination nor a confirmation.
 
 ### 11. Continue When The Gate Permits
 

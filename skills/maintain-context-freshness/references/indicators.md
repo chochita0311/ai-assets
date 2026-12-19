@@ -159,6 +159,7 @@ Check when claims depend on workflow state:
 - issue and pull request state
 - accepted scope and completion criteria
 - current owner, reviewer, blocker, due date, and next action
+- evidence of delivery or acceptance and any duties that continue after transfer
 - implementation completion versus formal closure
 - optional evidence collection versus a true blocker
 

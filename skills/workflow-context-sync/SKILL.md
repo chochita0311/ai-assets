@@ -166,7 +166,9 @@ Read [references/method.md](references/method.md) for detailed path resolution, 
 ## Reconciliation Approval Gate
 
 - Context reads, reconciliation, and approved target updates belong to this skill.
-- Present the reconciliation result before code edits, refactors, or downstream execution; apply the selected mode below to decide whether another user response is required.
+- A request to assess whether to contact someone or draft a message ends with the assessment or draft. A named channel or an open follow-up supplies no posting authority. For an explicitly requested send, check the target and authority separately and apply the downstream review mode below.
+- If the request ends with reconciliation or authorized context maintenance, finish that work without opening a downstream review. State that no reconciliation reply is needed. Keep any separate request for a decision, such as a required storage destination, explicit.
+- For requested code edits, refactors, or other downstream execution, present the reconciliation result first. Apply the selected mode below to decide whether another user response is required.
 - Default approval mode is `strict`.
 - `optional` or `skip` is allowed only when the user explicitly requests it for the current session.
 
@@ -192,10 +194,11 @@ Report:
 - resolved context home and namespace when used
 - canonical target and target kind, or `unresolved`
 - sources checked with observation dates or evidence windows and meaningful deltas
-- conflicts, open questions, and working assumptions
+- conflicts, open questions, working assumptions and any remaining actions with their known owners and triggers
 - files updated
 - consolidation disposition when relevant
-- current-session approval mode, user review status, and any independent downstream blocker
+- current-session approval mode, review status when the gate applies, and any independent blocker
+- whether the user needs to respond now and, if so, which decision each response would unblock
 - next-session handoff
 
 Do not claim persistence when only a session summary was produced.

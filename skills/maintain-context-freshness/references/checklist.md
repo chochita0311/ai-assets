@@ -23,7 +23,8 @@ Use this as the final yes-or-no pass.
 - Was every later source opened because it could change a named finding's disposition or confidence?
 - When applicable, were directly coupled reprocessing, rollback, recovery, status-closure, and target-owned freshness or disposal rules checked?
 - Are checked and important unchecked sources explicit?
-- Is the evidence date or observation window recorded?
+- Is the evidence date or observation window recorded, with prior verification, present ability to repeat it and current behavior distinguished where they differ?
+- After a handoff, are completed obligations, remaining duties and other owners' actions attributed correctly?
 - Were freshness status, lifecycle role, and action disposition kept separate?
 - Does each ledger row contain one atomic claim or a section with shared evidence and classifications?
 - For resources and pipelines, were declaration, configuration, deployment, population or ingestion, and actual use split when their evidence differed?
@@ -70,6 +71,7 @@ Use this as the final yes-or-no pass.
 - Are routine aligned evidence and non-material source inventories grouped instead of expanded into ledger rows?
 - Is every material signal surfaced during the bounded scan ledgered or explicitly excluded with a decision-relevant reason?
 - Are `Result`, `Target Outcome`, and `Evidence Coverage` reported separately with the correct referents?
+- Does coverage use the requested cutoff and distinguish a documented open state from a missing observation, even in a fully reviewed source?
 - If the requested mode completed correctly, did target drift, unresolved findings, or partial coverage avoid lowering `Result` by themselves?
 - If scope-control intervention was needed, is `Result` no better than `PASS WITH SUGGESTIONS`?
 

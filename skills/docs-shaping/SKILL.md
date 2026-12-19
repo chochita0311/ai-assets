@@ -84,11 +84,11 @@ Produce a document or document set with these properties:
 
 ## Workflow Summary
 
-1. Resolve the target and review scope from the request and available task evidence, then read for purpose, audience, genre, content roles, constraints, and hidden structure.
+1. Resolve the target and review scope from the request and task evidence. Identify what readers need to do or find, the audience, genre, content roles, constraints and hidden structure.
 2. Decide whether restructuring is actually necessary.
 3. Diagnose the composition failures that justify intervention.
 4. Apply the minimum effective reshaping.
-5. Validate that substance, force words, and exceptions were preserved in appropriate sections or retained owners.
+5. Trace the reader's task through the result. Check that distinct questions remain answerable and that substance, force words and exceptions survive in appropriate sections or retained owners.
 6. Check the result with the checklist.
 
 ## Adaptive Review Scope
@@ -149,7 +149,7 @@ When roles were mixed, state where meaningful material was retained and any unre
 
 For a full pass, expand the relevant parts into the following without empty sections. Always retain applicable major-intervention authorization/change-map disclosures and intake traceability, regardless of report length:
 - operating mode used (`reshape` or `intake`)
-- review coverage and any limits
+- review coverage and limits, distinguishing direct reading, verified repetition, and any gaps in a whole-document or whole-set review
 - necessity justification
 - intervention level when a full pass is being reported
 - withheld high-risk `major` change map when applicable

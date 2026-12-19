@@ -23,6 +23,7 @@ Use this as the final yes-or-no pass.
 - Does each source have a role and freshness state?
 - Are persisted source checks and deltas dated and scoped rather than described as checks from "this session"?
 - Are conflicts and open claims preserved instead of blended?
+- Do dated checks and current claims retain their own evidence, and do remaining actions stay with the responsible party after a handoff?
 - Were durable changes written only to their owning context artifacts?
 
 ## Boundaries
@@ -36,10 +37,12 @@ Use this as the final yes-or-no pass.
 - Was a session-only synthesis reported honestly as unsaved?
 - Was `strict` the default, with `optional` or `skip` selected only by the user for this session?
 - Did continuation and review status follow the selected mode without treating a waived review as confirmation?
+- Did a context-only request finish without a new downstream review, while preserving any actual decision needed to save or proceed?
 - Are persisted review modes, statuses, review basis, and blockers preserved with session, date, and reconciliation scope as historical evidence rather than current-session authority?
 - Were unchanged confirmations retained within their confirmed current-session scope?
 - Were independent authority, target, and blocking-decision requirements preserved in every mode?
-- Did the final report name the resolved target, files updated, and review status?
+- Did assessment or drafting stay within scope, and did an explicitly requested send follow its own authority and review conditions?
+- Did the report identify the target, files updated, applicable review status, and whether a user decision is needed now for a specific action?
 
 ## Consolidation
 

@@ -40,6 +40,11 @@ Use this file for the full document-shaping procedure.
 - When paired or delegated reviews are already authorized, reuse neutral discovery evidence and changed-fact context when available, while independently checking decisive passages for composition and preservation. Another reviewer's findings are leads, not proof. Keep explicitly requested independent discovery independent.
 - For a follow-up, review the edits and their effects on meaning, flow, and linked qualifications against the last reviewed state. Expand or restart when that baseline is stale or new evidence warrants it, not solely because the skill was invoked again.
 
+### Verify whole-document or whole-set coverage
+- For each requested property, compare the selected documents and sections with the passages actually examined. When reads are split or truncated, track the ranges returned and check for omitted files, missing sections, and gaps between reads.
+- For repeated material, read the common text in context, verify which passages match it, and inspect every variation and its local qualifications. Reuse only judgments that still apply in each context. Even an exact match to regenerated text needs a review of the meaning when that is in scope.
+- Read any remaining accessible passages in scope. Summarize direct reading, verified repetitions, mechanical checks, and any gaps in coherent groups. For unavailable material, identify the passage and which conclusion it prevents.
+
 ### Finish at the evidence boundary
 - Stop after the requested coverage, necessity decision, and applicable preservation checks are complete, with gated or uncertain interventions explicitly reported. A well-supported unchanged result is complete, not a reason to search for cosmetic work.
 - State any incomplete coverage instead of silently narrowing the request. Do not label material stable solely because it was not edited. Keep evidence notes session-local unless persistence is separately required.
@@ -64,7 +69,7 @@ Use this file for the full document-shaping procedure.
 ### 1. Read for substance first
 - Use the scope procedure above to choose the reading set; expand it whenever the following judgments require more context.
 - Read enough to identify:
-  - purpose
+  - what the reader needs to decide, learn, perform or verify
   - audience
   - document genre
   - content roles and reader needs, using the procedure above
@@ -130,6 +135,7 @@ Use this file for the full document-shaping procedure.
   - abrupt jumps between sections
   - appendix-like detail interrupting the main flow
   - headings that do not match the content beneath them
+  - formerly distinct questions or choices buried inside one example or summary
   - stable sections being dragged into churn by nearby edits
   - new structure being imposed where the existing structure is already sufficient
   - related files drifting into incompatible heading or section-label patterns without good reason
@@ -207,7 +213,7 @@ Use this file for the full document-shaping procedure.
 - In `intake` mode:
   - inventory the source set
   - separate canonical content, supporting material, and tentative fragments by their content roles
-  - group related fragments before drafting the target structure
+  - group fragments by the intended use of the result. For example, turn session notes into ordered instructions for a repeat task or a traceable chronology for an audit. Use a source index as the sole result only when finding sources is the goal.
   - preserve uncertainty when the source is incomplete or ambiguous
   - produce one clearly identified primary shaped artifact by default
   - do not force every source fragment into the main narrative
@@ -250,6 +256,9 @@ Use this file for the full document-shaping procedure.
   - avoid rewriting internal path language only to match the temporary output location
 
 ### 6. Validate preservation
+- Start from the reader's questions and follow the result without relying on the editor's memory. For revised material, compare with the earlier text and outline. Check that previously distinct topics, alternatives, exceptions and examples remain individually findable and understandable. One successful example cannot establish coverage of the others.
+- Treat a large drop in headings or length as a reason to inspect what was combined. Allow shorter text and fewer headings when the same tasks still work. Do not set a length quota or restore redundant sections to match a count.
+- For a procedure, walk through prerequisites, step order, applicable branches, stop conditions and the expected result or handoff using the supplied evidence. Keep copyable commands with their conditions when requested. Flag missing steps rather than inventing them. A walkthrough does not authorize execution or establish a live result.
 - Confirm:
   - all critical constraints remain
   - all explicit decisions remain
