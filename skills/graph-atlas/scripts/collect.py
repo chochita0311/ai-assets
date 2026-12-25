@@ -428,12 +428,20 @@ def focus(corpus, data, case):
         if episode["episode_key"] in keys:
             raise ValueError("Duplicate episode key")
         keys[episode["episode_key"]] = sid
-        detail = " · ".join(str(s) for s in (episode.get("lifecycle_state"),
+        branch = episode.get("git_branch")
+        if branch is not None and not isinstance(branch, str):
+            raise ValueError(f"Expected a branch name at episodes[{i}].episode.git_branch")
+        branch = (branch or "").strip()
+        workspace = episode.get("workspace_name")
+        detail = " · ".join(str(s) for s in (corpus.say("Workspace · {name}", name=workspace) if workspace else None,
+                                             corpus.say("Checkout ref · HEAD") if branch == "HEAD" else None,
+                                             episode.get("lifecycle_state"),
                                              episode.get("closure_reason"), episode.get("authority"),
                                              *changes.pop((episode["episode_key"], None), [])) if s)
         started = episode.get("observed_start_at")
         graph["nodes"].append(dict(id=sid, label=episode.get("display_title") or sid,
                                    kind="session", source=f"{locator} · episodes[{i}]",
+                                   **({"gitBranch": branch} if branch and branch != "HEAD" else {}),
                                    **({"at": started} if started else {}),
                                    **({"detail": detail} if detail else {})))
     selected = data.get("selected_episode_key")

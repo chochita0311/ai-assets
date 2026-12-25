@@ -29,7 +29,14 @@ function examples() {
     }
     const groups = join(root, "groups.csv");
     writeFileSync(groups, "label,group,value\nJan,East,10\nJan,West,20\nFeb,East,30\n");
+    const sessions = join(root, "sessions.json");
+    writeFileSync(sessions, JSON.stringify({ version: 1, view: "map", title: "Review", summary: "Test",
+      nodes: ["main", "feature/one", "feature/one", "main", "main"].map((gitBranch, i) => ({
+        ...nodes[i], gitBranch, kind: "session", label: i ? "Review " + i : "<Search> & Cart"
+      })), edges: [edges[0], edges[1], { ...edges[3], from: "n3" }] }));
     return {
+      Catalog: readFileSync(join(skill, "assets/catalog.html"), "utf8"),
+      Branches: render("branches", "model", sessions, "--layout", "constellation"),
       Route: render("route", "model", chain(42), "--layout", "constellation", "--limit", "42",
         "--focus", "n0", "--to", "n41"),
       Center: render("center", "model", chain(3), "--layout", "links"),
@@ -62,7 +69,57 @@ async function run(sources) {
     };
     const key = value => doc.activeElement.dispatchEvent(new win.KeyboardEvent("keydown",
       { key: value, bubbles: true, cancelable: true }));
+    if (name === "Catalog") {
+      const card = get("#line"), panel = get(".window"), image = get(".picture img");
+      card.querySelector(".open").click();
+      key("ArrowRight");
+      check(get("#name").textContent === card.nextElementSibling.querySelector(".type").textContent,
+        "Cannot browse immediately after opening an example");
+      key("ArrowLeft");
+      for (const paint of paints) {
+        get("#specimen .theme-trigger").click();
+        get("#reader-themes-" + paint).click();
+        await image.decode();
+        check(card.querySelector(".drawing").src === image.src && image.src === get("#export").href
+          && get("#export").download === "line-" + paint + ".svg", "Preview and SVG disagree");
+        check(get(".prompt").textContent.includes("--layout line --theme " + paint), "Wrong prompt theme");
+        const area = panel.getBoundingClientRect(), plot = image.getBoundingClientRect();
+        check(Math.abs(plot.left - area.left - (area.right - plot.right)) < 1
+          && Math.abs(2 * (plot.top - area.top) - (area.bottom - plot.bottom)) < 1, "Figure alignment");
+      }
+      for (let step = 0; step < 8; step++) get("#more").click();
+      panel.scrollTo(100, 80);
+      get("#data").click();
+      panel.scrollTo(0, 100);
+      get("#figure").click();
+      check(panel.scrollLeft === 100 && panel.scrollTop === 80, "Figure position lost");
+      get("#data").click();
+      check(panel.scrollTop === 100, "Source position lost");
+      return;
+    }
     check(get("#paper svg"), "Drawing missing");
+    if (name === "Branches") {
+      get('#paper [data-node="2"]').focus();
+      key("Enter");
+      for (const paint of paints) {
+        set("#theme", paint);
+        check(!/\bG\d+\b/.test(get("#paper svg").textContent), "Group IDs on the map");
+        const info = get("#inspector").textContent;
+        check(info.includes("Git branch · feature/one") && info.includes("<Search> & Cart (G1)"), "Wrong session context");
+        check(!get("#inspector search"), "Unescaped label");
+        get("#groupsTab").click();
+        set("#groupSearch", "feature/one", "input");
+        check(all(".groupRow").length === 1 && get(".representative").textContent === "<Search> & Cart", "Member lookup");
+        set("#groupSearch", "G2", "input");
+        check(get(".representative").textContent === "Review 3", "Local group ID lookup");
+        set("#groupSearch", "", "input");
+        get("#solo-1").click();
+        check(all("#paper .star").length === 3, "Isolating a named group");
+        get("#showAll").click();
+        check(all("#paper .star").length === 5, "Restoring named groups");
+      }
+      return;
+    }
     if (name === "Route") {
       for (const paint of paints) {
         set("#theme", paint);

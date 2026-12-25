@@ -257,6 +257,34 @@ class Snapshots(Sandbox):
         edge = graphify(corpus, data)["edges"][0]
         self.assertEqual((edge["from"], edge["to"], edge["status"]), ("X", "Y", "observed"))
 
+    def test_session_branches_are_observations_on_individual_sessions(self):
+        episodes = [dict(episode_key=str(i), session_id=i, display_title="Review", workspace_name=workspace,
+                         git_branch=branch)
+                    for i, (workspace, branch) in enumerate([
+                        ("First", "main"), ("First", "feature/one"), ("Second", "main"),
+                        ("Second", "HEAD"), ("Second", None), ("Second", " ")])]
+        data = {"projection_version": "localbrain.workflow-focus.v1", "status": "ready",
+                "episodes": [{"episode": e, "evidence_groups": []} for e in episodes],
+                "relations": [{"kind": "continues", "source_episode_key": "1", "target_episode_key": "0",
+                               "authority": "observed", "reasons": []}]}
+        corpus = Corpus(self.write("sessions.json", json.dumps(data)))
+        graph = focus(corpus, data, None)
+        validate(graph)
+        nodes = graph["nodes"]
+        self.assertEqual([n.get("gitBranch") for n in nodes], ["main", "feature/one", "main", None, None, None])
+        self.assertEqual({n["label"] for n in nodes}, {"Review"})
+        self.assertIn("First", nodes[0]["detail"])
+        self.assertIn("Second", nodes[2]["detail"])
+        self.assertIn("HEAD", nodes[3]["detail"])
+        self.assertEqual([(e["from"], e["to"], e["label"]) for e in graph["edges"]],
+                         [("session:1", "session:0", "continues")])
+        for bad in ({"gitBranch": "HEAD"}, {"gitBranch": 4}, {"kind": "event"}, {"group": "G1"}):
+            with self.assertRaises(ValueError):
+                validate({**graph, "nodes": [{**nodes[0], **bad}, *nodes[1:]]})
+        episodes[0]["git_branch"] = ["main"]
+        with self.assertRaisesRegex(ValueError, "git_branch"):
+            focus(corpus, data, None)
+
     def test_episode_authority_stale_source_and_shared_identity(self):
         corpus = Corpus(self.write("snapshot.json", "{}"))
 

@@ -1,4 +1,6 @@
-# View catalog
+# Diagram format coverage
+
+This table classifies 54 reference types as **Direct**, **Adapt** or **Defer**. Open the [offline diagram catalog](../assets/catalog.html) for sample data and prompts for each supported layout.
 
 Use this table to answer a request by name. The numbering follows the [Diagram Design gallery](https://github.com/cathrynlavery/diagram-design/blob/f2013f5efdaedc65706aaf4fecedce7687c1223e/skills/diagram-design/assets/index.html#L286) at a fixed revision. The [variant notes](https://github.com/cathrynlavery/diagram-design/blob/f2013f5efdaedc65706aaf4fecedce7687c1223e/README.md#L367) group box plots with scatter. Each row is a type of diagram. Individual marks, palettes and variants have no separate reference number.
 
@@ -34,7 +36,7 @@ The skill exposes **34 explicit layouts**. The [classic models](inputs-and-outpu
 | 22 | Bar | Direct | `bar` compares signed categories from a common zero. |
 | 23 | Waterfall | Direct | `waterfall` accumulates an ordered series of signed changes from zero. |
 | 24 | Treemap | Direct | `treemap` assigns positive areas, optionally partitioned by one grouping field. |
-| 25 | Heatmap | Direct | `heatmap` shows one value per row and column with explicit missing cells. |
+| 25 | Heatmap | Direct | `heatmap` marks missing intersections among the rows and columns present in the data. |
 | 26 | Line | Direct | `line` orders one numeric series by x or uses a declared ordinal sequence. |
 | 27 | Gantt | Direct | `gantt` draws inclusive dates and declared finish-to-start dependencies. |
 | 28 | Scatter | Direct | `scatter` shows numeric pairs. `boxplot` summarizes samples with interpolated quartiles. |

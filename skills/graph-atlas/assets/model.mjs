@@ -21,6 +21,12 @@ export function neighborhoodCounts(t, degree, links) {
     t(links === 1 ? "{0} link" : "{0} links", links)];
 }
 
+export function groupInfo(t, view, group) {
+  if (!group) return "";
+  if (view.layout !== "constellation") return t("Group G{0}", group);
+  return t("Representative · {0} (G{1})", view.rows[group - 1].representative.display, group);
+}
+
 export function stateName(graph, status) {
   const t = words(graph);
   return {
@@ -95,7 +101,10 @@ export function indexGraph(graph, formats = {}, requested = "auto") {
   }
   const nodes = new Map(graph.nodes.map((n, i) => [n.id, { ...n, number: i + 1 }]));
   const labels = distinctNames(nodes.values(), n => n.label);
-  for (const n of nodes.values()) n.display = labels.get(n.id);
+  for (const n of nodes.values()) {
+    n.display = labels.get(n.id);
+    if (n.gitBranch) n.detail = [words(graph)("Git branch · {0}", n.gitBranch), n.detail].filter(Boolean).join(" · ");
+  }
   const edges = graph.edges.map((e, i) => ({ ...e, index: i }));
   if (graph.view === "records") {
     for (const row of [...nodes.values(), ...edges]) {
@@ -457,10 +466,13 @@ export function readingGuide(graph, selection, includeCheck = true) {
     : arrows === "focus" ? t("Only selected links show arrows. Check the table for direction.")
     : t("Arrows follow links.");
   const oblique = selection.layout === "constellation" && selection.space?.tilted;
+  const grouping = selection.layout !== "constellation" ? t("G identifies estimated groups. Colors can repeat. ")
+    : selection.tuning?.groupLabels === false ? t("Groups are estimated. Colors can repeat. ")
+    : t("Bold names mark representatives of estimated groups. Colors can repeat. ");
   const network = (oblique
     ? t("Size depends on neighbors and perspective. Use Front to compare. ")
-    : t("Larger dots have more distinct neighbors. "))
-    + t("G identifies estimated groups. Colors can repeat. ") + direction;
+    : t("Dot size roughly reflects the number of distinct neighbors. "))
+    + grouping + direction;
   switch (selection.layout) {
     case "clusters":
       return network + t(" Circles enclose groups.");

@@ -276,7 +276,7 @@ function inspect(id, scroll = false, picked = []) {
     const facts = neighborhoodCounts(t, neighbors.size, touching.size);
     if (isNetwork(selection.layout)) {
       const point = positionsFor(selection).byId.get(id);
-      if (point?.group) facts.push(t("Group G{0}", point.group));
+      if (point?.group) facts.push(escape(groupInfo(t, selection, point.group)));
       if (point?.hop !== undefined) facts.push(t("Hop {0}", point.hop));
     }
     html += `<p class="facts">${t("In view")} · ${facts.join("  ·  ")}</p>`;
@@ -382,7 +382,7 @@ function activityStrip() {
   if (bar.hidden) return;
   const { hub, group, events, byTime } = space.bundle;
   const head = document.createElement("div");
-  head.innerHTML = `<button data-jump="${hub.number}" style="color:${groupColor(paint, group)}">G${group} · ${escape(hub.display)}</button>`;
+  head.innerHTML = `<button data-jump="${hub.number}" style="color:${groupColor(paint, group)}">${escape(hub.display)}</button>`;
   const origin = document.createElement("span");
   origin.textContent = hub.detail || t(events.length === 1 ? "{0} activity" : "{0} activities", events.length);
   const order = document.createElement("small");
@@ -413,7 +413,7 @@ function shortcuts() {
       ? `color:${landmarkInk(paint,color)};background:radial-gradient(closest-side,#ffffffdb,transparent 90%),radial-gradient(closest-side,${color} 80%,transparent)`
       : `background:${color}`;
     return `<button data-jump="${p.node.number}"><b style="${surface}">${"ABC"[rank - 1]}</b>`
-      + `<span>${escape(p.node.display)}<small>${leaderInfo(graph, p)}</small></span></button>`;
+      + `<span>${escape(p.node.display)}<small>${leaderInfo(graph, p, selection.layout)}</small></span></button>`;
   }).join("");
 }
 
@@ -531,7 +531,7 @@ function refresh(keepView = false) {
       g.setAttribute("role", "button");
       const item = key ? null : lookup(g.dataset.node || g.dataset.jump);
       const axis = g.dataset.axis && (g.dataset.axis === "row" ? t("From row") : t("To column"));
-      const title = key ? edgeName(g) : [axis, item.display, isRecords && item.detail].filter(Boolean).join(" · ");
+      const title = key ? edgeName(g) : [axis, item.display, item.gitBranch, isRecords && item.detail].filter(Boolean).join(" · ");
       g.setAttribute("aria-label", title);
       if (g.matches(".star")) {
         const native = g.querySelector(":scope > title");
@@ -719,7 +719,7 @@ function clearSearch() {
 function searchResult(item) {
   if (item.index === undefined) {
     return `<button class="result" data-jump="${item.number}"><span>#${item.number}</span>`
-      + `<span>${escape(item.display)}<small>${escape(item.source)}</small></span></button>`;
+      + `<span>${escape(item.display)}<small>${escape([item.gitBranch, item.source].filter(Boolean).join(" · "))}</small></span></button>`;
   }
   const ends = `${graph.byId.get(item.from).display} ${arrow(item)} ${graph.byId.get(item.to).display}`;
   const detail = [relationName(graph, item), stateName(graph, item.status), item.detail, item.source]
@@ -1065,8 +1065,9 @@ function showTip(event) {
   const area = $("stage").getBoundingClientRect(), box = g.querySelector(".node-dot").getBoundingClientRect();
   const label = g.querySelector(".map-label")?.getBoundingClientRect();
   const title = node.display.startsWith(`#${node.number} `) ? node.display : `#${node.number}  ${node.display}`;
-  tip.textContent = title + (point.group ? ` · G${point.group}` : "")
-    + " · " + neighborhoodCounts(t, point.degree, point.links).join(" · ");
+  const group = point.group && selection.layout !== "constellation" ? `G${point.group}` : "";
+  tip.textContent = [title, node.gitBranch, group, ...neighborhoodCounts(t, point.degree, point.links)]
+    .filter(Boolean).join(" · ");
   const w = tip.offsetWidth, h = tip.offsetHeight;
   const bounds = viewport.getBoundingClientRect();
   const occupied = [label, viewport.querySelector(`[data-caption-for="${node.number}"]`)?.getBoundingClientRect()]

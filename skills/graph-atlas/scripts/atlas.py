@@ -74,7 +74,7 @@ def validate(graph):
     ids = set()
     fields = {}
     for i, node in enumerate(graph["nodes"]):
-        check_fields(node, "id label kind source detail fields prompt at" + (" data" if rows else ""), f"nodes[{i}]")
+        check_fields(node, "id label kind source detail fields prompt at gitBranch" + (" data" if rows else ""), f"nodes[{i}]")
         for key in ("id", "label", "kind", "source"):
             clean_text(node[key], f"nodes[{i}].{key}")
         if node["id"] in ids:
@@ -82,6 +82,10 @@ def validate(graph):
         ids.add(node["id"])
         if "at" in node:
             check_time(node["at"])
+        if "gitBranch" in node:
+            branch = clean_text(node["gitBranch"], f"nodes[{i}].gitBranch")
+            if graph["view"] != "map" or node["kind"] != "session" or branch.strip() == "HEAD":
+                raise ValueError("gitBranch requires a named Git branch on a session in a map")
         if graph["view"] == "flowchart" and node["kind"] not in FLOW_ROLES:
             raise ValueError("Flowchart steps need kinds start, process, decision or end")
         if "detail" in node:

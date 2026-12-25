@@ -57,7 +57,7 @@ Required tools and permissions vary by skill.
 ### Research and visualization
 
 - **[research-sadr](skills/research-sadr/SKILL.md)** · Investigate open questions by testing competing explanations against evidence. Distinguish independent review from self-review and flag conclusions that still need an independent check.
-- **[graph-atlas](skills/graph-atlas/SKILL.md)** · Trace code changes and source relationships, explore local graphs, or produce diagrams and quantitative charts for Markdown and Confluence.
+- **[graph-atlas](skills/graph-atlas/SKILL.md)** · Trace code changes and source relationships, explore local graphs, or produce diagrams and quantitative charts for Markdown and Confluence. Open the [diagram catalog](skills/graph-atlas/assets/catalog.html) locally to browse offline. Install the [whole skill directory](skills/graph-atlas/) to use its prompts.
 
 ### Skill development
 

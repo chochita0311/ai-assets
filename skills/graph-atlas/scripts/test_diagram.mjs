@@ -593,6 +593,53 @@ test("resolution changes membership while ink, forces, repeated records and orde
   assert.equal(draw(g, coarse), draw(g, present(s, "paper", coarse.tuning)));
 });
 
+test("constellation names follow representatives before masking, not group numbers or visible rank", () => {
+  const g = model(["a", "b", "Search", "x", "y", "Cart", "alone"], [
+    ["a", "b"], ["b", "Search"], ["Search", "a"], ["Search", "Cart"],
+    ["x", "y"], ["y", "Cart"], ["Cart", "x"], ["b", "a"], ["b", "b"]
+  ]);
+  const s = select(g, { layout: "constellation" });
+  const full = present(s, "paper");
+  const group = full.memberships.get("a");
+  const other = full.memberships.get("Cart");
+  assert.notEqual(group, other);
+  assert.equal(full.rows[group - 1].representative.id, "Search");
+  assert.equal(full.rows.find(row => !row.group).representative, undefined);
+  for (const theme of ["night", "paper", "mono", "charcoal"]) {
+    const view = present(s, theme, tuning, [other, 0]);
+    assert.equal(positionsFor(view).byId.get("Search").degree, 2);
+    assert.equal(view.rows[group - 1].representative.id, "Search");
+    const svg = draw(g, view);
+    assert.doesNotMatch(svg, /\bG\d+\b|Cart/);
+    assert.equal(svg.match(/>Search<\/text>/g)?.length, 1);
+    assert.match(svg, /data-caption-for="3"/);
+    const files = companionFiles(g, view);
+    for (const file of ["figure.md", "mermaid.md", "wiki.txt"]) {
+      const body = files[file];
+      assert.ok(body.includes(`Representative · Search (G${group})`));
+      assert.doesNotMatch(body, /Cart|node\/x/);
+    }
+  }
+  const quiet = present(s, "mono", { ...tuning, groupLabels: false });
+  assert.doesNotMatch(draw(g, quiet), /class="group-name"|Bold names|\bG\d+\b/);
+  const representativesOnly = draw(g, present(s, "paper", { ...tuning, labels: 0 }));
+  assert.match(representativesOnly, /class="group-name"/);
+  assert.doesNotMatch(representativesOnly, /class="map-label"/);
+});
+
+test("a tied representative uses the node ID and retains its disambiguated source label", () => {
+  for (const ids of [["c", "a", "b"], ["b", "c", "a"]]) {
+    const base = model(ids, [["b", "a"], ["a", "c"], ["c", "b"]]);
+    const g = indexGraph({ ...base, nodes: base.nodes.map(n => ({ ...n, label: "<Search> & {1}" })) });
+    const node = g.byId.get("a");
+    assert.equal(node.display, `#${node.number} <Search> & {1}`);
+    const view = present(select(g, { layout: "constellation" }), "paper");
+    assert.equal(view.rows[0].representative, node);
+    assert.match(draw(g, view), /&lt;Search&gt;/);
+    assert.ok(companionFiles(g, view)["wiki.txt"].includes(`Representative · ${node.display} (G1)`));
+  }
+});
+
 test("masks preserve group IDs, suppress crossing links and survive into every evidence export", () => {
   const g = model(["a", "b", "c", "d", "e"], [["a", "b"], ["c", "d"], ["d", "c"], ["e", "e"]]);
   const s = select(g, { layout: "clusters" });

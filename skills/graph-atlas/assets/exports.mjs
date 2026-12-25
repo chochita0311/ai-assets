@@ -1,5 +1,5 @@
 /* Plain-text and editable companions for the same visible objects and relations. */
-import { arrow, counts, escape, layoutName, readingGuide, relationName, scopeLabel, solid, sourceSummary, stateName, viewCheck, words } from "./model.mjs";
+import { arrow, counts, escape, groupInfo, layoutName, readingGuide, relationName, scopeLabel, solid, sourceSummary, stateName, viewCheck, words } from "./model.mjs";
 import { matrixNotes } from "./matrix.mjs";
 
 const md = str => escape(str).replace(/[\\`*_[\]|~]|^[#+-](?= )/g, ch => "\\" + ch);
@@ -162,7 +162,8 @@ export function companionFiles(graph, selection) {
   wiki.push("", t("Sources in this view"));
   for (const n of selection.nodes) {
     const group = selection.memberships?.get(n.id);
-    const sourceInfo = [group ? `G${group}` : "", n.at, n.source, n.prompt, n.detail].filter(Boolean).join(" · ");
+    const membership = selection.layout === "constellation" ? groupInfo(t, selection, group) : group ? `G${group}` : "";
+    const sourceInfo = [membership, n.at, n.source, n.prompt, n.detail].filter(Boolean).join(" · ");
     wiki.push(`${name(n.id)} · ${sourceInfo}`);
     rows.push(`- **${md(name(n.id))}** · ${md(sourceInfo)}`);
     for (const col of n.fields || []) {

@@ -10,7 +10,7 @@ State whether the task ends at a recommendation, analysis, a named diagram or au
 
 1. **Analysis** selects only the evidence needed. Bound extraction by the requested sources and distinguish explicit facts, reviewed links and unresolved candidates. A supplied model can skip collection.
 2. **Model** keeps IDs, direction, times, hierarchy, states, quantities, units and evidence together. A node label is never an identity key across sources.
-3. **Visualization** validates the fields and topology needed by the chosen representation. Use the [catalog](view-catalog.md) to reuse a layout only when the semantics match. Keep filtering and presentation limits out of the analysis.
+3. **Visualization** validates the fields and topology needed by the chosen representation. Use the [format coverage table](view-catalog.md) to reuse a layout only when the semantics match. Keep filtering and presentation limits out of the analysis.
 4. **Theme** colors the same representation. Compare object bounds, line endpoints, status patterns, labels and reading order under the four appearances. Keep all palette values with the existing theme owner.
 
 Define the reader's task before assigning independent work.
@@ -71,7 +71,7 @@ Use this brief for a revision of the tool. Skip the investigation on a direct dr
 >
 > For automatic topics, [freeze the complete pair sheet](analysis.md#compare-automatic-suggestions). Compare the identities of lost hits and new unrelated suggestions before considering totals. Keep written links, weak overlaps and assisted retries separate. After a repair repeat the original failure and neighboring controls, then check a disjoint sample without tuning to its answers.
 >
-> Before handing off a revised skill, check its metadata, local links, resources and [catalog](view-catalog.md) against the packaged files and supported layouts. Test a clean copy from an unrelated working directory. Exercise the [output modes](inputs-and-outputs.md#choose-the-output), runnable examples and [package checks](delivery.md#repeat-the-reader-check). Keep generated readers, caches and private studies outside the skill archive. A reader's document ZIP contains a figure and its companions.
+> Before handing off a revised skill, check its metadata, local links, resources, [format coverage](view-catalog.md) and [offline diagram catalog](../assets/catalog.html) against the packaged files and supported layouts. Test a clean copy from an unrelated working directory. Exercise the [output modes](inputs-and-outputs.md#choose-the-output), runnable examples and [package checks](delivery.md#repeat-the-reader-check). Keep generated readers, caches and private studies outside the skill archive. A reader's document ZIP contains a figure and its companions.
 >
 > Keep a reproducible counterexample for each repaired failure using portable inputs. Delegate a read-only challenge of the frozen revision where available. Have a separate verifier execute the specified regression commands. Reconcile the findings against the source and state the limits of each check. Keep review screens and private specimens outside the distributed package.
 

@@ -475,15 +475,27 @@ function pointsFor(selection) {
   return { points, byId };
 }
 
-// Freeze membership before masking groups. Renumbering on each click would
-// cause the next checkbox to address a different set of nodes.
+// Members are already sorted by distinct neighbor count. Break ties without
+// reordering the points used for placement. Prefer a session on equal degree.
+function representative(members) {
+  const tied = members.filter(p => p.degree === members[0].degree);
+  tied.sort((a, b) => Number(b.node.kind === "session") - Number(a.node.kind === "session")
+    || (a.node.id < b.node.id ? -1 : a.node.id > b.node.id ? 1 : 0));
+  return tied[0].node;
+}
+
+// Freeze both membership and names before masking. Hiding a neighboring
+// group can change visible degree, but must not rename the remaining rows.
 const partitions = new WeakMap();
 function partition(base, resolution) {
   const previous = partitions.get(base);
   if (previous?.resolution === resolution) return previous;
   const { points } = pointsFor(base);
   const clusters = communities(points.filter(p => p.degree), resolution);
-  const rows = clusters.map((members, i) => ({ group: i + 1, members }));
+  const rows = clusters.map((members, i) => ({
+    group: i + 1, members,
+    representative: base.layout === "constellation" ? representative(members) : members[0].node
+  }));
   const isolates = points.filter(p => !p.degree);
   if (isolates.length) rows.push({ group: 0, members: isolates });
   const memberships = new Map();
@@ -535,7 +547,7 @@ export function positionsFor(selection) {
   let scene = layouts.get(base);
   if (scene?.key !== key) {
     const { points, byId } = pointsFor(selection);
-    const memberships = selection.memberships || partition(selection, resolution).memberships;
+    const { rows, memberships } = selection.memberships ? selection : partition(selection, resolution);
     const sets = new Map();
     for (const p of points) {
       p.group = memberships.get(p.node.id);
@@ -556,7 +568,7 @@ export function positionsFor(selection) {
     }
     const bounds = layout === "radial" ? radialLayout(points, distance, tuning)
       : frameNetwork(points, disks, layout === "clusters");
-    scene = { ...bounds, points, groups, byId, disks, key };
+    scene = { ...bounds, points, groups, byId, disks, rows, key };
     layouts.set(base, scene);
   }
   if (layout !== "constellation") return scene;

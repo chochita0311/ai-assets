@@ -1,11 +1,13 @@
 ---
 name: graph-atlas
-description: Draw a requested graph, diagram or quantitative chart, recommend a view, or analyze local code, documents, session exports and CSV data. Trace static callers and changes, review semantic links, explore interactive knowledge graphs, and create ERDs, workflows, UML, Git graphs, schedules, Sankey diagrams or Markdown and Confluence figures. Keep layout and theme independent. Skip live dashboards, decorative illustrations, screenshot inventories and prose-only rewrites.
+description: Browse the offline diagram catalog, draw a requested graph, diagram or quantitative chart, recommend a view, or analyze local code, documents, session exports and CSV data. Trace static callers and changes, review semantic links, explore interactive knowledge graphs, and create ERDs, workflows, UML, Git graphs, schedules, Sankey diagrams or Markdown and Confluence figures. Keep layout and theme independent. Skip live dashboards, decorative illustrations, screenshot inventories and prose-only rewrites.
 ---
 
 # Graph Atlas
 
-Help the reader verify a relationship, change or quantity against its sources. Work locally. Use the requested language for explanations and labels you author. Otherwise, follow the language of the request. Preserve source text and technical identifiers. The reader supports English and Korean. Pass `--lang ko` for Korean controls and built-in captions.
+**[Diagram catalog](assets/catalog.html)** · Open `assets/catalog.html` in a browser to explore 34 diagrams in four themes, download sample data and SVGs, and copy prompts. The file works offline without a server or build step.
+
+Help the reader verify a relationship, change or quantity against its sources. Work locally. Use the requested language for explanations and labels you author. Otherwise, follow the language of the request. Preserve source text and technical identifiers. The catalog is in English. The generated reader supports English and Korean. Pass `--lang ko` for Korean controls and built-in captions.
 
 ## Resolve the request
 
@@ -13,12 +15,13 @@ Decide what to do before choosing a diagram. These paths are independent of the 
 
 | Request | Action and stopping point |
 | --- | --- |
+| Browse examples | Link to the catalog in the installed skill directory. For a specific example, append `?diagram=<layout>`. To include the theme, use its key, as in `?diagram=erd&theme=night`. Skip source collection and rendering. |
 | Review or recommend | Inspect the supplied evidence and explain the best view, alternatives and missing facts. For a machine-readable preview use `--review-only`. Check whether an alternative changes the evidence in view or needs an assumption the data cannot settle. Return advice or `review.json` without drawing. |
 | Draw this | Use the supplied [records or CSV](references/records.md), model or source with the explicit layout. Validate the facts it needs. Skip unrelated scans, topic extraction and impact analysis. |
 | Investigate | Select a [scoped analysis](references/analysis.md#inspect-before-drawing). Use `--analysis-only` for `analysis.json` and, when the study yields a model, `graph.json`. Check coverage even when only the report exists. Draw only if requested. |
 | Choose and draw | Identify the question, check the available fields and use `auto` or an explicit compatible view. Check the starting selection against the question. |
 
-Use the [view catalog](references/view-catalog.md) to distinguish available formats from a partial equivalent or a specialized notation that still needs another authoring approach. A session export is one possible input. No collection requires a personal knowledge base.
+Use the [format coverage table](references/view-catalog.md) to distinguish available formats from a partial equivalent or a specialized notation that still needs another authoring approach. A session export is one possible input. No collection requires a personal knowledge base.
 
 - **Named format.** Honor the requested format first. An order retry flowchart needs a source for each branch, a `flowchart` model and `--layout flowchart`. An ERD of the supplied schema needs declared keys and `--layout erd`. Preserve each requested deliverable when several views are named.
 - **Named question.** Infer the view from the decision. “Who cites this document?” calls for incoming links around the document. “Which sessions used the same source?” calls for a shared-target check and a distinction between mentions and actual reads. Use [Choose a view](references/choose-a-view.md) to resolve the evidence and select a compatible view.
@@ -58,7 +61,7 @@ python3 -B scripts/atlas.py calls assets/examples/analysis/after --language pyth
 ```
 
 - **Figure or document.** Deliver the requested insertion or editable source, a caption and an accessible explanation. For a live selection, **Export → [Document ZIP](references/delivery.md#one-selection-one-download)** keeps the Markdown and wiki companions with the same figure. Check source details and collection notes before sharing. Preserve the surrounding document and its link conventions. Change a destination file only within the requested edit.
-- **Exploration.** Deliver the self-contained `index.html`, full `graph.json` and `view.json` with matching static companions. Start with a named focus or route when meaningful. Link to `index.html#adjust` or `#groups` for network controls. Check the opening view, one change and its reversal. The builder creates a reader per run. A catalog of examples is optional and separate.
+- **Exploration.** Deliver the self-contained `index.html`, full `graph.json` and `view.json` with matching static companions. Start with a named focus or route when meaningful. Link to `index.html#adjust` or `#groups` for network controls. Check the opening view, one change and its reversal. The builder creates a reader per run.
 - **Refresh.** Recheck source fingerprints and selectors. Build into a new directory and compare exact identities, relation directions, qualifications and omissions before replacing an authorized destination. Retain human-authored source models separately from derived bundles.
 
 Use the requested destination or the consuming project's `.artifacts/graph-atlas/<new-name>/` for intended local outputs. Keep outputs outside the package and out of future scans. When scanning a project root, the directory collectors skip hidden subdirectories such as `.artifacts/`. For sensitive material, choose a private destination outside a public checkout. A filtered reader still contains the entire model. Remove temporary probes after verification.

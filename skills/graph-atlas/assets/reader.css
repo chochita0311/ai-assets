@@ -226,6 +226,7 @@ input[type=range]::-moz-range-thumb {background:var(--teal);border:2px solid var
 .groupRow {padding:7px 0;gap:5px;border-bottom:1px solid var(--rule);font-size:13px}
 .groupRow label {cursor:pointer;flex:1;min-width:0;gap:7px}
 .groupRow label span {flex:1}
+.groupRow .representative {border-left:3px solid;padding-left:7px;font-weight:600}
 .groupRow:is(:hover,:focus-within) {background:var(--raised)}
 .groupRow small {font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .groupRow b {display:inline-block;min-width:24px;font-variant-numeric:tabular-nums}

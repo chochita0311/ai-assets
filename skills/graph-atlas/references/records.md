@@ -73,7 +73,7 @@ Each link below opens an editable example. Limits are maximum objects / links fo
 | [bar](../assets/examples/records/bar.csv) | One signed `value` per label, measured from zero. | 100 |
 | [line](../assets/examples/records/line.csv) | Two or more `value` rows for one series. Supply distinct numeric `x` throughout for scaled order or omit it throughout for equally spaced input order. | 100 |
 | [scatter](../assets/examples/records/scatter.csv) | Numeric `x` and `value` on every observation. Repeated coordinates are allowed. Inspect the table for coincident points. | 400 |
-| [heatmap](../assets/examples/records/heatmap.csv) | One `value` per `group` row and `label` column. Missing cells stay empty. Up to 4,096 cells including gaps. | 400 |
+| [heatmap](../assets/examples/records/heatmap.csv) | One `value` per `group` row and `label` column. Omit missing readings and retain measured zeros. Only groups and labels present in the data appear on the axes. Gaps between them count toward the 4,096-cell limit. | 400 |
 | [treemap](../assets/examples/records/treemap.csv) | Positive `value` for area. Optional `group` partitions the total. | 100 |
 | [sankey](../assets/examples/records/sankey.csv) | Directed acyclic flows. Every edge has a positive `value` in the same unit. Every endpoint participates. Inflow equals outflow at each intermediate node. Declare losses explicitly. | 48 / 120 |
 | [waterfall](../assets/examples/records/waterfall.csv) | Ordered signed changes in `value` accumulated from zero. Exclude a separately supplied total. | 100 |

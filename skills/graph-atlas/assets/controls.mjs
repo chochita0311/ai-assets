@@ -74,7 +74,8 @@ export function installStudio({ $, t, setOptions, save, update, replay, setHidde
         shaded ? t("Arrows · width · shading") : t("Arrows · width · halos")],
       [t("Names & dots"), ["size", "labels", "labelSize", "groupLabels",
         ...(depth ? [] : ["groupSize"])],
-        t("Crowded labels may be skipped. The group list names each set by a prominent member."), t("Count · size")]
+        force ? t("Maximum names counts point labels and lettered landmarks. Highlighted representatives are separate. Crowded labels may be skipped.")
+          : t("Crowded labels may be skipped. The group list names each set by a prominent member."), t("Count · size")]
     ];
     if (force) sections.unshift(sections.splice(1, 1)[0]);
     if (force) sections.splice(2, 0, [t("Layout depth"), ["axis", "depthPull", "spacing"],
@@ -83,7 +84,8 @@ export function installStudio({ $, t, setOptions, save, update, replay, setHidde
     const selectLabels = { axis: t("Direction"), arrows: t("Arrows") };
     const field = key => {
       if (key === "groupLabels") {
-        const label = layout === "radial" ? t("Group IDs in names") : t("Group labels");
+        const label = layout === "radial" ? t("Group IDs in names")
+          : layout === "constellation" ? t("Highlight representatives") : t("Group labels");
         return `<label class="check"><input type="checkbox" id="groupLabels">${label}</label>`;
       }
       if (selectLabels[key]) return `<label class="pick">${selectLabels[key]}<select id="${key}"></select></label>`;
@@ -199,29 +201,38 @@ export function installStudio({ $, t, setOptions, save, update, replay, setHidde
     const locked = view.locked !== undefined;
     const q = $("groupSearch").value.trim().toLowerCase();
     const count = rows.length - omitted.size;
-    $("groupIntro").textContent = t(
-      "Sets shown · {0} of {1}. Point or tab to a row to locate it. Hidden sets are omitted from the table and exports.", count, rows.length)
+    const constellation = view.layout === "constellation";
+    $("groupIntro").textContent = (constellation
+      ? t("Showing {0} of {1} sets by representative. Hiding a set also removes it from the table and exports.", count, rows.length)
+      : t("Sets shown · {0} of {1}. Point or tab to a row to locate it. Hidden sets are omitted from the table and exports.", count, rows.length))
       + (locked ? t(" The focus stays visible.") : "");
     $("showAll").disabled = !omitted.size;
     $("hideAll").disabled = count === Number(locked);
     $("hideAll").textContent = locked ? t("Focus only") : names.hideAll;
     const isolated = t("Isolated objects");
-    const matches = rows.filter(({ group, members }) =>
-      !q || (group ? "g" + group : isolated.toLowerCase()).includes(q)
-        || members.some(p => (p.node.display + " " + p.node.id).toLowerCase().includes(q)));
+    const matches = rows.filter(({ group, members }) => {
+      if (!q) return true;
+      const key = group ? "g" + group : isolated.toLowerCase();
+      if (constellation && group ? key === q : key.includes(q)) return true;
+      return members.some(({ node }) => [node.display, node.id, node.gitBranch].join(" ").toLowerCase().includes(q));
+    });
     const list = $("members");
     previewGroup(null);
     const active = document.activeElement;
     const anchor = list.contains(active) ? active.id : "";
-    list.innerHTML = matches.slice(0, listLimit).map(({ group, members }) => {
+    list.innerHTML = matches.slice(0, listLimit).map(({ group, members, representative }) => {
       const checked = !omitted.has(group), fixed = group === view.locked;
       const id = group ? "G" + group : "—";
-      const text = group ? members[0].node.display : isolated;
-      const name = escape(id + " " + text);
+      const text = group ? representative.display : isolated;
+      const name = escape(group ? text + " " + id : text);
       const size = members.length;
+      const color = groupColor(paint, group);
+      const label = constellation
+        ? `<span class="representative" title="${name}" style="border-color:${color}">${escape(text)}</span>`
+        : `<b style="color:${color}">${id}</b><span>${escape(text)}</span>`;
       return `<div class="groupRow" data-row="${group}"><label><input id="check-${group}" type="checkbox" data-g="${group}" `
-        + `${checked ? "checked" : ""} ${fixed ? "disabled" : ""}><b style="color:${groupColor(paint, group)}">${id}</b>`
-        + `<span>${escape(text)}</span><small>${t(size === 1 ? "{0} item" : "{0} items", size)}</small></label>`
+        + `${checked ? "checked" : ""} ${fixed ? "disabled" : ""}>${label}`
+        + `<small>${t(size === 1 ? "{0} item" : "{0} items", size)}</small></label>`
         + `<button id="solo-${group}" data-solo="${group}" aria-label="${t("Only show")} ${name}${locked && !fixed ? t(" and focus") : ""}">${t("Only")}</button></div>`;
     }).join("") || t("No matching groups.");
     if (anchor) $(anchor)?.focus({ preventScroll: true });

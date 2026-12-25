@@ -1,12 +1,86 @@
 """Exercise the handoff between review, direct drawing and offline delivery."""
+import base64
+import csv
 import io
 import json
 import re
 import subprocess
+import xml.etree.ElementTree as element_tree
 import zipfile
+from collections import Counter
+from unittest import TestCase
 from unittest.mock import patch
 
+from atlas import MAP_LAYOUTS, VIEWS
+from records import FORMATS
 from test_atlas import EXAMPLES, Sandbox
+
+
+class DiagramCatalog(TestCase):
+    def setUp(self):
+        self.page = (EXAMPLES.parent / "catalog.html").read_text(encoding="utf-8")
+        data = re.search(r'<script id="records"[^>]*>(.*?)</script>', self.page, re.DOTALL)
+        self.assertIsNotNone(data)
+        self.examples = json.loads(data[1])
+
+    def test_storefront_prompt_counts_imports_and_distinguishes_services_from_modules(self):
+        example = next(e for e in self.examples if e["id"] == "constellation")
+        graph = json.loads(example["source"])
+        kinds = Counter(n["kind"] for n in graph["nodes"])
+        imports = sum(e["label"] == "imports" for e in graph["edges"])
+        for count, unit in [(imports, "imports"), (kinds["service"], "services"), (kinds["module"], "modules")]:
+            self.assertRegex(example["how"], rf"\b{count} {unit}\b")
+
+    def test_source_tables_match_the_downloadable_csv(self):
+        for example in self.examples:
+            if not example["file"].endswith(".csv"):
+                continue
+            with self.subTest(layout=example["id"]):
+                rows = list(csv.reader(io.StringIO(example["source"])))[1:]
+                if example["id"] == "line":
+                    # The minute is already a column, so the table omits its repeated label.
+                    rows = [row[1:] for row in rows]
+                self.assertEqual(example["table"][1:], rows)
+
+    def test_refund_scope_survives_download_and_redraw(self):
+        example = next(e for e in self.examples if e["id"] == "flowchart")
+        model = json.loads(example["source"])
+        start = next(n["label"] for n in model["nodes"] if n["kind"] == "start")
+        self.assertIn("standard item", start.lower())
+        self.assertIn(example["fact"], model["summary"])
+        self.assertIn(example["limit"], model["summary"])
+        for theme, uri in example["figures"].items():
+            with self.subTest(theme=theme):
+                svg = element_tree.fromstring(base64.b64decode(uri.split(",", 1)[1]))
+                self.assertIn(start, [el.text for el in svg.findall(".//{*}text")])
+
+    def test_every_layout_has_sample_data_and_four_embedded_figures(self):
+        examples = self.examples
+        layouts = (set(VIEWS) - {"map"}) | set(MAP_LAYOUTS) | set(FORMATS)
+        self.assertCountEqual([example["id"] for example in examples], layouts)
+        # The index opens its corresponding detail record by position.
+        cards = re.findall(r'<article class="entry" id="([^"]+)" data-category="([^"]+)">', self.page)
+        self.assertEqual(cards, [(example["id"], example["cat"]) for example in examples])
+        for example in examples:
+            with self.subTest(layout=example["id"]):
+                self.assertTrue(example["file"] and example["source"].strip())
+                self.assertEqual(set(example["figures"]), {"paper", "night", "mono", "charcoal"})
+                for theme, uri in example["figures"].items():
+                    prefix, payload = uri.split(",", 1)
+                    self.assertEqual(prefix, "data:image/svg+xml;base64")
+                    svg = element_tree.fromstring(base64.b64decode(payload, validate=True))
+                    self.assertEqual(svg.tag, "{http://www.w3.org/2000/svg}svg")
+                    self.assertEqual(svg.get("data-theme"), theme)
+                    self.assertEqual(float(svg.get("width")), example["width"])
+                    self.assertEqual(float(svg.get("height")), example["height"])
+                    self.assertEqual(svg.findtext("{*}title"), example["title"])
+                    description = svg.findtext("{*}desc")
+                    self.assertIn(example["fact"], description)
+                    self.assertIn(example["limit"], description)
+                    if example["id"] == "erd":
+                        labels = [el.text for el in svg.findall(".//{*}text")]
+                        for key in re.findall(r"UNIQUE\([^)]+\)", example["source"]):
+                            self.assertIn(key, labels)
 
 
 class Review(Sandbox):

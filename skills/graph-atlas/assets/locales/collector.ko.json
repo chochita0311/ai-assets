@@ -44,6 +44,8 @@
   "Local dependencies": "저장소 내부 의존성",
   "Static Python imports, local package declarations and Cargo paths. No runtime calls.": "Python import와 패키지 선언, Cargo 경로를 표시합니다. 실행 시 호출은 확인하지 않았습니다.",
   "Sessions and their sources": "세션과 참조 자료",
+  "Workspace · {name}": "작업 공간 · {name}",
+  "Checkout ref · HEAD": "체크아웃 참조 · HEAD",
   "Follow recorded references. A suggested continuation is a candidate.": "자료를 언급한 기록과 세션의 연결 후보를 구분해 읽으세요.",
   "Graphify snapshot": "Graphify 스냅샷",
   "Recorded graph relationships. Recheck the corresponding source revision.": "저장된 그래프의 관계입니다. 해당 시점의 원본과 대조하세요.",

@@ -190,74 +190,116 @@ function networkLinks(graph, selection, scene, paint, tuning, framed, leaders, b
 
 const overlap = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 
-function captions(scene, focus, occupied, leaders, paint, tuning) {
-  const result = new Map(), { width, points } = scene;
-  const bounds = sceneBounds(scene);
-  const heads = new Set(scene.groups.map(members => members[0]));
-  const rank = p => p.node.id === focus ? 1e6 : p.degree + (heads.has(p) ? 4 : 0);
+// On small maps prefer a label clear of the links. Approximate a curve by
+// its chord and check the box axes and the normal to that chord.
+function crossesLabel(a, b, box) {
+  if (Math.max(a.x, b.x) < box.x || Math.min(a.x, b.x) > box.x + box.w
+    || Math.max(a.y, b.y) < box.y || Math.min(a.y, b.y) > box.y + box.h) return false;
+  const dx = b.x - a.x, dy = b.y - a.y;
+  const offset = dx * (box.y + box.h / 2 - a.y) - dy * (box.x + box.w / 2 - a.x);
+  return 2 * Math.abs(offset) <= Math.abs(dx) * box.h + Math.abs(dy) * box.w;
+}
+
+// Only extend a representative's caption when its guide has a clear route.
+function offsetCaption(p, w, h, font, fits, occupied, ink) {
+  const d = p.r + 6;
+  for (const gap of [2, 4, 6, 8]) {
+    for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const from = { x: p.x + a * d, y: p.y + b * d };
+      const to = { x: from.x + a * gap * font, y: from.y + b * gap * font };
+      const box = { x: to.x + (a - 1) * w / 2, y: to.y + (b - 1) * h / 2, w, h };
+      if (!fits(box) || occupied.some(rect => crossesLabel(from, to, rect))) continue;
+      occupied.push({ x: Math.min(from.x, to.x) - 1, y: Math.min(from.y, to.y) - 1,
+        w: Math.abs(to.x - from.x) + 2, h: Math.abs(to.y - from.y) + 2 });
+      box.guide = `<line x1="${round(from.x)}" y1="${round(from.y)}" x2="${round(to.x)}" y2="${round(to.y)}" stroke="${ink}" stroke-width="1" stroke-dasharray="1 3"/>`;
+      return box;
+    }
+  }
+}
+
+function captions(scene, selection, occupied, leaders, paint, tuning) {
+  const { width, points } = scene, bounds = sceneBounds(scene);
+  const constellation = selection.layout === "constellation";
+  const links = constellation && points.length < 26 && !scene.pose?.bundle
+    ? points.flatMap(p => p.adjacent.filter(q => p.node.number < q.node.number).map(q => [p, scene.byId.get(q.node.id)])) : [];
+  const heads = new Set(scene.groups.map(group => constellation
+    ? scene.byId.get(scene.rows[group[0].group - 1].representative.id) : group[0]));
+  const rank = p => p.node.id === selection.initial ? 1e6
+    : p.degree + (heads.has(p) ? 4 : 0) + (constellation && p.node.gitBranch ? 4 : 0);
   const priority = [...points].sort((a, b) => rank(b) - rank(a));
   const scale = unitFor(width);
   for (const p of points) {
     const pad = p.r + 4;
     occupied.push({ x: p.x - pad, y: p.y - pad, w: pad * 2, h: pad * 2 });
   }
-  let headings = "";
-  if (tuning.groupLabels && !scene.disks.length && !scene.rings) {
-    for (const group of scene.groups.slice(0, 20)) {
-      if (group.length < 3) continue;
-      const member = group[0];
-      const column = !scene.floating && member.columnWidth;
-      const size = column ? Math.min(tuning.groupSize * scale, Math.max(11 * scale, (column - 22) / 7.6)) : tuning.groupSize * scale;
-      const name = groupTitle(member, column ? Math.max(column - 16, 4 * size) : 203 * scale, size);
-      const w = sizeOf(name) * size + 14, h = size + 10;
-      const top = Math.min(...group.map(p => p.y - p.r));
-      const bottom = Math.max(...group.map(p => p.y + p.r));
-      const left = Math.min(...group.map(p => p.x - p.r));
-      const right = Math.max(...group.map(p => p.x + p.r));
-      const above = Math.max(bounds.top + 5, top - h - 8), below = bottom + 7;
-      const center = (left + right) / 2;
-      const options = [...(scene.pose?.bundle ? [[member.x - w / 2, member.y - member.r - h - 16]] : []), [member.x - w / 2, above], [center - w / 2, above], [center - w / 2, below],
-        [member.x - w / 2, below], [left - w - 6, member.y - h / 2], [right + 6, member.y - h / 2]];
-      const box = options.map(([x, y]) => ({x: Math.max(bounds.left + 6, Math.min(bounds.right - w - 6, x)), y, w, h}))
-        .find(rect => w + 12 <= width && rect.y >= bounds.top + 4 && rect.y + h < (scene.floating ? bounds.bottom : scene.scene) && !occupied.some(b => overlap(rect,b)));
-      if (!box) continue;
-      const {x, y} = box;
-      occupied.push(box);
-      headings += `<g class="group-name" data-caption-for="${member.node.number}" pointer-events="none" stroke="${paint.canvas}" stroke-width="4" paint-order="stroke">`
-        + text(round(x + w / 2), round(y + size), name, round(size), groupColor(paint, member.group), 550, "middle") + "</g>";
-    }
-  }
-  for (const p of priority) {
-    if (leaders.has(p) || result.size + leaders.size >= tuning.labels) continue;
-    const prominent = p.node.id === focus || p.degree > 4;
-    const font = (prominent ? 13 : 12.5) * scale * tuning.labelSize / 100;
-    // A sideways session already names its one group above the activities.
-    const numbered = tuning.groupLabels && p.group && !scene.pose?.bundle;
+
+  // Place a representative at its own point. A floating heading over the
+  // cluster could make one member's branch look like a property of the set.
+  function caption(p, heading) {
+    const prominent = p.node.id === selection.initial || p.degree > 4;
+    const font = heading ? tuning.groupSize * scale : (prominent ? 13 : 12.5) * scale * tuning.labelSize / 100;
+    const numbered = !constellation && tuning.groupLabels && p.group;
     const local = scene.pose?.bundle && p.node.kind === "event"
       && !scene.pose.bundle.events.some(n => n !== p.node && n.label === p.node.label);
     const title = (numbered ? `G${p.group} · ` : "") + (local ? p.node.label : p.node.display);
+    const branch = constellation && p.node.gitBranch;
     for (const maxWidth of [184, 124, 92]) {
-      const lines = wrap(title, maxWidth * font / 14, font, points.length < 26 ? 2 : 1);
+      const room = maxWidth * font / 14;
+      const lines = wrap(title, room, font, !branch && points.length < 26 ? 2 : 1);
+      if (constellation && maxWidth < 184 && lines.at(-1).endsWith("…")) break;
+      if (branch) lines.push(...wrap(branch, room, font, 1));
       const w = Math.max(...lines.map(row => sizeOf(row))) * font + font;
       const line = font * 1.25, h = line * lines.length + 6;
       const x = p.x - w / 2, y = p.y - h / 2, d = p.r + 6;
       const positions = [[p.x + d, y], [p.x - d - w, y], [x, p.y + d], [x, p.y - d - h],
         [p.x + d, p.y + 2], [p.x - d - w, p.y + 2], [p.x + d, p.y - h - 2], [p.x - d - w, p.y - h - 2]];
+      if (links.length) positions.push([p.x - d - w, p.y + d], [p.x + d, p.y + d],
+        [p.x - d - w, p.y - d - h], [p.x + d, p.y - d - h]);
+      if (heading && p.columnWidth && !scene.floating) positions.unshift([x, p.y - d - h]);
       if (scene.pose?.bundle && scene.byId.get(scene.pose.bundle.hub.id)?.x > p.x) {
         [positions[0], positions[1]] = [positions[1], positions[0]];
       }
-      const place = positions.map(([x, y]) => ({ x, y, w, h })).find(box =>
-        box.x >= bounds.left + 9 && box.x + w <= bounds.right - 9 && box.y >= bounds.top + 6 && box.y + h <= bounds.bottom - 6
-        && !occupied.some(b => overlap(box, b)));
+      const fits = box => box.x >= bounds.left + 9 && box.x + w <= bounds.right - 9
+        && box.y >= bounds.top + 6 && box.y + h <= bounds.bottom - 6 && !occupied.some(b => overlap(box, b));
+      const candidates = positions.map(([x, y]) => ({ x, y, w, h }));
+      const ink = heading ? groupColor(paint, p.group) : prominent ? paint.ink : paint.muted;
+      let place = candidates.find(box => fits(box) && !links.some(([a, b]) => crossesLabel(a, b, box)));
+      if (!place && links.length) place = candidates.find(fits);
+      if (!place && maxWidth === 184 && (branch || (heading && !leaders.has(p) && p.degree >= 4))) {
+        place = offsetCaption(p, w, h, font, fits, occupied, ink);
+      }
       if (!place) continue;
       occupied.push(place);
-      const glyphs = lines.map((row, i) => text(round(place.x + w / 2), round(place.y + 3 + line * (i + .8)),
-        row, round(font), prominent ? paint.ink : paint.muted, prominent ? 540 : 460, "middle")).join("");
-      result.set(p, `<g class="map-label" paint-order="stroke" stroke="${paint.canvas}" stroke-width="${round(font * .36)}" stroke-linejoin="round">${glyphs}</g>`);
-      break;
+      const glyphs = lines.map((row, i) => {
+        const secondary = branch && i === 1;
+        return text(round(place.x + w / 2), round(place.y + 3 + line * (i + .8)),
+          row, round(secondary ? font * .9 : font), secondary ? paint.muted : ink,
+          secondary ? 460 : heading ? 700 : prominent ? 540 : 460, "middle");
+      }).join("");
+      if (heading) return `<g class="group-name" data-caption-for="${p.node.number}" pointer-events="none" stroke="${paint.canvas}" stroke-width="4" paint-order="stroke">${place.guide || ""}${glyphs}</g>`;
+      return `<g class="map-label" paint-order="stroke" stroke="${paint.canvas}" stroke-width="${round(font * .36)}" stroke-linejoin="round">${place.guide || ""}${glyphs}</g>`;
+    }
+    return "";
+  }
+
+  const names = new Map(), placed = new Set();
+  let headings = "";
+  if (constellation && tuning.groupLabels) {
+    for (const p of [...heads].slice(0, 20)) {
+      if (!p.degree || (points.length >= 26 && scene.rows[p.group - 1].members.length < 3)) continue;
+      const glyphs = caption(p, true);
+      if (!glyphs) continue;
+      placed.add(p);
+      headings += glyphs;
     }
   }
-  return { names: result, headings };
+  for (const p of priority) {
+    if (names.size + leaders.size >= tuning.labels) break;
+    if (leaders.has(p) || placed.has(p)) continue;
+    const glyphs = caption(p, false);
+    if (glyphs) names.set(p, glyphs);
+  }
+  return { names, headings };
 }
 
 export function networkLeaders(scene, selection) {
@@ -273,11 +315,12 @@ export function networkLeaders(scene, selection) {
   return leaders;
 }
 
-export function leaderInfo(graph, p) {
-  return `#${p.node.number} · G${p.group} · ` + neighborhoodCounts(words(graph), p.degree, p.links).join(" · ");
+export function leaderInfo(graph, p, layout) {
+  const group = layout === "constellation" ? "" : `G${p.group} · `;
+  return `#${p.node.number} · ` + group + neighborhoodCounts(words(graph), p.degree, p.links).join(" · ");
 }
 
-function leadersKey(graph, scene, leaders, paint) {
+function leadersKey(graph, scene, leaders, paint, layout) {
   if (!leaders.size) return "";
   const y = scene.height + 13;
   const width = (scene.width - 48) / leaders.size;
@@ -285,7 +328,7 @@ function leadersKey(graph, scene, leaders, paint) {
   for (const [p, rank] of leaders) {
     const x = 24 + width * (leaders.size === 1 ? 0 : rank - 1);
     const name = wrap(p.node.display, width - 62, 14, 2);
-    const info = leaderInfo(graph, p), color = groupColor(paint, p.group);
+    const info = leaderInfo(graph, p, layout), color = groupColor(paint, p.group);
     key += `<g data-jump="${p.node.number}"><title>${escape(p.node.display)} · ${info}</title>`
       + rect(x, y, width - 8, 74, paint.raised)
       + circle(x + 23, y + 22, 12, `fill="${landmarkFill(paint, color)}"`)
@@ -308,7 +351,7 @@ export function networkLayout(graph, selection, framed, paint) {
   // Repeated records can share one route. Keep full arrowheads for thick lines.
   const compactTips = bundles.length > 80 && tuning.arrows === "all" && tuning.weight <= 150;
   let content = base.content + networkLinks(graph, selection, scene, paint, tuning, framed, leaders, bundles, compactTips);
-  const titles = captions(scene, selection.initial, base.occupied, leaders, paint, tuning);
+  const titles = captions(scene, selection, base.occupied, leaders, paint, tuning);
   content += starInks(paint) + titles.headings;
   const layers = scene.floating ? [...points].sort((a, b) => (a.depth || 0) - (b.depth || 0)) : points;
   for (const p of layers) {
@@ -316,7 +359,8 @@ export function networkLayout(graph, selection, framed, paint) {
     const r = radiusOf(p, leaders, points.length);
     const tone = scene.pose && p.degree
       ? ` opacity="${distanceInk(p.depth, scene.width, tuning.atmosphere).dot.toFixed(3)}"` : "";
-    const name = node.display + (p.group ? ` · G${p.group}` : "") + " · " + node.source;
+    const group = p.group && selection.layout !== "constellation" ? `G${p.group}` : "";
+    const name = [node.display, node.gitBranch, group, node.source].filter(Boolean).join(" · ");
     const color = groupColor(paint, p.group);
     content += `<g data-node="${node.number}" data-group="${p.group}" class="star"><title>${escape(name)}</title>`;
     const ticks = leaders.has(p) ? ' pathLength="100" stroke-dasharray="19 6" stroke-dashoffset="-3" stroke-linecap="round"' : "";
@@ -335,6 +379,6 @@ export function networkLayout(graph, selection, framed, paint) {
   const scale = Math.min(1, 1080 / bounds.width);
   const frame = { width: Math.min(bounds.width, 1080), height: Math.ceil(bounds.height * scale) };
   content = `<svg class="sky" width="${frame.width}" height="${frame.height}" viewBox="${bounds.left} ${bounds.top} ${bounds.width} ${bounds.height}" overflow="hidden">${content}</svg>`;
-  if (framed) content += leadersKey(graph, frame, leaders, paint);
+  if (framed) content += leadersKey(graph, frame, leaders, paint, selection.layout);
   return { compactTips, width: frame.width, height: frame.height + (framed && leaders.size ? 106 : 0), content, annotations: [] };
 }

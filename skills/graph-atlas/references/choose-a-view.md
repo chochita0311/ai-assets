@@ -4,7 +4,7 @@ Write down an answer the reader should be able to verify, including one plausibl
 
 ## Decision guide
 
-For an explicit chart name or a comparison between specialized views, consult [the catalog](view-catalog.md) and [record requirements](records.md). For a code change, an unlinked concept or a cross-source investigation, use [optional analysis](analysis.md) before deciding how to display it. An explicit review request can end after this decision.
+For an explicit chart name or a comparison between specialized views, consult [the format coverage table](view-catalog.md) and [record requirements](records.md). For a code change, an unlinked concept or a cross-source investigation, use [optional analysis](analysis.md) before deciding how to display it. An explicit review request can end after this decision.
 
 Resolve explicit format, question and open exploration in that order. Use the [input and output contract](inputs-and-outputs.md) to select the collector separately from the presentation. **Model** means the author inspects evidence and supplies typed JSON. External projects below inform the method. They are optional and are never invoked by the CLI.
 

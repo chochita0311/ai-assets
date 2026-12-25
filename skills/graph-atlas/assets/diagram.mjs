@@ -521,6 +521,9 @@ export function describe(graph, selection) {
     + (e.detail ? ` · ${e.detail}` : ""));
   if (graph.view === "records") list.push(...selection.nodes.map(n => [n.display, n.detail].filter(Boolean).join(" · ")));
   else if (!list.length) list.push(t("No links in view"), ...selection.nodes.map(n => n.label));
+  for (const n of selection.nodes) {
+    if (n.gitBranch) list.push(`${name(n.id)} · ${t("Git branch · {0}", n.gitBranch)}`);
+  }
   return [sourceSummary(graph, selection), counts(graph, selection), scopeLabel(graph, selection), readingGuide(graph, selection), ...list,
     coverage(graph)].filter(Boolean).join("\n");
 }
