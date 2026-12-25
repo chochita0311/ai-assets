@@ -3,7 +3,7 @@
   "format": "ai-assets-improvement-record",
   "schema_version": 1,
   "record_id": "ir-research-sadr-validation",
-  "revision": 8,
+  "revision": 10,
   "audience": "public",
   "subjects": [
     {"kind": "skill", "key": "skills/research-sadr", "source_revision": null, "content_sha256": "48c96ccf26fe4b1b2a2ffd9506f2baeef51b6880b5919ec573abd6a15b6b785d"},
@@ -199,9 +199,9 @@ The subsequent source change added
 and complete standalone-package discovery/installation guidance. That change
 configured the worker for **`gpt-6.1-sol` / `max`**. The four method files, three
 existing worker bindings and research flow/governance were unchanged by that
-addition. Separate author/refine review reports passing source-contract checks,
-three skill validators, renderer freshness and seven offline audit tests. Those
-checks do not establish runtime activation.
+addition. The author and refinement reviews reported passing source-contract
+checks, three skill validators, the renderer freshness check and seven
+offline checks. These results do not establish runtime activation.
 
 The private installation reports describe a regular-file worker copy in the
 initial selected runtime home and a shared skill-discovery link to the maintained
@@ -288,7 +288,7 @@ earlier trials above.
 
 The shared adapter migration moved `research_worker` to `gpt-6.2-sol` / `max`
 in both installed Codex homes. Checks in the migration turn covered
-source-to-copy equality in both homes and the current session's tool registry.
+source-to-copy equality in both homes and the November 20 session's tool registry.
 The earlier named CLI and stdio observations used `gpt-6.1-sol` / `max`.
 The late adapter checks observed named `research_worker` execution at
 `gpt-6.2-sol` / `max` in test sessions loading each home's installed bindings.
@@ -603,3 +603,11 @@ source integration alone establishes no public reproduction or guidance effect.
   named worker observations in the outcome. Added a separate qualitative
   test after linking the reuse guidance from the skill entry. The paired
   plans keep their original denominators.
+
+- 2026-12-26 — Revision 9. Narrowed the installation evidence to checks
+  relevant to the research worker and skill. The observed executions and
+  their original source identities remain unchanged.
+
+- 2026-12-26 — Revision 10. Preserved the historical offline check count
+  and distinguished the November 20 registry observation from subsequent
+  named execution.

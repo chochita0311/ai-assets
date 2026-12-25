@@ -17,8 +17,8 @@ reusable. Portable workflow orchestration belongs to the peer
 - Prompt presets own their catalog and import procedure independently of runtime adapters. An import request can select all entries or specific catalog numbers; it configures prompts without executing them.
 
 ## Runtime Adapters Package
-- [agents/adapters/codex/README.md](adapters/codex/README.md): install the shared instruction bundle and applicable personal guidance, named worker and profile bindings, and a read-only model-lifecycle audit into a personal Codex runtime
-- Keep portable policies and shared instructions outside adapters. Adapters own platform-specific discovery and installation of their runtime assets, concrete model and capability bindings, and platform-specific audit, runner, and schedule assets. The current packaged adapter is Codex; another runtime can reuse the common instructions through its own verified adapter.
+- Use the [Codex adapter](adapters/codex/README.md) to install shared instructions, applicable personal guidance and named workers in a personal Codex runtime.
+- Keep portable policies and shared instructions outside adapters. Each adapter owns runtime discovery, installation and the model and capability settings for its workers. Other runtimes can reuse the common instructions through their own verified adapters.
 
 ## Related Shared Docs
 

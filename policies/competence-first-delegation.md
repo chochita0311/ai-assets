@@ -174,6 +174,7 @@ This marked section is the canonical compact runtime entry for the delegation po
 - If optional delegation is unavailable, the primary agent performs the task directly.
 - If the user explicitly requests an unavailable worker or model, report `REQUESTED_WORKER_UNAVAILABLE` and do not substitute it.
 - Pass only a bounded delegation packet and the minimum required artifacts. If full conversational context is required for correctness, keep the task with the primary agent.
+- For repeated assignments, collect common raw inputs once. Reuse references only after verifying the inputs' identity, content, completeness and each worker's current access. Before omitting repeated instructions or skill text, also verify the exact revision and content fingerprint. Supply missing material directly when permitted. Preserve required loading, independent inspection and judgment. Recheck current permissions, decisions and changed dependencies at handoff.
 - Invoke a differently bound named worker with no history or the smallest bounded recent-turn fork. Do not combine a full-history fork with a custom worker binding.
 - Worker output is evidence, not an implicit implementation, persistence, merge, or completion approval.
 <!-- ai-assets:competence-routing:end -->

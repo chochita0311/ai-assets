@@ -9,7 +9,6 @@
 - Provide an optional research worker and a separate local-discovery path for the complete research method package.
 - Import applicable personal guidance and generic environment and machine templates from the shared instruction library.
 - Provide an optional operator-context recognition hook without moving repo-local continuity policy into the personal runtime.
-- Provide a root-only, read-only lifecycle audit and a terminal-native weekly runner without making the audit a source of replacement authority.
 
 ## Ownership
 - [Response Clarity And Meaning Preservation](../../../policies/baseline/response-clarity.md) owns the platform-neutral response policy, preservation checks, examples, and sources.
@@ -19,21 +18,15 @@
 - [Operator Briefing Template](../../../harness/templates/operator-briefing.md) owns the non-persistent response scaffold.
 - [custom-agents/](custom-agents/) owns the canonical Codex custom-agent files and their concrete model bindings.
 - [Research SADR](../../../skills/research-sadr/SKILL.md) owns the research method and independent-inquiry protocol; the optional worker loads the exact package selected by the primary.
-- [profiles/](profiles/) owns canonical non-interactive root-agent profiles and their concrete model bindings.
 - [Shared runtime instructions](../../instructions/standard.md) are the generated, model-neutral delivery bundle: self-contained response and code quality baselines, delegation routing, and conditional operator-context recognition. Policy documents own its marked rules; this adapter owns Codex installation. The bundle does not install the detailed repository continuity policy.
 - [Shared Local AI Instructions](../../instructions/README.md) owns bundle generation and the reference library and import guide for personal, environment-specific, and PC-specific guidance. Its selectable personal preferences are distinct from the managed common blocks.
-- [model-binding-audit.md](model-binding-audit.md) owns the read-only, CLI-first model-lifecycle audit contract.
-- [run-model-binding-audit.sh](scripts/run-model-binding-audit.sh) owns the canonical terminal runner. [The LaunchAgent template](launchd/model-binding-audit.template.plist) and [its renderer](scripts/render-model-binding-launchagent.py) define portable schedule behavior; generated machine-local plists own only installation paths and approved local settings.
 - Shared instruction blocks and copied runtime TOMLs under a Codex home are installed views of these sources. Actual personal, environment, and machine settings remain in the destination `AGENTS.md`.
 
 ## Official Codex References
 - [Subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents): custom-agent locations, required fields, model precedence, inherited permissions, capability reductions, and delegation behavior
 - [Build skills](https://learn.chatgpt.com/docs/build-skills): complete local skill packages, discovery locations, symlink support, and explicit or implicit invocation
 - [Custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md): global and project instruction discovery
-- [Models](https://learn.chatgpt.com/docs/models): recommended models, special-purpose models, and deprecation guidance
-- [Codex changelog](https://learn.chatgpt.com/docs/changelog): model launches and lifecycle announcements
-- [Profiles](https://learn.chatgpt.com/docs/config-file/config-advanced#profiles): standalone `$CODEX_HOME/<name>.config.toml` layers selected with `--profile`
-- [Non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode): `codex exec` usage for scripts and scheduled jobs
+- [Models](https://learn.chatgpt.com/docs/models) describes model capabilities for evaluating a worker's suitability.
 
 Recheck these references before adopting a future configuration-format change; custom-agent authoring may evolve independently from this adapter.
 
@@ -42,19 +35,11 @@ Recheck these references before adopting a future configuration-format change; c
 ```text
 agents/adapters/codex/
 ├── README.md
-├── model-binding-audit.md
-├── custom-agents/
-│   ├── evidence_scout.toml
-│   ├── bounded_verifier.toml
-│   ├── review_challenger.toml
-│   └── research_worker.toml
-├── profiles/
-│   └── model-binding-audit.config.toml
-├── scripts/
-│   ├── run-model-binding-audit.sh
-│   └── render-model-binding-launchagent.py
-└── launchd/
-    └── model-binding-audit.template.plist
+└── custom-agents/
+    ├── evidence_scout.toml
+    ├── bounded_verifier.toml
+    ├── review_challenger.toml
+    └── research_worker.toml
 ```
 
 ## Source-To-Target Mapping
@@ -68,33 +53,24 @@ agents/adapters/codex/
 | `custom-agents/review_challenger.toml` | regular-file copy at `<codex-home>/agents/review_challenger.toml` |
 | `custom-agents/research_worker.toml` | optional regular-file copy at `<codex-home>/agents/research_worker.toml` |
 | `../../../skills/research-sadr/` (complete package) | optional package-directory symlink or complete copy at `~/.agents/skills/research-sadr/`; see [Standalone Research Skill](#standalone-research-skill) |
-| `profiles/model-binding-audit.config.toml` | regular-file copy at `<codex-home>/model-binding-audit.config.toml` |
-| `scripts/run-model-binding-audit.sh` | executed in place by the installed LaunchAgent |
-| `launchd/model-binding-audit.template.plist` | rendered machine-local file at `~/Library/LaunchAgents/<approved-label>.plist` after approval; never a symlink to the template |
 
 Preserve unrelated personal content in the global `AGENTS.md` and `config.toml`. Merge shared runtime policy only through its marked regions; use the [personal instruction import guide](../../instructions/README.md) for other applicable guidance. Install approved TOMLs individually as regular-file copies and keep the target `agents/` directory locally owned so unrelated local agents can coexist.
-
-The audit runner executes from its canonical path under `scripts/`; it is not copied into a runtime home.
-
-Existing installations that link an old machine-specific plist require a separately approved local-file migration before that source is retired. Preserve the installed label, schedule, model binding, and paths unless their change is also approved; see [Installation And Operation](model-binding-audit.md#installation-and-operation).
 
 This mapping installs personal runtime assets only. It does not export the shared operator policy or template into a consuming repo. Follow [Agent System Adoption Guide](../../../harness/ADOPTION-GUIDE.md) for that repository-local installation.
 
 ## Worker Permissions
 
-Custom agents inherit the parent session's sandbox, approval policy, provider and MCP servers. A custom-agent `sandbox_mode` declaration does not create an independent permission boundary in current clients. Existing worker files retain their legacy declarations; the read-only or non-editing labels describe their role instructions, not separately enforced sandboxes. Root profiles and the parent session remain the owners of actual permission settings; see the [official permission and custom-agent rules](https://learn.chatgpt.com/docs/agent-configuration/subagents#approvals-and-sandbox-controls).
+Custom agents inherit the parent session's sandbox, approval policy, provider and MCP servers. A custom-agent `sandbox_mode` declaration does not create an independent permission boundary in current clients. Existing worker files retain their legacy declarations. The read-only or non-editing labels describe role instructions. The [parent session's configuration](https://learn.chatgpt.com/docs/agent-configuration/subagents#approvals-and-sandbox-controls) controls actual permissions.
 
 Supported per-agent feature reductions can disable capabilities such as apps, plugins, memories and permission requests. They do not establish that every inherited tool is read-only. If an assigned task requires enforced read-only isolation, resolve an adequate parent or separate execution boundary before admitting the task; do not claim that a non-editing prompt supplies that guarantee.
 
 ## Model Binding Lifecycle
 
-The `model` value in each custom-agent or root-profile TOML is the sole canonical binding for that role. The global `AGENTS.md` section intentionally contains no concrete model names or binding table; it routes by stable worker role and competence constraints instead.
+The `model` value in each custom-agent TOML is the sole canonical binding for that role. The global `AGENTS.md` routes by stable worker role and competence constraints without listing model names.
 
 Codex loads the standalone custom-agent TOMLs, identifies each agent by its `name`, and uses its `description` as guidance for when to use it. Therefore, a model-name table in `AGENTS.md` is not required for worker discovery or role-based routing.
 
 When a named worker has a different binding from the primary agent, invoke it with no inherited history or the smallest bounded recent-turn fork. A full-history fork inherits primary-thread behavior and can invalidate the custom binding before the worker starts.
-
-Use [Controlled Migration After An Alert](model-binding-audit.md#controlled-migration-after-an-alert) as the single replacement procedure. Candidate evaluation, replacement approval, and post-install verification are distinct steps; approval to review a candidate does not authorize changing a live binding.
 
 No shared-bundle regeneration or `AGENTS.md` merge is required for a model-only change. Update the owning policy and regenerate the bundle only when the durable routing policy itself changes.
 
@@ -105,33 +81,38 @@ Treat any of the following as a binding-review trigger:
 - a new model generation that plausibly fits the worker's narrow role
 - observed quality falling below the role's competence floor
 
-A trigger starts evaluation; it does not authorize automatic substitution. Keep the existing binding until the candidate passes the role-specific smoke test and the user approves replacement, then follow the canonical procedure.
+### Changing a worker model
 
-Use [model-binding-audit.md](model-binding-audit.md) for the CLI-first weekly detection workflow. The audit reports candidate drift; it never edits a TOML or treats a similarly positioned lightweight model as an automatic successor.
+Keep the existing binding during evaluation. Changing it requires separate user approval.
+
+1. Confirm availability for the intended account. Compare the candidate's capabilities, usage limits and accounting rules with the role's requirements.
+2. With the required test permissions, run a role-specific smoke test of the exact candidate in an isolated, task-owned configuration. Use the same role instructions and permissions. Verify the actual model, permissions, behavior and observable usage accounting. Report anything unverified, including missing isolation or account access. Never change the live binding to run the test. Remove the temporary configuration after testing and any necessary diagnosis or recovery.
+3. After a successful test, present the evidence and obtain explicit user approval for the replacement and the recovery plan.
+4. Save the canonical TOML and each affected destination's prior state for recovery, including any symlink target or absence. Change only the approved `model` value and [validate the TOML syntax](../../../policies/competence-first-delegation.md#binding-lifecycle) before distributing it.
+5. Follow [Installation Boundary](#installation-boundary) in each approved Codex home. During its fresh-session check of the named worker, verify expected usage accounting along with the actual model, permissions and behavior. Keep the recovery copies until verification across all affected homes is complete.
+6. If synchronization or verification fails, stop affected use and report the failure. Restore the canonical binding and affected destinations together only if the approved recovery plan allows it and no concurrent changes would be overwritten. Otherwise ask for direction. Verify the canonical file and each restored file, symlink target or prior absence against the saved state. Before resuming use in any home, verify the restored named worker there in a fresh session. Never silently substitute another model.
 
 ## Installation Boundary
 
 This package does not install itself automatically. Installation changes personal runtime state and should occur only after explicit approval.
 
-A custom-agent loader reported `Too many levels of symbolic links (os error 62)` for a symlink that ordinary file reads could resolve. This adapter uses regular-file copies for custom-agent TOMLs and applies the same installation convention to root-profile TOMLs.
+A custom-agent loader reported `Too many levels of symbolic links (os error 62)` for a symlink that ordinary file reads could resolve. This adapter uses regular-file copies for custom-agent TOMLs.
 
 For an approved installation:
 
-1. For any global instruction import, resolve the effective file in each approved Codex home, including overrides and symlinks. Update each distinct owner once. Use the [managed merge procedure](#baseline-installation) for any approved blocks from the [shared bundle](../../instructions/standard.md). For personal guidance, compare the destination with [Shared Local AI Instructions](../../instructions/README.md) and import the applicable rules. Worker and profile installation steps apply only when those assets are also in scope.
+1. For any global instruction import, resolve the effective file in each approved Codex home, including overrides and symlinks. Update each distinct owner once. Use the [managed merge procedure](#baseline-installation) for any approved blocks from the [shared bundle](../../instructions/standard.md). For personal guidance, compare the destination with [Shared Local AI Instructions](../../instructions/README.md) and import the applicable rules. Continue with the worker steps only when worker installation is in scope.
 2. Create a locally owned target `agents/` directory when absent. Reconcile any existing directory symlink before installing worker files.
-3. For each approved custom-agent or root-profile TOML, inspect the canonical source and destination. Resolve the ownership of any existing file or link and any local differences before replacement; do not overwrite unresolved changes. Capture the prior destination state for recovery, including file content, symlink target, or absence.
+3. For each approved custom-agent TOML, inspect the canonical source and destination. Resolve the ownership of any existing file or link and any local differences before replacement. Do not overwrite unresolved changes. Capture the prior destination state for recovery, including file content, symlink target, or absence.
 4. Stage a byte-for-byte copy of the canonical TOML in the destination directory, recheck the source and destination for concurrent changes, and atomically replace only the intended destination entry. When migrating a symlink, replace the link itself; never copy through it or modify its source.
 5. Verify each installed TOML is a regular file, not a symlink, and matches the canonical source byte-for-byte or by content hash. Retain the captured destination state through runtime verification; remove task-owned staging and recovery artifacts once no longer needed.
 6. Leave unrelated global instructions and configuration untouched.
 7. Start a fresh Codex session.
-8. Explicitly invoke each installed named worker and root profile once. Verify the actual model and reasoning settings, inherited worker permissions or root-profile sandbox, and the worker's behavioral limits. A generic invocation, a worker's self-report, or a successful file read does not establish that the named binding loads correctly.
+8. Explicitly invoke each installed named worker once. Verify the actual model and reasoning settings, inherited permissions and the worker's behavioral limits. A generic invocation, a worker's self-report, or a successful file read does not establish that the named binding loads correctly.
 9. Test one positive auto-routing case and one case that must stay with the primary agent.
 
-If runtime verification fails, stop affected use and report the failure. For an installation or synchronization without a model change, restore the captured destination state only within the approved scope and after checking for concurrent changes; otherwise retain it for review. For a model replacement, use [Controlled Migration After An Alert](model-binding-audit.md#controlled-migration-after-an-alert) to recover the canonical binding and installed copies together.
+If runtime verification fails, stop affected use and report the failure. For an installation or synchronization without a model change, restore the captured destination state only within the approved scope and after checking for concurrent changes. Otherwise retain it for review. For a model replacement, follow the [worker model recovery steps](#changing-a-worker-model).
 
-After an approved canonical TOML change, repeat the TOML copy and runtime verification steps for each affected file in every approved Codex home. Copies do not update automatically. Synchronization does not authorize a new model binding or schedule activation.
-
-On macOS, the optional weekly LaunchAgent requires separate installation approval and a successful manual audit. Follow [model-binding-audit.md](model-binding-audit.md#installation-and-operation) for validation, installation, status, and failure handling.
+After an approved canonical TOML change, repeat the TOML copy and runtime verification steps for each affected file in every approved Codex home. Copies do not update automatically. Synchronization does not authorize a new model binding.
 
 ## Standalone Research Skill
 
@@ -147,10 +128,6 @@ For an approved installation:
 The skill works without this worker or a harness. Installing it neither installs `research_worker` nor authorizes delegation. Conversely, the worker loads the exact method package supplied in its packet and does not require global skill discovery.
 
 For harness research, the [adoption guide](../../../harness/ADOPTION-GUIDE.md#optional-research) requires the complete pinned package at `docs/agents/methods/research-sadr/` and directly loads its `SKILL.md`. That project-local installation is sufficient; no native `.agents/skills` entry or Codex worker belongs in the runtime-neutral payload. Never substitute a discovered global same-name skill for the pinned method.
-
-## Audit Profile
-
-`model-binding-audit` is a dedicated non-interactive root profile, not a worker. It is read-only, disables subagents, and binds one reviewed lightweight model for official lifecycle detection. The runner preflights the current official Codex manual through `openai-docs`, rejects unavailable or mismatched execution instead of falling back, and returns any `REVIEW_REQUIRED` result to a competence-qualified primary agent for the replacement decision.
 
 ## Initial Worker Set
 
@@ -188,7 +165,7 @@ The role's four feature reductions are optional choices, not prerequisites for a
 
 Before relying on these choices, compare a complete local evidence packet with a task whose needed evidence is available only through an app or plugin. A restriction must retain an authorized completion path or produce an explicit evidence gap. Changing these flags does not change the review role's decision boundaries or authorize runtime installation.
 
-Before relying on this binding, verify its exact registered name, actual model/effort, context inputs, parent-permission inheritance and capability reductions in a fresh runtime. Then use answer-isolated cross-file, consumer-boundary, legitimate-zero and duplicate controls to assess its omission benefit and noise. TOML parsing or configuration equality alone is not semantic validation. The existing model-binding audit discovers canonical `custom-agents/*.toml` files, so confirm this binding appears in its manifest without adding a scheduler or model-replacement policy.
+Before relying on this binding, verify its exact registered name, actual model/effort, context inputs, parent-permission inheritance and capability reductions in a fresh runtime. Then use answer-isolated cross-file, consumer-boundary, legitimate-zero and duplicate controls to assess its omission benefit and noise. TOML parsing or configuration equality alone is not semantic validation.
 
 Keep observed results and remaining runtime acceptance in the [review-challenger validation record](../../../evidence/agents/codex/review-challenger-validation.md); source publication does not establish installation or activation.
 
@@ -200,7 +177,7 @@ Pass a no-history packet for fresh discovery with the question, full constraints
 
 The worker disables memories to reduce prior-context input and permission requests to keep escalation with the primary. Apps and plugins remain inherited because approved raw evidence may live in connected sources; the packet still restricts reads, analysis and destinations. It permits explicitly assigned task scratch, but no durable edits, external writes, untrusted source-program execution or further delegation. These are role constraints under inherited parent permissions, not an independent sandbox; see [Worker Permissions](#worker-permissions).
 
-Before relying on the binding, use a fresh runtime to verify the exact registered name, actual model/effort, method and instruction identities/fingerprints, input history, inherited permissions and feature reductions from observable runtime evidence. Record unexposed fields as unknown; file equality and worker self-report do not establish activation. Then test answer-isolated exploration that can find an alternative framing, a challenge with a legitimate null result, an informed dispute with evidence on both sides, and a needed-source access gap. Verify support, counterevidence and method applicability, honest partial returns under actual limits, and the routing controls below. Include a source available only through an approved app or plugin to check the inherited-access choice. Confirm the binding appears in the existing audit's discovered manifest; no new scheduler is required.
+Before relying on the binding, use a fresh runtime to verify the exact registered name, actual model/effort, method and instruction identities/fingerprints, input history, inherited permissions and feature reductions from observable runtime evidence. Record unexposed fields as unknown. File equality and worker self-report do not establish activation. Then test answer-isolated exploration that can find an alternative framing, a challenge with a legitimate null result, an informed dispute with evidence on both sides, and a needed-source access gap. Verify support, counterevidence and method applicability, honest partial returns under actual limits, and the routing controls below. Include a source available only through an approved app or plugin to check the inherited-access choice.
 
 See the [Research SADR validation record](../../../evidence/skills/research-sadr/research-validation.md) for observed worker behavior and remaining acceptance checks.
 

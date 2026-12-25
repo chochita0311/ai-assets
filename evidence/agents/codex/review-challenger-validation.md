@@ -3,7 +3,7 @@
   "format": "ai-assets-improvement-record",
   "schema_version": 1,
   "record_id": "ir-codex-review-challenger-validation",
-  "revision": 8,
+  "revision": 10,
   "audience": "public",
   "subjects": [
     {
@@ -98,17 +98,15 @@ owns the research method's acceptance question.
 
 ### Source-only baseline — 2026-10-31
 
-The source-only audit parsed all four adapter TOMLs, verified required fields
-and feature booleans, and passed seven offline audit/renderer tests. The
-[manifest fixture](../../../scripts/test_model_binding_audit.py) checked that the
-existing discovery glob includes a distinct worker binding without changing the
-audit profile's model. It invoked a synthetic Codex executable, not the actual
-worker. This is the same seven-test resource check counted in the
-[semantic record](../../skills/gh-review-pr/pr-review-semantic-corpus.md), not
-another semantic trial or independent evidence of runtime quality.
+The October 31 source review parsed four adapter TOMLs, three of which
+defined workers, and verified required fields and feature booleans. Seven
+offline checks passed. One used a synthetic Codex executable to check that
+distinct worker bindings were recognized. The [PR review record](../../skills/gh-review-pr/pr-review-semantic-corpus.md#observed-resources-and-forward-tasks)
+includes these same seven checks in its 23 utility tests. They did not run
+the named worker or establish its runtime quality.
 
-The first adapter audit returned PASS WITH SUGGESTIONS for explaining optional
-restrictions; the explanation was added without changing binding or flag values.
+The first adapter review returned PASS WITH SUGGESTIONS for explaining optional
+restrictions. The explanation was added without changing binding or flag values.
 The final independent refine audit returned PASS for static and resource checks,
 Evidence Coverage partial, highest evidence resource execution. It found no
 reason for further document restructuring. The [official custom-agent schema](https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agent-file-schema)
@@ -279,8 +277,8 @@ below; a successful private application review does not close them.
 
 ### Sol binding migration
 
-GPT-6.2 Sol became available in Codex on 2026-11-17. The November 20 audit
-still found 6.1 Sol listed, with no retirement identified. The user then
+GPT-6.2 Sol became available in Codex on 2026-11-17. On November 20 the
+catalog still listed 6.1 Sol, with no retirement identified. The user then
 approved upgrading `review_challenger` and `research_worker` to 6.2 Sol. Both
 local Codex homes already defaulted to `gpt-6.2-sol` / `max`, and both catalogs
 supported that effort. At that point the named roles explicitly selected
@@ -290,12 +288,10 @@ TOMLs. [Release announcement](https://learn.chatgpt.com/docs/whats-new/gpt-62-as
 
 The migration changed the `model` keys of the two role TOMLs to `gpt-6.2-sol`
 and retained `max`. After atomic replacement, the four regular files matched
-their source bytes and retained their file modes. The current session's tool
-registry exposed both updated named bindings. TOML parsing, the model-only
-diff check and seven offline model-binding audit tests passed. Focused
-exploration, bounded verification and the optional audit profile use separate
-Luna bindings. The audit profile was present only in the repository for these
-two homes.
+their source bytes and retained their file modes. The November 20 session's
+tool registry exposed both updated named bindings. TOML parsing, the
+model-only diff check and seven offline checks passed. The focused
+exploration and bounded verification workers kept their Luna bindings.
 
 The isolated role-matched smoke test required before replacement did not run.
 The initial migration also ended before fresh named execution in either
@@ -303,7 +299,8 @@ installed home. The user approved retaining the installed settings and running
 the named-worker checks during closeout as late verification. The subject
 metadata preserves the earlier `review_challenger` source and the
 `research_worker` baseline checked before the upgrade. Both are 6.1 Sol
-configurations. [Controlled migration procedure](../../../agents/adapters/codex/model-binding-audit.md#controlled-migration-after-an-alert)
+configurations. The [worker model change procedure](../../../agents/adapters/codex/README.md#changing-a-worker-model)
+describes the required sequence.
 
 #### Late named-worker verification
 
@@ -373,7 +370,7 @@ performer is assigned. Before selecting another check, resolve its specific
 question, raw immutable artifacts, accessible evidence, action authority and
 finite budget. A future runtime target or installation change must be explicitly
 authorized. Source changes or this record do not authorize personal installation,
-live GitHub writes, schedule activation, commit/push or model replacement.
+live GitHub writes, commit/push or model replacement.
 
 ### Remaining Checks
 
@@ -454,8 +451,8 @@ not as independent runtime attestation or proof of the role's general benefit.
   informed repair observations; scoped the earlier no-invocation/no-routing
   statements to their original checkpoint and recorded the unchanged committed
   TOML identity. Retained incomplete runtime/access/comparison evidence and open
-  work. This updates the same question and record; it is not another independent
-  count of the old seven checks, a causal improvement claim or rule adoption.
+  work. This updates the same question and record without recounting the earlier
+  checks, claiming causal improvement or adopting a rule.
 - Revision 3, 2026-11-02: preservation review restored the explicit fresh-session
   and instruction-revision requirements. No new trial ran and no runtime result
   changed.
@@ -481,3 +478,11 @@ not as independent runtime attestation or proof of the role's general benefit.
 
 - 2026-11-20 — Revision 8. Added the observed redirected URL and
   authentication outcomes for the reviewed route case.
+
+- 2026-12-26 — Revision 9. Focused the migration account on the named
+  workers and linked their current model change procedure. The historical
+  execution results and gaps remain unchanged.
+
+- 2026-12-26 — Revision 10. Distinguished the October file and worker
+  counts, reconciled the shared test count with the PR record and dated
+  the later registry observation. No new worker trial ran.

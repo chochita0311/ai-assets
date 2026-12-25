@@ -83,7 +83,7 @@ Personal runtime settings are managed separately.
 The [agent packages](agents/README.md) can be used independently.
 
 - **[Shared instructions](agents/instructions/README.md)** · Generate the shared bundle from its policy sources. Separately, an agent can review and import applicable personal, environment-specific, and machine-specific guidance. The runtime adapter handles installation.
-- **[Codex adapter](agents/adapters/codex/README.md)** · Install shared instructions and configure named agents and profiles in Codex.
+- **[Codex adapter](agents/adapters/codex/README.md)** · Install shared instructions and configure named agents in Codex.
 - **[Codex prompt presets](agents/presets/codex/README.md)** · Browse the numbered catalog and import all or selected presets independently of the adapter. Importing updates local configuration without running the prompts.
 
 [Response clarity](policies/baseline/response-clarity.md) covers how to preserve

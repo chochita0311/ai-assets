@@ -3,7 +3,7 @@
   "format": "ai-assets-improvement-record",
   "schema_version": 1,
   "record_id": "ir-pr-review-semantic-corpus",
-  "revision": 13,
+  "revision": 15,
   "audience": "public",
   "subjects": [{"kind": "skill", "key": "skills/gh-review-pr", "source_revision": null, "content_sha256": "27b17d7ea6bacca299d216566f1a7334ddd2595616965bdb97bea36212e256e7"}],
   "work": {"basis": "planned-work", "state": "open", "readiness": "not-assessed"},
@@ -69,16 +69,26 @@ each older field run remains unknown.
 | Observation | Actual result | Scope and counterevidence |
 |---|---|---|
 | Publication interleaving | Before correction, A passed preflight, B completed the same user's PR/base/head/finding plan, then A also submitted: two reviews and four fake POSTs. After a PR-target OS lock, one caller published, the competitor stopped safely, and a sequential rerun was a no-op: one review and two fake POSTs. | The defect predated the new prose; the earlier helper matched the committed baseline. The [regression tests](../../../skills/gh-review-pr/scripts/test_gh_review_transaction.py) retain interleaving, separate-process exclusion/release, case aliases, different PRs, unavailable locks, failure release and new-snapshot controls. The [protocol](../../../skills/gh-review-pr/references/github-publishing.md#publication-concurrency) limits coordination to cooperating calls sharing a local OS user/home and lock-capable filesystem; outside writers require coordination or a draft. No live-server result is implied. |
-| Resource checks and independent audits | The revised transaction suite passed 63 tests; adapter-related offline tests passed 7. Package/reference checks, TOML checks and 110 combined local links/anchors passed. Initial adapter audit was PASS WITH SUGGESTIONS; the skill audit found the publication race. After corrections, both separate refine audits returned PASS with partial coverage. | Configuration and audit-runner fixtures do not demonstrate the configured worker's loading, actual permissions, semantic competence or cost. Passing deterministic checks do not decide finding truth. |
+| Resource checks and independent reviews | The revised transaction suite passed 63 tests. Package/reference checks, TOML checks and 110 combined local links/anchors passed. The initial adapter review returned PASS WITH SUGGESTIONS. The skill review found the publication race. After corrections, both separate refine reviews returned PASS with partial coverage. | Configuration checks do not demonstrate the configured worker's loading, actual permissions, semantic competence or cost. Passing deterministic checks do not decide finding truth. |
 | Fresh delegated review, `balanced` | A raw pagination change from `stop = start + size` to `stop = start + size - 1` produced one blocking/medium correctness draft, anchored to the added line and traced through the terminal `rows` consumer. Base tests passed 3/3; head failed 2/3. Of 270 input combinations, base mismatches were 0 and head mismatches 68. | A normal-risk local change; no custom adapter, named worker or child spawning was used. The producer received the frozen skill and raw task artifacts, without authoring discussion or expected findings. |
 | Fresh delegated re-review, `focused` | An equivalent inlining of the slice end produced zero material findings and zero notes, with six pass-specific counterevidence entries. The reviewer compared both deltas, retained `fresh-review`, recorded the supplied prior round plus this round as 2/3, and returned `refresh` to draft. Three tests and 2,100 input combinations across base, prior head and current head passed. | An ordinary re-review request supplied no publication authority. The two producers handled different cases; they are not repetitions of one task or a matched self/fresh or model-strategy comparison. |
 
-Repository closeout also passed 63 transaction tests and 23 repository utility
-tests, including the same seven adapter-related tests; all 11 skill packages;
-the generated-instruction check; 16 record schema/identity/catalog checks;
-four TOMLs, three quoted metadata fields and 189 local links/anchors across
-12 documents. These are repository/resource checks, not additional semantic
-trials. The earlier 110-link count used the narrower pre-consolidation scope.
+At the October 31, 2026 closeout, the 63 transaction tests passed again.
+The 23 passing repository utility tests included the seven offline checks
+in the [worker source review](../../agents/codex/review-challenger-validation.md#source-only-baseline--2026-10-31).
+Checks also passed for all 11 skill packages, the generated instructions,
+four TOMLs (three worker definitions), three quoted metadata fields and
+189 local links/anchors across 12 documents. The earlier 110-link count
+used the narrower pre-consolidation scope.
+
+The original validator reported 16 records (`schema_records`). It counted
+unique record IDs after validating each record against the schema, checking
+that related IDs resolved and finding exactly one catalog entry per ID.
+
+A December 26, 2026 recheck of the October 31 snapshot (`17e414f`) found
+16 records. Each matched that revision's schema and had a unique ID and
+one matching catalog link. This verifies the saved snapshot. It does not
+reconstruct the original check sequence or add semantic trials.
 
 Each forward task logged 13 fixture GETs and no write attempt, and left its
 checkout unchanged. These were generic fresh review executions, not invocations
@@ -364,3 +374,9 @@ and actual runtime activation remain separate events.
 - Revision 13, 2026-11-29. Distinguished the assessed revision and its two
   reviewer inputs from subsequent transaction checks, and reproduced the
   public fixture's behavior on two Python versions.
+- Revision 14, 2026-12-26. Kept the original closeout totals separate from
+  the PR-specific checks and clarified the limits of configuration evidence.
+  No new semantic trial ran.
+- Revision 15, 2026-12-26. Identified the shared checks within the October
+  totals. Verified the record count against the original validator and its
+  output, separately from the later inspection of the saved records.
