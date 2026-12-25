@@ -117,7 +117,7 @@ A custom-agent loader reported `Too many levels of symbolic links (os error 62)`
 
 For an approved installation:
 
-1. Merge only the approved marked blocks from the [shared bundle](../../instructions/standard.md) into each distinct target `AGENTS.md`. Treat response-clarity, code-quality, competence-routing, and operator-context as independent managed regions. For baseline-only installation, follow [Baseline Installation](#baseline-installation); worker and profile installation steps apply only when those assets are also in scope. For personal guidance, compare the destination with [Shared Local AI Instructions](../../instructions/README.md) and import the applicable rules. If one Codex home's `AGENTS.md` is already a symlink to another, update the resolved owner only once.
+1. For any global instruction import, resolve the effective file in each approved Codex home, including overrides and symlinks. Update each distinct owner once. Use the [managed merge procedure](#baseline-installation) for any approved blocks from the [shared bundle](../../instructions/standard.md). For personal guidance, compare the destination with [Shared Local AI Instructions](../../instructions/README.md) and import the applicable rules. Worker and profile installation steps apply only when those assets are also in scope.
 2. Create a locally owned target `agents/` directory when absent. Reconcile any existing directory symlink before installing worker files.
 3. For each approved custom-agent or root-profile TOML, inspect the canonical source and destination. Resolve the ownership of any existing file or link and any local differences before replacement; do not overwrite unresolved changes. Capture the prior destination state for recovery, including file content, symlink target, or absence.
 4. Stage a byte-for-byte copy of the canonical TOML in the destination directory, recheck the source and destination for concurrent changes, and atomically replace only the intended destination entry. When migrating a symlink, replace the link itself; never copy through it or modify its source.
@@ -235,11 +235,11 @@ Do not add an automatically invoked code-writing worker until real runs show tha
 
 ## Baseline Installation
 
-The `response-clarity` and `code-quality` blocks in the [shared bundle](../../instructions/standard.md) use the same installation procedure and can be installed independently. Before an installation or update, run `python3 scripts/render_global_agent_instructions.py --check` from the repository root and resolve stale or invalid source regions before merging. Regeneration alone does not authorize a local installation.
+All four [shared blocks](../../instructions/standard.md) can be installed independently. Use this procedure for either baseline (`response-clarity` or `code-quality`) and for `competence-routing` or `operator-context-continuity`. Before an installation or update, run `python3 scripts/render_global_agent_instructions.py --check` from the repository root and resolve stale or invalid source regions before merging. Regeneration alone does not authorize a local installation.
 
-For an authorized baseline installation or update:
+For an authorized installation or update of any managed block:
 
-1. Resolve the actual Codex home and the owner of its `AGENTS.md`, including symlinks. Check for `AGENTS.override.md`, which takes precedence; reconcile the effective file before claiming the baseline is active. Do not overwrite an intentional override or create a second competing rule block.
+1. Resolve the actual Codex home and the owner of its `AGENTS.md`, including symlinks. Check for `AGENTS.override.md`, which takes precedence. Reconcile the effective file before claiming a block is active. Do not overwrite an intentional override or create a second competing rule block.
 2. Compare the destination with each approved source block. Preserve unrelated instructions and existing continuity rules. A harness-only machine may have no global file; create one only when global installation was requested, without requiring a harness import.
 3. Keep a task-owned backup and a separate complete candidate. Merge each approved block once and retain its markers; reject duplicate, unmatched, or reversed markers. Recheck source and destination before replacing the resolved owner. Stop on concurrent changes or unexplained local differences. Keep symlink entries intact.
 4. Verify each installed block matches the approved source and all content outside the intended edit is preserved. Verify every in-scope alias still resolves to the owner, then remove task-owned staging and backups after successful verification.

@@ -37,7 +37,7 @@ to link new findings, including contrary results, to the revision used.
 Distinguish a new judgment on a saved output from a fresh execution of the skill.
 The [skill quality guide](../skills/SKILL-QUALITY.md) owns criteria shared
 across skills. Each skill package owns its domain requirements.
-For a runnable revision comparison, use the
+To compare judgments already recorded for two revisions, use the
 [benchmark reporter and input format](../scripts/skill-benchmark-format.md).
 
 Create directories only for actual records, without mirroring whole source
@@ -74,6 +74,9 @@ uv run scripts/review_evidence.py --since HEAD --json
   file. `--record` and `--details` show the record's Work And Acceptance and
   Outcome And Reuse sections. Read its Evidence And Evaluation for the actual
   test conditions. A record can contain later observations about other versions.
+  After a move, search the historical and current subject keys separately
+  or browse the [catalog](#select-records). For example, review policies
+  appear under both `agents/policies/review/` and `policies/review/`.
 - `--since COMMIT` uses the net Git diff to the working tree, with both
   sides of moves and nonignored untracked files. It selects records by
   changes to subject paths, the records themselves and directly
@@ -213,7 +216,7 @@ Current records have responsible owners in harness, agents, policies and skills.
 | [ir-pr-review-semantic-corpus](skills/gh-review-pr/pr-review-semantic-corpus.md) | `skills/gh-review-pr` | PR review semantic corpus and comparisons |
 | [ir-pr-review-live-validation](skills/gh-review-pr/pr-review-live-validation.md) | `skills/gh-review-pr` | PR review controlled live validation |
 | [ir-bounded-runtime-resource-validation](harness/runtime-evaluation/bounded-resource-lifetimes.md) | Contract/Functional Evaluator, queues, process and protocol boundaries | Bounded progress, close/exit ownership, canonical identity and measured-workload evidence |
-| [ir-codex-review-challenger-validation](agents/codex/review-challenger-validation.md) | `review_challenger` and `research_worker` Codex role TOMLs, `skills/refactor-plan`, `agents/policies/harness/execution-loop-governance.md` | Codex Sol binding migration, review-challenger frozen inquiry, informed repair and runtime-validation limits |
+| [ir-codex-review-challenger-validation](agents/codex/review-challenger-validation.md) | `review_challenger` and `research_worker` Codex role TOMLs, `skills/refactor-plan`, [current code challenge policy](../harness/policies/execution-loop-governance.md#independent-code-challenge) | Codex Sol binding migration, review-challenger frozen inquiry, informed repair and runtime-validation limits |
 | [ir-research-sadr-validation](skills/research-sadr/research-validation.md) | `skills/research-sadr`, research flow and governance, optional `research_worker` | Standalone and harness research, matched-image handoffs and paired method checks for decision scope, coverage and resumption |
 | [ir-harness-mapping-v10-validation](harness/adoption/harness-mapping-v10-validation.md) | Harness adoption and record contracts, workflow governance | Mapping v10 preservation and consumer-validation limits |
 | [ir-pr-description-concurrency-validation](skills/pr-descriptor/publication-concurrency-validation.md) | `skills/pr-descriptor` and its publication helper/tests | Pre-draft capture and publication concurrency validation |

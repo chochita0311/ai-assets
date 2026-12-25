@@ -17,10 +17,14 @@ product's UI into the viewer as a second editable implementation.
 Use [artifact workspace](artifact-workspace.md) for the default
 `<repo>/.artifacts/ui-atlas/` owner, overrides, Git/docs boundaries and retention.
 
-`scripts/atlas.py` uses Python 3.9+ and the standard library. Browser work in
-`scripts/capture.py` additionally needs Playwright in that Python environment
-and an installed Chromium browser. It was exercised with Playwright 1.64.1;
-use the project's compatible installation rather than silently adding packages
+`scripts/atlas.py` uses Python 3.9+ and the standard library. Capture and
+replay with `scripts/capture.py` also need Git on `PATH`, Playwright in that
+Python environment and an installed Chromium browser. The runner checks for
+a source revision even outside a Git repository. A missing revision is
+allowed, but a missing Git executable stops the run.
+
+The runner was exercised with Playwright 1.64.1.
+Use the project's compatible installation rather than silently adding packages
 to the app. An existing browser can be selected with `--browser`.
 
 Playwright is a dependency of this bundled runner, not a requirement for using

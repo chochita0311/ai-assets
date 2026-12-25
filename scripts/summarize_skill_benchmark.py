@@ -191,6 +191,78 @@ def summarize(plan_bytes, observations, comparison=None):
     return result
 
 
+METRICS = ("uncached_input", "cache_read", "cache_write", "output", "elapsed_ms",
+           "human_ms", "tool_calls", "retries")
+
+
+def summarize_usage(report, usage):
+    """Keep partial costs visible, withhold deltas without complete matched evidence."""
+    fields(usage, ("observations_sha256", "measurements"), "usage")
+    if usage["observations_sha256"] != report["observations_sha256"]:
+        raise ValueError("usage refers to different observations")
+    if not isinstance(usage["measurements"], list):
+        raise ValueError("measurements must be an array")
+    case_family = {}
+    totals = {}
+    for family, groups in report["families"].items():
+        totals[family] = {}
+        for variant, group in groups.items():
+            case_family.update(dict.fromkeys(group["cases"], family))
+            totals[family][variant] = {
+                "recorded": 0, "whole_task": 0,
+                "metrics": {name: {"known": 0, "observed_sum": None} for name in METRICS},
+            }
+    seen = set()
+    for row in usage["measurements"]:
+        fields(row, ("case", "variant", "attempt", "scope", "evidence", "metrics"), "measurement")
+        case, variant, attempt = row["case"], row["variant"], row["attempt"]
+        if not nonempty_text(case) or case not in case_family or not nonempty_text(variant):
+            raise ValueError("invalid measurement case or variant")
+        family = case_family[case]
+        group = report["families"][family].get(variant)
+        if not group or type(attempt) is not int:
+            raise ValueError("unplanned measurement")
+        attempts_per_case = group["planned_attempts"] // group["planned_cases"]
+        if not 1 <= attempt <= attempts_per_case:
+            raise ValueError("unplanned measurement")
+        slot = (case, variant, attempt)
+        if slot in seen:
+            raise ValueError("duplicate measurement")
+        seen.add(slot)
+        if row["scope"] not in ("whole_task", "partial") or not nonempty_text(row["evidence"]):
+            raise ValueError("measurement needs scope and evidence or a gap reason")
+        fields(row["metrics"], METRICS, "metrics")
+        target = totals[family][variant]
+        target["recorded"] += 1
+        target["whole_task"] += int(row["scope"] == "whole_task")
+        for name, value in row["metrics"].items():
+            if value is None:
+                continue
+            if type(value) is not int or value < 0:
+                raise ValueError(f"{name} must be a nonnegative integer or null")
+            metric = target["metrics"][name]
+            metric["known"] += 1
+            metric["observed_sum"] = (metric["observed_sum"] or 0) + value
+
+    result = {"families": totals}
+    if "comparison" in report:
+        comparison = report["comparison"]
+        old, new = comparison["baseline"], comparison["candidate"]
+        result["candidate_minus_baseline"] = {}
+        for family, groups in report["families"].items():
+            planned = groups[old]["planned_attempts"]
+            pair = totals[family]
+            complete = all(groups[v]["all_attempts"]["pass"] == planned
+                           and pair[v]["whole_task"] == planned for v in (old, new))
+            deltas = {}
+            for name in METRICS:
+                before, after = (pair[v]["metrics"][name] for v in (old, new))
+                deltas[name] = (after["observed_sum"] - before["observed_sum"]
+                                if complete and before["known"] == after["known"] == planned else None)
+            result["candidate_minus_baseline"][family] = deltas
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(
         description=__doc__,
@@ -198,6 +270,7 @@ def main():
     )
     parser.add_argument("plan", type=Path, help="frozen version-1 JSON plan")
     parser.add_argument("observations", type=Path, help="JSON trial judgments for that plan")
+    parser.add_argument("--usage", type=Path, help="optional resource measurements bound to these observations")
     parser.add_argument("--compare", nargs=2, metavar=("BASELINE", "CANDIDATE"),
                         help="pair two named variants by case and planned attempt within each family")
     args = parser.parse_args()
@@ -206,6 +279,11 @@ def main():
         observations = json.loads(raw_observations, object_pairs_hook=unique_object)
         result = summarize(args.plan.read_bytes(), observations, args.compare)
         result["observations_sha256"] = hashlib.sha256(raw_observations).hexdigest()
+        if args.usage:
+            raw_usage = args.usage.read_bytes()
+            usage = json.loads(raw_usage, object_pairs_hook=unique_object)
+            result["usage"] = summarize_usage(result, usage)
+            result["usage_sha256"] = hashlib.sha256(raw_usage).hexdigest()
     except (OSError, ValueError) as error:
         parser.exit(2, f"Invalid benchmark record: {error}\n")
     print(json.dumps(result, indent=2))

@@ -50,7 +50,7 @@ For `match`:
 For `adapt`:
 
 1. design constitution or durable design rules
-2. current implementation screen
+2. current implementation screen as the visual baseline within the product and user constraints below
 3. current product truth: real content model, available fields, supported behavior, and frozen user-scoped regions
 4. task target screen as directional reference
 5. related family screens as supporting context
@@ -111,7 +111,10 @@ If target conflicts with constitution, do not silently copy target styling. Pres
 
 ## Optional Tool Integration
 
-Browser automation is optional. Use it when rendered comparison, screenshot capture, computed-style inspection, or repeatable geometry verification is required. Keep setup and browser-level procedure in [references/method.md](./references/method.md).
+Visual comparisons require rendered screens. Browser automation is optional
+and can help repeat comparisons, capture screenshots, inspect computed styles
+or verify geometry. Apply the same [evidence requirements](./references/method.md#step-10-browser-level-verification)
+when checking manually. The method also covers setup.
 
 ## Expected Result
 

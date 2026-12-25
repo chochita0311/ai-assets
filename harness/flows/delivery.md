@@ -52,8 +52,10 @@
 10. `Orchestrator`
    - Select the active feature, active spec target, execution profile, surface lanes, and evaluator set.
 11. `Spec Agent`
+   - Check [spec readiness](../policies/execution-loop-governance.md#spec-readiness-gate), including approval of required foundation features.
    - Write or update one implementation-facing spec in `docs/plans/spec/`. For `docs-content`, the Orchestrator may instead designate a sufficient existing [writing contract](../policies/execution-loop-governance.md#docs-content-writing-contract) and omit this pass.
 12. `Builder`
+   - Before dispatch, check [when a product build should wait for a foundation feature to pass](../policies/prd-feature-management.md#feature-approval-rule-extension).
    - Implement only the approved feature boundary from the active spec.
 13. `Contract Evaluator`
    - Check contract, schema, generated-output, route, command, source-of-truth, or integration boundaries when they matter.

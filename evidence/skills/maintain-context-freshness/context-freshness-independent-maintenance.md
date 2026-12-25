@@ -3,7 +3,7 @@
   "format": "ai-assets-improvement-record",
   "schema_version": 1,
   "record_id": "ir-context-freshness-independent-maintenance",
-  "revision": 5,
+  "revision": 6,
   "audience": "public",
   "subjects": [
     {
@@ -49,9 +49,9 @@
 
 Evaluate post-creation use of maintain-context-freshness: do approved updates
 reach the smallest content owners while unique history, provenance and routes
-back to evidence remain available? The skill owns the maintenance method; the
-smallest content documents own durable content state. Audit/action tracking stays session-only
-unless the user explicitly requests a named durable artifact. This record is
+back to evidence remain available? The skill owns the [persistence rules for
+each mode](../../../skills/maintain-context-freshness/SKILL.md#state-and-persistence).
+The smallest content documents own durable content state. This record is
 the established owner explicitly selected for retaining the follow-up results;
 that request does not authorize audit metadata in the underlying project docs.
 
@@ -169,9 +169,11 @@ distinct without discarding useful field evidence from the former cases.
   unknown. Describe ordinary differences rather than requiring a perfect A/B
   or attributing all observed changes to this skill.
 - Verify that only approved content-state changes reach the smallest owning
-  documents. Finding IDs, ledger rows and review, approval or action status
-  must remain session-only unless the user explicitly requests a named durable
-  audit artifact. Check both necessary edits and justified no-change outcomes.
+  documents. Keep finding IDs, ledger rows and review, approval or action status
+  out of those documents. Tracking stays in the session by default. Persist
+  a separate audit artifact only when the user explicitly requests it and
+  either names a destination or confirms an established audit-state owner.
+  Check both necessary edits and justified no-change outcomes.
 - Confirm that historical markers, `as-of` dates, successor links and any
   condensation preserve unique facts, constraints, reasons, examples,
   provenance and discoverability. Check the actual successor/retained content;
@@ -230,3 +232,7 @@ consumer refresh or observed runtime activation.
   review covered the generalized task structure, dates, counts and limits;
   private project facts, identities, source locators and associations are
   excluded. No new target operation or skill change was performed.
+- Revision 6, 2026-12-25. Linked the current persistence rules and clarified
+  both ways to designate the destination of an explicitly requested audit
+  artifact. No new maintenance run was assessed. Revision 5 record SHA-256
+  `556c126c89fdc1b8c7eaa95b53490e51f9ecb87a00d491e6f1cd6ef6d758829d`.

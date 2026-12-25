@@ -31,7 +31,7 @@ Use this as the final yes-or-no pass.
 - If invocation was implicit, was creation withheld even when a plausible target or note existed?
 - If session-only handling was sufficient, was unnecessary target selection or questioning avoided?
 - If new persistence was only beneficial, was it offered non-blockingly without creating anything?
-- If new persistence was required, were the target and kind proposed for explicit approval before creation?
+- If new persistence was required, were the target and kind resolved and creation explicitly approved before writing? Were only missing decisions requested?
 - Was a working note kept non-canonical unless explicitly promoted?
 - Was the note treated only as source evidence rather than as a target mapping?
 - Was a session-only synthesis reported honestly as unsaved?

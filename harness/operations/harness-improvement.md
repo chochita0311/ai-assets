@@ -122,7 +122,12 @@ resulting record and index.
    suffice, before performing the role. Do not reset an existing stage's state.
    Report an ambiguous match or failed write as a continuity gap and keep
    unsaved observations session-only under the policy's recovery rules.
-2. **Retrieve before working.** Read the private improvement index and, when
+2. **Retrieve before working.** Apply the active task's input rules before
+   exposing records to the performer. When a fresh reviewer must not see prior
+   answers or candidate lists, the coordinator performs the lookup below and
+   supplies the required raw facts without disclosing those conclusions.
+   Record what each actor actually saw.
+   Read the private improvement index and, when
    installed, the selected public record catalog. Filter by task, role/component,
    cue and scope; read matching records plus relevant counterevidence and
    supersession. Check knowledge status, current eligibility, exclusions,

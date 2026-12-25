@@ -72,7 +72,7 @@ Every approved feature should identify:
   - `contract` when commands, config, artifacts, CI output, or environment assumptions change
 - `docs-content`:
   - `contract` when ownership, policy, or source-of-truth routing changes
-  - `functional` when generated docs, links, commands, or published output must be checked
+  - `functional` when required checks cover generated docs, links, commands, rendered output or published output
 
 ## Split And Escalation Rules
 - Split a product feature when it absorbs unresolved foundation work.

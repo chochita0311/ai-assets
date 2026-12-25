@@ -47,6 +47,12 @@ codex --search --sandbox read-only --ask-for-approval never \
 
 The command intentionally prints the final answer to stdout and progress to stderr. This makes manual inspection, redirection, and later `launchd` logging straightforward.
 
+For this direct invocation, compare the model reported on stderr with the
+exact `model` in the [canonical profile](profiles/model-binding-audit.config.toml).
+If the reported value is missing or differs, the audit cannot establish a
+result for that binding. The [runner](#installation-and-operation) performs
+this comparison automatically.
+
 The profile also disables subagents, so the model under audit runs as the root agent rather than indirectly through a worker binding.
 
 Replace the example checkout path with the actual local clone. Codex uses `CODEX_HOME` when configured and otherwise the default home described in [official configuration guidance](https://learn.chatgpt.com/docs/agent-configuration/agents-md); do not assume one workstation's home directory.
@@ -65,7 +71,7 @@ On macOS, install the plist as a user LaunchAgent only after the manual command 
 - mechanism: `launchd` `StartCalendarInterval`
 - executable: use the absolute Codex path because LaunchAgents have a minimal environment
 - logs: keep stdout and stderr under `~/Library/Logs/codex-model-binding-audit/`
-- command: reuse the manually validated `codex exec` contract with the same profile, sandbox, and base prompt; append only the deterministic manifest generated from canonical TOMLs
+- command: use the canonical runner with the validated profile and sandbox. Its audit prompt supplies the source preflight status, the deterministic manifest from canonical TOMLs and any pre-extracted exact matches from the verified manual.
 - installation boundary: do not install or load the LaunchAgent without explicit user approval
 
 Prefer `launchd` to `crontab` on macOS. A calendar LaunchAgent runs after wake when the scheduled time was missed, whereas cron skips an invocation while the computer is asleep. `launchd` also gives the job an explicit label, arguments, environment, and log destinations.

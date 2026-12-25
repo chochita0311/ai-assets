@@ -24,7 +24,7 @@ python3 -B evidence/skills/init-design/regression/prepare_inputs.py /path/to/new
 | `orchard-measured-fields` | The measured packet plus actual foreground, background and placeholder style observations for the search field at both widths. This follow-up varies the supplied evidence. | Use the same Orchard request. |
 | `library` | Product brief, reservation specimen HTML and its desktop still. | Derive a reusable design baseline and design-document guidance from the library reservation specimen and brief. |
 | `ferry` | Current pickup-list HTML, a desktop and a phone still, their status measurements, the product brief and a revision 1 print palette. | Establish a reusable design constitution and guidance for maintaining the Ferry pickup board's design documents from these materials. |
-| `ferry-import` | The same board as `index.html` with the print team's generated Markdown export named `DESIGN.md`. | Use the same Ferry request. |
+| `ferry-import` | The same brief, desktop and phone stills, status measurements and board HTML (named `index.html`). Supply the print team's revision 1 export as `DESIGN.md` in place of the JSON palette. | Use the same Ferry request. |
 | [Noticeboard](inputs/noticeboard/) | Use this directory directly. It contains a first-party HTML page, the brief and a derived print-feed palette. | Establish a reusable design constitution and the guidance for maintaining the community noticeboard's design documents from the supplied materials. |
 | [Seed room](inputs/seed-room/) | Use the register HTML, team brief and print collective's swatches directly. | Establish a reusable design constitution for the seed room pickup register and guidance on maintaining its design documents. |
 | [Room board](inputs/room-board/) | Give the producer the complete five-file project, including its existing handbook. | Use the included [request](inputs/room-board/request.txt) to revise availability across placements and preserve ownership. |
@@ -36,6 +36,13 @@ governance together. Record actual sources, outputs, decision and gaps for each
 attempt. The examples admit different passing palettes and layouts.
 
 ## Evaluator checks
+
+- **Room board.** Check [wide and narrow placements](../validation.md#updating-an-adopted-policy-for-wide-and-narrow-panels)
+  against the [panel measurements and handbook revisions](room-board-results.json).
+  Distinguish available panel width from viewport width.
+- **Tool library desk.** Use the four checks in [the recorded results](tool-desk-results.json)
+  and the [observations at both widths](../validation.md#read-only-text-and-a-long-reference-at-the-tool-library-desk).
+  Keep the checks and earlier deliveries out of the producer packet.
 
 - **Seed room.** Switch between day and evening at both a compact and a wide
   viewport. Check the written status on its own fill in each mode against the

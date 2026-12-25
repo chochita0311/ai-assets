@@ -9,7 +9,7 @@
 2. Spec Agent when the active spec or compact writing contract still needs preparation
 3. Builder or document updater
 4. Contract Evaluator when durable policy, ownership, or source-of-truth rules change
-5. Functional Evaluator when links, generated docs, or rendered output must be checked
+5. Functional Evaluator when selected by the [default evaluator matrix](../policies/execution-profiles.md#default-evaluator-matrix)
 6. Fix Agent when confirmed defects remain
 
 ## Required Inputs
@@ -25,7 +25,7 @@
 
 ## Default Evaluators
 - `contract` when durable rules, ownership, or source-of-truth routing changes
-- `functional` when generated docs, links, commands, or published output must be validated
+- `functional` when required checks cover generated docs, links, commands, rendered output or published output
 
 ## Split Triggers
 - The work mixes durable policy changes with active planning artifacts.

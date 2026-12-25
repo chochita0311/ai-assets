@@ -273,7 +273,8 @@ These are optional boundaries, not a required skill chain:
 - If available, use `$init-design` when the requested deliverable is a durable
   design constitution for a new or deliberately reset design direction.
 - If available, use `$design-plan` for coordinated, phased reconciliation across
-  multiple screens rather than an isolated surface comparison.
+  screens or for one complex screen whose states or interactions need a planning
+  decision. An isolated surface comparison can stay here.
 - If available, use `$screen-alignment` for matching a known target or extending
   an existing system when interchangeable design is not the problem being solved.
 

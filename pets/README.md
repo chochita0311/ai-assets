@@ -53,18 +53,20 @@ python3 -m json.tool pets/<pet-id>/pet.json >/dev/null
 file pets/<pet-id>/spritesheet.webp
 ```
 
-On macOS, verify dimensions with:
+On macOS, inspect the dimensions, format and alpha channel.
 
 ```sh
-sips -g pixelWidth -g pixelHeight -g format pets/<pet-id>/spritesheet.webp
+sips -g pixelWidth -g pixelHeight -g format -g hasAlpha pets/<pet-id>/spritesheet.webp
 ```
 
-On other platforms, use an equivalent image inspector for the same format and dimension checks.
+On other platforms, use an equivalent image inspector. An alpha channel can
+contain fully opaque pixels. View the sheet over a contrasting background to
+check that the background is transparent.
 
 Expected current baseline:
 
 - valid JSON
-- WebP format
+- WebP format with a transparent background
 - `1536 × 1872` dimensions
 - `spritesheetPath` resolves to an existing package-local file
 

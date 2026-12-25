@@ -117,7 +117,11 @@ Choose one disposition after checking for an existing target and before writing:
 4. `initialize after approval`
    - Choose this only after explicit creation approval and target resolution.
 
-If the user's requested outcome explicitly requires durable storage and no target exists, ask for approval of the proposed target and kind. If persistence is only beneficial, make a non-blocking recommendation in the result instead of interrupting the task.
+If the requested outcome explicitly requires durable storage and no target
+exists, check whether the user has already approved creation at the resolved
+target and specified kind. Ask only for missing approval or an unresolved
+choice. If persistence is only beneficial, make a non-blocking recommendation
+in the result instead of interrupting the task.
 
 ### 5. Choose The Operating Mode
 
@@ -236,7 +240,10 @@ The approval gate does not silently authorize unrelated implementation.
 
 ### 12. Refresh Context In The Same Session
 
-When downstream work changes facts or decisions, update the canonical target before closing:
+When approved downstream work changes facts or decisions, update the persisted
+canonical target within the authorized scope before closing. For session-only
+work, report the changes in the session without creating an artifact. Cover
+the affected parts of the handoff.
 
 - confirmed facts and open questions
 - recent decisions

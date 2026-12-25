@@ -67,7 +67,7 @@ Produce or update:
 3. surface lanes and lane order when relevant
 4. selected evaluator set
 5. current loop state
-6. fail classification when the loop blocks; for a resource block, record its reason separately and do not invent a defect classification
+6. reason when the loop blocks, with a separate fail classification for each independently established defect. A technical or resource block alone does not establish a defect.
 7. next role to run
 8. termination reason when the loop stops
 9. post-run recommendation for human review when the correct next step is accept, return to spec, or return to planning
@@ -118,6 +118,7 @@ This policy owns risk routing inside the approved-feature implementation loop. A
 - Follow [Competence-First Delegation](../../policies/competence-first-delegation.md) for admission, named bindings, and unavailable-worker behavior. A missing required independent challenge leaves useful primary analysis plus an explicit acceptance gap; do not substitute a narrow worker or describe self-review as independent. Keep the primary's requirement, scope, architecture, source/authority, security, persistence, integration, and final-acceptance decisions with the primary.
 - Record actual hard limits and their sources/scopes separately from risk-appropriate review allocations and reassessment checkpoints under [shared resource governance](workflow-governance.md#resource-governance). Keep stop/return criteria, observed usage, spent attempts, pending commitments, remaining capacity and closeout reserve in the existing run/evaluation records. Carry stale/interrupted attempts and unresolved concerns across resume; changed inputs do not reset the count. The primary may revise its planning allocation within existing authority and actual caps, recording new information or expected information gain, rationale, usage and commitments; a critic may dispute adequacy. Do not silently extend a hard limit, repeat unchanged work until spotless, or treat exhaustion as acceptance. A worker return or planning checkpoint is not whole-task review sufficiency. Actual limits stop only their affected work; continue other feasible authorized evidence work and report remaining acceptance gaps. These resource controls do not replace implementation attempts, retry escalation, strict parity and independent-review gates, required coverage, or the return model below.
 - Freeze baseline and candidate separately as full commits or immutable bundles with complete path/content manifests. Resolve a requested current branch to its actual immutable revision and recheck the reference at close. Do not force commits, invent a head, or add dirty state to a frozen PR review. Record dependency/configuration/environment state and guidance provenance, revision, and content fingerprint for each side. Candidate guidance changes do not authorize exclusions or weaker gates; reconcile changed inputs and authority before relying on affected evidence.
+- When reviewers need the same raw inputs, the primary may prepare them once and supply verified local references. If available, the optional [local review evidence collector](../../tools/git/review-evidence/README.md) can compare manifests and index observed checks against a separately frozen inventory. Use only a trusted copy. Keep original sources, passing identities, skips, errors and unclassified output accessible. Recheck identities and live conditions before reuse and close. On drift or missing access, renew affected evidence or record the gap. Each reviewer still inspects the raw material and forms an independent assessment.
 - Give initial discovery the full task constraints, raw frozen code/diff, surrounding code, relevant contracts, callers/terminal consumers, tests, existing validation, and review-instruction provenance/revision/fingerprint/limits. Exclude author reasoning, favored conclusions, expected findings, and prior candidate lists. Preserve that initial return before an informed dispute stage. Record actual actor/history/tool/permission exposure and unavailable runtime fields; separate context, method, source-lineage, and validation-data independence. Role/model labels alone establish neither independence nor an OS sandbox.
 - Keep a code omission challenger, including an available `review_challenger`, non-editing and non-executing: no reviewed-code/build/test execution, dependency installation, runtime mutation, publication, acceptance decision, or delegation. Return bounded validation requests to an authorized capable validator or the primary. Record inspected scope, relevant callers/terminal consumers, coverage, provenance, independence, and validation gaps.
 - Adjudicate candidates under the active contract using trigger, reachability, baseline/candidate behavior, causal location/delta, impact, supporting/counterevidence, severity, and confidence. Distinguish new regressions, pre-existing defects, authorized deltas, and unproven concerns. Validate fixture/oracle/environment before accepting a differential failure; deduplicate without losing distinct causal paths. Agreement and finding counts do not decide truth.
@@ -241,7 +242,7 @@ Route based on the first broken layer:
 
 ## Spec Readiness Gate
 Do not start executable spec work when:
-- a required foundation feature is not `approved`
+- a required foundation feature fails the [foundation approval check](prd-feature-management.md#feature-approval-rule-extension) for the current dependency
 - an open PRD item still changes the active feature
 - the user-visible outcome or contract outcome is still ambiguous
 - required fallback behavior is still undefined
@@ -261,7 +262,7 @@ Do not start executable spec work when:
   - surface lane when relevant
   - evaluator type
   - pass/fail result
-  - fail classification when blocked
+  - block reason when blocked and a separate fail classification for any established defect
 - Use fix logs that reference the evaluator reports they addressed.
 - Use fix logs that also reference the active run ID.
 - Use fix logs that reference the active attempt when the same run has multiple passes.

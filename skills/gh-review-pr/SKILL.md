@@ -167,7 +167,9 @@ After an amendment, report its status, review and comment IDs, finding ID, and c
 
 ## Keep adjacent work separate
 
-This skill owns reviewer artifacts only. It does not edit source code, PR titles, PR descriptions, issues, or human review threads. Treat requested PR title or body work as a separate task governed by whatever available capability explicitly owns PR metadata; do not assume a named companion skill is installed. When both artifacts are produced, bind them to the same frozen base/head snapshot without making either workflow a dependency of the other.
+This skill owns reviewer artifacts only. It does not edit source code, PR titles, PR descriptions, issues, or human review threads. Treat requested PR title or body work as a separate task governed by whatever available capability explicitly owns PR metadata. Neither workflow requires the other or an installed companion skill.
+
+When both artifacts describe the current PR, bind them to the same frozen base/head pair. If the user explicitly requests a description draft for a future head, keep proposed working-tree or untracked changes in that draft alone. The review still covers only the committed pair.
 
 When a request combines a PR description update with an ordinary code review, return the review as a draft unless the user also explicitly asks to publish that review.
 

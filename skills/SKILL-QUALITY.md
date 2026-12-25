@@ -166,7 +166,9 @@ continues to report its own Result and Evidence Coverage.
   outcomes, variants and attempt count. Assign each planned repeat an ID and
   bind it to the actual run and first output at capture time. Independent
   attempts may deliver identical bytes. When retries are possible, define the
-  delivery endpoint and recovery budget at this stage. For a revision decision,
+  delivery endpoint and recovery budget at this stage. If comparing resource
+  use, define [what to measure across the whole task](../scripts/skill-benchmark-format.md#optional-resource-measurements)
+  before either variant runs. For a revision decision,
   freeze the main outcome and denominator, the smallest gain that would matter
   to the user, the outcomes that must hold, and the evidence needed for the
   intended claim. A gain can be a specific observable correction or a numerical

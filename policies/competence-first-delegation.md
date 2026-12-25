@@ -91,6 +91,8 @@ Stop conditions:
 
 Do not pass full conversational history by default. Pass only the artifacts and decisions needed for the worker's role. If the full conversation is genuinely required for correctness, keep the task with the primary agent.
 
+For repeated assignments, identify common raw material once and give each worker the relevant verified references. Before omitting a repeated instruction or skill body, check the exact revision and content fingerprint, completeness and current access for that worker. A prior delivery, matching name or summary alone is insufficient. Supply missing material directly when permitted and keep required loading and independent inspection steps intact. Recheck live permissions, decisions and changed dependencies at handoff.
+
 When the runtime exposes history-fork controls, invoke a differently bound named worker with no inherited history or the smallest bounded recent-turn window that contains its task contract. Do not combine a full-history fork with a custom worker or model binding; full-history inheritance may retain the primary model or invalidate the requested binding.
 
 ## Worker Selection And Binding
@@ -137,15 +139,15 @@ A substitute may be used only when an explicit runtime binding or fallback polic
 
 ## Binding Lifecycle
 
-When changing the model behind a named worker:
+An official deprecation, retirement, availability change or new model generation triggers a binding review. Keep the current binding until a candidate has been checked against the role's competence floor and verified in the actual runtime. Follow the applicable adapter's candidate evaluation and recovery procedure. A review trigger never authorizes automatic substitution.
+
+Once replacement is approved, change the model behind the named worker as follows.
 
 1. Change the concrete model identifier in the runtime binding file.
 2. Validate the binding file's syntax.
 3. For every affected, approved runtime target, follow the applicable adapter's installation or synchronization procedure whenever the binding content or source-to-target mapping changes. Verify that the installed configuration reflects the intended binding.
 4. Start a fresh runtime session when configuration or instruction caching may apply.
 5. Explicitly invoke the named worker and verify its actual model and permissions before treating the new binding as active.
-
-An official deprecation, retirement, availability change, or new model generation is a binding-review trigger, not authorization for automatic substitution. Keep the current binding until a candidate has been checked against the role's competence floor and verified in the actual runtime.
 
 The role name and this policy should remain stable unless the role contract or competence boundary itself changes.
 

@@ -43,7 +43,7 @@ Required tools and permissions vary by skill.
 - **[brand-direction](skills/brand-direction/SKILL.md)** · Develop and compare original product identities on working screens. Saved studies default to `.artifacts/brand-direction/` in the target project.
 - **[init-design](skills/init-design/SKILL.md)** · Establish lasting design rules for a product from existing screens, mockups, or visual references.
 - **[design-plan](skills/design-plan/SKILL.md)** · Scope changes to an existing product, check design consistency, and plan a phased rollout.
-- **[screen-alignment](skills/screen-alignment/SKILL.md)** · Bring a screen into line with an existing design system.
+- **[screen-alignment](skills/screen-alignment/SKILL.md)** · Match a reference screen, adapt a layout to product constraints, or extend an existing screen family.
 - **[design-deslop](skills/design-deslop/SKILL.md)** · Compare the current and proposed UI in an interactive HTML preview. Apply only the combination you reviewed and approved. Choosing part of a single change requests a revised preview.
 - **[ui-atlas](skills/ui-atlas/SKILL.md)** · Inspect screens, selectable DOM elements, and payload-driven states on a local pan-and-zoom canvas. Output defaults to `.artifacts/ui-atlas/` in the target project.
 
@@ -94,7 +94,7 @@ for use across sessions without a harness or skill invocation.
 
 ## Tools and other assets
 
-- [Standalone tools](tools/README.md) include a macOS utility that watches public Codex reset signals.
+- [Standalone tools](tools/README.md) include a macOS utility for Codex reset signals and a local Git [review evidence collector](tools/git/review-evidence/README.md).
 - Read the [pet package guide](pets/README.md) before adding or changing a Codex-compatible pet package, including its metadata and spritesheets.
 - The [link library](links/README.md) collects AI development references and bookmarks.
 
@@ -133,7 +133,7 @@ rule and strengthen existing guidance before adding another source for the same 
 ## Maintenance and validation
 
 <details>
-<summary>Validate skill packages, run repository tests, and check shared instructions</summary>
+<summary>Validate skill packages, compare revisions, run repository tests, and check shared instructions</summary>
 
 ### Validate skill packages
 
@@ -166,11 +166,14 @@ Use a bundle only when the named skills are actually distributed together.
 }
 ```
 
-For optional comparisons across skill revisions, use the
+### Compare skill revisions
+
+For an optional comparison, use the
 [benchmark criteria](skills/SKILL-QUALITY.md#optional-benchmarks-across-revisions)
-to choose the outcome and the [reporter guide](scripts/skill-benchmark-format.md)
-to summarize it. The [worked comparisons](evidence/skills/skill-benchmark/skill-benchmark-prerequisites.md)
-include reusable cases and their observed limits.
+to choose an outcome. The [worked comparisons](evidence/skills/skill-benchmark/skill-benchmark-prerequisites.md)
+include reusable cases and their observed limits. Follow the
+[reporter guide](scripts/skill-benchmark-format.md) to summarize recorded
+judgments and, if relevant, compare [whole-task resource measurements](scripts/skill-benchmark-format.md#optional-resource-measurements).
 
 ### Run the repository script tests
 

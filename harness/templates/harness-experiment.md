@@ -49,6 +49,8 @@ with their actual execution limits. Remove inapplicable rows with reasons; use
   author knowledge; `independent / author check / unknown` with evidence:
 - Environment/model differences and expected attribution limits:
 - Maximum trials / elapsed time / cost; available measurement:
+- For efficiency comparisons, fix the whole-task boundary, protected quality
+  checks, measurement sources, cache conditions and minimum useful gain:
 - Allowed side effects and isolation or substitution:
 - Stop conditions:
 
@@ -88,6 +90,9 @@ Repeat for each relevant component; do not collapse the identities of siblings.
 - Relevant action/read/invocation events, errors and resulting artifacts:
 - Interventions, retries and completion evidence:
 - Actual elapsed time / task calls / tool calls / retries / user interventions:
+- When comparing efficiency, record uncached input, cache reads and writes,
+  output, human time and coverage per attempt. Include preparation, workers,
+  verification, integration and rework. Identify missing or partial readings:
 - Actual monetary cost and recording effort, or unknown with reason:
 
 ## Comparison And Evaluation

@@ -3,7 +3,7 @@
   "format": "ai-assets-improvement-record",
   "schema_version": 1,
   "record_id": "ir-harness-improvement-adoption-review",
-  "revision": 15,
+  "revision": 16,
   "audience": "public",
   "subjects": [
     {
@@ -243,7 +243,7 @@ marked generated-policy region; unrelated tests were not repeated solely for
 them. Metadata parsing and successful tests do not establish semantic truth,
 private-data fitness or runtime improvement on their own.
 
-### Remaining Evidence Limits
+### Evidence limits of the October 2026 review
 
 The October review's evidence level was static validation. Earlier original-project
 comparison and consumer installation observations retain their original
@@ -256,7 +256,9 @@ text corrections. Its observed old state therefore does not prove installation
 of the delivered correction or an accepted committed-source refresh. General
 ordinary-stage collection, cross-session recovery, relevant retrieval/reuse,
 real public export/import feedback, and improvement benefit/recording cost
-remain unverified. No pending maintenance task was executed by this review.
+remained unverified at that point. No pending maintenance task was executed
+by this review. See the [later continuation trials](#resuming-the-same-comparison-across-sessions)
+for the narrower recovery behavior subsequently observed.
 
 ### Consumer Handoff Trials
 
@@ -447,7 +449,8 @@ gain in retention, concurrent update handling and production activation
 remain unmeasured. [Revision fingerprints, exact source versions, first replies and team documents](regression/out-of-order-handoffs.json)
 
 The [historical replay](regression/replay_handoffs.py) independently checks
-the two earlier lanes' event order and times, CSV grades, document hashes
+the [two three-session trajectories](regression/continued-handoffs.json)
+for event order and times, CSV grades, document hashes
 and previous-read relationships. A deliberately rehashed receipt once
 passed with a grade earlier than its first delivery. The corrected replay
 rejects that chronology and preserves both outcomes when an unavailable
@@ -647,7 +650,10 @@ other inputs or runtimes, or behavior after later entry-point edits.
 
 From the repository root, run the [pricing handoff replay](regression/replay_handoffs.py)
 to compare stored grades with the orders and first CSV deliveries and trace
-each recorded prior read to the preceding checkpoint.
+each recorded prior read to the preceding checkpoint. The default input is
+[`continued-handoffs.json`](regression/continued-handoffs.json). The
+[six-lane trial](#completed-comparisons-receiving-older-and-conflicting-handoffs)
+has a separate archive.
 
 ```sh
 python3 -B evidence/harness/harness-improvement/regression/replay_handoffs.py
@@ -822,3 +828,7 @@ revision and refresh in a production consumer have separate owners.
 - Revision 15, 2026-12-01. Retained two rounds of parcel decisions and service
   results, qualified their source revision and recorded the separate notice
   scope and acceptance-withdrawal controls.
+- Revision 16, 2026-12-25. Dated the original evidence limits and identified
+  the default replay input to distinguish it from the later six-lane trial.
+  The historical observations are unchanged. Revision 15 record SHA-256
+  `3f39dcae0ab718ae8882d62019a282ff47bd9f10797b0a31c19cd99ef4f0dc89`.

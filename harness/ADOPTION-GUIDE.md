@@ -869,7 +869,6 @@ When a consuming repo uses the selected delivery flow, its local `AGENTS.md` sho
 - PRD requests are planning-only until the human owner approves the boundary.
 - `draft` PRDs and unapproved feature proposals must not trigger spec work, code changes, or evaluation.
 - If open points can still change scope, acceptance, dependency, or user-visible behavior, stop and ask instead of implementing.
-- When a canonical target starts or resumes and prior context materially affects understanding or execution, apply `docs/policies/harness/operator-briefing-and-review-receipts.md`; otherwise preserve the normal response shape.
 
 Whenever shared roles or flows are installed, expose the common controller at
 `docs/agents/roles/orchestrator.md` and routing/resource contract at
@@ -877,6 +876,12 @@ Whenever shared roles or flows are installed, expose the common controller at
 existing entrance rules. It loads only selected flow contracts and retains each
 flow's approval and acceptance boundaries; it does not require spawning a runtime
 agent or installing a sibling flow.
+
+Include the operator-context pointer with that common guidance, even for
+research-only installations. When a canonical target starts or resumes and
+prior context materially affects understanding or execution, apply
+`docs/policies/harness/operator-briefing-and-review-receipts.md`. Otherwise
+preserve the normal response shape.
 
 When research is selected, also reconcile this conditional pointer with the
 existing entrance instructions:

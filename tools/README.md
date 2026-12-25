@@ -8,3 +8,4 @@ remain in [`scripts/`](../scripts/).
 | Provider | Tool | Purpose |
 |---|---|---|
 | Codex | [Reset alert](codex/reset-alert/README.md) | Notify a macOS user about public reset signals. |
+| Git | [Review evidence](git/review-evidence/README.md) | Freeze and recheck raw review inputs and index verbose unittest logs against a planned inventory. |

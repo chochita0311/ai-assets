@@ -144,8 +144,15 @@ Choose the status in this order:
 2. use `time-scoped` only when a dated claim remains valid for that stated window and is not presented as current
 3. use `stale` when a current claim is directly contradicted by stronger relevant evidence
 4. use `conflict` when relevant sources disagree and authority or scope cannot close the mismatch
-5. use `unverified` when a material current claim cannot be decided because required evidence was not checked or is unavailable
-6. otherwise use `aligned` for the claimed scope
+5. use `unverified` when a material claim, current or historical, cannot be decided because required evidence was not checked or is unavailable
+6. use `aligned` only for a supported claim about the current scope
+
+When decisive evidence about the same period or snapshot disproves a dated
+assertion, preserve what was reported and flag the error. Record the supported
+correction as the `time-scoped` finding. For example, if the report said
+every test passed but the original log shows a skip, identify the skipped
+test and the incorrect report. The label applies to the observed result.
+In `audit`, propose the correction without editing the source.
 
 Do not let a time-scoped parent label settle its child claims. For example, an expired schedule heading may need reclassification while the actions beneath it remain active or unverified.
 

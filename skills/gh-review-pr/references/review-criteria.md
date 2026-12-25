@@ -60,6 +60,11 @@ Classify the semantic pass before reviewing:
 - `fresh-review`: the reviewer receives the frozen PR artifacts without the implementation conversation or intended findings
 - `self-review`: the active session authored, edited, or extensively designed the change, or already argued for a particular implementation
 
+If a non-author has already seen the implementation conversation or intended
+findings, record the pass as `self-review` and apply its safeguards. State
+the reviewer's actual role and exposure so the label does not imply authorship.
+This pass cannot count as a fresh challenge.
+
 In a self-review, prior explanations are intent evidence only. Reconstruct behavior from the base, head, tests, and runtime contracts, and deliberately look for evidence that contradicts the earlier design narrative.
 
 Match review depth to risk. A routine, local change may use a normal pass. Security-sensitive, cross-service, migration, behavior-removal, concurrency, data-integrity, or broad control-flow changes require a quality-first pass capable of cross-file reasoning and relevant validation. Model names are not the contract, but a latency-first or low-reasoning pass alone is not adequate evidence for those changes.
@@ -71,6 +76,10 @@ Starting a new session helps only when it removes authoring assumptions and load
 ### Review evidence packet
 
 For either a full delegated review or an omission challenge, supply the PR target, full base/head SHAs, raw diff and surrounding code, trusted guidance with provenance, relevant consumers/tests/contracts, explicit requirements and available validation evidence, and the intended skill revision or content fingerprint. These are raw review inputs; another agent's conclusions do not replace them. Keep authoring assumptions and expected findings out of an execution claimed to be fresh.
+
+Reviewers may share verified references to these raw inputs and a neutral index of check identities, outcomes and gaps. If using a trusted `review_packet.py` collector, follow `tools/git/review-evidence/README.md` in the AI Assets source and select the pinned commits with `--head`. Resolve missing access or stale inputs through the snapshot workflow.
+
+Each reviewer still inspects the raw change. A local match cannot establish current PR state, anchor validity, duplicate status or publication authority. Keep the live checks in the [review workflow](../SKILL.md#review-the-pr).
 
 ### Full-review handoff
 

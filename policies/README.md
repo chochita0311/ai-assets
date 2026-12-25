@@ -9,7 +9,7 @@ concrete model, tool, and permission bindings belong to
 |---|---|
 | `baseline/` | Session-wide defaults: [response clarity and meaning preservation](baseline/response-clarity.md) for answers and authored prose, and [code quality](baseline/code-quality.md) for code work |
 | [competence-first-delegation.md](competence-first-delegation.md) | Shared admission, capability, fallback, context-transfer, and final-ownership rules for delegated work |
-| `review/` | Domain-specific design and interaction evaluation criteria |
+| `review/` | [Design evaluation](review/design-evaluation.md) and [interaction evaluation](review/interaction-evaluation.md) criteria |
 
 Harness-specific selection, workflow execution, continuity, and traceability
 belong to [harness/policies/](../harness/policies/), whose contracts are mapped

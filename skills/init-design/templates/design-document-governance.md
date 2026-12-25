@@ -19,7 +19,8 @@ document. Link to its constitution in the hierarchy, replace the default
 - Durable design source of truth:
   - `design-constitution.md`
 - Optional future planning track:
-  - `docs/plans/design/` when the repo later needs tracked design planning
+  - Use the project's existing planning owner. For a standalone plan with no
+    stronger convention, use `docs/plans/design/` when tracked planning is needed.
 - Optional derived token/code outputs:
   - name existing project outputs that implement the constitution and their authoritative input. Generate new outputs only when requested.
 

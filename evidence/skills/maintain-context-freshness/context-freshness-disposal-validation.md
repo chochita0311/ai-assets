@@ -3,7 +3,7 @@
   "format": "ai-assets-improvement-record",
   "schema_version": 1,
   "record_id": "ir-context-freshness-disposal-validation",
-  "revision": 5,
+  "revision": 6,
   "audience": "public",
   "subjects": [
     {
@@ -160,10 +160,10 @@ no active task/run/performer, date or automatic schedule is assigned here.
   and `applied` only after execution and validation. Do not present
   `authorization: pending` as a user-facing status. Distinguish the current
   vocabulary from semantically similar historical control output.
-- Keep approval inputs and execution tracking session-only unless the user
-  explicitly selects a named durable artifact. Persist only the approved file
-  operation and necessary link/successor repairs in the content owners. Do not
-  insert approval or audit metadata into retained documents.
+- Under the [disposal persistence rule](../../../skills/maintain-context-freshness/SKILL.md#state-and-persistence),
+  keep approval inputs and execution status in the session report. Persist
+  only the exact approved file operation and necessary link or successor
+  repairs. Do not insert approval or audit metadata into retained documents.
 
 ### Completion
 
@@ -211,3 +211,7 @@ consumer refresh or observed runtime activation.
   refusal follow-up open. Public-fitness review covered generalized task
   structure, dates, counts and limits; private project facts, identities,
   source locators and associations are excluded. No new disposal was executed.
+- Revision 6, 2026-12-25. Removed the audit-artifact exception from the
+  disposal checks to match the skill's separate persistence rules. No new
+  disposal was assessed. Revision 5 record SHA-256
+  `444139653fdb97d6ac50709335bb9536fa027faddfb80a40028d5bd2ca20d987`.

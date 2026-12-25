@@ -34,13 +34,13 @@ This method supports four modes:
 Authority is mode-specific:
 
 - `match`: constitution -> target -> current -> family
-- `adapt`: constitution -> current -> current product truth -> target -> family
+- `adapt`: follow the [entry's authority order](../SKILL.md#order-of-authority). Use the current screen as the visual baseline within real product constraints and user-frozen regions.
 - `extend`: constitution -> current -> family -> optional references
 - `reframe`: stop and redefine instead of forcing a normal precedence order
 
 ## Step 0: Select The Mode
 
-Choose one mode before substantial edits.
+Choose one mode before editing.
 
 Use `match` when:
 

@@ -172,7 +172,7 @@ Use these statuses for PRD and feature documents:
 - A foundation feature may be approved only when:
   - ambiguity is eliminated enough for downstream spec to proceed without guessing
   - ownership and dependency questions are no longer open
-- A product feature may enter spec generation only after its required foundation features are `approved`.
+- A product feature may enter spec generation only when each required foundation feature is `approved` or has already `passed`. In either case, the approval must still be in force and cover the current dependency.
 - A product feature should enter build only after its required foundation features are `passed` when the dependency affects data shape, ownership, or acceptance logic.
 - Do not approve a mixed feature boundary that combines a new foundation dependency with a downstream product outcome in the same execution target.
 - For a boundary that requires lanes, approve execution only once lane dependencies and evaluator ownership are explicit enough for the Orchestrator to route the run.

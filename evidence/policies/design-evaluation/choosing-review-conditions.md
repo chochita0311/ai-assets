@@ -3,7 +3,7 @@
   "format": "ai-assets-improvement-record",
   "schema_version": 1,
   "record_id": "ir-ui-choosing-review-conditions",
-  "revision": 3,
+  "revision": 4,
   "audience": "public",
   "subjects": [
     {
@@ -74,9 +74,9 @@
 
 ## Context And Applicability
 
-[Design Evaluation](../../../policies/review/design-evaluation.md) owns this
-comparison of the first state a reviewer chooses when inspection is limited.
-Its [reviewer](../../../harness/roles/design-evaluator.md) follows a visible
+This record compares the first state a reviewer chooses when inspection is
+limited. [Design Evaluation](../../../policies/review/design-evaluation.md)
+owns the design criteria. The [design reviewer](../../../harness/roles/design-evaluator.md) follows a visible
 claim through a change in presentation. The [interaction reviewer](../../../harness/roles/ux-heuristic-evaluator.md)
 uses [Interaction Evaluation](../../../policies/review/interaction-evaluation.md)
 to check the effect of a choice. [Screen alignment](../../../skills/screen-alignment/SKILL.md)
@@ -129,7 +129,7 @@ With two opportunities on a new list, all four plans chose 668 and 667
 CSS pixels. A two-column layout required 296 pixels per item, a 28-pixel
 gap and two 24-pixel margins. Two articles exchanged dates only from 668
 through 687 in the affected version across the 521 supported integer widths.
-In a separate task, two fresh readers used the [screen-alignment method](../../../skills/screen-alignment/references/method.md#step-9-verify-after-each-narrow-pass)
+In a separate task, two fresh readers used the [screen-alignment method](../../../skills/screen-alignment/references/method.md)
 in `adapt` mode on the same fixture. Both received the affected width.
 Both identified the swapped article dates and left the correct audio dates
 outside the proposed fix. This tested diagnosis with a reference already
@@ -202,6 +202,12 @@ edits. No downstream installation, assistive-technology session, live save
 or human performance result was observed.
 
 ## History
+
+- 2026-12-25, revision 4. Clarified who owns the comparison and linked the
+  diagnostic task to the method as a whole. The earlier link went to a
+  post-edit check. The observations and tested versions are unchanged.
+  Revision 3 record SHA-256
+  `faf5dd76e7d37f907bc92173381b99aabbdad2ade9a5a56c20baaff9bc027af1`.
 
 - 2026-12-17, revision 3. Distinguished the two alignment inputs and
   the diagnostic task from the method used to address it.

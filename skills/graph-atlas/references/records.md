@@ -20,7 +20,17 @@ python3 -B scripts/atlas.py csv /path/to/weekly.csv --column label=Week --column
 python3 -B scripts/atlas.py git /path/to/worktree --commits 20 --out /path/to/history
 ```
 
-The Git collector reads a local worktree root with a `.git` directory or file. It reads up to 24 commits from HEAD by default. Choose 1–100 with `--commits`. Use `--all-refs` to consider all local refs. The selected topological window is displayed parent first. Truncation and missing parents have coverage notes. Ref decorations describe the current snapshot. A drawn lane cannot establish a branch name when a commit was made. No fetch, checkout or commit is required.
+The Git collector reads a local worktree root with a `.git` directory or file.
+By default it displays up to 24 commits from HEAD, parents first within the
+selected topological window. Choose 1–100 with `--commits`. Use `--all-refs`
+to consider all local refs. No fetch, checkout or commit is required.
+
+The collector requests one extra commit to detect truncation. The fingerprint
+covers Git's full response, including that extra row when present. Coverage
+notes flag an extra row or parent IDs reported by Git outside the selection.
+An absence of warnings cannot establish complete ancestry. Ref decorations
+describe the current snapshot. A drawn lane cannot establish a branch name
+when a commit was made.
 
 ## Input contract
 

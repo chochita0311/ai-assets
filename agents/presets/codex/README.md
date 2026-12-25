@@ -153,3 +153,10 @@ python3 -m unittest discover -s agents/presets/codex/tests -p 'test_*.py'
 Review the complete prompts for meaning, authority, execution prerequisites, and
 machine or organization values as well as checking catalog paths, selection, and
 TOML round trips. Source changes and local imports are separate actions.
+
+For changes to preset 1, the optional
+[handoff trial](../../../scripts/skill-benchmark-format.md#handoff-trial-with-existing-check-results)
+compares decisions about reused evidence, blocked publication and recovery.
+Include a case where the staged files belong to the session but the outgoing
+history contains an unrelated commit. Check the [full outgoing range](../../instructions/general.md#verify-the-destination-and-changes)
+before pushing. Keep the trial instructions outside the imported prompt.

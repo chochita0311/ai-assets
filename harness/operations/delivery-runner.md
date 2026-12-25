@@ -81,7 +81,7 @@ For `docs-content`, apply the [writing-contract route](../policies/execution-loo
 
 ## Invocation Rules
 - Fresh execution should start with `Orchestrator`, not directly with `Builder`, evaluators, or `Fix Agent`.
-- Invoke one role at a time.
+- Invoke one role at a time. The human owner may allow [independent surface lanes](../policies/execution-profiles.md#surface-lane-rules) to run in parallel.
 - Always include:
   - run ID
   - active feature path
@@ -157,6 +157,9 @@ Resources:
 - planning checkpoints/allocations and rationale; observed usage and commitments
 - closeout reserve, remaining capacity, and justified revisions
 
+Stage evidence (when the optional improvement hook applies):
+- return authorized observations about inputs received and used, results and gaps to the coordinator for the stage record
+
 Task:
 - perform only this role
 - do not redefine scope
@@ -165,6 +168,9 @@ Task:
 ```
 
 ## Role Prompts
+
+Combine the [prompt frame](#prompt-frame) with the chosen role below. Fill
+shared fields once. Keep the frame's limits and any applicable evidence request.
 
 ### Orchestrator
 ```text
@@ -226,6 +232,10 @@ Write to:
 ```
 
 ### Builder
+Before dispatch, tell the Builder how the [foundation prerequisite](../policies/prd-feature-management.md#feature-approval-rule-extension)
+applies. A product build should wait for the required foundation features to
+pass when the dependency affects data shape, ownership or acceptance logic.
+
 ```text
 Read and execute as Builder.
 

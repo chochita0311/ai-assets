@@ -90,7 +90,8 @@ Do not invent numeric limits to fill fields; keep unobserved values unknown.
 
 ## Current Route
 - Next role:
-- Current blocker classification:
+- Block reason, if blocked (technical or resource):
+- Fail classification for each independently established defect, if any:
 - In-run route:
 - Post-run recommendation for human review:
 

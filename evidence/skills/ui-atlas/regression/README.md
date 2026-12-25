@@ -4,7 +4,10 @@ These portable synthetic inputs exercise the runner and viewer from
 [ui-atlas](../../../../skills/ui-atlas/SKILL.md). They do not reproduce a private
 app and do not represent an independent agent using the skill.
 
-Run the standard-library contract checks from the repository root:
+## Run the automated checks
+
+Both commands require Git on `PATH` for the temporary workspace checks.
+Run the standard-library contract checks from the repository root.
 
 ```sh
 python3 -B evidence/skills/ui-atlas/regression/test_atlas.py
@@ -23,14 +26,21 @@ navigation and retained drafts; the full command also runs existing viewer check
 The test owns a temporary directory, loopback HTTP fixture and browser. It
 removes its artifacts and stops its processes. It does not install dependencies.
 
-The [portable-feedback fixture](inputs/portable-feedback/) uses two distinct
+## Replay portable feedback separately
+
+The browser suite starts from [the automated fixture](inputs/index.html).
+The [manual fixture](inputs/portable-feedback/) uses two distinct
 settings pages with identical save buttons. Serve that directory as the
 loopback web root so the recipes' `/fixture/site/` routes resolve. Use its
-`fixture/site` directory as the capture source root, capture both recipes
-into one workspace, copy `fixture/navigation.json` to the workspace, and
-rebuild its catalog. The [criteria](inputs/portable-feedback/criteria.json)
+`fixture/site` directory as the capture source root. Follow the
+[managed capture and catalog commands](../../../../skills/ui-atlas/references/artifact-workspace.md#generate-and-refresh)
+with the same disposable `--workspace` outside the fixture for both recipes.
+Omit `--out`. Copy `fixture/navigation.json` to that workspace and rebuild
+its catalog. The [criteria](inputs/portable-feedback/criteria.json)
 give the exact note texts and import, reload and location actions.
 [Recorded comparison](portable-feedback.json)
+
+## Automated coverage
 
 The twenty contract checks cover standalone/inert packaging, source and recipe
 support-file drift, DOM ownership/inventory, refusal of active DOM and screen-image
@@ -131,6 +141,8 @@ Unavailable or multiply rooted named regions do not become correspondence
 identities. SMIL color animation is explicitly refused, with static SVG retained
 as the successful materialization control. These refusal checks also run through
 the alternative-materializer builder boundary.
+
+## Historical package versions
 
 The [final documentation review manifest](package-manifest-r18.json) identifies
 the 26 files after the workspace, capture and menu references were clarified.

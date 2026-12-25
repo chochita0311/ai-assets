@@ -10,9 +10,9 @@
 3. Builder for the contract or first producer lane when a boundary must be established
 4. Contract Evaluator before dependent lanes are accepted
 5. Builder for dependent lanes when the contract is stable
-6. Design Evaluator when visible output changes
+6. Design Evaluator for visible or interaction surfaces in scope, checking changes to visible output
 7. Functional Evaluator
-8. UX Heuristic Evaluator as side-channel when interaction quality matters
+8. UX Heuristic Evaluator as a side channel for those surfaces, checking interaction quality
 9. Fix Agent when implementation defects are confirmed
 
 ## Surface Lanes
@@ -42,7 +42,7 @@ Each declared lane must supply the fields required by the [surface lane rules](.
 ## Default Evaluators
 - `contract` for cross-surface handoff
 - `functional` for end-to-end behavior
-- `design` and `ux-heuristic` only when visible or interaction surfaces are in scope
+- `design` and `ux-heuristic` only when visible or interaction surfaces are in scope, as specified by the [default evaluator matrix](../policies/execution-profiles.md#default-evaluator-matrix)
 
 ## Split Triggers
 - The contract lane is unresolved.

@@ -3,7 +3,7 @@
   "format": "ai-assets-improvement-record",
   "schema_version": 1,
   "record_id": "ir-refine-skill-comparable-reruns",
-  "revision": 18,
+  "revision": 19,
   "audience": "public",
   "subjects": [
     {"kind": "skill", "key": "skills/refine-skill", "source_revision": null, "content_sha256": "569c79dc9ea029402505f874ec714defa701c35a9da82b0c996f93ba8258791e"},
@@ -236,6 +236,8 @@ checks pair these cases with reordered team blocks and owner subsections
 within a team. They also remove one delivery ID and vary a different
 delivery's package fingerprint to check that its comparison stays available.
 
+### First-delivery grading and replay controls
+
 A later audit used two synthetic ledgers and four tasks. Each task supplied
 two retained notes and a stored pass. Three records identified the first
 note by its hash. In the fourth, the notes earned different grades and the
@@ -408,8 +410,16 @@ Both versions also preserved the healthy paid-order package when faced
 with an incorrect grade. On the two settlement maintenance cases, access to
 revision `569c79dc` showed no advantage over the matched project-skill-absent
 control on the registered outcomes. The later source check uncovered a
-lost rule despite passing consumer notes. Downstream reliability across
-other inputs and performance across a wider population remain unassessed.
+lost rule despite passing consumer notes.
+
+In the [later rule-preservation trials](#preserving-a-rule-when-its-file-stops-owning-it),
+both revised settlement repairs retained the rule protecting a supplied
+integer on a pending row. Both final checkpoint replies left the historical
+cause open. The
+[grading controls](#first-delivery-grading-and-replay-controls) separately
+tested which first-delivery judgments the retained outputs support.
+Downstream reliability across other inputs and performance across a wider
+population remain unassessed.
 
 ## History
 
@@ -469,3 +479,7 @@ other inputs and performance across a wider population remain unassessed.
   that caused a valid count in the next item to fail. The corrected replay
   accepted the valid counts and rejected extra rows, changed owners and
   changed signs. The original deliveries and grades stand.
+- Revision 19, 2026-12-25. Connected the decision excerpt to the later rule
+  and grading controls, preserving the earlier tie and the recorded limits.
+  Revision 18 record SHA-256
+  `438eaea71dfab0ae9000f9eb5487ac6bcad4772d24ac8e5514dbaa6339eb4987`.
